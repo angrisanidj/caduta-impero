@@ -56,16 +56,18 @@ PL.opere.acque={quadri:{
     return esci(G,{cx:-3.5,cz:4,w:27,el:12,y:7.1},{raggio:30,nb:.05},null); },
   gianicolo:function(){ var G=new S(), R=dado(41), i; campagna(G,{A:60,a:'#a9b062',b:'#8d9b55'}); var Pw=new PL.Penna(G,M0(),10);
     /* il mulino del Gianicolo: edificio, ruota grande in primo piano sul fianco, canale in legno e pietra senz'acqua, due uomini fermi con i sacchi (schema) */
-    G.tipo=2; G.scatola(3,0,-3,9,6.2,6,0,'#d9c8a2'); G.tipo=4; G.tetto(3,6.2,-3,9,6,2.2,0,'#b8683f','#d9c8a2',.4); G.tipo=0; G.scatola(3,0,.03,1.6,3.1,.1,0,'#3a2c1c');
-    var cx=-3.4, cy=3.9, rr=3.6; Pw.arto(V(cx,cy,-3.2),V(cx,cy,1.4),.2,.2,'#5a3b24'); G.tipo=6;
-    for(i=0;i<16;i++){ var a=i/16*2*PI; G.geo(new THREE.BoxGeometry(.3,1.3,1.5),new THREE.Matrix4().makeTranslation(cx,cy,-1).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(0,rr,0)),'#8a6238'); Pw.arto(V(cx,cy,-1.9),V(cx+Math.cos(a+PI/2)*rr,cy+Math.sin(a+PI/2)*rr,-1.9),.1,.1,'#7a5530'); Pw.arto(V(cx,cy,-.1),V(cx+Math.cos(a+PI/2)*rr,cy+Math.sin(a+PI/2)*rr,-.1),.1,.1,'#7a5530'); }
-    for(i=0;i<24;i++){ var a2=i/24*2*PI, a3=(i+1)/24*2*PI; Pw.arto(V(cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,-1.9),V(cx+Math.cos(a3)*rr,cy+Math.sin(a3)*rr,-1.9),.12,.12,'#7a5530'); Pw.arto(V(cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,-.1),V(cx+Math.cos(a3)*rr,cy+Math.sin(a3)*rr,-.1),.12,.12,'#7a5530'); }
-    G.tipo=1; G.scatola(-9.6,0,-1,1.1,6.2,1.9,0,'#cdbfa0'); G.scatola(-12.8,0,-1,1.1,7.4,1.9,0,'#cdbfa0'); G.tipo=6; G.scatola(-6.5,6.8,-1,7,.2,1.9,.0,'#8a6238'); G.scatola(-6.5,6.95,-1.85,7,.35,.15,0,'#7a5530'); G.scatola(-6.5,6.95,-.15,7,.35,.15,0,'#7a5530'); G.scatola(-12,7.5,-1,5,.2,1.9,0,'#8a6238'); G.tipo=0;
-    G.tipo=1; G.scatola(-3.4,0,-1,2.6,.8,2.6,0,'#cdbfa0'); G.tipo=0;
+    G.tipo=2; G.scatola(1.5,0,-3,13,6.2,6,0,'#d9c8a2'); G.tipo=4; G.tetto(1.5,6.2,-3,13,6,2.2,0,'#b8683f','#d9c8a2',.4); G.tipo=0; G.scatola(4.6,0,.03,1.6,3.1,.1,0,'#3a2c1c'); G.scatola(4.6,3.1,.06,2.1,.3,.16,0,'#b9a57c'); G.scatola(7,3.5,.03,.9,1,.1,0,'#3a2c1c');      // 24 dicembre 2026 (l'utente: «il mulino finisce nella casa»): la ruota gira davanti alla facciata, con l'asse nel muro
+    
+    var cx=-1.5, cy=3.55, rr=3.2, zr=1.5; Pw.arto(V(cx,cy,-.3),V(cx,cy,zr+1.15),.2,.2,'#5a3b24'); G.tipo=6;
+    for(i=0;i<16;i++){ var a=i/16*2*PI; G.geo(new THREE.BoxGeometry(.3,1.2,1.4),new THREE.Matrix4().makeTranslation(cx,cy,zr).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(0,rr,0)),'#8a6238'); [zr-.8,zr+.8].forEach(function(z){ Pw.arto(V(cx,cy,z),V(cx+Math.cos(a+PI/2)*rr,cy+Math.sin(a+PI/2)*rr,z),.1,.1,'#7a5530'); }); }
+    for(i=0;i<24;i++){ var a2=i/24*2*PI, a3=(i+1)/24*2*PI; [zr-.8,zr+.8].forEach(function(z){ Pw.arto(V(cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,z),V(cx+Math.cos(a3)*rr,cy+Math.sin(a3)*rr,z),.12,.12,'#7a5530'); }); }
+    /* il canale di legno sui pilastri, alla stessa distanza dal muro della ruota: arriva sopra le pale */
+    G.tipo=1; [-6.6,-11,-15.4].forEach(function(x){ G.scatola(x,0,zr,1.1,7.35,1.9,0,'#cdbfa0'); G.scatola(x,7.1,zr,1.5,.3,2.2,0,'#dccfae'); }); G.tipo=6; G.scatola(-9.4,7.4,zr,15.2,.2,1.8,0,'#8a6238'); [-.8,.8].forEach(function(z){ G.scatola(-9.4,7.6,zr+z,15.2,.42,.15,0,'#7a5530'); }); G.tipo=0;
+    G.tipo=1; [-1.15,1.15].forEach(function(z){ G.scatola(cx,0,zr+z,5.2,.55,.4,0,'#cdbfa0'); }); G.scatola(cx,-.05,zr,5.2,.12,1.9,0,'#8f8468'); G.tipo=0;
     sacco(G,8.6,0,1.6,1.0,'#c9ab72'); sacco(G,9.4,0,2.2,.9,'#b99a6a'); sacco(G,7.2,0,2.6,.95,'#c9ab72');
     uom(G,6.0,3.0,-.3,'fermo',Object.assign({},CON,{alto:1.78}),0); uom(G,7.6,3.6,.7,'porta',Object.assign({},CON2,{alto:1.78}),0);
     [[-18,-12,5.2,1],[14,-14,5,1],[18,6,4.8,0],[-14,10,4.6,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],50+k,t[3]); });
-    return esci(G,{cx:.2,cz:0,w:18,el:14,y:3.6},{raggio:26,nb:.04},null); },
+    return esci(G,{cx:.2,cz:0,w:24,el:14,y:2.6,xp:1.6},{raggio:26,nb:.04},null); },
   barche:function(){ var G=new S(), R=dado(14), i; var rive=[[-14,'#b4a46e'],[14,'#b4a46e']];
     G.tipo=3; var fa=new THREE.Color('#9fa862'), fb=new THREE.Color('#7f9650'); for(var x=-44;x<44;x+=1.1) for(var z of [[-40,-8],[8,40]]) for(var zz=z[0];zz<z[1];zz+=1.1){ var c='#'+fa.clone().lerp(fb,Math.sin(x*.3+zz*.2)*.5+.5).getHexString(); G.quad([x,.9,zz],[x,.9,zz+1.1],[x+1.1,.9,zz+1.1],[x+1.1,.9,zz],c); } G.tipo=1;
     G.scatola(0,-.3,-8.3,90,1.4,1.2,0,'#cdbfa0'); G.scatola(0,-.3,8.3,90,1.4,1.2,0,'#cdbfa0'); G.tipo=0;

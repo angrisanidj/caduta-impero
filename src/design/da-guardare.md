@@ -2588,3 +2588,22 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - CHI GOVERNA L'OCCIDENTE: nomi più grandi, quattro carte alla fine.
 - CRISTIANESIMO: San Paolo fuori le mura; Curia nella legenda solo fino al 630.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 306 (24 dicembre 2026, primo pomeriggio): infografiche, secondo giro di correzioni
+
+- MURA: copertina nuova; mura chiuse; cinta leonina, anche in «San Pietro».
+- VALERIANO: Shapur sale a cavallo in movimento.
+- NAVI: le rotte cambiano nei secoli, ognuna col suo nome.
+- SACCHI DI ROMA: la scheda grande sta nel 455.
+- CAPO BON: distanza in chilometri, oro portato da una barca, quadro finale.
+- CHI GOVERNA L'OCCIDENTE: nove carte; Longobardi nel 568 e nel 589.
+- SENZA SOLDI: ultimo quadro.
+- I GOTI E ROMA: il re parla ai Romani.
+- LA CURIA: scene di Simmaco e Ambrogio senza scritte sopra; fotografia di oggi e poi il cursore.
+- SACCHI A CONFRONTO: gli ultimi quadri.
+- DOVE FINIRONO I ROMANI: ultimo quadro, da 900.000 a 30.000.
+- ACQUEDOTTI: sul telefono, il mulino, i tracciati.
+- COME SI ABITAVA A ROMA: tutta.
+- COSTANTINOPOLI: pianta, foro, mura, terremoto, Nika, peste, grafico finale.
+- IL CIELO, IL FIUME, LA MALATTIA: tutta, è un disegno nuovo.
+- POITIERS: la battaglia, coi nomi fuori dal disegno.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

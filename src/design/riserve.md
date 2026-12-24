@@ -1968,3 +1968,16 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1746 | DURATE: misurate con la velocità normale sul PC; se la pagina rallenta l'infografica dura di più. Vanno riscritte a ogni cambio di tempi. |
 | 1747 | ANTEPRIME DELLE INFOGRAFICHE: ancora tutte diverse; il modello unico è stato mandato all'utente e aspetta il suo sì. |
 | 1748 | NON PROVATI: iPhone e Android veri, Safari, Firefox per questo giro. |
+| 1749 | VALERIANO: la salita a cavallo va a 7 fotogrammi al secondo, un po' a scatti; un filo di giallo dal mantello in tre fotogrammi. |
+| 1750 | NAVI: quanto pesasse ogni rotta è una stima nostra; McCormick, Origins of the European Economy, non è stato letto. |
+| 1751 | MURA: due quadri di «San Pietro» usano ancora il tracciato vecchio della cinta. |
+| 1752 | CAPO BON: «circa 50 km» è il conto sulla misura di Procopio; in linea d'aria sulla carta la distanza è un po' maggiore. La rotta del ritorno di Basilisco e la barca dell'oro sono schemi. |
+| 1753 | CHI GOVERNA: nel 727 l'Aquitania aveva un duca quasi indipendente, che la carta non distingue; nel 568 il nord Italia è a righe perché la conquista è in corso. |
+| 1754 | GOTI: tribuna, tempio e gente del discorso del 500 sono uno schema; il luogo («ad Palmam») sta presso il Senato ma non è individuato con certezza. |
+| 1755 | ACQUEDOTTI: il percorso della Traiana e dell'Antoniniano dentro la città è in parte incerto (tratteggio); cinque acquedotti disegnati su undici. |
+| 1756 | DOVE FINIRONO I ROMANI: le cifre degli abitanti sono stime di oggi; quanto abbia pesato ciascuna causa non lo dice nessuna fonte. |
+| 1757 | SACCHI E CURIA: volti di autori, senatori e vescovi sono di fantasia. |
+| 1758 | ABITARE: nei quadri 1 e 7 le persone sono poche; undici tavole vecchie tolte dal repository. |
+| 1759 | COSTANTINOPOLI: il numero delle case e la loro posizione sono uno schema; Attila nel 447 non è raccontato perché il passo non è stato controllato. |
+| 1760 | IL CIELO, IL FIUME: monumenti della sezione accostati e quote indicative; percorsi dei sette cortei schematici (si conoscono solo le partenze). |
+| 1761 | PANTHEON: nel quadro del 392 un velo e due scritte coprono il portico; quadri poveri: da rifare nel giro dei voti. NON PROVATI: iPhone e Android veri, Safari, Firefox per questo giro. |

@@ -50,16 +50,18 @@ function galea(G,o){ var M=M4(o), P=new PL.Penna(G,M,o.fine||9), c=o.col||{}, sc
   return {M:M,P:P,su:function(x,z){ return V(x,1.24,z||0).applyMatrix4(M); }}; }
 /* l'oneraria: scafo panciuto, poppa a collo d'oca, vela con gli imbrogli, artemone */
 var SO=[[-9.2,.5,1.9,4.1],[-8,1.7,.1,3.5],[-5.5,2.6,-.7,2.9],[-2,3,-.95,2.6],[2,3,-.95,2.6],[5.5,2.5,-.7,2.9],[8,1.5,.1,3.4],[9.6,.3,1.4,4]];
-function oneraria(G,o){ var M=M4(o), P=new PL.Penna(G,M,o.fine||9), sc=o.scafo||'#c4873e', i; G.tipo=8; scafo(P,SO,sc,{fascia:'#8a3a22',bordo:'#74291c'}); G.tipo=0; ponte(G,M,SO,.5,'#b18a59');
-  var pr=V(-9.1,3.9,0); (function(){ var cu=new THREE.CatmullRomCurve3([V(-9.1,3.7,0),V(-10.05,5,0),V(-10.25,6.1,0),V(-9.8,6.95,0),V(-9.05,7.15,0),V(-8.45,6.7,0)]), n=o.hd?22:7; for(var k=1;k<=n;k++){ var p=cu.getPoint(k/n), f=k/n; P.arto(pr,p,.27-.13*(k-1)/n,.27-.13*f,'#8a3323'); pr=p; } })(); P.ell(pr,[.34,.17,.16],'#efe4c8');
-  P.arto(V(9.5,3.6,0),V(10.3,4.9,0),.24,.16,'#8a3323');
-  G.scatola; P.pelle([[V(-7.9,3,0),V(0,1,0),V(0,0,1),1.7,1.25],[V(-5.4,2.4,0),V(0,1,0),V(0,0,1),1.9,1.45]],'#c79b5e',{da:-PI/2,a:PI/2,n:8});
+/* la nave del VI secolo, dal mosaico del porto di Classe (Sant'Apollinare Nuovo): scafo a mezzaluna dorato coi cinti rossi e bruni, le due estremità alzate, una sola vela quadra bianca a riquadri, due remi-timone,
+   una piccola croce in cima all'albero; né collo d'oca né artemone. Le misure non le dà: proporzioni nostre (24 dicembre 2026) */
+var SOT=[[-9,.4,3.3,5.6],[-7.9,1.45,1.1,4.35],[-5.4,2.5,-.45,3.1],[-2,3,-.95,2.6],[2,3,-.95,2.6],[5.4,2.45,-.45,3.1],[7.9,1.35,1.1,4.35],[9.1,.3,3.3,5.7]];
+function oneraria(G,o){ var M=M4(o), P=new PL.Penna(G,M,o.fine||9), T=o.tarda, ST=T?SOT:SO, sc=o.scafo||(T?'#d0a049':'#c4873e'), i; G.tipo=8; scafo(P,ST,sc,{fascia:T?'#9a3324':'#8a3a22',bordo:T?'#6b3a22':'#74291c'}); G.tipo=0; ponte(G,M,ST,.5,'#b18a59');
+  var pr=V(-9.1,3.9,0); if(!T) (function(){ var cu=new THREE.CatmullRomCurve3([V(-9.1,3.7,0),V(-10.05,5,0),V(-10.25,6.1,0),V(-9.8,6.95,0),V(-9.05,7.15,0),V(-8.45,6.7,0)]), n=o.hd?22:7; for(var k=1;k<=n;k++){ var p=cu.getPoint(k/n), f=k/n; P.arto(pr,p,.27-.13*(k-1)/n,.27-.13*f,'#8a3323'); pr=p; } })(); if(!T) P.ell(pr,[.34,.17,.16],'#efe4c8').arto(V(9.5,3.6,0),V(10.3,4.9,0),.24,.16,'#8a3323'); else P.arto(V(-8.9,5,0),V(-9.5,6.3,0),.2,.12,'#8a3323').arto(V(9,5,0),V(9.6,6.4,0),.2,.12,'#8a3323');
+  G.scatola; if(!T) P.pelle([[V(-7.9,3,0),V(0,1,0),V(0,0,1),1.7,1.25],[V(-5.4,2.4,0),V(0,1,0),V(0,0,1),1.9,1.45]],'#c79b5e',{da:-PI/2,a:PI/2,n:8});
   [1,-1].forEach(function(l){ P.arto(V(-7.6,3.7,l*1.8),V(-9.3,-.3,l*2.3),.1,.1,'#5a3520').ell(V(-9.5,-.5,l*2.34),[.24,1.05,.1],'#5a3520',[0,0,-.4]); });
-  P.arto(V(.2,1.6,0),V(.2,11.6,0),.19,.12,'#5a3b24'); vela(P,.4,4.3,10.2,4.6,4.4,o.gonfia||2,o.vela||'#f3ead5'); P.pelle([[V(.3,11.5,0),V(1,0,0),V(0,0,1),.03,.12],[V(.55,10.3,0),V(1,0,0),V(0,0,1),.35,3.8]],o.vela||'#eadfc6',{da:-PI/2,a:PI/2,n:8});
-  P.arto(V(6.6,2.8,0),V(9.8,6.9,0),.12,.08,'#5a3b24'); vela(P,9.4,4.5,6.7,1.35,1.3,.7,'#eadfc6');
-  [[9.2,3.9,0],[-7.4,3.6,1.6],[-7.4,3.6,-1.6]].forEach(function(q){ P.arto(V(.2,11,0),V(q[0],q[1],q[2]),.026,.026,'#6a5236',true); }); (function(){ var n=o.hd?16:5, L=2.4, q=function(f,t){ return V(.25+f*L,11.6+t*.3*(1-f)+.12*Math.sin(f*7),.14*Math.sin(f*8)).applyMatrix4(M).toArray(); }; G.tipo=0; for(var k=0;k<n;k++){ var a=k/n,b=(k+1)/n; G.quad(q(a,-1),q(b,-1),q(b,1),q(a,1),'#a5342b'); } })();
+  P.arto(V(.2,1.6,0),V(.2,11.6,0),.19,.12,'#5a3b24'); vela(P,.4,4.3,10.2,4.6,4.4,o.gonfia||2,o.vela||'#f3ead5'); if(T) P.arto(V(.2,11.5,0),V(.2,12.7,0),.07,.07,'#d9b45a').arto(V(.2,12.25,-.38),V(.2,12.25,.38),.07,.07,'#d9b45a'); else P.pelle([[V(.3,11.5,0),V(1,0,0),V(0,0,1),.03,.12],[V(.55,10.3,0),V(1,0,0),V(0,0,1),.35,3.8]],o.vela||'#eadfc6',{da:-PI/2,a:PI/2,n:8});
+  if(!T){ P.arto(V(6.6,2.8,0),V(9.8,6.9,0),.12,.08,'#5a3b24'); vela(P,9.4,4.5,6.7,1.35,1.3,.7,'#eadfc6'); }
+  [[9.2,3.9,0],[-7.4,3.6,1.6],[-7.4,3.6,-1.6]].forEach(function(q){ P.arto(V(.2,11,0),V(q[0],q[1],q[2]),.026,.026,'#6a5236',true); }); if(!T) (function(){ var n=o.hd?16:5, L=2.4, q=function(f,t){ return V(.25+f*L,11.6+t*.3*(1-f)+.12*Math.sin(f*7),.14*Math.sin(f*8)).applyMatrix4(M).toArray(); }; G.tipo=0; for(var k=0;k<n;k++){ var a=k/n,b=(k+1)/n; G.quad(q(a,-1),q(b,-1),q(b,1),q(a,1),'#a5342b'); } })();
   if(o.carico!==false&&!o.hd){ var R=dado(3); for(i=0;i<14;i++){ var x=-3.6+(i%7)*1.05,z=i<7?-1:1; P.ell(V(x+R()*.2,2.35,z*(1+R()*.3)),[.42,.4,.46],['#b8693f','#c98a55','#d9c08a'][i%3]); } }
-  if(o.hd){ var R2=dado(12), bo=function(x){ for(var q=0;q<SO.length-1;q++) if(x<=SO[q+1][0]){ var f=(x-SO[q][0])/(SO[q+1][0]-SO[q][0]); return [SO[q][1]+(SO[q+1][1]-SO[q][1])*f,SO[q][3]+(SO[q+1][3]-SO[q][3])*f]; } return [.4,4]; }, b, l;
+  if(o.hd){ var R2=dado(12), bo=function(x){ for(var q=0;q<ST.length-1;q++) if(x<=ST[q+1][0]){ var f=(x-ST[q][0])/(ST[q+1][0]-ST[q][0]); return [ST[q][1]+(ST[q+1][1]-ST[q][1])*f,ST[q][3]+(ST[q+1][3]-ST[q][3])*f]; } return [.4,4]; }, b, l;
     /* parapetto a montanti, cinte, teste delle travi del ponte */
     [1,-1].forEach(function(l){ var pr=null; for(var x=-7.6;x<8.3;x+=.62){ b=bo(x); var p0=V(x,b[1]+.02,l*b[0]), p1=V(x,b[1]+.62,l*(b[0]+.03)); P.arto(p0,p1,.045,.045,'#6b3f22',true); if(pr) P.arto(pr,p1,.065,.065,'#8a5028',true); pr=p1; }
       [.18,.48].forEach(function(h,k){ pr=null; for(x=-8.4;x<8.8;x+=.8){ b=bo(x); var g=V(x,b[1]-h*(b[1]+.9)*.8,l*b[0]*(k?.955:.995)); if(pr) P.arto(pr,g,.1,.1,k?'#5c2c1c':'#8a3a22',true); pr=g; } });
@@ -84,6 +86,9 @@ var EL=48;
 /* tavola: 16 direzioni in due file da 8; caselle da 24 m di lato e 20 di alto sullo schermo */
 function tavola(f){ var G=new S(), SE=Math.sin(EL*PI/180), c=26, a=22; for(var k=0;k<16;k++) f(G,{x:c*(k%8+.5),z:(Math.floor(k/8)*a+a*.62)/SE,ry:-k*PI/8,fine:7});
   var g=new THREE.Group(); g.add(G.maglia()); return {gruppo:g,vista:{cx:c*4,cz:a/SE,w:c*8,el:EL},opzioni:{nb:.05,raggio:110,sole:[-.55,.75,.35],amb:.32,espo:1.12},L:1920,A:Math.round(1920*a*2/(c*8))}; }
+/* trentadue direzioni in quattro file da otto: le navi piccole delle carte girano senza scatti */
+function tavola32(f){ var G=new S(), SE=Math.sin(EL*PI/180), c=26, a=22; for(var k=0;k<32;k++) f(G,{x:c*(k%8+.5),z:(Math.floor(k/8)*a+a*.62)/SE,ry:-k*PI/16,fine:12,hd:1});
+  var g=new THREE.Group(); g.add(G.maglia()); return {gruppo:g,vista:{cx:c*4,cz:a*2/SE,w:c*8,el:EL},opzioni:{nb:.05,raggio:150,sole:[-.55,.75,.35],amb:.32,espo:1.14},L:1920,A:Math.round(1920*a*4/(c*8))}; }
 function gente(G,N,L,o){ L.forEach(function(q){ var p=N.su(q[0],q[1]); PL.uomo(G,Object.assign({x:p.x,y:p.y,z:p.z,ry:q[2],posa:q[3],alto:o.alto||1.8,fine:q[5]||12},o.tipo,q[4]||{})); }); }
 var UV={veste:'#dba823',calzoni:'#5b4a35',capelli:'#b08040',lunghi:1,barba:1,scudo:{tondo:1,col:'#f2c42e',bordo:'#33474c'},lancia:true}, UR={veste:'#c23a2c',calzoni:'#7b5a3c',elmo:'#c3c8c8',cresta:'#d9b04c',scudo:{col:'#c22f24',bordo:'#f2d78c'},lancia:true};
 var GIO={veste:'#efe6d2',orlo:'#c22f24',corazza:'#b9bec0',calzoni:'#7b5a3c',manto:'#a3241f',elmo:'#d5d0b8',cresta:'#c22f24',pennacchio:'#c22f24',scudo:{col:'#c22f24',bordo:'#f2d78c'},spada:true};
@@ -122,6 +127,8 @@ PL.opere.navi={quadri:{
   vuote:function(){ return tavola(function(G,o){ galea(G,Object.assign({col:VU,remi:false,k:.8},o)); }); },
   arse:function(){ return tavola(function(G,o){ galea(G,Object.assign({col:{scafo:'#2b211b',fascia:'#3b2c22',bordo:'#1d1613',vela:'#3a2f27',tenda:'#2a211b',sperone:'#3a2f24',poppa:'#251c17'},vela:false,remi:false,casotto:false,rollio:.16},o)); }); },
   onerarie:function(){ return tavola(function(G,o){ oneraria(G,Object.assign({},o)); }); },
+  mercanti:function(){ return tavola32(function(G,o){ oneraria(G,Object.assign({gonfia:2.3},o)); }); },
+  mercantitardi:function(){ return tavola32(function(G,o){ oneraria(G,Object.assign({gonfia:2.3,tarda:1},o)); }); },
   mare:function(){ var G=new S(), g=new THREE.Group(); mare(G,{x0:-108,x1:108,z0:-100,z1:100,p:.42,a:'#1d5267',b:'#4a93a2',rada:1}); g.add(G.maglia()); return {gruppo:g,vista:{cx:0,cz:0,w:210,el:EL},opzioni:{nb:.05,raggio:200,sole:[-.62,.5,.5],csole:[1.15,.98,.8],amb:.3,espo:1.02},L:1600,A:1066}; },
   nave:function(){ var G=new S(); mare(G,{x0:-30,x1:30,z0:-80,z1:22,p:.13,a:'#1d5a70',b:'#58a5ae',scie:[[.2,.5,10.6,3.7]]}); var N=oneraria(G,{x:0,z:0,y:.1,ry:.34,becc:.035,rollio:.05,fine:18,gonfia:2.4,hd:1,scafo:'#b87a3c'});
     var EQ=[[-6.9,.9,.1,'spinge',{veste:'#c7a878',capelli:'#d0c8bc',barba:2},.95],[-3.4,-.5,.5,'parla',{veste:'#efe4cc',clavi:'#8a2f3a',manto:'#7a3b2e',capelli:'#4a3222'},0],[-5.1,-1.2,-.4,'fermo',{veste:'#6f8a94',capelli:'#33241c',barba:1},.2],[-.5,1.6,1.2,'sale',{veste:'#b98a52',capelli:'#5b3f2a',corta:1},0],[.6,-1.8,2.6,'spinge',{veste:'#a8553a',capelli:'#33241c'},0],[5.9,.6,.3,'arco',{veste:'#7d8a5a',capelli:'#5b3f2a',barba:1},.25],[6.6,-.7,.1,'fermo',{veste:'#d8cdb0',capelli:'#33241c'},.35]];

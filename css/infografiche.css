@@ -1624,6 +1624,17 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
   .ig-scorri{margin-bottom:0}
 }
 /* «Il cielo, il fiume, la malattia» (24 novembre 2026) */
+.ig-ci-foglio{stroke-linecap:round;stroke-linejoin:round;font-family:var(--serif)}
+.ig-ci-foglio .ig-ci-capitolo{fill:#812234;font-weight:600}
+.ig-ci-foglio .ig-ci-didascalia{fill:#754637;font-weight:500;font-style:italic}
+.ig-ci-foglio .ig-ci-parola,.ig-ci-foglio .ig-ci-luogo-t{font-weight:600;fill:#50362a}
+.ig-ci-foglio .ig-ci-luogo-t{stroke:#faf3e3;stroke-width:3px;paint-order:stroke}
+.ig-ci-scegli{display:block;color:#812234;background:transparent;border:0;text-align:left;text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
+.ig-ci-edizione .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
+@media(max-width:600px) and (max-height:650px){
+  .ig-ci-edizione.ig-piedi .ig-lato .ig-comandi{flex-wrap:wrap;row-gap:0;padding-block:2px calc(5px + env(safe-area-inset-bottom,0px))}
+  .ig-ci-edizione.ig-piedi .ig-comandi .ig-indice{margin-bottom:3px}
+}
 .ig-ci-tavola,.ig-ci-fili,.ig-ci-col{opacity:0;transition:opacity .8s}
 .ig-ci-tavola.vis,.ig-ci-fili.vis,.ig-ci-col.vis{opacity:1}
 .ig-ci-acqua{opacity:0;transition:opacity 1.2s}
@@ -2454,6 +2465,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 /* Le navi scompaiono, rifatta (23 dicembre 2026) */
 .ig-nv-anello{fill:none;stroke:#9A2F2A;stroke-width:2.4;transform-box:fill-box;transform-origin:center;animation:ig-nv-onda 1.5s ease-out infinite}
 @keyframes ig-nv-onda{from{transform:scale(.4);opacity:1}to{transform:scale(2.1);opacity:0}}
+.ig-nv-rotta{font-family:var(--serif,'EB Garamond',serif);font-style:italic;font-weight:700;paint-order:stroke;stroke:rgba(14,50,64,.82);stroke-width:3.4px;stroke-linejoin:round;pointer-events:none}
 .ig-nv-titolo{font-family:var(--serif,'EB Garamond',serif);font-style:italic;font-weight:600;fill:#FFFBF0;paint-order:stroke;stroke:rgba(16,52,66,.5);stroke-width:2.5px;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.ig-nv-anello{animation:none}}
 .ig-k-su.ig-nv-su{fill:#6B5A3C;opacity:.85}
@@ -2523,7 +2535,10 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-goti .ig-go-acqua path{opacity:.8;transition:opacity .5s ease}
 .ig-goti .ig-go-acqua path.via{opacity:0}
 /* ---------- i sacchi rifatti con le tavole 3D (23 dicembre 2026) */
-.ig-sk-velo{fill:#F3EAD6}.ig-sk-velo.vis{opacity:.42}
+.ig-sk-li{fill:none;stroke-linecap:round;opacity:0;transition:opacity .5s}.ig-sk-li.vis{opacity:.86}.ig-sk-li.vis.spento{opacity:.16}
+.ig-sk-gu{fill:none;stroke:#8C7A55;stroke-width:1.1;stroke-dasharray:2 2.5}
+.ig-sk-pi{font-family:var(--ui);font-weight:800;paint-order:stroke;stroke:#FBF6EB;stroke-width:5px;stroke-linejoin:round}
+.ig-sk-dd{fill:var(--c);stroke:var(--c);stroke-width:1.1;opacity:.14;transition:opacity .25s}.ig-sk-dd.vuoto{fill:#FFFDF6;stroke-dasharray:2 1.6}.ig-sk-dd.vis{opacity:1}
 .ig-sk-chiaro{fill:rgba(255,250,236,.42)}
 .ig-sk-fiume{fill:none;stroke:#6FA9C4;stroke-linejoin:round}
 .ig-sk-mura{fill:none;stroke:#7A4A34;stroke-linejoin:round}
@@ -2534,9 +2549,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-sk-g-f{fill:#FFFDF6;stroke:var(--c);stroke-width:1.4}.ig-sk-g-t{fill:var(--c)}
 .ig-sk-g-n{font-family:var(--ui);font-weight:700;fill:#3A3026}
 .ig-sk-g.vuoto .ig-sk-g-f{stroke-dasharray:3 2.5;fill:#FBF7FD}.ig-sk-g.vuoto .ig-sk-g-t{opacity:.45}
-.ig-sk-gruppo{fill:#FFFDF6;stroke-width:1.2;stroke-opacity:.4}
-.ig-sk-letto{fill:#EDE3CC}.ig-sk-incerta{fill:#FFFDF6;opacity:.45}
-.ig-sk-dopo{font-family:var(--ui);font-weight:700;fill:#4A3E30}
 .ig-sk-au{transition:opacity .5s}.ig-sk-au.spento{opacity:.28}
 .ig-sk-tab{transition:opacity .5s}.ig-sk-tab.spento{opacity:.5}
 .ig-sk-tab-f{fill:#FFFDF6;stroke:#DCCDA8;stroke-width:1.2;transition:stroke .4s}.ig-sk-tab.ora .ig-sk-tab-f{stroke:var(--c);stroke-width:2.2}
@@ -3136,3 +3148,31 @@ g.off{display:none}
 .ig-cr-leg{transition:opacity .6s,transform .6s}
 .ig-cr-leg.via{opacity:0}
 .ig-cr-fuori{fill:none;stroke:#573F75;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* copertina con un disegno sotto il titolo (24 dicembre 2026; gancio `copertinaSfondo` in js/infografiche.js): le mura di Roma. Il titolo sta in alto, il disegno prende tutto lo spazio che resta */
+.ig-copertina.ig-cop-disegno{justify-content:flex-start;padding:22px 18px 14px}
+.ig-copertina.ig-cop-disegno>.ig-cop-sfondo{order:9;flex:1 1 0;min-height:0;width:100%;pointer-events:none;margin-top:10px}
+.ig-copertina.ig-cop-disegno .ig-cop-filo{margin:12px 0 10px}
+.ig-cop-disegno .ig-cop-sotto{color:#4d352b}
+.ig-cop-fiume{font-family:var(--serif);font-style:italic;font-size:34px;fill:#245e6a;stroke:#faf5e8;stroke-width:6px;paint-order:stroke}
+@media(max-height:480px){.ig-copertina.ig-cop-disegno{padding:8px 12px}.ig-cop-disegno .ig-cop-occh,.ig-cop-disegno .ig-cop-filo{display:none}.ig-cop-disegno .ig-cop-tit{margin-top:0;font-size:24px}.ig-cop-disegno .ig-cop-sotto{font-size:14px;margin-top:2px}.ig-copertina.ig-cop-disegno>.ig-cop-sfondo{margin-top:2px}}
+/* Capo Bon, 24 dicembre 2026: la distanza come quota dritta in chilometri, la barca dell'oro, il quadro finale coi disegni */
+.ig-cb-quota{fill:none;stroke:#7A1F2B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ig-cb-quota.alone{stroke:rgba(253,248,234,.9);stroke-width:5.5}
+.ig-cb-quota.sottile{stroke-width:1.1;stroke-opacity:.7}
+.ig-cb-dist-s{font-family:var(--serif);font-style:italic;font-size:14px;fill:#4a2f26;paint-order:stroke;stroke:rgba(253,248,234,.94);stroke-width:3.5px;stroke-linejoin:round}
+.ig-cb-oro-via{fill:none;stroke:#FDF3D2;stroke-width:1.8;stroke-dasharray:2 5;stroke-linecap:round}
+.ig-cb-oro-f{fill:#FDF8EA;stroke:#9A7424;stroke-width:1.4}
+.ig-cb-sole-v{fill:none;stroke:rgba(90,67,53,.28);stroke-width:1.2;stroke-dasharray:1.5 3;stroke-linecap:round}
+.ig-cb-sole{fill:rgba(90,67,53,.25);transition:fill .5s}
+.ig-cb-giorno.pieno .ig-cb-sole{fill:#F3C75A}
+.ig-cb-giorno.pieno .ig-cb-sole-v{stroke:rgba(255,240,205,.55)}
+.ig-dis path{stroke:#5a3a28;stroke-linecap:round;stroke-linejoin:round}
+.ig-dis-f{fill:#FBF4E2;stroke:#5a3a28;stroke-width:1.8}
+.ig-cb-resta{font-family:var(--cap);font-weight:700;letter-spacing:.06em;fill:#5b4300;paint-order:stroke;stroke:rgba(255,246,212,.92);stroke-width:4px;stroke-linejoin:round}
+/* Senza soldi, quadro finale (24 dicembre 2026) */
+.ig-tr-foglio{fill:#FBF6EB}
+.ig-tr-filo{fill:none;stroke:#d9c08c;stroke-width:1.4}
+.ig-tr-sotto{font-family:var(--serif);font-style:italic;font-weight:600;fill:#3b2a22;paint-order:stroke;stroke:rgba(253,248,234,.94);stroke-width:4px;stroke-linejoin:round}
+/* «Come si abitava a Roma», 24 dicembre 2026: etichette dei tre box dell'ultimo quadro */
+.ig-ab-etichetta{font-family:var(--ui);font-weight:700;fill:#742030}

@@ -8,7 +8,7 @@ function mix(a,b,t){ return '#'+new THREE.Color(a).lerp(new THREE.Color(b),Math.
 function YT(x,z){ return .07*Math.sin(x*.21)*Math.sin(z*.19)+.04*Math.sin(x*.8+z*.5); }
 function suolo(G,x0,x1,z0,z1,p,fh,fc){ G.tipo=3; for(var x=x0;x<x1-1e-6;x+=p) for(var z=z0;z<z1-1e-6;z+=p){ var q=function(a,b){ return [a,fh(a,b),b]; }; G.quad(q(x,z),q(x,z+p),q(x+p,z+p),q(x+p,z),fc(x+p/2,z+p/2)); } G.tipo=0; }
 function campagna(G,o){ o=o||{}; PL.scala=.5; var A=o.A||60, dy=o.dy||0; function fc(x,z){ var n=Math.sin(x*.31+Math.sin(z*.23)*1.7)*.5+.5, m=Math.sin(z*.17+1+Math.sin(x*.11))*.5+.5, c=mix(o.a||'#b4b46a',o.b||'#8d9b55',n); c=mix(c,'#c9b78c',m*.28); if(o.strada&&Math.abs(x-o.strada(z))<1.7) c=mix('#bda57a','#a8905f',n); return c; } suolo(G,-A,A,-(o.F||34),40,o.p||.6,function(x,z){ return YT(x,z)+dy; },fc); }
-function esci(G,vista,o,altro,L,A){ var g=new THREE.Group(); var FM=window.FMTV||'p'; if(FM==='v'){ L=1500; A=1000; } else { L=1000; A=1250; vista.w*=.8; if(vista.xp!=null) vista.cx=vista.xp; if((vista.el||0)<30) vista.y=(vista.y||0)+vista.w*.1; } vista.D=vista.D||130; g.add(G.maglia()); (altro||[]).forEach(function(m){ g.add(m); }); return {gruppo:g,vista:vista,opzioni:Object.assign({nb:.04,raggio:34,sole:[-.62,.62,.5],csole:[1.2,1.02,.82],ccielo:[.58,.68,.88],isole:1.15,icielo:.95,amb:.2,espo:1.06,ombra:3072},o||{}),L:L||1000,A:A||800}; }
+function esci(G,vista,o,altro,L,A){ var g=new THREE.Group(); var FM=window.FMTV||'p'; if(FM==='v'){ L=1600; A=800; vista.w*=vista.largo||1.333; } else { L=1000; A=1250; vista.w*=.8; if(vista.xp!=null) vista.cx=vista.xp; if((vista.el||0)<30) vista.y=(vista.y||0)+vista.w*.1; } vista.D=vista.D||130; g.add(G.maglia()); (altro||[]).forEach(function(m){ g.add(m); }); return {gruppo:g,vista:vista,opzioni:Object.assign({nb:.04,raggio:34,sole:[-.62,.62,.5],csole:[1.2,1.02,.82],ccielo:[.58,.68,.88],isole:1.15,icielo:.95,amb:.2,espo:1.06,ombra:3072},o||{}),L:L||1000,A:A||800}; }
 function albero(G,x,z,h,seme,pino){ var R=dado(seme||3), y=YT(x,z), P=new PL.Penna(G,M0(),10), i; h*=1.25; G.tipo=6; P.arto(V(x,y-.1,z),V(x+h*.03,y+h*(pino?.66:.5),z),h*.035,h*.024,'#7a5a3e'); for(i=0;i<5;i++){ var b=i*1.3+R(); P.arto(V(x+h*.02,y+h*(pino?.56:.36),z),V(x+Math.cos(b)*h*(pino?.24:.17),y+h*(pino?.72:.6),z+Math.sin(b)*h*(pino?.24:.17)),h*.016,h*.008,'#7a5a3e'); } G.tipo=3; P=new PL.Penna(G,M0(),12); for(i=0;i<190;i++){ var a=R()*6.28,q=Math.sqrt(R()),u=R(); if(pino){ q*=h*.36; P.ell(V(x+Math.cos(a)*q,y+h*(.7+u*.13*(1.2-q/(h*.36))),z+Math.sin(a)*q),[h*.05,h*.03,h*.05],G.tono('#58713f',.4),[R(),R(),R()]); } else { var w=.42+u*.54; q*=h*.31*(Math.sin((w-.36)/.64*PI)*.9+.2); P.ell(V(x+Math.cos(a)*q,y+h*w,z+Math.sin(a)*q),[h*.048,h*.036,h*.048],G.tono('#7a9350',.4),[R(),R(),R()]); } } G.tipo=0; }
 function cespo(G,x,z,r,seme,col){ var R=dado(seme||5), P=new PL.Penna(G,M0(),10), y=YT(x,z); G.tipo=3; for(var i=0;i<70;i++){ var a=R()*6.28,q=Math.sqrt(R())*r*.62,u=R(); P.ell(V(x+Math.cos(a)*q,y+r*(.12+u*.55*(1-q/r)),z+Math.sin(a)*q),[r*.12,r*.08,r*.12],G.tono(col||'#76904a',.4),[R(),R(),R()]); } G.tipo=0; }
 function uom(G,x,z,ry,posa,o,y){ var q=Object.assign({x:x,z:z,y:(y==null?YT(x,z):y),ry:ry,posa:posa,varia:o&&o.scudo?1:null},o||{}); q.fine=14; q.alto=(q.alto||1.8)*1.22; return PL.uomo(G,q); }
@@ -36,6 +36,9 @@ function arcata(G,o){ var W=o.w||5, P=o.p||2.4, H=o.H||14, Th=o.T||3.2, an=o.ang
   A.sassi=function(u0,u1,nn,seme,sp){ var R=dado(seme||4), i3; G.tipo=1; for(i3=0;i3<nn;i3++){ var u=u0+R()*(u1-u0), v=-1+R()*(Th+3), t=A.T(u,v), z=.3+R()*(sp||1.2); G.scatola(t[0],YT(t[0],t[1])-.1,t[1],z*(1+R()),z*(.6+R()*.6),z*(.8+R()),R()*6,G.tono(R()<.3?NUO:VEC,.18)); } G.tipo=0; };
   A.edera=function(u0,u1,nn,seme,sc){ sc=sc||1; var R=dado(seme||6), P2=new PL.Penna(G,M0(),8), i3; G.tipo=3; for(i3=0;i3<nn;i3++){ var u=u0+R()*(u1-u0), t=A.T(u,Th+.1+R()*.2), y=R()*(H*.6); P2.ell(V(t[0],y+.4,t[1]),[(.7+R()*.5)*sc,(.5+R()*.5)*sc,.5*sc],G.tono('#5b7d3a',.25)); } G.tipo=0; };
   return A; }
+/* 24 dicembre 2026 (l'utente: «da mobile la parte sotto finisce tagliata»): sul telefono il riquadro è largo il doppio dell'altezza; le tavole ora hanno quella forma e le arcate continuano oltre i bordi */
+function oltre(G,A,sx,dx,qs,qd){ var pa=A.W+A.P, t, B, i, p; if(sx){ t=A.T(-sx*pa,0); p=[]; for(i=0;i<sx;i++) p.push(A.H); p.push(0); B=arcata(G,{x:t[0],z:t[1],ang:A.ry,n:sx,pila:p}); B.canale(-.2,sx*pa,qs||{}); }
+  if(dx){ t=A.T(4*pa,0); p=[0]; for(i=0;i<dx;i++) p.push(A.H); B=arcata(G,{x:t[0],z:t[1],ang:A.ry,n:dx,pila:p}); B.canale(A.P,dx*pa+A.P,qd||{}); } }
 /* ---- scene ---- */
 function lastre(G,x0,x1,z0,z1,col){ var R=dado(17), z=z0, r=0, l=.92; G.tipo=0; G.scatola((x0+x1)/2,-.3,(z0+z1)/2,x1-x0,.28,z1-z0,0,'#7f7361'); G.tipo=7; while(z<z1){ var x=x0-(r%2)*.7; while(x<x1){ var w=1+R()*.7; G.scatola(x+w/2,-.06,z+l/2,w-.025,.06+R()*.012,l-.025,0,G.tono(col,.16)); x+=w; } z+=l; r++; } G.tipo=0; }
 PL.opere.acquev={quadri:{
@@ -45,7 +48,7 @@ PL.opere.acquev={quadri:{
   fine776:function(){ return arcateScena({nuova:true,acquaOk:true}); },
   campo:function(){ return campoScena(false); }, partenza:function(){ return campoScena(true); },
   taglio:function(){ var G=new S(), R=dado(9), i; campagna(G,{A:70}); var A=arcata(G,{x:-16,z:-3,ang:-.22,n:4,baia:['ok','manca','manca','ok'],pila:[14,14,5.5,14,14]}); G.tipo=1;
-    A.canale(A.X(0),A.X(1)+A.P,{acqua:true,tetto:A.X(0)+10}); A.canale(A.X(3),A.X(4)+A.P,{acqua:false,tetto:A.X(3)}); var pe=A.cascata(A.X(1)+A.P); A.sassi(A.X(1)+2,A.X(3)+1,40,3,2.4);
+    A.canale(A.X(0),A.X(1)+A.P,{acqua:true,tetto:A.X(0)+10}); A.canale(A.X(3),A.X(4)+A.P,{acqua:false,tetto:A.X(3)}); oltre(G,A,2,1,{acqua:true},{tetto:0}); var pe=A.cascata(A.X(1)+A.P); A.sassi(A.X(1)+2,A.X(3)+1,40,3,2.4);
     /* il pilastro mezzo demolito, la fune tesa dalla cima e i Goti che tirano */
     var tp=A.T(A.X(2)+A.P/2,A.Th/2), tc=A.T(A.X(2)+A.P/2,A.Th+3), Pn=new PL.Penna(G,M0(),6); Pn.arto(V(tp[0],5.8,tp[1]),V(tc[0]+9*Math.cos(-.22-.2),.9,tc[1]+9*Math.sin(.22+.2)+6),.035,.035,'#7a6038',true);
     var base=A.T(A.X(2)+A.P/2,A.Th+2.5); for(i=0;i<6;i++) uom(G,base[0]+4+i*1.05,base[1]+6.2+i*.3,PI+.72,'spinge',Object.assign({},GO,{scudo:null,alto:1.9,fine:14,lancia:null}));
@@ -54,15 +57,17 @@ PL.opere.acquev={quadri:{
     var ur=A.T(A.X(1)+1.2,A.Th/2); uom(G,ur[0],ur[1],-.3,'spinge',Object.assign({},GO,{scudo:null,alto:1.9,lancia:[1,.6,0],asta:[1.6,.5],fine:14}),A.H+.55);
     [[12,-4,2.3,'#e8d6a8'],[17,-9,2.1,'#d98f2b'],[8,-9.4,2,'#e8d6a8']].forEach(function(t){ tenda(G,t[0],t[1],t[2],t[3]); }); fuoco(G,10.5,-6.6); uom(G,9.4,-6,1.2,'siede',Object.assign({},GO,{scudo:null,fine:14})); uom(G,11.8,-6.4,-2.4,'fermo',Object.assign({},GO,{fine:14}));
     [[-27,-12,5,1],[-8,-12,4.6,0],[-19,3,3.2,0],[26,6,4,1],[-30,6,4.4,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],20+k,t[3]); });
-    return esci(G,{cx:-3.5,cz:4,w:27,el:12,y:7.1},{raggio:30,nb:.05},null); },
+    return esci(G,{cx:-3,cz:4,w:27,largo:1.7,el:12,y:8.7},{raggio:30,nb:.05},null); },
   gianicolo:function(){ var G=new S(), R=dado(41), i; campagna(G,{A:60,a:'#a9b062',b:'#8d9b55'}); var Pw=new PL.Penna(G,M0(),10);
     /* il mulino del Gianicolo: edificio, ruota grande in primo piano sul fianco, canale in legno e pietra senz'acqua, due uomini fermi con i sacchi (schema) */
-    G.tipo=2; G.scatola(3,0,-3,9,6.2,6,0,'#d9c8a2'); G.tipo=4; G.tetto(3,6.2,-3,9,6,2.2,0,'#b8683f','#d9c8a2',.4); G.tipo=0; G.scatola(3,0,.03,1.6,3.1,.1,0,'#3a2c1c');
-    var cx=-3.4, cy=3.9, rr=3.6; Pw.arto(V(cx,cy,-3.2),V(cx,cy,1.4),.2,.2,'#5a3b24'); G.tipo=6;
-    for(i=0;i<16;i++){ var a=i/16*2*PI; G.geo(new THREE.BoxGeometry(.3,1.3,1.5),new THREE.Matrix4().makeTranslation(cx,cy,-1).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(0,rr,0)),'#8a6238'); Pw.arto(V(cx,cy,-1.9),V(cx+Math.cos(a+PI/2)*rr,cy+Math.sin(a+PI/2)*rr,-1.9),.1,.1,'#7a5530'); Pw.arto(V(cx,cy,-.1),V(cx+Math.cos(a+PI/2)*rr,cy+Math.sin(a+PI/2)*rr,-.1),.1,.1,'#7a5530'); }
-    for(i=0;i<24;i++){ var a2=i/24*2*PI, a3=(i+1)/24*2*PI; Pw.arto(V(cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,-1.9),V(cx+Math.cos(a3)*rr,cy+Math.sin(a3)*rr,-1.9),.12,.12,'#7a5530'); Pw.arto(V(cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,-.1),V(cx+Math.cos(a3)*rr,cy+Math.sin(a3)*rr,-.1),.12,.12,'#7a5530'); }
-    G.tipo=1; G.scatola(-9.6,0,-1,1.1,6.2,1.9,0,'#cdbfa0'); G.scatola(-12.8,0,-1,1.1,7.4,1.9,0,'#cdbfa0'); G.tipo=6; G.scatola(-6.5,6.8,-1,7,.2,1.9,.0,'#8a6238'); G.scatola(-6.5,6.95,-1.85,7,.35,.15,0,'#7a5530'); G.scatola(-6.5,6.95,-.15,7,.35,.15,0,'#7a5530'); G.scatola(-12,7.5,-1,5,.2,1.9,0,'#8a6238'); G.tipo=0;
-    G.tipo=1; G.scatola(-3.4,0,-1,2.6,.8,2.6,0,'#cdbfa0'); G.tipo=0;
+    G.tipo=2; G.scatola(1.5,0,-3,13,6.2,6,0,'#d9c8a2'); G.tipo=4; G.tetto(1.5,6.2,-3,13,6,2.2,0,'#b8683f','#d9c8a2',.4); G.tipo=0; G.scatola(4.6,0,.03,1.6,3.1,.1,0,'#3a2c1c'); G.scatola(4.6,3.1,.06,2.1,.3,.16,0,'#b9a57c'); G.scatola(7,3.5,.03,.9,1,.1,0,'#3a2c1c');      // 24 dicembre 2026 (l'utente: «il mulino finisce nella casa»): la ruota gira davanti alla facciata, con l'asse nel muro
+    
+    var cx=-1.5, cy=3.55, rr=3.2, zr=1.5; Pw.arto(V(cx,cy,-.3),V(cx,cy,zr+1.15),.2,.2,'#5a3b24'); G.tipo=6;
+    for(i=0;i<16;i++){ var a=i/16*2*PI; G.geo(new THREE.BoxGeometry(.3,1.2,1.4),new THREE.Matrix4().makeTranslation(cx,cy,zr).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(0,rr,0)),'#8a6238'); [zr-.8,zr+.8].forEach(function(z){ Pw.arto(V(cx,cy,z),V(cx+Math.cos(a+PI/2)*rr,cy+Math.sin(a+PI/2)*rr,z),.1,.1,'#7a5530'); }); }
+    for(i=0;i<24;i++){ var a2=i/24*2*PI, a3=(i+1)/24*2*PI; [zr-.8,zr+.8].forEach(function(z){ Pw.arto(V(cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,z),V(cx+Math.cos(a3)*rr,cy+Math.sin(a3)*rr,z),.12,.12,'#7a5530'); }); }
+    /* il canale di legno sui pilastri, alla stessa distanza dal muro della ruota: arriva sopra le pale */
+    G.tipo=1; [-6.6,-11,-15.4].forEach(function(x){ G.scatola(x,0,zr,1.1,7.35,1.9,0,'#cdbfa0'); G.scatola(x,7.1,zr,1.5,.3,2.2,0,'#dccfae'); }); G.tipo=6; G.scatola(-9.4,7.4,zr,15.2,.2,1.8,0,'#8a6238'); [-.8,.8].forEach(function(z){ G.scatola(-9.4,7.6,zr+z,15.2,.42,.15,0,'#7a5530'); }); G.tipo=0;
+    G.tipo=1; [-1.15,1.15].forEach(function(z){ G.scatola(cx,0,zr+z,5.2,.55,.4,0,'#cdbfa0'); }); G.scatola(cx,-.05,zr,5.2,.12,1.9,0,'#8f8468'); G.tipo=0;
     sacco(G,8.6,0,1.6,1.0,'#c9ab72'); sacco(G,9.4,0,2.2,.9,'#b99a6a'); sacco(G,7.2,0,2.6,.95,'#c9ab72');
     uom(G,6.0,3.0,-.3,'fermo',Object.assign({},CON,{alto:1.78}),0); uom(G,7.6,3.6,.7,'porta',Object.assign({},CON2,{alto:1.78}),0);
     [[-18,-12,5.2,1],[14,-14,5,1],[18,6,4.8,0],[-14,10,4.6,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],50+k,t[3]); });
@@ -91,22 +96,22 @@ PL.opere.acquev={quadri:{
   ponteggi:function(){ return ponteggiScena(false); }
 }};
 function arcateScena(q){ var G=new S(), R=dado(5), i; campagna(G,{A:70,strada:function(z){ return -4+Math.sin(z*.1)*1.2; }}); var an=-.3, A=arcata(G,{x:-16,z:-6,ang:an,n:4,baia:q.nuova?['ok','nuova','ok','ok']:undefined});
-  A.canale(A.X(0),A.X(4)+A.P,{acqua:true,tetto:A.X(0)+10}); G.tipo=0;
+  A.canale(A.X(0),A.X(4)+A.P,{acqua:true,tetto:A.X(0)+10}); oltre(G,A,2,1,{acqua:true},{tetto:0}); G.tipo=0;
   /* il carro con due buoi sotto la campata di mezzo */
   var cp=A.T(A.X(1)+A.P+A.W/2,A.Th+3); PL.carro(G,cp[0]-1,cp[1]+.8,PI/2+an); [[-1.9,0],[-1.9,1.2]].forEach(function(o){ }); bue(G,cp[0]-1+.25,cp[1]+3.6,PI/2+an,'#8a5a3a',1.15); bue(G,cp[0]-1-.95,cp[1]+3.7,PI/2+an,'#c9b99a',1.15);
   uom(G,cp[0]+1.6,cp[1]+1.8,PI/2+an+.2,'passo1',Object.assign({alto:1.85,lancia:[.3,1,0],asta:[1.2,.2]},CON2)); var pa=A.T(A.X(3)+A.P+1,A.Th+4); uom(G,pa[0],pa[1],PI/2,'passo2',Object.assign({alto:1.8},CON)); uom(G,pa[0]+1.3,pa[1]+.3,PI/2,'fermo',Object.assign({alto:1.7,veste:'#a8402e',lunga:1,manto:'#e8dcc0',mantoLungo:1.2,lunghi:1,capelli:'#5a3a22'}));
   if(q.divieto){ var dp=A.T(A.X(3)+A.P+1.6,A.Th+1.6); var Pn=new PL.Penna(G,M0(),6); Pn.arto(V(dp[0]-1.4,.4,dp[1]),V(dp[0]-.4,.5,dp[1]),.1,.1,'#6b7076'); uom(G,dp[0]+1,dp[1]+.5,-PI/2-an,'colpito',Object.assign({alto:1.8},CON2,{ritocca:{L:-6}})); uom(G,dp[0]+2.8,dp[1]+1.4,PI-.4,'parla',Object.assign({},GO,{scudo:null,alto:1.95,fine:14,manto:'#1f4d7c',corona:false,ritocca:{Bd:[92,18,30]}})); uom(G,dp[0]+3.8,dp[1]+.1,PI-.9,'lancia',Object.assign({},GO,{alto:1.9,lancia:true,fine:14})); }
   if(q.nuova){ var pr=A.T(A.X(1)+A.P+A.W/2,A.Th+2.2); sacco(G,pr[0],0,pr[1],.9,'#c9ab72'); uom(G,pr[0]+.9,pr[1]+.5,.3,'fermo',Object.assign({alto:1.8,veste:'#b0372c',calzoni:'#6d5238',capelli:'#2e2218'})); }
   [[-34,-8,5.5,1],[10,-17,5,1],[30,-6,5.4,1],[-24,-1,3.6,0],[22,8,4.6,0],[-36,10,4.4,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],11+k,t[3]); }); for(i=0;i<10;i++) cespo(G,-30+R()*60,-14+R()*30,1+R()*.8,i);
-  return esci(G,{cx:q.divieto?1:-4,cz:2,w:29,el:11,y:8.1},{raggio:36,nb:.05},null); }
-function campoScena(parte){ var G=new S(), R=dado(8), i; campagna(G,{A:70}); var A=arcata(G,{x:-20,z:-11,ang:-.18,n:4}); A.canale(A.X(0),A.X(4)+A.P,{acqua:!parte,tetto:A.X(0)+10});
+  return esci(G,{cx:q.divieto?0:-3,cz:2,w:29,largo:1.56,el:11,y:9.1},{raggio:36,nb:.05},null); }
+function campoScena(parte){ var G=new S(), R=dado(8), i; campagna(G,{A:70}); var A=arcata(G,{x:-20,z:-11,ang:-.18,n:4}); A.canale(A.X(0),A.X(4)+A.P,{acqua:!parte,tetto:A.X(0)+10}); oltre(G,A,1,2,{acqua:!parte},{tetto:0});
   var T=parte?[[-2,2,2.2,'#e8d6a8'],[9,-1,2.1,'#d98f2b']]:[[-6,3,2.3,'#e8d6a8'],[3,-1,2.1,'#d98f2b'],[12,3.5,2.4,'#e8d6a8'],[-1,9,2.2,'#e8d6a8'],[9,10,2.1,'#d98f2b']]; T.forEach(function(t){ tenda(G,t[0],t[1],t[2],t[3]); });
   if(!parte){ fuoco(G,-1,4.6); fuoco(G,9,5); [[-2.3,5.6,2.2],[-.2,5.8,-2.2],[7.8,6,2.4],[10,5.3,-2.6]].forEach(function(f,k){ uom(G,f[0],f[1],f[2],k%2?'siede':'fermo',Object.assign({},GO,{scudo:null,fine:14,alto:1.9}),k%2?0:undefined); }); for(i=0;i<5;i++){ uom(G,-8+i*5.2,-5.4+R()*1.4,PI/2,'lancia',Object.assign({},GO,{alto:1.9,lancia:true,fine:14})); }
     PL.cavallo(G,{x:5,z:-5.6,y:YT(5,-5.6),ry:2.2,passo:0,col:'#7a5233',crine:'#2f2018',sella:'#2f6ea8',fine:14,k:1.1}); PL.cavallo(G,{x:15,z:6,y:YT(15,6),ry:-2.5,passo:0,col:'#5a3a26',crine:'#2f2018',sella:'#2f6ea8',fine:14,k:1.1});
     PL.carro(G,-12,7,.4); var pg=new PL.Penna(G,M0(),8); [[16,-3],[17.4,-2.4]].forEach(function(q){ G.tipo=6; pg.arto(V(q[0],.05,q[1]),V(q[0]+.1,3.6,q[1]+.2),.07,.04,'#6d4a2a'); G.quad([q[0]+.1,3.4,q[1]+.2],[q[0]+.1,2.4,q[1]+.2],[q[0]+1.7,2.5,q[1]+.1],[q[0]+1.7,3.3,q[1]+.1],'#2f6ea8'); G.tipo=0; }); }
   else { for(i=0;i<5;i++) uom(G,-3+i*2.4,5+R()*2,PI/2-.2,'porta',Object.assign({},GO,{scudo:null,fine:14,alto:1.9})); PL.carro(G,-9,2,.3); PL.carro(G,-6,7.5,-.2); for(i=0;i<3;i++) PL.cavallo(G,{x:-4+i*5,z:11.5,y:YT(-4+i*5,11.5),ry:-1.2,passo:0,col:['#7a5233','#5a3a26','#a77a4a'][i],crine:'#2f2018',sella:'#2f6ea8',fine:14,k:1.1}); fuoco(G,4,2); }
   [[-34,-14,5.5,1],[18,-14,5,1],[30,-8,5.4,1],[22,10,4.5,0],[-30,12,4.6,0],[-16,16,4.6,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],11+k,t[3]); });
-  return esci(G,{cx:2.5,cz:3.5,w:25,el:17,y:4.9},{raggio:36,nb:.05},null); }
+  return esci(G,{cx:2.5,cz:3.5,w:25,largo:1.5,el:17,y:5.9},{raggio:36,nb:.05},null); }
 function termeScena(tombe){ var G=new S(), R=dado(18), i, x, z, LB=14, LP=11; campagna(G,{A:60,dy:-2.05,a:'#a9b062',b:'#8d9b55'});
   G.tipo=7;
   /* il pavimento in lastre, con la vasca asciutta: quattro fasce attorno a un vuoto di 13 x 6,4 metri, profondo 1,9 */
@@ -125,20 +130,17 @@ function termeScena(tombe){ var G=new S(), R=dado(18), i, x, z, LB=14, LP=11; ca
   else { for(i=0;i<5;i++){ var gx=-8+i*4+(i%2)*.8, gz=(i%2?-1:1)*1.0+ (i>2?5:-5.5); G.tipo=3; G.scatola(gx,0,gz,3.4,.4,1.3,.1*i,'#6a5338'); G.scatola(gx,.4,gz,2.9,.12,.9,.1*i,'#7d6444'); G.tipo=1; [[-1.5,0],[1.5,0]].forEach(function(e){ G.scatola(gx+e[0],0,gz+e[1],.35,.5,1.0,.1*i,'#cdc3aa'); }); G.cilindro(gx,.4,gz-.6,.05,.9,'#5a3b24',5); G.scatola(gx,1.0,gz-.6,.5,.07,.07,0,'#5a3b24'); }
     uom(G,pw+3,pd+2,PI-.7,'prigione',{veste:'#4a3e30',lunga:1,manto:'#3a3226',capelli:'#d8d4cc',calvo:0,fine:14,alto:1.72}); uom(G,-pw-2.4,-pd-1.5,.9,'fermo',{veste:'#4a3e30',lunga:1,manto:'#3a3226',capelli:'#3a2a20',fine:14}); }
   G.tipo=3; for(i=0;i<(tombe?36:10);i++){ var wx=(R()*2-1)*(LB-1), wz=(R()*2-1)*(LP-1); if(Math.abs(wx)<pw+.3&&Math.abs(wz)<pd+.3) continue; P.ell(V(wx,.12,wz),[.3+R()*.3,.2,.3],G.tono(tombe?'#68863f':'#7d8a4a',.3)); }
-  return esci(G,{cx:0,cz:.2,w:28,el:40,y:1.6},{raggio:34,nb:.04},null); }
+  return esci(G,{cx:0,cz:.2,w:28,largo:1.04,el:40,y:1.1},{raggio:34,nb:.04},null); }
 function rovinaScena(pergamena){ var G=new S(), R=dado(22), i; campagna(G,{A:70,a:'#a9b062',b:'#7f9650'}); var A=arcata(G,{x:-16,z:-5,ang:-.25,n:4,baia:['ok','ok','manca','manca'],pila:[14,14,10,6,2],colPila:[]});
-  A.canale(A.X(0),A.X(2)+A.P/2,{acqua:false,tetto:A.X(0)+14}); A.sassi(A.X(2),A.X(4)+3,70,4,2.1); A.edera(A.X(0),A.X(2)+A.P,pergamena?3:6,3,.35);
+  A.canale(A.X(0),A.X(2)+A.P/2,{acqua:false,tetto:A.X(0)+14}); oltre(G,A,2,0,{tetto:-.2}); A.sassi(A.X(2),A.X(4)+3,70,4,2.1); A.edera(A.X(0),A.X(2)+A.P,pergamena?3:6,3,.35);
   for(i=0;i<(pergamena?4:8);i++){ var q=A.T(A.X(2)+R()*A.X(3),R()*12-3); cespo(G,q[0],q[1],.45+R()*.35,i,'#5b7d3a'); }
-  /* il mulino sul pendio, con la ruota ferma e il canaletto a secco */
-  G.tipo=2; G.scatola(20,0,-6,7,4.4,5.2,0,'#d9c8a2'); G.tipo=4; G.tetto(20,4.4,-6,7,5.2,1.9,0,'#b8683f','#d9c8a2',.4); G.tipo=0; var Pw=new PL.Penna(G,M0(),10); G.tipo=6; for(i=0;i<12;i++){ var a=i/12*2*PI; G.geo(new THREE.BoxGeometry(.18,1.1,.9),new THREE.Matrix4().makeTranslation(15.7,2.3,-6).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(0,2.0,0)),'#8a6238'); Pw.arto(V(15.7,2.3,-6.0),V(15.7+Math.sin(a)*(-2.0),2.3+Math.cos(a)*2.0,-6.0),.05,.05,'#6b4526'); } G.tipo=0;
-  G.tipo=1; G.scatola(12.5,1.2,-6,5,.4,1.2,0,'#cdbfa0'); G.scatola(12.5,1.5,-6.7,5,.5,.3,0,'#cdbfa0'); G.scatola(12.5,1.5,-5.3,5,.5,.3,0,'#cdbfa0'); G.tipo=0;
   if(pergamena){ var up=A.T(A.X(2)+3,A.Th+4.5); uom(G,up[0],up[1],-.5,'parla',{veste:'#efe6d2',orlo:'#7c2a55',manto:'#7c2a55',capelli:'#8f877b',barba:1,fine:14,alto:1.85,ritocca:{Bd:[96,18,40]}}); uom(G,up[0]+1.3,up[1]+.9,PI+.4,'fermo',Object.assign({alto:1.85,fine:14},RO,{scudo:null,lancia:true})); var Pn=new PL.Penna(G,M0(),8); Pn.arto(V(up[0]+.2,1.6,up[1]-.2),V(up[0]+.5,1.45,up[1]+.1),.06,.06,'#efe4c8'); }
   else { var u2=A.T(A.X(3),A.Th+5); uom(G,u2[0]+2,u2[1],.2,'fermo',Object.assign({alto:1.75},CON2,{lancia:[.2,1,0],asta:[1.7,.3]})); for(i=0;i<5;i++){ var sp=A.T(A.X(2)+2+i*1.4,A.Th+9+(i%2)*1.3); var Pm=new PL.Penna(G,M0(),8); Pm.ell(V(sp[0],.5,sp[1]),[.5,.38,.34],'#e9e3d3'); Pm.ell(V(sp[0]+.4,.62,sp[1]),[.2,.18,.17],'#d9d2c0'); } }
   [[-34,-8,5.5,1],[10,-16,5,1],[32,6,5.4,1],[-24,-1,3.6,0],[26,12,4.6,0],[-34,12,4.4,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],11+k,t[3]); });
-  return esci(G,{cx:-3,cz:2.5,w:29,el:11,y:7.9},{raggio:38,nb:.05},null); }
+  return esci(G,{cx:-2,cz:2.5,w:29,largo:1.56,el:11,y:8.9},{raggio:38,nb:.05},null); }
 /* i ponteggi: due campate nuove (una finita, una sotto la centina), gru con la ruota, muratori su assi di legno, mattoni e calce a terra */
 function ponteggiScena(fine){ var G=new S(), R=dado(31), i; campagna(G,{A:70}); var A=arcata(G,{x:-16,z:-6,ang:-.3,n:4,baia:['ok','nuova','parz','ok'],pila:[14,14,14,14,14],colPila:[]});
-  A.canale(A.X(0),A.X(1)+A.P/2,{acqua:false,tetto:A.X(0)+14}); A.canale(A.X(1)+A.P/2,A.X(2)+A.P,{acqua:false,col:'#e6cfa4',tetto:A.X(1)+A.P}); A.canale(A.X(3),A.X(4)+A.P,{acqua:false,tetto:A.X(3)});
+  A.canale(A.X(0),A.X(1)+A.P/2,{acqua:false,tetto:A.X(0)+14}); A.canale(A.X(1)+A.P/2,A.X(2)+A.P,{acqua:false,col:'#e6cfa4',tetto:A.X(1)+A.P}); A.canale(A.X(3),A.X(4)+A.P,{acqua:false,tetto:A.X(3)}); oltre(G,A,2,1,{tetto:-.2},{tetto:0});
   /* la centina di legno nella campata 2 e i conci già posati */
   var cu=A.X(2)+A.P+A.W/2, ct=A.T(cu,A.Th/2), r=A.W/2-.1, hy=H0(A)-0, i2;
   function H0(a){ return a.H*.62-r; }
@@ -156,5 +158,5 @@ function ponteggiScena(fine){ var G=new S(), R=dado(31), i; campagna(G,{A:70}); 
   /* mattoni e calce a terra */
   G.tipo=2; for(i=0;i<14;i++){ var bp=A.T(A.X(3)+2+(i%7)*.9,A.Th+9+Math.floor(i/7)*1.2); G.scatola(bp[0],0,bp[1],.8,.55+(i%3)*.12,.55,A.ry+.1*i,'#d9a26a'); } G.tipo=3; var cp=A.T(A.X(1),A.Th+6); G.cilindro(cp[0],0,cp[1],1.5,.4,'#e8e1cf',12); G.tipo=0;
   [[-34,-8,5.5,1],[10,-17,5,1],[30,-6,5.4,1],[-24,-1,3.6,0],[22,8,4.6,0],[-36,10,4.4,0]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],11+k,t[3]); });
-  return esci(G,{cx:-.5,cz:2,w:29,el:11,y:8},{raggio:36,nb:.05},null); }
+  return esci(G,{cx:-.5,cz:2,w:29,largo:1.56,el:11,y:8.9},{raggio:36,nb:.05},null); }
 })();

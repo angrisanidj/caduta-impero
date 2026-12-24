@@ -47,22 +47,22 @@ function materia(){ if(MAT) return MAT; MAT=new T.MeshLambertMaterial({vertexCol
 varying float vT; varying vec3 vP; varying vec3 vN;
 float h3(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
 float r3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-vec3 posa(vec2 q,float lu,float al,float giunto,float amp,vec3 c){ float r=floor(q.y/al); float u=q.x/lu+.5*mod(r,2.)+.23*h3(vec3(r,3.,1.)); vec2 k=vec2(floor(u),r); float t=h3(vec3(k,5.)); vec2 g=vec2(fract(u)*lu,fract(q.y/al)*al); float d=min(min(g.x,lu-g.x),min(g.y,al-g.y)); return c*(1.+amp*(t-.5))*mix(.74,1.,smoothstep(giunto*.3,giunto,d)); }`)
+vec3 posa(vec2 q,float lu,float al,float giunto,float amp,vec3 c){ float r=floor(q.y/al); float u=q.x/lu+.5*mod(r,2.)+.23*h3(vec3(r,3.,1.)); vec2 k=vec2(floor(u),r); float t=h3(vec3(k,5.)); vec2 g=vec2(fract(u)*lu,fract(q.y/al)*al); float d=min(min(g.x,lu-g.x),min(g.y,al-g.y)); return c*(1.+amp*(t-.5))*mix(MALTA,1.,smoothstep(giunto*.3,giunto,d)); }`)
     .replace('#include <color_fragment>',`#include <color_fragment>
 { vec3 c=diffuseColor.rgb; vec3 n=normalize(vN); float su=step(.75,abs(n.y)); vec2 t=su>.5?vP.xz:vec2(dot(vP,normalize(cross(vec3(0,1,0),n+vec3(1e-4)))),vP.y);
   float m=r3(vP*.35), f=r3(vP*2.3), g=r3(vP*.06);
   if(vT<.5){ c*=.94+.12*m; }
-  else if(vT<1.5){ c=posa(t,SCALA*2.1,SCALA*.95,SCALA*.16,.2,c); c*=.86+.2*m+.1*f; }
+  else if(vT<1.5){ c=posa(t,SCALA*PIETRA*2.1,SCALA*PIETRA*.95,SCALA*PIETRA*.16,.2,c); c*=.86+.2*m+.1*f; }
   else if(vT<2.5){ c=posa(t,SCALA*1.5,SCALA*.55,SCALA*.13,.3,c); c*=.84+.22*m+.1*f; }
   else if(vT<3.5){ float f2=r3(vP*8.5), f3=r3(vP*27.); c*=.76+.24*g+.18*m+.12*f+.1*f2+.09*f3; c*=1.-.2*smoothstep(.8,.93,r3(vP*5.3+7.))*su; }
-  else if(vT<4.5){ float q=abs(fract(t.x/(SCALA*.9))-.5)*2.; c*=.72+.42*q; c*=.88+.24*r3(vec3(floor(t.x/(SCALA*.9)),floor((su>.5?vP.z:vP.y)/(SCALA*1.1)),2.)); }
+  else if(vT<4.5){ float q=abs(fract(t.x/(SCALA*TEGOLA*.9))-.5)*2.; c*=.72+.42*q; c*=.88+.24*r3(vec3(floor(t.x/(SCALA*TEGOLA*.9)),floor((su>.5?vP.z:vP.y)/(SCALA*TEGOLA*1.1)),2.)); }
   else if(vT<5.5){ float o=r3(vec3(vP.x*.35,vP.z*1.1,1.)); c*=.86+.3*o; c+=vec3(.16,.2,.2)*smoothstep(.72,.9,r3(vec3(vP.x*.8,vP.z*3.2,4.))); }
   else if(vT<6.5){ c*=.8+.3*r3(vec3(vP.x*3.,vP.y*3.,vP.z*3.)); }
   else if(vT<7.5){ c*=.76+.3*m+.22*f; }
   else if(vT<8.5){ float q=fract(vP.y/.3), a=floor(vP.y/.3), u=vP.x*.5+vP.z*.5; c*=.84+.26*r3(vec3(u*1.1,a*3.1,vP.z*.4))+.12*(r3(vec3(u*9.,vP.y*3.,a))-.5); c*=mix(.62,1.,smoothstep(0.,.14,q)*smoothstep(1.,.9,q)); }
   else { float a=r3(vec3(vP.x*1.9+vP.z*.5,2.,vP.z*2.6-vP.x*.6)), b=r3(vec3(vP.x*5.+vP.z,5.,vP.z*7.-vP.x*2.)); c*=.86+.2*a+.12*b; c+=vec3(.13,.2,.2)*smoothstep(.7,.92,b)*smoothstep(.45,.75,a)*.55; }
   if(GRANA>.5&&vT>.5&&vT<7.5&&(vT<2.5||(vT>3.5&&vT<4.5)||vT>5.5)){ float a=r3(vP*vec3(11.,13.,11.)), b=r3(vP*34.); c*=.84+.2*a+.12*b; c=mix(c,c*vec3(1.04,1.,.9),smoothstep(.55,.8,r3(vP*1.7))); }
-  diffuseColor.rgb=c; }`).replace(/SCALA/g,(window.PL.scala||1).toFixed(3)).replace(/GRANA/g,(window.PL.grana?1:0).toFixed(1)); };
+  diffuseColor.rgb=c; }`).replace(/PIETRA/g,(window.PL.pietra||1).toFixed(3)).replace(/TEGOLA/g,(window.PL.tegola||1).toFixed(3)).replace(/MALTA/g,(window.PL.malta||.74).toFixed(3)).replace(/SCALA/g,(window.PL.scala||1).toFixed(3)).replace(/GRANA/g,(window.PL.grana?1:0).toFixed(1)); };
   return MAT; }
 /* la ripresa: vista {cx,cz,w}, tela LxA; campioni di luce; torna un canvas con la trasparenza */
 function scatta(gruppo,vista,L,A,o){ o=o||{}; var N=o.n||120, r=new T.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true}); r.setSize(L,A); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFShadowMap; r.setClearColor(0,0); r.outputEncoding=T.LinearEncoding;
