@@ -2607,3 +2607,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - IL CIELO, IL FIUME, LA MALATTIA: tutta, è un disegno nuovo.
 - POITIERS: la battaglia, coi nomi fuori dal disegno.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 307 (24 dicembre 2026, pomeriggio): infografiche, terzo giro di correzioni
+
+- COLOSSEO: tutta; in particolare reggia e lago di Nerone, chi siede dove, fulmine, cacce con gli animali nuovi, crollo, cava, speroni, via dell'Impero.
+- PANTHEON: tutta, è nuova; quadri «Il sole nella sala» e le lastre di piombo.
+- CARTAGINE: la carta «Da Roma a Cartagine», l'incendio, il porto.
+- ARTÙ: il Vallo, Badon, le pergamene, la croce, chi ci crede e chi no, il finale.
+- CAMPI CATALAUNICI: dalla morte di Teodorico al ritiro dei Romani.
+- I BARBARI: tutta; il Reno, la spiaggia dei Vandali, terre o tasse, «Furono vere invasioni?».
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

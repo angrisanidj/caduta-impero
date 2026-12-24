@@ -3176,3 +3176,71 @@ g.off{display:none}
 .ig-tr-sotto{font-family:var(--serif);font-style:italic;font-weight:600;fill:#3b2a22;paint-order:stroke;stroke:rgba(253,248,234,.94);stroke-width:4px;stroke-linejoin:round}
 /* «Come si abitava a Roma», 24 dicembre 2026: etichette dei tre box dell'ultimo quadro */
 .ig-ab-etichetta{font-family:var(--ui);font-weight:700;fill:#742030}
+/* Il Colosseo: riga del titolo sulla carta, etichette a filo, velo dei settori, contatori (24 dicembre 2026) */
+.ig-cx-riga{stroke:#D9CBB0;stroke-width:1}
+.ig-cx-vista{font-family:var(--ui);font-weight:600;fill:#6B5430}
+.ig-cx-et{font-family:var(--ui);font-weight:700;fill:#2A231D}
+.ig-cx-etbg{fill:#FBF6EB;fill-opacity:.95;stroke:#8A6A44;stroke-width:1}
+.ig-cx-etn{font-family:var(--ui);font-weight:800;fill:#FBF6EB}
+.ig-cx-velo{fill:#2A231D;pointer-events:none;transition:opacity .5s}
+.ig-cx-contbg{fill:#FBF6EB;fill-opacity:.93;stroke:#D9CBB0;stroke-width:1}
+.ig-cx-contn{font-family:var(--serif);font-weight:800;fill:#8E211A}
+.ig-cx-contl{font-family:var(--ui);font-weight:600;fill:#3B2F26}
+.ig-cx-fin{font-family:var(--serif);font-weight:700;fill:#2A231D;paint-order:stroke;stroke:rgba(251,246,235,.9);stroke-width:4px;stroke-linejoin:round}
+.ig-cx-tratt{pointer-events:none}
+.ig-cx-filo{fill:none;stroke:#4A3424;stroke-linecap:round}.ig-cx-fpunto{fill:#FBF6EB;stroke:#4A3424}.ig-cx-sett{transition:opacity .45s}
+
+/* «I barbari» rifatta, 24 dicembre 2026: tredici quadri; targa di fase, pastiglie, scene del Reno, dei Vandali, del podere e degli storici */
+.ig-bq-q{opacity:0;transition:opacity .5s ease}
+.ig-bq-q.vis{opacity:1}
+.ig-bq-pill{transition:opacity .4s}
+.ig-bq-pill rect{stroke:#fff;stroke-width:1.8}
+.ig-bq-pill-t{fill:#fff;font-family:var(--ui);font-weight:700}
+.ig-bq-fase{font-family:var(--ui);font-weight:800;letter-spacing:.06em;fill:#fff}
+.ig-bq-fase-r{fill:#7A1F2B;stroke:#FFFCF3;stroke-width:1.5}
+.ig-bq-t{font-family:var(--ui);font-weight:700;fill:#3A2E22;paint-order:stroke;stroke:rgba(251,246,234,.92);stroke-width:3.5px;stroke-linejoin:round}
+.ig-bq-riv{font-family:var(--ui);font-weight:700;paint-order:stroke;stroke:rgba(251,246,234,.9);stroke-width:3.5px;stroke-linejoin:round}
+.ig-bq-fiume{font-family:var(--ui);font-weight:700;font-style:italic;paint-order:stroke;stroke:rgba(251,246,234,.9);stroke-width:3.5px;stroke-linejoin:round}
+.ig-bq-sc-a{font-family:var(--ui);font-weight:800;paint-order:stroke;stroke:rgba(40,30,20,.78);stroke-width:4px;stroke-linejoin:round}
+.ig-bq-sign{font-family:var(--ui);font-weight:800;paint-order:stroke;stroke:rgba(251,246,234,.92);stroke-width:4px;stroke-linejoin:round}
+.ig-bq-onda{fill:none;stroke:#fff;stroke-width:3px;stroke-linecap:round;opacity:.8}
+.ig-bq-acqua{fill:#8DBBD0}
+.ig-bq-flusso{fill:none;stroke:#fff;stroke-width:2.5px;stroke-dasharray:14 22;stroke-linecap:round;opacity:.7}
+.ig-bq-riva{fill:none;stroke:#5E8196;stroke-width:3px}
+.ig-bq-erba{fill:none;stroke:#8AA06A;stroke-width:2px;stroke-linecap:round}
+.ig-bq-muro{fill:#E8DDBF;stroke:#6B5A3A;stroke-width:3px}
+.ig-bq-forte{fill:#EADFC2;stroke:#6B5A3A;stroke-width:3.5px}
+.ig-bq-torre{fill:#C7B58C;stroke:#6B5A3A;stroke-width:2.5px}
+.ig-bq-strada{fill:none;stroke:#E6D3A2;stroke-linecap:round;stroke-linejoin:round}
+.ig-bq-strada-b{fill:none;stroke:#8A7448;stroke-linecap:round;stroke-linejoin:round}
+.ig-bq-notte{fill:#1C2B47;opacity:0;pointer-events:none}
+.ig-bq-fumo{fill:#6B625A;opacity:0}
+.ig-bq-scafo{stroke:#4A3520;stroke-width:2.5px}
+.ig-bq-scafo-l{fill:none;stroke:#4A3520;stroke-width:2px}
+.ig-bq-fronda{stroke:#4A5E32;stroke-width:2px}
+.ig-bq-misura{fill:none;stroke:#5E4A2C;stroke-width:2.5px;stroke-dasharray:3 8;stroke-linecap:round}
+.ig-bq-varco{fill:none;stroke:#2F6F8F;stroke-width:8px;stroke-linecap:butt}
+.ig-bq-guida{fill:none;stroke:#A83A1E;stroke-width:1.6px}
+.ig-bq-fumosud{fill:#6B625A;opacity:0}
+.ig-bq-disco{stroke:#fff;stroke-width:2px}
+.ig-bq-disco.mani{fill:#2F6F3A}
+.ig-bq-disco.spade{fill:#A83A1E}
+.ig-bq-disco.dubbio{fill:#8A7F70}
+.ig-bq-segno .ig-spade path{fill:#fff}
+.ig-bq-dub{font-family:var(--cap);font-weight:800;fill:#fff}
+.ig-bq-siepe{fill:none;stroke:#5F7F3F;stroke-width:7px;stroke-linecap:round}
+.ig-bq-nm{font-family:var(--cap);font-weight:700;fill:#7A1F2B}
+.ig-bq-lb{font-family:var(--serif);font-style:italic;fill:#5E4A2C}
+.ig-bq-vc{font-family:var(--serif);fill:#3A2E22}
+
+/* «Campi Catalaunici», 24 dicembre 2026: parole fuori dal disegno, corteo a passi, elenco dei ritiri */
+.ig-ca-q.su-carta{fill:#4A2A1E}
+.ig-ca-q-chi.su-carta{fill:#6B5A48}
+
+.ig-ca-capo-a{fill:none;stroke:#F3D27A;stroke-width:2.4}
+.ig-ca-rit{opacity:.28;transition:opacity .5s}
+.ig-ca-rit.vis{opacity:1}
+.ig-ca-rit-n{font-family:var(--cap);font-size:16px;font-weight:700}
+.ig-ca-rit-s{font-family:var(--serif);font-style:italic;font-size:14px;fill:#5A4636}
+@media (max-width:700px){.ig-ca-rit-n{font-size:14px}.ig-ca-rit-s{font-size:13px}}
+@media (max-height:500px){.ig-ca-rit-n{font-size:13.5px}.ig-ca-rit-s{font-size:12.5px}}

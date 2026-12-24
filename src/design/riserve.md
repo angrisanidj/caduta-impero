@@ -1981,3 +1981,12 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1759 | COSTANTINOPOLI: il numero delle case e la loro posizione sono uno schema; Attila nel 447 non è raccontato perché il passo non è stato controllato. |
 | 1760 | IL CIELO, IL FIUME: monumenti della sezione accostati e quote indicative; percorsi dei sette cortei schematici (si conoscono solo le partenze). |
 | 1761 | PANTHEON: nel quadro del 392 un velo e due scritte coprono il portico; quadri poveri: da rifare nel giro dei voti. NON PROVATI: iPhone e Android veri, Safari, Firefox per questo giro. |
+| 1762 | COLOSSEO: giardini, terrazze e case della reggia di Nerone, vesti e misure degli animali, attrezzi e gru della cava sono schemi; la reggia andrà rifatta sulle fonti per la versione 2.0. |
+| 1763 | COLOSSEO: la cartella delle tavole pesa 9,9 MB; se ne carica solo il quadro che si vede e il successivo. |
+| 1764 | PANTHEON: la distanza della macchia di sole dal centro è un calcolo nostro; che l'imperatore entrasse nella luce il 21 aprile è un'interpretazione di Hannah e Magli. |
+| 1765 | CARTAGINE: confini dei possedimenti indicativi, ritagliati sulle regioni della nostra carta; 5,2 MB di tavole. |
+| 1766 | ARTÙ: i giudizi degli studiosi sono di seconda mano (voci di Wikipedia); Green 2007 non letto; Vallo con le altezze compresse; croce di Glastonbury dall'incisione di Camden del 1607. |
+| 1767 | CATALAUNICI: le fonti (Giordane, Gregorio di Tours) non dicono che i Visigoti smisero di combattere per il dolore: raccontano il funerale e il consiglio di Ezio; così è detto in pagina. |
+| 1768 | BARBARI: forte, città, campo, barche, spiaggia e podere sono schemi; le posizioni di Worms, Spira, Arras e Thérouanne sulla carta sono stimate; la linea degli storici nel quadro 13 è una nostra indicazione. |
+| 1769 | ANTEPRIME: il modello unico per le immagini delle schede è stato proposto all'utente e aspetta il suo sì. |
+| 1770 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
