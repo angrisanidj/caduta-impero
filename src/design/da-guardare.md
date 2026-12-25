@@ -2677,3 +2677,13 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - SENZA SOLDI (476), CAPO BON (468), CARTAGINE (439), CHI GOVERNA (476), PANTHEON (609): dal telefono, se vanno più fluide.
 - I BARBARI (439): fluidità; Vandali dal Reno alla Spagna all'Africa; carta del 568. Il finale non è ancora rifatto.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 315 (25 dicembre 2026, sera): Barbari finiti, Pantheon, Curia, Poitiers, Navi, Cielo, carta
+- I BARBARI (439): le carovane camminano; gli ultimi due quadri, «Terre o tasse?» e «Furono vere invasioni?», sono nuovi.
+- IL PANTHEON (609), quadro 731-741: come si posa il piombo sul timpano.
+- LA CURIA (630): dove punta «contrafforte»; le tre scene del 384.
+- POITIERS (711): cavalli e boschetto, dove sono gli Arabi, il contrassegno sul comandante, la legenda dopo la sua morte.
+- LE NAVI SCOMPAIONO (395): più navi all'inizio.
+- IL CIELO, IL FIUME, LA MALATTIA (542), quadro dell'847: la scossa e il crollo.
+- CARTA DELL'IMPERO e Campi Catalaunici (451): niente più mezzaluna presso Orléans.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

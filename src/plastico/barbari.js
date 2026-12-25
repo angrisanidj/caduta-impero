@@ -99,4 +99,5 @@ function barca(i){ return function(){ var G=new S(), P=new PL.Penna(G,new T.Matr
   return {gruppo:(function(){ var g=new T.Group(); g.add(G.maglia(PL.materia())); return g; })(),vista:{cx:-.1,cz:0,w:11,y:1.2,el:39},opzioni:{velo:0,raggio:9,nb:.02,sole:[.42,.62,.34],csole:[.62,.72,1.05],ccielo:[.5,.6,.95],isole:.8,icielo:.95,amb:.2,espo:1.05},L:440,A:220}; }; }
 [0,1,2,3].forEach(function(i){ Q['barca'+i]=barca(i); });
 PL.opere.barbari={quadri:Q};
+PL.barbariA={villa:villa,casa:casa,pianta:pianta,carro:carro,casaLegno:casaLegno,innesta:innesta};      // gli stessi pezzi per le scene da vicino (barbari2.js)
 })();

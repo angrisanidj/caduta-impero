@@ -3280,6 +3280,8 @@ g.off{display:none}
 .ig-bq-nm{font-family:var(--cap);font-weight:700;fill:#7A1F2B}
 .ig-bq-lb{font-family:var(--serif);font-style:italic;fill:#5E4A2C}
 .ig-bq-vc{font-family:var(--serif);fill:#3A2E22}
+.ig-strato.ig-bq-posa{z-index:0;overflow:hidden;border-radius:12px;pointer-events:none}
+.ig-bq-posa-z{will-change:transform}
 
 /* «Campi Catalaunici», 24 dicembre 2026: parole fuori dal disegno, corteo a passi, elenco dei ritiri */
 .ig-ca-q.su-carta{fill:#4A2A1E}

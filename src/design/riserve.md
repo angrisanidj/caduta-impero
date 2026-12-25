@@ -2039,3 +2039,10 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1817 | NAVI: numero, posizioni e ordine in cui le navi scompaiono sono uno schema; anche l'ultima, sulla rotta Costantinopoli-Sicilia-Roma. |
 | 1818 | GOTI: le figure del mosaico sono nostre, ispirate a Sant'Apollinare Nuovo; nave con le insegne e gesti dei senatori sono illustrazione. |
 | 1819 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1820 | BARBARI, finale: podere, villa, casa di legno, banco dell'esattore e vesti sono uno schema; nessuna fonte descrive la scena. |
+| 1821 | BARBARI: restano uno o due fotogrammi lenti ai cambi di quadro (al più 266 ms all'apertura della prima carta col processore rallentato quattro volte). |
+| 1822 | POITIERS: colore e forma dello stendardo degli Arabi sono un'ipotesi; niente mezzaluna, che come segno dell'islam è posteriore. |
+| 1823 | CIELO, 847: quanta parte del lato sud cadesse con la scossa non è nelle fonti; il disegno è un'ipotesi dichiarata. |
+| 1824 | CARTA: tolte le schegge dell'Alvernia e della Provenza; altre schegge fra regioni non si sono cercate a occhio su tutte le tappe. |
+| 1825 | CURIA, 384: studio di Simmaco, stanza di Ambrogio e sala del trono sono ricostruzioni; le parole sono delle fonti. |
+| 1826 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |

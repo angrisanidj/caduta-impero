@@ -46,7 +46,7 @@ const PROV = {}; for (const f of JSON.parse(fs.readFileSync(new URL('./grezzi/pr
    Frisia e Turingia, la frontiera della marca di Spagna. */
 const TAGLI = {
   decumati:  [[7.62, 47.56], [7.55, 48], [7.75, 48.58], [8.1, 48.9], [8.4, 49.3], [8.27, 50], [7.9, 50], [7.6, 50.36], [9, 51], [11.5, 50.6], [12.6, 49.3], [12.1, 49.02], [11.77, 48.85], [10.9, 48.7], [10, 48.4], [10.1, 47.9], [9.6, 47.55], [9, 47.67], [8.2, 47.6]],
-  burgundia: [[3.1, 47.05], [5.3, 48], [7.62, 47.56], [8.3, 47.5], [8.35, 46.55], [6.9, 45.1], [5.95, 44.2], [4.8, 43.95], [4.1, 45.4], [3.8, 46.3]],      // da Nevers e Langres a Basilea, e a sud fino alla Durance (confine dal 508-509)
+  burgundia: [[3.1, 47.05], [5.3, 48], [7.62, 47.56], [8.3, 47.5], [8.8, 46.6], [8.4, 46.05], [6.9, 45.1], [5.95, 44.2], [4.8, 43.95], [4.1, 45.4], [3.8, 46.3]],      // da Nevers e Langres a Basilea, e a sud fino alla Durance (confine dal 508-509)
   sapaudia:  [[5.75, 46.25], [6.4, 46.95], [7.1, 46.95], [7.4, 46.45], [6.8, 45.85], [6.1, 45.6], [5.7, 45.75]],                                             // attorno a Ginevra: la sede data ai Burgundi nel 443 (estensione discussa)
   gallaecia: [[-10.5, 44.6], [-5.9, 44.6], [-5.9, 41.9], [-6.6, 41.2], [-10.5, 41]],
   asturie:   [[-9.3, 43.9], [-3.1, 43.7], [-3.2, 43], [-4.6, 42.85], [-5.9, 42.75], [-7, 42.1], [-8.2, 41.85], [-8.9, 41.85]],                               // Asturie e Cantabria: il nucleo del regno (Cangas de Onís, Covadonga)
@@ -54,7 +54,7 @@ const TAGLI = {
   spania:    [[-6.3, 36.75], [-5.85, 36.85], [-4.6, 37.15], [-3.15, 37.4], [-2.6, 37.65], [-1.6, 38.05], [-0.6, 38.35], [0.3, 38.5], [0.3, 35.9], [-6.3, 35.9]],  // la costa bizantina da Cadice a Cartagena, 552-624 circa
   settimania:[[4.42, 43.2], [4.42, 43.45], [4.58, 43.68], [4.6, 43.8], [4.68, 44.3], [4, 44.3], [3.3, 43.95], [2.6, 43.55], [2, 43.3], [1.85, 42.6], [1.85, 42.3], [3.3, 42.3]],          // la Narbonese a ovest del Rodano, senza Tolosa
   tolosano:  [[0.5, 44.3], [1.1, 44.1], [1.7, 43.9], [2.6, 43.55], [2, 43.3], [1.85, 42.6], [0.6, 42.6], [0.5, 43.4]],                                        // Tolosa: nel 200 sta nella Narbonese, ma dal 418 è la capitale dei Visigoti d'Aquitania
-  alvernia:  [[0.95, 47.45], [0.95, 46.6], [0.85, 45.5], [1.15, 44.95], [1.05, 44.1], [2.6, 43.55], [3.9, 44.4], [4.1, 46.05], [3.1, 47], [2.8, 47.6]],       // l'Aquitania prima (Bourges, Clermont, Limoges): romana fino al 475
+  alvernia:  [[0.95, 48.3], [0.95, 46.6], [0.85, 45.5], [1.15, 44.95], [1.05, 44.1], [2.6, 43.55], [3.9, 43.7], [5.2, 44.6], [5.2, 47], [3.6, 48.3]],       // l'Aquitania prima (Bourges, Clermont, Limoges): romana fino al 475; il ritaglio va oltre il confine della provincia a nord e a est, così non ne restano schegge attribuite all'Aquitania
   soissons:  [[1.4, 50.2], [3, 49.95], [3.7, 49.8], [4.5, 49.65], [5, 49.2], [5, 48], [1.4, 48]],                                                             // la parte di Belgica che resta a Siagrio fino al 486 (quanto fosse grande è discusso)
   bretagna:  [[-1.95, 48.75], [-2, 48.1], [-2.1, 47.6], [-2.5, 47.3], [-5.5, 47.3], [-5.5, 48.9], [-3.5, 49.1]],                                              // a ovest della Rance e della Vilaine
   galles:    [[-3.25, 53.45], [-3.12, 53.25], [-3.05, 52.9], [-3.15, 52.5], [-3, 52], [-2.68, 51.85], [-2.62, 51.62], [-2.65, 51.5], [-5.6, 51.4], [-5.2, 53.6]],                                              // a ovest del vallo di Offa
