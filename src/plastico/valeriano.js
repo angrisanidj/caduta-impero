@@ -63,7 +63,12 @@ PL.opere.valeriano={quadri:{
    L'utente: «quando Shapur sale a cavallo e usa Valeriano come sgabello la scritta copre il viso di Shapur. Inoltre non potresti fare la scena in movimento?».
    Un fotogramma ogni SGDUR/(SGN-1) secondi: Shapur cammina, mette il piede destro sulla schiena di Valeriano e le mani sulla sella, spinge, passa la gamba sinistra sulla groppa e si siede.
    Le pose sono calcolate: piedi e mani seguono punti veri (schiena di Valeriano, sella) con una cinematica inversa a tre angoli per arto. Il gesto è lo schema di Lattanzio («imposito pede super dorsum»); il resto è mimica nostra */
-var SGD=PI/180, SGN=40, SGDUR=5.6, SGS=1.86/1.75, SGMETA={}; window.SGMETA=SGMETA;
+/* RIFATTA il 25 dicembre 2026 (l'utente: «fai un check approfondito … la prima volta ha mostrato degli artefatti e le altre comunque è un po' weird»): 66 fotogrammi invece di 40, piu' fitti dove il gesto e' svelto; una pausa col piede sulla schiena, che e' il gesto di cui parla Lattanzio;
+   via lo stalliere che stava proprio dietro il cavallo e si confondeva con il re; figure piu' grandi; il mantello non si buca piu'. In pagina ogni fotogramma e' un ritaglio solo (filmato.py, funzione filmato in js/infografiche.js) */
+var SGT=(function(){ var l=[], t; for(t=0;t<1.55;t+=1/12) l.push(t); for(t=1.6;t<2.75;t+=1/13) l.push(t); for(t=2.8;t<3.3;t+=1/6) l.push(t); for(t=3.34;t<5.05;t+=1/14) l.push(t); for(t=5.1;t<6.15;t+=1/7) l.push(t); return l.map(function(q){ return Math.round(q*1000)/1000; }); })();
+/* il tempo del gesto: identico fino al piede sulla schiena, poi quasi fermo per mezzo secondo */
+function sgOrologio(t){ return t<2.72?t:t<3.3?2.72+(t-2.72)*.24:2.859+(t-3.3); }
+var SGD=PI/180, SGN=SGT.length, SGDUR=6.1, SGS=1.86/1.75, SGMETA={}; window.SGMETA=SGMETA;
 function sgsm(x){ x=x<0?0:x>1?1:x; return x*x*(3-2*x); }
 function sgmix(a,b,t){ return a+(b-a)*t; }
 function sgvet(a,b,t){ return a.map(function(v,i){ return v+(b[i]-v)*t; }); }
@@ -85,7 +90,7 @@ function sgSuolo(x,z){ return suolo(x,z); }
 function sgTerra(x,z){ return [x,sgSuolo(x,z)+SG_CL,z]; }
 /* radice: [t, x, z, H, ry, L, C] */
 var SG_RADICE=[[1.6,-.35,.36,.92,.85,4,0],[2.2,-.3,.3,.95,.85,14,0],[2.65,-.1,.12,1.06,.88,28,-4],[3.0,-.04,-.02,1.3,.9,40,-6],[3.35,.0,-.3,1.5,.7,42,-6],[3.75,.07,-.62,1.5,.3,28,-2],[4.25,.13,-.72,1.43,0,8,0],[5.0,.13,-.72,1.42,0,6,0]];
-var SG_MANODX=[[1.7,.1,1.0,.4],[2.15,.25,1.38,-.3],[2.4,.34,1.4,-.4],[3.3,.34,1.42,-.42],[3.7,.3,1.44,-.6],[4.0,.3,1.44,-.7]];        // mano destra: davanti sulla sella
+var SG_MANODX=[[1.7,.1,1.0,.4],[2.15,.25,1.38,-.3],[2.4,.34,1.4,-.4],[2.9,.36,1.45,-.44],[3.2,.42,1.57,-.52],[3.45,.43,1.64,-.6],[4.0,.43,1.65,-.66]];        // mano destra: sul pomo della sella, sopra la coscia
 var SG_MANOSX=[[1.7,-.2,1.0,.4],[2.15,-.12,1.36,-.3],[2.45,-.05,1.4,-.4],[3.1,-.05,1.42,-.45],[3.5,-.1,1.48,-.75],[4.0,.0,1.45,-.85]];     // mano sinistra: dietro sulla sella
 function sgPassoT(rx,rz,ry,f,l){ var c=Math.cos(ry), s=Math.sin(ry); return sgTerra(rx+(f*c+l*s)*SGS,rz+(-f*s+l*c)*SGS); }
 var SG_RS=SG_RADICE[0], SG_PDX0=sgPassoT(SG_RS[1],SG_RS[2],SG_RS[4],.06,.12), SG_PSX0=sgPassoT(SG_RS[1],SG_RS[2],SG_RS[4],.06,-.12);
@@ -105,16 +110,16 @@ function sgStato(t){ var S={}, w=Math.max(0,Math.min(1,0));
     var q=sgsm((t-4.0)/.9), C0=PL.POSE.cavalca;      // dal 4.0 ai gesti da seduto: gambe e braccia tornano alla posa di cavaliere
     var I={x:rr.x,z:rr.z,y:rr.y,ry:rr.ry,H:rr.H,L:rr.L,C:rr.C,Gd:sgvet(gd,C0.Gd,q),Gs:sgvet(gs,C0.Gs,q),Bd:sgvet(bd,C0.Bd,q),Bs:sgvet(bs,C0.Bs,q),err:[gd.err,gs.err,bd.err,bs.err]};
     if(camm){ S.x=sgmix(S.x,I.x,b); S.z=sgmix(S.z,I.z,b); S.y=sgmix(S.y,I.y,b); S.ry=sgmix(S.ry,I.ry,b); S.H=sgmix(S.H,I.H,b); S.L=sgmix(S.L,I.L,b); S.C=sgmix(S.C,I.C,b); ['Gd','Gs','Bd','Bs'].forEach(function(k){ S[k]=sgvet(S[k],I[k],b); }); S.err=I.err; } else S=I; }
-  var vd=sgsm((t-2.6)/.15)*(1-sgsm((t-3.3)/.3)), nod=sgsm((t-3.7)/.3)*(1-sgsm((t-4.6)/.5)); S.vH=vd>.5?.42:.45; S.vC=vd>.5?18:12; S.testa=nod>.5?.07:0; return S; }
+  var vd=sgsm((t-2.6)/.15)*(1-sgsm((t-3.3)/.3)), nod=sgsm((t-3.7)/.3)*(1-sgsm((t-4.6)/.5)); S.vH=.45-.035*vd; S.vC=12+16*vd; S.testa=.07*nod; return S; }
 function sgProietta(P,vista){ var a=-.62, c=Math.cos(a), s=Math.sin(a), X=P[0]*c+P[2]*s, Z=-P[0]*s+P[2]*c, Y=P[1], EL=vista.el*PI/180, mez=vista.w/2, alt=mez*1000/1500; return [((X-vista.cx)/mez+1)/2,(1-(((Y-vista.y)*Math.cos(EL)-(Z-vista.cz)*Math.sin(EL))/alt))/2]; }
-function sgabM(G,i){ var t=i<0?-1:i*SGDUR/(SGN-1), st=i<0?null:sgStato(t); steppa(G,20,.8,1500);
-  PL.cavallo(G,{x:.15,z:-.72,y:suolo(.15,-.72),ry:0,passo:0,col:'#e9e0cf',crine:'#b9a98c',sella:'#8c2f4a',fine:16,k:1.05,testa:st?st.testa:0});
-  valer(G,-.05,SG_VZ,0,'carponi',{catene:1,manto:null,veste:'#7b2a68',orlo:null,ritocca:{H:st?st.vH:.45,C:st?st.vC:12}});
-  per(G,1.95,-.5,PI,'porta',{lancia:null}); per(G,-2.6,-1.5,-.3,'lancia',{lancia:true}); per(G,-3.3,-.3,.1,'lancia',{lancia:true}); per(G,3.5,-1,3,'lancia',{lancia:true}); per(G,3,-2.6,3.5,'fermo'); per(G,.3,-3.4,-1.5,'lancia',{lancia:true}); per(G,-1.6,-3.2,-1.2,'fermo'); per(G,2,-3.7,-1.8,'lancia',{lancia:true});
-  var V={cx:0,cz:-.45,w:6.6,el:14,y:1.12};
-  if(st){ var u=shapur(G,st.x,st.z,st.ry,'fermo',{y:st.y,manto:'#8c2f4a',mantoLungo:.55,ritocca:{L:st.L,H:st.H,C:st.C,Gd:st.Gd,Gs:st.Gs,Bd:st.Bd,Bs:st.Bs}}), m=u.M.elements, cp=u.capo, wp=[m[0]*cp.x+m[4]*cp.y+m[8]*cp.z+m[12],m[1]*cp.x+m[5]*cp.y+m[9]*cp.z+m[13],m[2]*cp.x+m[6]*cp.y+m[10]*cp.z+m[14]];
+var SG_FERMO=null;      // la steppa, il cavallo delle guardie e i soldati si costruiscono una volta sola
+function sgabM(G,i){ var t=i<0?-1:SGT[i], st=i<0?null:sgStato(sgOrologio(t)), G0=new S(); if(!SG_FERMO){ steppa(G0,20,.8,1500); per(G0,1.95,-.5,PI,'porta',{lancia:null}); per(G0,-2.62,-.98,-.2,'lancia',{lancia:true}); per(G0,.12,-3.5,-1.35,'lancia',{lancia:true}); per(G0,1.1,-3.55,-1.7,'lancia',{lancia:true}); SG_FERMO=G0.maglia(); }
+  PL.cavallo(G,{x:.15,z:-.72,y:suolo(.15,-.72),ry:0,passo:0,col:'#e9e0cf',crine:'#b9a98c',sella:'#8c2f4a',fine:16,k:1.05,testa:st?Math.round(st.testa*50)/50:0});
+  valer(G,-.05,SG_VZ,0,'carponi',{catene:1,manto:null,veste:'#7b2a68',orlo:null,ritocca:{H:st?Math.round(st.vH*200)/200:.45,C:st?Math.round(st.vC/2)*2:12}});
+  var V={cx:.08,cz:-.45,w:5.9,el:14,y:1.2};
+  if(st){ var u=shapur(G,st.x,st.z,st.ry,'fermo',{y:st.y,manto:'#8c2f4a',mantoLungo:.6,mantoDietro:Math.round(.0062*Math.max(0,st.L-6)*100)/100,ritocca:{L:st.L,H:st.H,C:st.C,Gd:st.Gd,Gs:st.Gs,Bd:st.Bd,Bs:st.Bs}}), m=u.M.elements, cp=u.capo, wp=[m[0]*cp.x+m[4]*cp.y+m[8]*cp.z+m[12],m[1]*cp.x+m[5]*cp.y+m[9]*cp.z+m[13],m[2]*cp.x+m[6]*cp.y+m[10]*cp.z+m[14]];
     var a=sgProietta(wp,V), b=sgProietta([wp[0],wp[1]+.42,wp[2]],V); SGMETA['sg'+('0'+i).slice(-2)]={t:t,cx:a[0],cy:a[1],top:b[1],err:st.err}; }
-  return esci(G,V,{raggio:12,nb:.02,isole:1.2}); }
+  var fin=esci(G,V,{raggio:12,nb:.02,isole:1.2}); fin.gruppo.add(SG_FERMO); return fin; }
 PL.opere.valeriano.quadri.sgBase=gira(function(){ return sgabM(new S(),-1); },-.62);
 for(var sgi=0;sgi<SGN;sgi++) (function(i){ PL.opere.valeriano.quadri['sg'+('0'+i).slice(-2)]=gira(function(){ return sgabM(new S(),i); },-.62); })(sgi);
 })();

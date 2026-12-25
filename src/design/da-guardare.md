@@ -2634,3 +2634,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 ## Scheda 309 · 25 dicembre 2026 · Anteprime delle infografiche
 - Sotto le tappe: ogni infografica ha ora la sua immagine nello stesso stile, con l'anno nel cartiglio. Guardarle sul PC e sul telefono, anche dove le schede sono in fila (476, 590).
 - Se un soggetto non si riconosce subito, dirlo: si ridisegna quello solo.
+
+## Scheda 310 · 25 dicembre 2026 · Sei infografiche corrette
+- COME SI ABITAVA A ROMA: tutti i quadri; nessuno deve passare dentro un muro; il quadro del IX secolo, dove si alzano il tetto e poi il piano di sopra; le tre case finali.
+- VALERIANO: Shapur che sale a cavallo, anche la prima volta che si apre la pagina.
+- PONTE MILVIO: la rotta e i tre racconti.
+- COSTANTINOPOLI: navi, «Tratto incerto», la rivolta della Nika, il confronto con Roma.
+- LE MURA, quadro della cinta di San Pietro; SAN PIETRO, quadro 10.
+- MONETA: l'ultima tappa, col solido.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

@@ -45,7 +45,7 @@ var POSE={
 };
 function direz(a,b,lato){ a*=g; b*=g; return V(Math.sin(a)*Math.cos(b),-Math.cos(a)*Math.cos(b),lato*Math.sin(b)); }
 /* piccole differenze fra i soldati di una fila, sempre le stesse per lo stesso posto: tinta della veste, statura, barba, maglia di ferro a una parte di loro */
-function varia(o){ var v=o.varia, h=function(k){ var s=Math.sin((o.x||0)*12.9898+(o.z||0)*78.233+k*37.719)*43758.5453; return s-Math.floor(s); }, c=new T.Color(o.veste), q={}; c.offsetHSL((h(1)-.5)*.02,(h(2)-.5)*.1,(h(3)-.5)*(v.tinta==null?.09:v.tinta)); q.veste='#'+c.getHexString(); q.alto=(o.alto||1.75)*(1+(h(4)-.5)*.05);
+function varia(o){ var v=o.varia, h=function(k){ var s=Math.sin((o.sx!=null?o.sx:o.x||0)*12.9898+(o.sz!=null?o.sz:o.z||0)*78.233+k*37.719)*43758.5453; return s-Math.floor(s); }, c=new T.Color(o.veste), q={}; c.offsetHSL((h(1)-.5)*.02,(h(2)-.5)*.1,(h(3)-.5)*(v.tinta==null?.09:v.tinta)); q.veste='#'+c.getHexString(); q.alto=(o.alto||1.75)*(1+(h(4)-.5)*.05);
   if(!o.corazza&&h(5)<(v.maglia||0)) q.corazza=v.ferro||'#8d9598'; else if(v.clavi&&h(6)<.6) q.clavi=v.clavi; if(v.barba&&o.barba==null) q.barba=h(7)<v.barba?1:0; if(v.capelli) q.capelli=v.capelli[Math.floor(h(8)*v.capelli.length)]; if(v.elmi&&o.elmo) q.elmo=v.elmi[Math.floor(h(9)*v.elmi.length)]; q.cintura=o.cintura||['#5a3b24','#6e4a2a','#3f2b1c'][Math.floor(h(10)*3)]; return Object.assign({},o,q); }
 function uomo(G,o){ if(o.varia&&PL.corpi) o=varia(o);
   var passo=/^passo/.test(o.posa||'')?{}:null; if(passo){ if(o.lancia||o.spada||o.torcia||o.croce||o.bastone||o.insegna) passo.Bd=[24,14,72]; if(o.scudo) passo.Bs=[28,12,72]; }      // chi cammina a mani libere muove le braccia al contrario delle gambe; chi porta qualcosa la tiene davanti
