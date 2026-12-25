@@ -189,23 +189,27 @@ function insula(H,o){ o=o||{}; var N=o.piani==null?4:o.piani, Y=[0], i, k, top=H
   pannelloMuro(H,[XT-.25,ZF2],[XT-.25,ZB2],0,top,[{u:3,w:.7,b:HG+.9,h:1.1,arco:true},{u:3,w:.7,b:HG+HP+.9,h:1.1,arco:true},{u:3,w:.7,b:HG+2*HP+.9,h:1.1,arco:true},{u:3,w:.7,b:HG+3*HP+.9,h:1.1,arco:true}],.5,[1,0],mat,2);
   /* il fronte: pilastri del pianterreno e cornicione sottile ai piani */
   H.tipo=2; [X0,-1,X1].forEach(function(x){ H.scatola(x,0,ZF2,1.0,HG,.7,0,'#a5714f'); }); H.scatola(XT-.3,0,ZF2,.8,HG,.7,0,'#a5714f'); H.tipo=0;
-  for(k=0;k<=N;k++){ var yy=k===0?HG:Y[k+1]; H.tipo=0; H.scatola((X0+XT)/2,yy-.3,0,XT-X0-.2,.3,2*ZF2-.3,0,k===0?'#b79f7c':'#c4ab84'); }
+  for(k=0;k<=N;k++){ var yy=k===0?HG:Y[k+1]; H.tipo=0; var cs=k===0?'#b79f7c':'#c4ab84'; H.scatola((X0+X1+.2)/2+.05,yy-.3,0,X1+.2-X0-.1,.3,2*ZF2-.3,0,cs);
+    if(k===0){ H.scatola((X1+XT-.3)/2,yy-.3,3.3,XT-X1-.7,.3,3.1,0,cs); H.scatola(8.25,yy-.3,1.1,1.5,.3,1.3,0,cs); H.scatola(6.85,yy-.3,1.35,1.3,.3,.8,0,cs); H.scatola(7.6,yy-.3,-3.6,2.8,.3,2.5,0,cs); }      // il solaio del primo piano, aperto sopra la scala che sale dalla strada
+    else { H.scatola(7.6,yy-.3,-1.55,2.8,.3,6.6,0,cs); H.scatola(6.5,yy-.3,3.3,.6,.3,3.1,0,cs); } }      // ai piani di sopra il vano della scala resta aperto: solo il pianerottolo a sinistra
   H.scatola((X0+XT)/2,top-.3,ZF2-.04,XT-X0,.3,.12,0,'#c9b48b');      // 25 dicembre 2026: la soletta sotto il tetto era larga solo fino a X1 e sporgeva dalla falda (l'utente: «la striscia bianca che arriva fino ad un certo punto»); resta il solaio di sopra, dentro i muri
   /* il vano sotto il cornicione davanti ai piani alti: soglie */
-  for(k=1;k<=N;k++){ var y0=HG+(k-1)*HP; H.scatola((X0+X1)/2,y0,ZF2-.05,X1-X0,.55,.1,0,'#bfa57d'); H.scatola(XT-1.5,y0,ZF2-.05,2.5,.5,.1,0,'#bfa57d'); }
+  for(k=1;k<=N;k++){ var y0=HG+(k-1)*HP; H.scatola((X0+X1)/2,y0,ZF2-.05,X1-X0,.55,.1,0,'#bfa57d'); if(k===1) H.scatola(XT-1.5,y0,ZF2-.05,2.5,.5,.1,0,'#bfa57d'); }
   /* tramezzi di ogni piano */
-  for(k=0;k<=N;k++){ var yb=k===0?0:HG+(k-1)*HP, hh=(k===0?HG:HP)-.35; muro(H,'z',-1,ZB2+.1,ZF2-.1,hh,[{c:0,w:1.2,h:Math.min(2.4,hh-.5)}],int1,0,.35,yb); muro(H,'z',X1,ZB2+.1,ZF2-.1,.95,[],int2,0,.4,yb); }
+  for(k=0;k<=N;k++){ var yb=k===0?0:HG+(k-1)*HP, hh=(k===0?HG:HP)-.35; muro(H,'z',-1,ZB2+.1,ZF2-.1,hh,[{c:0,w:1.2,h:Math.min(2.4,hh-.5)}],int1,0,.35,yb); if(k===0) muro(H,'z',X1,ZB2+.1,ZF2-.1,.95,[],int2,0,.4,yb); else { muro(H,'z',X1,ZB2+.1,2.3,.95,[],int2,0,.4,yb); muro(H,'z',X1,3.4,ZF2-.1,.95,[],int2,0,.4,yb); } }
   /* i due appartamenti hanno una divisione anche in profondita' nei piani alti */
   for(k=1;k<=N;k++){ var ya=HG+(k-1)*HP; muro(H,'x',-1.5,X0+.1,-1,HP-.4,[{c:-4.5,w:1.1,h:2.3}],int3,0,.3,ya); }
   /* pianterreno: mezzanino di legno sul fondo, scala a pioli */
-  var ym=2.75; H.tipo=6; H.scatola((X0+X1)/2,ym-.2,-2.9,X1-X0-.6,.2,4.2,0,LEG); H.scatola(-3,ym-.2+.2,-.7,12,.5,.1,0,'#8a6a45'); [-7,0.4,5].forEach(function(x){ H.scatola(x,0,-.9,.18,ym-.2,.18,0,LEG); }); [0,1,2,3,4,5,6,7].forEach(function(j){ H.scatola(-3.9,.2+j*.33,-.3+.02,.9,.07,.1,0,LEG); }); H.tipo=0;
-  H.scatola(-4.5,0,-.3,.1,2.9,.1,0,LEG); H.scatola(-3.3,0,-.3,.1,2.9,.1,0,LEG);
+  /* 25 dicembre 2026: il mezzanino era a 2,75 m e in fondo, quindi nascosto dietro il solaio del primo piano, e il cartellino indicava il solaio; ora e' a 2,3 m e arriva piu' avanti: si vedono il tavolato, il letto e chi ci dorme (altezza e profondita': schema) */
+  var ym=2.3; H.tipo=6; [[-4.45,6.4],[2.5,6.4]].forEach(function(q){ H.scatola(q[0],ym-.16,-1.5,q[1],.16,5.4,0,'#8a6238'); H.scatola(q[0],ym-.24,1.16,q[1],.24,.12,0,LEG); }); [-7.4,-1.5,-.5,5.4].forEach(function(x){ H.scatola(x,0,1.1,.16,ym-.2,.16,0,LEG); });
+  [-3.3,4.9].forEach(function(x){ [0,1,2,3,4,5,6].forEach(function(j){ H.scatola(x,.25+j*.33,1.34,.6,.06,.08,0,'#a87b4a'); }); [-.33,.33].forEach(function(d){ H.scatola(x+d,0,1.34,.08,ym+.55,.08,0,'#a87b4a'); }); }); H.tipo=0;
   /* i solai del pianterreno e degli altri piani: pavimento */
   /* pianterreno: forno e bottega del pane a sinistra, osteria a destra */
   forno(H,-6.2,-3.7); bancone(H,-3.4,4.3,5,0); H.tipo=0; for(i=0;i<3;i++) H.scatola(-6.8+i*.55,0,2.9,.45,.35,.35,0,'#e9dfc9'); anfora(H,-7.2,-1.4); 
   mensola(H,3.2,-4.5,4.2); dolio(H,.7,1.6); dolio(H,1.9,1.6); dolio(H,3.1,1.6); bancone(H,2.6,4.3,4,0);
   /* mezzanino: un letto e una cassa per bottega */
-  letto(H,-5.2,-3.1,0,'#8a3f33',ym); letto(H,3.3,-3.1,0,'#3f6e6a',ym); H.tipo=6; H.scatola(-1.9,ym,-4.3,.8,.5,.6,0,LEG); H.scatola(5.2,ym,-4.3,.8,.5,.6,0,LEG); H.tipo=0;
+  function dorme(x,z,ry,col,cap){ var P=new PL.Penna(H,M0(),12); P.ell(V(x+.12,ym+.38,z),[.68,.17,.33],col); P.ell(V(x-.7,ym+.56,z+.07),[.13,.12,.12],'#d09a70'); P.ell(V(x-.77,ym+.6,z),[.13,.11,.13],cap); }
+  letto(H,-5.0,.66,0,'#a4503c',ym-.24); dorme(-5.0,.66,0,'#b8604a','#3a2a1f'); letto(H,2.5,.66,0,'#3f6e6a',ym-.24); dorme(2.5,.66,0,'#4f807b','#5a3d28'); H.tipo=6; H.scatola(-1.9,ym,.5,.8,.5,.6,0,'#6b4a2c'); H.scatola(.1,ym,.5,.8,.5,.6,0,'#6b4a2c'); H.tipo=0;
   /* piani alti: due alloggi per piano con letti, tavolo, anfore; i piu' alti hanno meno cose */
   for(k=1;k<=N;k++){ var yf=HG+(k-1)*HP, ric=N+1-k;
     letto(H,-5.6,-3.4,0,['#8a3f33','#3f6e6a','#b88a3c','#6b4a77'][k-1],yf); tavolo(H,-3.2,.5,0,yf); anfora(H,-7.1,1.8,yf); if(ric>1) anfora(H,-2,-4.4,yf);
@@ -217,15 +221,23 @@ function insula(H,o){ o=o||{}; var N=o.piani==null?4:o.piani, Y=[0], i, k, top=H
   H.scatola(-7.2,HG+HP+1.7,ZF2-.25,.02,.02,.02,0,LEG); [[-6.7,'#e9dcc0'],[-6,'#b8553d'],[-5.2,'#e6d3a8'],[-4.5,'#6f8a86']].forEach(function(q){ H.quad([q[0]-.28,HG+HP*3+2.35,ZF2-.45],[q[0]-.28,HG+HP*3+1.25,ZF2-.42],[q[0]+.28,HG+HP*3+1.25,ZF2-.48],[q[0]+.28,HG+HP*3+2.35,ZF2-.45],q[1]); }); H.tipo=6; H.scatola(-5.6,HG+HP*3+2.34,ZF2-.45,3.6,.03,.03,0,LEG); H.tipo=0;
   var Pn=new PL.Penna(H,M0(),10); for(i=0;i<9;i++) Pn.ell(V(-5.4+i*.45,1.2,4.3+(i%2)*.14-.07),[.19,.09,.19],H.tono('#c98a45',.2)); for(i=0;i<4;i++) H.cilindro(1.2+i*.8,1.1,4.3,.17,.14,'#b9733f',10,.2);
   /* persone: una per piano, a posti diversi */
-  uo(H,SCHI,-6.2,0,-1.3,PI/2,'passo1',{alto:1.7}); uo(H,DON,2.2,0,.2,-PI/2,'porta',{alto:1.6}); uo(H,P1,-5.2,ym+.05,-2.8,0,'siede',{alto:1.7});
+  uo(H,SCHI,-6.2,0,-1.3,PI/2,'passo1',{alto:1.7}); uo(H,DON,2.2,0,.2,-PI/2,'porta',{alto:1.6});
   uo(H,DON,-3.6,HG,1.3,-1,'fermo',{alto:1.6}); uo(H,BAM,-1.9,HG,2.6,.4,'corre',{alto:1.1}); uo(H,SCHI,3,HG,-.8,PI/2+.4,'parla',{alto:1.7});
   uo(H,TOG,-5.8,HG+HP,-1.6,-1,'parla',{alto:1.72}); uo(H,DON,2,HG+HP,-1,.6,'passo1',{alto:1.6}); uo(H,P1,-2.8,HG+2*HP,-.7,PI/2,'siede',{alto:1.7}); uo(H,SCHI,3.6,HG+2*HP,.2,-1.4,'fermo',{alto:1.7}); if(N>3) uo(H,BAM,-4.4,HG+3*HP,.8,-.4,'fermo',{alto:1.1});
-  /* la scala nella torretta: rampe a zig-zag a vista */
-  var zA=2.1, zB=-.9, wL=1.3; H.tipo=6; var dir=1, xs0=6.35;
-  for(k=0;k<=N-1;k++){ var yb2=k===0?0:HG+(k-1)*HP, rise=k===0?HG:HP, ns=Math.round(rise/.31), st=rise/ns, zc=k%2?zB:zA, d=k%2?-1:1;
-    for(i=0;i<ns;i++){ var xx=d>0?xs0+i*(2.7/ns):xs0+2.7-(i+1)*(2.7/ns); H.scatola(xx+1.35/ns,yb2,zc,2.7/ns,(i+1)*st,wL,0,'#a9835d'); }
-    var xl=d>0?XT-.7:xs0-.1; H.scatola(xl+.4,yb2+rise-.15,(zA+zB)/2,.8,.15,wL*3.1,0,'#9a7650'); }
-  H.tipo=0;
+  /* la scala, RIFATTA il 25 dicembre 2026 (l'utente: «perché la scala si vede solo in un piano dell'insula?»): prima i solai la chiudevano a ogni piano e una rampa su due restava dietro.
+     Dalla strada una rampa di 16 gradini di travertino entra dritta e una seconda torna verso la fronte, come al Caseggiato di Diana (Bakker, scala 1: prima rampa di 16 gradini, cinque conservati della seconda);
+     sopra, due rampe di legno per piano con un pianerottolo in mezzo, come nella stanza 19 della stessa casa (tracce nell'intonaco). Che salga cosi' fino alle tegole e' uno schema: a Ostia i piani alti mancano. */
+  var TR='#ddd2ba', st=HG/23, zi=3.35, pd=.27; H.tipo=1;
+  for(i=0;i<16;i++) H.scatola(8.25,0,zi-(i+.5)*pd,1.4,(i+1)*st,pd,0,i%2?TR:'#d3c7ad');
+  H.scatola(7.6,0,zi-16*pd-.65,2.8,16*st,1.3,0,TR); for(i=0;i<6;i++) H.scatola(6.85,0,zi-16*pd+(i+.5)*pd,1.3,(17+i)*st,pd,0,i%2?TR:'#d3c7ad'); H.tipo=0;
+  var zF=4.08, zD=2.55, wL=1.42, LS='#9c6b3e', LS2='#875a33';
+  for(k=1;k<=N;k++){ var yb2=HG+(k-1)*HP, sr=HP/16, tr=1.6/7;
+    muro(H,'x',1.72,X1+.2,XT-.5,HP-.3,[{c:6.85,w:1,h:2.15}],['#efe2c2','#ead9b2','#e6d3a8','#dfcba0'][k-1]||'#dfcba0',0,.18,yb2);
+    H.tipo=6; for(i=0;i<7;i++){ H.scatola(6.8+(i+.5)*tr,yb2+(i+1)*sr-.24,zF,tr+.01,.24,wL,0,i%2?LS:LS2); H.scatola(8.4-(i+.5)*tr,yb2+HP/2+(i+1)*sr-.24,zD,tr+.01,.24,wL,0,i%2?LS:LS2); }
+    H.scatola(8.7,yb2+HP/2-.2,3.3,.6,.2,3.02,0,LS);
+    H.scatola(8.44,yb2+HP/2,4.76,.07,.9,.07,0,LEG); H.scatola(6.76,yb2,4.76,.07,.9,.07,0,LEG); H.tipo=0;
+    var Pc=new PL.Penna(H,M0(),6); Pc.arto(V(6.76,yb2+.9,4.76),V(8.44,yb2+HP/2+.9,4.76),.04,.04,LEG,true); }
+  uo(H,SCHI,8.25,7*st,zi-6.4*pd,PI,'passo1',{alto:1.7}); uo(H,DON,7.5,HG+4*HP/16,zF,PI/2,'passo1',{alto:1.6}); uo(H,P1,7.7,HG+2*HP+4*HP/16,zF,PI/2,'passo1',{alto:1.68});
   /* il cortile a destra: basamento di pietra con la vasca, pozzo, anfore, muro di cinta basso con la porta ad arco */
   muro(H,'x',ZB2+.2,XT,21,3.2,[{c:15,w:1.8,h:2.3}],mat,2,.5); muro(H,'z',21,ZB2,ZF2,3.2,[],mat,2,.5);
   H.tipo=1; H.cilindro(14.6,0,.4,1.7,.7,'#b9ad98',14,1.5); H.tipo=5; H.cilindro(14.6,.7,.4,1.45,.05,'#5c8d93',14,1.45); H.tipo=1; H.cilindro(14.6,0,.4,.4,1.5,'#b9ad98',8,.3); H.cilindro(14.6,1.5,.4,.2,.25,'#b9ad98',8,.2); H.tipo=0;

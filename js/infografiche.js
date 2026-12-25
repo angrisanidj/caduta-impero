@@ -8176,11 +8176,11 @@ var ABITARE={
           '1.790 domus'      // 01.L2 · A48, riepilogo della Notitia e del Curiosum
       ]},
     {durata:14,
-        epoca:'La casa d’affitto',      // 02.E1 · D.insulaaracoeli e A66
+        epoca:'L’insula',      // 02.E1 · D.insulaaracoeli e A66
         titolo:'Chi abita sopra la bottega?',      // 02.T1 · A72–73
-        corpo:'Al pianterreno ci sono le botteghe. Chi ci lavora può dormire sul mezzanino, sotto gli appartamenti.',      // 02.C1, 02.C2 · A72–73, Aracoeli e Caseggiato di Diana / A73, Turismo Roma, M2
+        corpo:'L’insula è un palazzo a più piani, con gli alloggi dati in affitto. Al pianterreno ci sono le botteghe: chi ci lavora può dormire sul mezzanino.',      // 02.C1, 02.C2 · A72–73, Aracoeli e Caseggiato di Diana / A73, Turismo Roma, M2
         nota:'Lo spaccato combina due esempi, l’insula dell’Aracoeli a Roma e il Caseggiato di Diana a Ostia.',      // 02.N1 · A72–73 e D.insulaaracoeli
-        fonte:'Turismo Roma per l’Aracoeli, J. T. Bakker per Ostia. Le botteghe sono esempi.',      // 02.F1, 02.F2 · A23 e A72–73 / B §6 e §7 bis
+        fonte:'Turismo Roma per l’Aracoeli, J. T. Bakker per Ostia. Le botteghe sono esempi. La prima rampa di sedici gradini e le due rampe con un pianerottolo in mezzo sono quelle del Caseggiato di Diana; che la scala salisse così fino alle tegole è un’ipotesi, perché a Ostia i piani alti mancano. Che gli alloggi si affittassero lo dicono Giovenale e il Digesto (IX, 3).',      // 02.F1, 02.F2 · A23 e A72–73 / B §6 e §7 bis
       nomi:[
           'Alloggi',      // 02.L1 · A73
           'Mezzanino',      // 02.L2 · A72–73
@@ -8189,7 +8189,7 @@ var ABITARE={
           'Cortile'      // 02.L5 · A72 e D.insulaaracoeli
       ]},
     {durata:10,
-        epoca:'La casa d’affitto',      // 03.E1 · D.insulaaracoeli e A66
+        epoca:'L’insula',      // 03.E1 · D.insulaaracoeli e A66
         titolo:'Chi vive sotto le tegole?',      // 03.T1 · A64, Giovenale III 197–202
         corpo:'Giovenale racconta di un inquilino che ha solo le tegole a ripararlo dalla pioggia. Lassù le colombe fanno il nido.',      // 03.C1, 03.C2 · A64, Giovenale III 197–202 / A64, Giovenale III 197–202 e M3
         nota:'Giovenale scrive satire più di un secolo prima del 235. La sua storia non ci dice chi abitasse a ogni piano.',      // 03.N1, 03.N2 · M3, Giovenale III / A64, distinzione fra testo e lettura di Smith
@@ -8208,7 +8208,7 @@ var ABITARE={
           'Traiano · circa 18 metri'      // 04.L2 · A61, 17,8 m arrotondati
       ]},
     {durata:13,
-        epoca:'La casa d’affitto',      // 05.E1 · A66–68
+        epoca:'L’insula',      // 05.E1 · A66–68
         titolo:'Quanto costa abitarci?',      // 05.T1 · A67, Giovenale III 223–225
         corpo:'Un amico di Gellio dice che le case di Roma rendono molto, ma bruciano spesso. Con un anno d’affitto a Roma, scherza Giovenale, a Frosinone si compra una casa.',      // 05.C1, 05.C2 · A68, Gellio XV 1, 2–3 / A67, Giovenale III 223–225
         nota:'Giovenale scrive: «Il tuo terzo piano già fuma, e tu non lo sai».',      // 05.N1 · A135, traduzione del fascicolo, Giovenale III 199–200
@@ -8271,7 +8271,7 @@ var ABITARE={
         fonte:'Andrea Augenti, p. 105, e Giulia Peresso, p. 149.',      // 10.F1 · A168 e A177
         schema:'Disegni non in scala fra loro',      // 10.D1 · M10, avvertenza grafica
       nomi:[
-          'Caseggiato d’affitto',      // 10.L1 · D.insulaaracoeli e A66
+          'Insula',      // 10.L1 · D.insulaaracoeli e A66
           'Domus',      // 10.L2 · A79–85
           'Foro di Nerva · IX secolo'      // 10.L3 · D.casenerva e C §2
       ]}
@@ -8388,8 +8388,8 @@ function disegnaAbitare(svg,S,W,H){
     var fl2=POCO?null:Folla(gP,pjQ,[{y:HG,t:0,f:'sepia(.3)',s:[[2200,15000,-5.9,2.6,3,[9]]]},{y:HG,t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[3000,15000,4.5,2.8,3,[9]]]},{y:HG+HP,t:1,f:'hue-rotate(60deg) saturate(.62)',s:[[3600,15000,-3.4,2.6,3,[8]]]},{y:HG+2*HP,t:0,f:'sepia(.25)',s:[[4200,15000,1.6,2.6,3,[9]]]},{y:HG+3*HP,t:3,s:[[4800,15000,-2.6,2.6,3,[8]]]}]);
     var fonte=POCO?null:Acqua(gs,{ppm:kS*80,P:function(x,y,z){ return punto(CQ,x,y,z,qA); }},14.6,.78,.4,1.4);
     function eticZ(t,l,x,y,z,da){ var a=pr(CQ,x,y,z), p=qA.p(a[0],a[1]), uf=POCO?0:.5, sf=lerp(1,sZ,uf), cx=lerp(C0[0],B0[0],uf), cy=lerp(C0[1],B0[1],uf), f=fum(svg,t,l); f._q=[(cx+sf*(p[0]-C0[0]))/SB[2],(cy+sf*(p[1]-C0[1]))/SB[3]]; f.metti(f._q); f._da=da; return f; }
-    var et=[etic(Q[1].nomi[0],'sx',qA,CQ,-5,10.1,0,3000,7300),etic(Q[1].nomi[3],'dx',qA,CQ,8,HG+HP*.5,0,3700,7300),etic(Q[1].nomi[4],'dx',qA,CQ,14.6,1,.4,4400,7300),
-      eticZ(Q[1].nomi[1],'sx',-3,2.9,-3,9600),eticZ(Q[1].nomi[2],'dx',-1,.9,4.2,10400)];
+    var et=[etic(Q[1].nomi[0],'sx',qA,CQ,-5.2,11.6,1,3000,7300),etic(Q[1].nomi[3],'dx',qA,CQ,vq?7.7:8.5,HG+HP*(vq?3.3:1.42),4.1,3700,7300),etic(Q[1].nomi[4],'dx',qA,CQ,14.6,1,.4,vq?1e9:4400,7300),
+      eticZ(Q[1].nomi[1],'sx',-3.9,2.2,1.2,9600),eticZ(Q[1].nomi[2],'sx',-4.9,.6,4.65,10400)]; if(vq) fuori(et[1],1,.2);      // sul telefono «Scala» sta sul tetto, fuori dalle rampe; «Cortile» si toglie, perché lì il cortile resta fuori dal disegno
     return {g:g,et:et,mostra:function(on){ if(on!==cur){ cur=on; g.setAttribute('display',on?'':'none'); } },
       passo:function(dt){ var T=POCO?9000:dt, u1=POCO?1:lisc((T-800)/1700), u2=POCO?0:.5*lisc((T-7400)/2600), s=lerp(1,sZ,u2), Pc=[lerp(C0[0],B0[0],u2),lerp(C0[1],B0[1],u2)];
         var tf='translate('+Pc[0].toFixed(2)+' '+Pc[1].toFixed(2)+') scale('+s.toFixed(5)+') translate('+(-C0[0]).toFixed(2)+' '+(-C0[1]).toFixed(2)+')'; gb.setAttribute('transform',tf); gs.setAttribute('transform',tf);

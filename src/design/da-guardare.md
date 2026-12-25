@@ -2713,3 +2713,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «Roma si svuota», ultimo quadro (846): le navi risalgono il Tevere fino a San Pietro. Lo stesso nelle «Mura», quadro «Fuori dalle mura».
 - «Come si abitava a Roma»: l'atrio della domus, l'interno della casa di Pompei, la piazza dei Cinquecento e il Foro di Nerva. L'avvicinamento va senza salti?
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 319 (25 dicembre 2026, notte): la scala e il mezzanino dell'insula
+- «Come si abitava a Roma», secondo quadro: la scala si segue dalla strada fino alle tegole? Anche nel quadro sotto le tegole, in quello dell'incendio e nell'ultimo.
+- Stesso quadro, da vicino: sul mezzanino si vedono il letto e chi ci dorme? I cartellini indicano la cosa giusta?
+- I titoli dicono «L'insula» e il testo spiega che gli alloggi si davano in affitto.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
