@@ -440,6 +440,7 @@ var INSIEME=new THREE.Vector3(-200,255,470);
 RM.apertura();
 RM.vistaInsieme=function(){ fermaGiro(); volo={t:0,t0:controlli.target.clone(),p0:camera.position.clone(),t1:new THREE.Vector3(0,0,5),p1:new THREE.Vector3(-200,255,470)}; };
 renderer.domElement.addEventListener('pointerdown',function(){ volo=null; });
+RM.fermaVolo=function(){ fermaGiro(); volo=null; };      // per il pizzico nel riquadro (js/pagina.js)
 renderer.domElement.addEventListener('wheel',function(){ volo=null; },{passive:true});
 RM.frame.push(function(dt){
   if(!volo) return;

@@ -2643,3 +2643,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LE MURA, quadro della cinta di San Pietro; SAN PIETRO, quadro 10.
 - MONETA: l'ultima tappa, col solido.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 311 (25 dicembre 2026, tarda mattina): pizzico, nomi, popoli, Mura
+- DAL TELEFONO, carta dell'Impero nella pagina: due dita la ingrandiscono e la spostano dov'è; stringendo torna intera; un dito scorre la pagina. La pagina non si deve ingrandire né chiudere.
+- DAL TELEFONO, linguetta «Roma»: due dita avvicinano e girano la città; il tasto tondo riporta alla vista d'insieme; un tocco apre ancora lo schermo intero.
+- NOMI delle regioni: 235, 476, 711, 843; e le carte dentro le infografiche (Valeriano, Dove finirono i Romani, Barbari).
+- POPOLI: 357, 406, 418, 455, 493, 711: chi si sposta ha la sua linea.
+- LE MURA: «Chi rialzò le mura?» (gru), «Totila entra a Roma» (squarcio), «Senza calce».
+- COSTANTINOPOLI, ultimo quadro: il Colosseo.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

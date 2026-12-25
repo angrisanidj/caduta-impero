@@ -325,9 +325,11 @@ body.impero-grande .riquadro.impero .m-didascalia:not(.in-alto):has(~.m-passi:no
 .m-battito{animation-iteration-count:4;animation-fill-mode:forwards}
 @media (pointer:coarse){ .m-battito{animation-iteration-count:3} }
 /* L'ATLANTE: le scritte su tinte chiare (23 dicembre 2026). Regioni in maiuscoletto bruno, città in bordeaux scuro, dritte e col contorno d'avorio, popoli in cartellini sottili */
-.m-nome,.m-nome.chiaro{fill:#5B4430;fill-opacity:.86;stroke:rgba(253,248,236,.6);stroke-width:2.2px;stroke-linejoin:round}
+/* piu' leggibili dal 25 dicembre 2026 (l'utente: «Le scritte delle regioni sulla mappa dell'Impero non si vedono bene»): bruno scuro pieno con l'alone d'avorio; sul rosso di Roma, avorio col contorno rosso bruno */
+.m-nome,.m-nome.chiaro{fill:#3D1A12;fill-opacity:1;font-weight:700;stroke:rgba(255,250,238,.92);stroke-width:3.2px;stroke-linejoin:round}
+.m-nome.avorio{fill:#FFF9EA;stroke:rgba(74,20,18,.84);stroke-width:2.6px}
 .m-citta text{font-style:normal;font-weight:600;letter-spacing:.01em;fill:#5A1420;stroke:rgba(255,251,240,.95);stroke-width:3px}
-#mappa svg.m-tele .m-nome-mare{fill:#3F7383;fill-opacity:.72}
+#mappa svg.m-tele .m-nome-mare{fill:#17475A;fill-opacity:.92;font-weight:500}
 .m-cartello rect,.m-popolo .m-cartello .m-fondo{stroke-width:.9} .m-cartello .m-fondo{fill:#FFFBF0;fill-opacity:.96} .m-cartello .m-ombra{fill-opacity:.16!important}
 .m-popolo.fuori .m-cartello .m-fondo,.m-popolo.regno .m-cartello .m-fondo{stroke:#8C7350} .m-cartello text{fill:#3E2A1C}
 .m-anno{background:none;color:#6B1B27;text-shadow:0 0 2px #FFFBF0,0 0 5px #FFFBF0,0 0 12px rgba(255,251,240,.9)}

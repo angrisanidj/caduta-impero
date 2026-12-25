@@ -328,7 +328,7 @@ const POPOLI = {
   svevi:     { nome: 'Svevi', peso: 4, t: [[235, 11.5, 50.3, 'fuori'], [406, 8, 49.6, 'armi'], [409, -3.6, 42.3, 'armi', [[4.03, 49.25], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]], [411, -8, 42.4, 'armi', [[-5.57, 42.6]]], [418, -8, 42.4, 'regno']], fine: 585 },
   burgundi:  { nome: 'Burgundi', peso: 4, t: [[235, 14.5, 51.5, 'fuori'], [357, 10, 50, 'fuori'], [418, 8.4, 49.6, 'federati'], [451, 6.1, 46.2, 'federati'], [472, 4.9, 45.8, 'regno']], fine: 534 },
   franchi:   { nome: 'Franchi', peso: 7, t: [[235, 7.4, 52.2, 'fuori'], [358, 5.2, 51.4, 'federati'], [476, 3.6, 50.2, 'regno'], [493, 3.2, 49.3, 'regno'], [537, 2.4, 48.8, 'regno']], fine: 852 },
-  alamanni:  { nome: 'Alamanni', peso: 4, t: [[235, 10.5, 49.6, 'fuori'], [260, 9.2, 48.5, 'fuori'], [406, 8.2, 47.9, 'fuori']], fine: 506 },
+  alamanni:  { nome: 'Alamanni', peso: 4, t: [[235, 10.5, 49.6, 'fuori'], [260, 9.2, 48.5, 'fuori']], fine: 506 },
   /* gli Unni: l'avanzata verso ovest è ciò che mette in moto i Goti nel 376 (Ammiano XXXI 2-3); per il 405-406 è la tesi di Heather, discussa. Date: Don verso il 370, Dnestr nel 376,
      basso Danubio verso il 400 (Uldino), pianura ungherese negli anni 420 (ma c'è chi la anticipa) */
   unni:      { nome: 'Unni', peso: 8, t: [[370, 38.4, 47.2, 'fuori'], [375, 33.5, 47, 'fuori'], [376, 29.5, 47, 'fuori'], [400, 26, 44.6, 'fuori'], [425, 20.2, 47, 'fuori', [[23.6, 45.8]]],
@@ -336,7 +336,7 @@ const POPOLI = {
     [451.9, 19.5, 47.3, 'fuori', [[6.18, 49.12], [8.27, 50], [14.3, 48.3]]],
     [452, 10.75, 45.25, 'armi', [[17.9, 46.5], [14.5, 46.05], [13.37, 45.77], [9.19, 45.46], [9.16, 45.19]]],                       // Aquileia, Milano, Pavia, il Mincio
     [453, 20.2, 47, 'fuori', [[13.37, 45.77], [14.5, 46.05], [17.9, 46.5]]]], fine: 454 },
-  sassoni:   { nome: 'Angli e Sassoni', peso: 4, t: [[235, 9.2, 54, 'fuori'], [409, 8.5, 53.8, 'fuori'], [451, 0.6, 52.4, 'armi'], [568, 0.6, 52.4, 'regno']], fine: 852 },      // il tratto verso la Britannia è davvero per mare
+  sassoni:   { nome: 'Angli e Sassoni', peso: 4, t: [[235, 9.2, 54, 'fuori'], [451, 0.6, 52.4, 'armi'], [568, 0.6, 52.4, 'regno']], fine: 852 },      // il tratto verso la Britannia è davvero per mare
   longobardi:{ nome: 'Longobardi', peso: 7, t: [[235, 10.6, 53.3, 'fuori'], [493, 16.2, 48.4, 'fuori'], [546, 18, 46.9, 'federati'], [568, 13.4, 46.1, 'armi', [[15.87, 46.42], [14.5, 46.05], [14.07, 45.9]]], [572, 9.2, 45.2, 'regno']], fine: 774 },
   avari:     { nome: 'Avari', peso: 5, t: [[562, 28.5, 45.3, 'fuori'], [568, 19.5, 46.8, 'regno', [[26, 45.7], [23.6, 46.77], [21.3, 46.2]]]], fine: 796 },
   bulgari:   { nome: 'Bulgari', peso: 5, t: [[663, 38.4, 47.7, 'fuori'], [680, 29.3, 45.4, 'fuori', [[36.5, 47.5], [34, 47.3], [31.5, 47.1], [30.1, 46.4]]], [681, 27.12, 43.38, 'regno', [[28.2, 45.2], [27.9, 44.2]]]], fine: 852 }

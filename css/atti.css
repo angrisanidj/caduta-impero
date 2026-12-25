@@ -40,8 +40,8 @@
 .m-mini .m-costa{stroke-width:1.6}
 .m-mini-roma{fill:#FBF6EA;stroke:#241E1A;stroke-width:2.6}
 /* i nomi della carta piccola: grandi abbastanza da leggersi a 300 punti di larghezza (la carta è ridotta a circa un terzo) */
-.m-mini-nome{font-family:var(--cap);font-size:24px;letter-spacing:.1em;text-transform:uppercase;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(43,36,32,.55);stroke-width:4px;pointer-events:none}
-.m-mini-nome.chiaro{fill:var(--ink);stroke:rgba(251,246,234,.85)}
+.m-mini-nome{font-family:var(--cap);font-size:24px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;fill:#FFF9EA;text-anchor:middle;paint-order:stroke;stroke:rgba(74,20,18,.84);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.m-mini-nome.chiaro{fill:#3D1A12;stroke:rgba(255,250,238,.92)}
 .m-mini-citta{fill:#FBF6EA;stroke:#241E1A;stroke-width:2.2}
 .m-mini-citta-nome{font-family:var(--serif);font-style:italic;font-size:25px;fill:#241E1A;paint-order:stroke;stroke:rgba(251,246,234,.92);stroke-width:5px;pointer-events:none}
 .m-mini-citta-nome.roma{font-weight:700;font-size:28px}

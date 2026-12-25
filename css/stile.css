@@ -326,7 +326,10 @@ body.roma-grande .riquadro.roma.confronto-attivo .evento{bottom:calc(var(--tempo
 }
 .riquadro.roma.con-scheda .evento{display:none}      /* con una scheda aperta la didascalia dell'evento si fa da parte (dal 3 dicembre 2026 anche sugli schermi larghi: copriva il monumento); torna chiudendo la scheda */
 /* dispositivi al tocco: fuori dallo schermo intero la scena non cattura il dito (la pagina deve poter scorrere); un tocco la apre */
-body.tocco:not(.roma-grande) #btnPiu,body.tocco:not(.roma-grande) #btnMeno,body.tocco:not(.roma-grande) #btnInsieme{display:none}
+body.tocco:not(.roma-grande) #btnPiu,body.tocco:not(.roma-grande) #btnMeno,body.tocco:not(.roma-grande):not(.roma-vicina) #btnInsieme{display:none}
+/* il pizzico ingrandisce la carta o Roma, mai la pagina: ingrandita, sull'iPhone la pagina cadeva (25 dicembre 2026). Il testo si ingrandisce dal menu «aA» di Safari */
+body.roma-vicina:not(.roma-grande) #btnEsplora{display:none}
+body.tocco,body.tocco:not(.roma-grande):not(.a-piedi) #scena canvas,body.tocco:not(.impero-grande) #mappa svg{touch-action:pan-x pan-y}
 body.tocco:not(.roma-grande) .esplora{display:block;position:absolute;left:10px;bottom:10px;z-index:5;font-family:var(--cap);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--gold2);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 body.tocco:not(.roma-grande) .evento,body.tocco:not(.roma-grande) .confronto{bottom:62px}
 /* sul telefono, nella finestra piccola, la didascalia dell'evento copriva tutta la scena: tre righe, il resto a tutto schermo (23 novembre 2026) */

@@ -731,7 +731,7 @@ function coloraRegioni(stati){
   for(var id in regioni){
     var s=stati[id]||'perso', chi=s.indexOf('regno:')===0?s.slice(6):''; if(chi) s='regno'; statoDisegnato[id]=[s,chi&&REGNI[chi]?REGNI[chi][0]:''];
     regioni[id].setAttribute('class','m-regione '+s); regioni[id].style.color=chi&&REGNI[chi]?REGNI[chi][0]:'';
-    if(nomi[id]) nomi[id].setAttribute('class','m-nome'+(s==='perso'?' chiaro':''));
+    if(nomi[id]) nomi[id].setAttribute('class','m-nome'+(s==='perso'?' chiaro':s==='roma'?' avorio':''));
   }
   if(tele) tele.cambia();
 }
@@ -794,6 +794,7 @@ bVia.addEventListener('click',function(e){ e.stopPropagation(); aspetta=false; a
 function via(){ aspetta=false; ['pointerdown','keydown','wheel'].forEach(function(n){ document.removeEventListener(n,via,true); }); }
 if(aspetta) ['pointerdown','keydown','wheel'].forEach(function(n){ document.addEventListener(n,via,{capture:true,passive:true}); });
 function fermaRegia(){
+  if(vista.dentro){ vista.dentro=false; vista.k=1; gestoAzzera(); }      // tappa nuova: la carta ingrandita col pizzico torna intera
   bVia.hidden=true; segnalaPasso(null);
   var r=regia; if(r){ cancelAnimationFrame(r.rf); regia=null; }
   clearTimeout(giro); giro=0;      // anche il giro dei passi fermi
@@ -1026,13 +1027,17 @@ if(document.fonts && document.fonts.addEventListener) document.fonts.addEventLis
 /* su uno schermo stretto la carta rimpicciolisce: cartellini e punti si ingrandiscono per restare leggibili */
 /* a tutto schermo restano della stessa misura sullo schermo anche quando si ingrandisce la carta */
 function ingrandimento(){
-  var lw=larghezzaSvg(), ppu=lw>0?lw/larghezzaVista():1, k=lw<=0?1:grandeSi?Math.max(.4,Math.min(1.8,Math.max(10,Math.min(14,Math.min(window.innerWidth,window.innerHeight)/40))/11.5/ppu)):Math.max(1,Math.min(2.2,(window.innerWidth<=700?.85:.7)/ppu));      // a tutto schermo: scritte di 10-14 pixel
+  var lw=larghezzaSvg(), ppu=lw>0?lw/larghezzaVista():1, k=lw<=0?1:grandeSi?Math.max(.4,Math.min(1.8,Math.max(10,Math.min(14,Math.min(window.innerWidth,window.innerHeight)/40))/11.5/ppu)):Math.max(vista.dentro?.35:1,Math.min(2.2,(window.innerWidth<=700?.85:.7)/ppu));      // a tutto schermo: scritte di 10-14 pixel; ingrandita nel riquadro, le scritte restano grandi uguali
   return Math.round(k*20)/20;
 }
 var rzOra=1;
 var fissiTutti=[];
 /* cambiato il passo senza cambiare inquadratura, i nomi di città e regioni si scansano dai segni di adesso */
 function nomiDelPasso(){ var f=fissiTutti.filter(function(r){ return r.p==null||r.p===passoOra; }), m=f.slice(); piazzaCitta(ingrandimento(),f,m); piazzaNomi(m); ultimiFissi=f; }
+var ANNI_TAPPE=null;
+function viene(q,anno){      // dove stava un popolo nella tappa di prima: il numero della sosta, o -1
+  if(!ANNI_TAPPE) ANNI_TAPPE=tappeCarta().map(function(t){ return t.anno; }); var a=-1e9, i, u=-1; for(i=0;i<ANNI_TAPPE.length;i++) if(ANNI_TAPPE[i]<anno && ANNI_TAPPE[i]>a) a=ANNI_TAPPE[i];
+  for(i=0;i<q.t.length;i++) if(a>=q.t[i][0]) u=i; return u; }
 function mostraPopoli(anno){
   var visti={}, id, i, k=ingrandimento();
   if(k!==ingr){ ingr=k; svg.style.setProperty('--pf',(11.5*k).toFixed(1)+'px'); for(id in popoli) popoli[id].punto.setAttribute('transform','scale('+(k*rzOra).toFixed(3)+')'); }
@@ -1049,8 +1054,9 @@ function mostraPopoli(anno){
     var p=popoli[id], q=p.q, s=statoPopolo(id,anno), u=s.u, via=s.via, cl=s.cl, v=s.v, nome=s.nome;
     p.g.setAttribute('class','m-popolo '+cl); p.g.style.transform='translate('+v[1]+'px,'+v[2]+'px)'; p.v=v; p.via=via;      // p.v serve a segnaVivi
     if(p.nome!==nome){ p.nome=nome; p.t.textContent=nome; }
-    var d='', da=Math.max(0,u-1), tratti=0;      // solo l'ultimo tratto: il cammino che ha portato il gruppo dov'è ora
-    if(!via && anno-q.t[u][0]<=(cl==='regno'?5:25)) for(i=da;i<=u;i++){ if(i<u && q.t[u][0]-q.t[i][0]>40) continue; if(i>da && q.t[i][1]===q.t[i-1][1] && q.t[i][2]===q.t[i-1][2]) continue; if(d){ tratti++; if(q.t[i][4]) for(var w=0;w<q.t[i][4].length;w++) d+='L'+q.t[i][4][w][0]+' '+q.t[i][4][w][1]; } d+=(d?'L':'M')+q.t[i][1]+' '+q.t[i][2]; }
+    var up=viene(q,anno), arriva=!via && up>=0 && up<u && (q.t[up][1]!==q.t[u][1] || q.t[up][2]!==q.t[u][2]);      // 25 dicembre 2026 (l'utente: «si vedono ogni tanto muoversi gli Alamanni ma senza che ci sia una freccia»): prima gli spostamenti lunghi più di 40 anni, o arrivati da troppo tempo, non avevano la linea (19 casi)
+    var d='', da=arriva?up:Math.max(0,u-1), tratti=0;      // solo l'ultimo tratto: il cammino che ha portato il gruppo dov'è ora
+    if(arriva || (!via && anno-q.t[u][0]<=(cl==='regno'?5:25))) for(i=da;i<=u;i++){ if(!arriva && i<u && q.t[u][0]-q.t[i][0]>40) continue; if(i>da && q.t[i][1]===q.t[i-1][1] && q.t[i][2]===q.t[i-1][2]) continue; if(d){ tratti++; if(q.t[i][4]) for(var w=0;w<q.t[i][4].length;w++) d+='L'+q.t[i][4][w][0]+' '+q.t[i][4][w][1]; } d+=(d?'L':'M')+q.t[i][1]+' '+q.t[i][2]; }
     if(!tratti) d='';
     p.rotta.setAttribute('d',d||'M0 0'); p.sotto.setAttribute('d',d||'M0 0'); p.rotta.setAttribute('class','m-rotta '+(d?cl:'via')); p.sotto.setAttribute('class','m-rotta-f'+(d?'':' via'));
     if(via) continue;
@@ -1214,7 +1220,7 @@ spazioLegende();
    il rapporto del riquadro, non esce mai dal disegno (G.w x G.h) e a ingrandimento 1 mostra almeno il ritaglio di sempre. Fuori dallo schermo intero la carta
    resta ferma, così sui telefoni la pagina scorre. */
 var BASE=[95,55,810,518], vista={k:1,cx:500,cy:314,w:BASE[2],h:BASE[3]}, grandeSi=false, daRifare=0;
-function larghezzaVista(){ return !grandeSi?BASE[2]:(vista.alto?BASE[2]:vista.w)/vista.k; }
+function larghezzaVista(){ return !grandeSi?(vista.dentro?BASE[2]/vista.k:BASE[2]):(vista.alto?BASE[2]:vista.w)/vista.k; }      // vista.dentro: carta ingrandita col pizzico nel suo riquadro
 /* La larghezza della carta sullo schermo. A tutto schermo la decide adatta() e non cambia ingrandendo o trascinando: si misura una volta sola (24 novembre 2026).
    Misurarla dopo ogni cambio del viewBox costringeva il browser a rifare subito l'impaginazione di tutte le scritte (20 ms a ogni scatto della rotella) */
 var largoSvg=0;
@@ -1228,7 +1234,7 @@ var GESTO_F=1.5, GESTO_K=1.6, PAUSA_ROTELLA=180, gst={dito:false,ruota:false,mos
 function gestoTogli(){ if(!gst.u) return; gst.u=null; if(gst.aperto||gst.f!==1){ svg.style.transform=''; svg.style.transformOrigin=''; svg.style.willChange=''; svg.style.left=svg.style.top=svg.style.width=svg.style.height=''; } gst.aperto=false; gst.f=1; }      // via trasformazione e misure: il viewBox lo scrive chi chiama
 function gestoFissa(){ if(!gst.u) return; gestoTogli(); if(gst.t) scriviVB(gst.t); }      // la carta torna ferma sulla vista di adesso
 function gestoAzzera(){ gst.dito=gst.ruota=false; clearTimeout(gst.timer); gst.timer=0; gst.mosso=false; gestoFissa(); }
-function gestoFine(){ if(gst.dito||gst.ruota) return; var m=gst.mosso; gst.mosso=false; gestoFissa(); if(m && grandeSi) applicaVista(); }      // a gesto finito il viewBox vero e, se l'ingrandimento è cambiato, cartellini e nomi rifatti (applicaVista)
+function gestoFine(){ if(gst.dito||gst.ruota) return; var m=gst.mosso; gst.mosso=false; gestoFissa(); if(m && (grandeSi||vista.dentro)) applicaVista(); }      // a gesto finito il viewBox vero e, se l'ingrandimento è cambiato, cartellini e nomi rifatti (applicaVista)
 function gestoDentro(a,b){ var m=.01; return a[0]>=b[0]-m && a[1]>=b[1]-m && a[0]+a[2]<=b[0]+b[2]+m && a[1]+a[3]<=b[1]+b[3]+m; }      // senza margine: ai bordi non deve restare nemmeno una riga vuota
 function gestoRifai(vv,L,H){      // U attorno alla parte vista vv, e l'svg grande L·f x H·f, spostato in modo che a scala 1 mostri vv al suo posto
   var fx=Math.max(1,Math.min(GESTO_F,G.w/vv[2])), fy=Math.max(1,Math.min(GESTO_F,G.h/vv[3])), w=vv[2]*fx, h=vv[3]*fy, s=vv[4];      // un margine per lato: sul telefono in piedi la vista prende già tutta l'altezza del disegno, ma di lato c'è posto
@@ -1247,7 +1253,7 @@ function gestoMostra(V,t){
   svg.style.transform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+k.toFixed(5)+')';
 }
 function applicaVista(){
-  if(!grandeSi){ gestoTogli(); svg.setAttribute('viewBox',BASE.join(' ')); teleVedi(false); return; }
+  if(!grandeSi && !vista.dentro){ gestoTogli(); svg.setAttribute('viewBox',BASE.join(' ')); teleVedi(false); return; }
   if(vista.k<=1.001){ vista.k=1; vista.cx=500; vista.cy=314; }      // tornati all'ingrandimento 1 si rivede la carta intera, centrata come sempre: non resta spostata verso il punto che si stava guardando
   var w=vista.w/vista.k, h=vista.h/vista.k, cresce=false;
   if(vista.alto){ w=BASE[2]/vista.k; h=Math.min(G.h,w*vista.alto/vista.aw); var hp=Math.round(vista.aw*h/w)+'px'; cresce=ospite.style.height!==hp; ospite.style.height=hp; largoSvg=0; }      // schermo alto e stretto: ingrandendo, il riquadro cresce in altezza finché c'è posto (e la larghezza si rimisura)
@@ -1304,6 +1310,7 @@ setTimeout(invitoGrande,0);
 var scrollPrima=null;      // dove stava la pagina prima di aprire la carta a tutto schermo
 function grande(si){
   if(si && !grandeSi) scrollPrima=window.scrollY;
+  vista.dentro=false;
   gestoAzzera();      // un gesto a metà si chiude
   fermaRegia(); grandeSi=si; legenda.parentNode.style.minHeight=''; setTimeout(function(){ if(!regia) stratoScena.setAttribute('class','m-scena'+(grandeSi||pocoMoto?' viva ferma':'')); },60);      // a tutto schermo la scena dell'evento resta ferma sulla carta (la ridisegna mostraPopoli, con le nuove misure)
   document.body.classList.toggle('impero-grande',si); if(!si) document.body.classList.remove('impero-largo'); invitoGrande();      // queste due istruzioni erano finite per sbaglio dentro il commento della riga sopra
@@ -1346,6 +1353,20 @@ svg.addEventListener('pointermove',function(e){
   applicaVista();
 });
 svg.addEventListener('pointerup',lascia); svg.addEventListener('pointercancel',lascia); svg.addEventListener('lostpointercapture',lascia);
+/* IL PIZZICO NEL RIQUADRO (25 dicembre 2026; l'utente: «Quando faccio pinch con le dita sulla mappa dell'Impero o quella di Roma deve ingrandirmi quella non lo schermo. Ogni volta che ingrandisce lo schermo la pagina crasha»).
+   Un dito scorre la pagina, due dita ingrandiscono e spostano la carta dov'e', senza aprirla; stretta fino in fondo torna intera. Lo zoom della pagina e' spento nei CSS (touch-action) e, sui Safari vecchi, da «gesturestart» in js/pagina.js */
+(function(){ var pz=null;
+  function due(e){ var a=e.touches[0], b=e.touches[1]; return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}; }
+  var campo=document.getElementById('scene')||ospite;      // si ascolta tutta la sezione: conta il punto fra le due dita, e un dito può stare fuori dalla carta
+  campo.addEventListener('touchstart',function(e){ if(grandeSi || e.touches.length!==2 || document.body.classList.contains('roma-grande')) return; var g0=due(e), r0=ospite.getBoundingClientRect(); if(!r0.width || g0.x<r0.left || g0.x>r0.right || g0.y<r0.top || g0.y>r0.bottom) return; if(e.cancelable) e.preventDefault();
+    var v=(svg.getAttribute('viewBox')||BASE.join(' ')).split(/[ ,]+/).map(Number), q=svg.getBoundingClientRect(), o=ospite.getBoundingClientRect(), s=Math.max(q.width/v[2],q.height/v[3]);      // che cosa si vede adesso, anche a meta' della regia (che sposta il disegno con una trasformazione)
+    if(s>0&&o.width>0) v=[v[0]+v[2]/2+(o.left+o.width/2-q.left-q.width/2)/s-o.width/s/2,v[1]+v[3]/2+(o.top+o.height/2-q.top-q.height/2)/s-o.height/s/2,o.width/s,o.height/s]; else v=BASE.slice(); if(regia||giro||vista.dentro) fermaRegia();
+    vista.w=BASE[2]; vista.h=BASE[3]; vista.alto=0; vista.dentro=true; vista.k=Math.max(1,Math.min(6,BASE[2]/v[2])); vista.cx=v[0]+v[2]/2; vista.cy=v[1]+v[3]/2; vista.libera=false; nascondiChi();
+    var g=due(e), r=ospite.getBoundingClientRect(), u=unita(); pz={d:g.d,k:vista.k,px:vista.cx+(g.x-r.left-r.width/2)*u,py:vista.cy+(g.y-r.top-r.height/2)*u}; if(LIEVE) gst.dito=true; applicaVista(); },{passive:false});
+  campo.addEventListener('touchmove',function(e){ if(!pz || e.touches.length!==2) return; if(e.cancelable) e.preventDefault(); gesto(); var g=due(e), r=ospite.getBoundingClientRect();
+    vista.k=Math.max(1,Math.min(6,pz.k*g.d/pz.d)); var u=BASE[2]/vista.k/(r.width||1); vista.cx=pz.px-(g.x-r.left-r.width/2)*u; vista.cy=pz.py-(g.y-r.top-r.height/2)*u; applicaVista(); },{passive:false});      // il punto fra le due dita resta sotto le dita
+  function fine(e){ if(!pz || e.touches.length>1) return; pz=null; gst.dito=false; gestoFine(); if(vista.k<=1.02){ vista.dentro=false; vista.k=1; applicaVista(); if(annoVisto!=null) mostraPopoli(annoVisto); } }
+  window.addEventListener('touchend',fine); window.addEventListener('touchcancel',fine); })();
 var gestoPrima=0;
 function gesto(){ var ora=Date.now(); if(ora-gestoPrima<250) ultimoGesto=ora; gestoPrima=ora; }      // solo a gesto avviato: un solo scatto della rotella rifà subito la pianta dei cartellini, come prima
 svg.addEventListener('wheel',function(e){ if(!grandeSi) return; e.preventDefault(); gesto(); if(LIEVE){ gst.ruota=true; clearTimeout(gst.timer); gst.timer=setTimeout(function(){ gst.ruota=false; gst.timer=0; gestoFine(); },PAUSA_ROTELLA); } zoomSu(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY); },{passive:false});
@@ -1377,7 +1398,7 @@ function miniatura(){
   return {svg:s,
     mostra:function(stati,anno){
       for(var id in pezzi){ var st=stati[id]||'perso', chi=st.indexOf('regno:')===0?st.slice(6):''; stato[id]=st; if(chi) st='regno'; pezzi[id].setAttribute('class','m-regione '+st); pezzi[id].style.color=chi&&REGNI[chi]?REGNI[chi][0]:''; }
-      for(var n in nomiMini){ var sn=stato[n]; nomiMini[n].setAttribute('class','m-mini-nome'+(sn==='perso'||sn==='conteso'||sn==='fuori'?' chiaro':'')); }
+      for(var n in nomiMini){ var sn=stato[n]; nomiMini[n].setAttribute('class','m-mini-nome'+(sn==='roma'?'':' chiaro')); }
       if(citta.costantinopoli && anno!=null) citta.costantinopoli.textContent=anno<330?'Bisanzio':G.citta.costantinopoli.nome;
       accendi();
     },

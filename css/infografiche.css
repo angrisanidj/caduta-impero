@@ -2510,7 +2510,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-ca-volo{filter:none}
 
 /* i nomi dei poteri sulle carte (23 dicembre 2026) */
-.ig-potere{font-family:var(--ui);font-weight:800;font-size:13px;letter-spacing:.16em;opacity:.82;paint-order:stroke;stroke:rgba(250,245,232,.72);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.ig-potere{font-family:var(--ui);font-weight:800;font-size:13px;letter-spacing:.12em;opacity:1;paint-order:stroke;stroke:rgba(255,250,238,.94);stroke-width:3.8px;stroke-linejoin:round;pointer-events:none}
 .ig-cb-bordo{opacity:0;transition:opacity .5s}
 .ig-cb-bordo.vis{opacity:1}
 
@@ -2519,7 +2519,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 @keyframes ig-nv-onda{from{transform:scale(.4);opacity:1}to{transform:scale(2.1);opacity:0}}
 .ig-nv-carta .ig-fin-reg{fill-opacity:.34}
 .ig-nv-carta .ig-fin-orlo{stroke-opacity:.28}
-.ig-nv-carta .ig-potere.ig-f.vis{opacity:.74}
+.ig-nv-carta .ig-potere.ig-f.vis{opacity:1}
 .ig-nv-rotta{font-family:var(--serif,'EB Garamond',serif);font-style:italic;font-weight:700;paint-order:stroke;stroke:rgba(14,50,64,.82);stroke-width:3.4px;stroke-linejoin:round;pointer-events:none}
 .ig-nv-titolo{font-family:var(--serif,'EB Garamond',serif);font-style:italic;font-weight:600;fill:#FFFBF0;paint-order:stroke;stroke:rgba(16,52,66,.5);stroke-width:2.5px;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.ig-nv-anello{animation:none}}
@@ -2538,7 +2538,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-m-chi{font-family:var(--cap);font-size:18px;font-weight:700;fill:#7E1F2D}.ig-m-chi-t{font-family:var(--ui);font-size:12px;fill:#4A3E30}.ig-m-fa-t{font-family:var(--ui);font-size:13px;fill:#3A3026}
 .ig-m-fascia{fill:#FBF6EB}.ig-m-acq{fill:#F2FBFA!important;stroke:rgba(20,70,82,.7)!important;font-style:italic}.ig-m-e-c{fill:#8E211A!important}.ig-m-e-m{fill:#5E1F7E!important}
 .ig-m-ferri-a{fill:none;stroke:#FFE08A;stroke-width:2.4px}
-.ig-potere.ig-f{opacity:0}.ig-potere.ig-f.vis{opacity:.95}
+.ig-potere.ig-f{opacity:0}.ig-potere.ig-f.vis{opacity:1}
 .ig-m-lieve{font-size:11px;font-weight:500}
 /* Poitiers rifatta (23 dicembre 2026) */
 .ig-po-foglio{fill:#FFFCF4;stroke:#D9CBB0;stroke-width:1}

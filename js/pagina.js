@@ -489,7 +489,23 @@ $('btnNotte').addEventListener('click',function(){
 /* Dispositivi al tocco: fuori dallo schermo intero la scena non risponde al dito, così la pagina scorre; un tocco la apre a tutto schermo, dove si esplora. */
 var tocco=!!(window.matchMedia && window.matchMedia('(hover:none) and (pointer:coarse)').matches);
 if(tocco){ document.body.classList.add('tocco'); if(RM.controlli) RM.controlli.enabled=false; }
-RM.toccoApre=function(){ if(tocco && !document.body.classList.contains('roma-grande')){ grande(true); return true; } return false; };
+/* IL PIZZICO SU ROMA (25 dicembre 2026; l'utente: «deve ingrandirmi quella non lo schermo. Ogni volta che ingrandisce lo schermo la pagina crasha»): fuori dallo schermo intero un dito scorre la pagina, due dita avvicinano,
+   allontanano e girano la città dov'è. Conta il punto fra le due dita: un dito può stare anche fuori dal riquadro. Lo zoom della pagina è spento sui dispositivi al tocco: css/stile.css (touch-action) e «gesturestart» qui per Safari */
+var pizzico=0, pizzicoSi=null;
+if(tocco){
+  var scenaDue=$('scene'), dueDita=function(e){ var a=e.touches[0], b=e.touches[1]; return {d:Math.max(20,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}; };
+  var giu=function(e){ if(e.pizzicoVisto) return; e.pizzicoVisto=true; var tela=$('scena').querySelector('canvas'), b=document.body.classList; if(!tela || !RM.controlli || e.touches.length!==2 || b.contains('roma-grande') || b.contains('a-piedi') || b.contains('impero-grande')) return;
+    var r=tela.getBoundingClientRect(), g=dueDita(e); if(!r.width || g.x<r.left || g.x>r.right || g.y<r.top || g.y>r.bottom) return; if(e.cancelable && e.currentTarget===scenaDue) e.preventDefault();
+    if(RM.fermaVolo) RM.fermaVolo(); var o=RM.controlli.object.position.clone().sub(RM.controlli.target), L=o.length(); pizzicoSi={d:g.d,x:g.x,y:g.y,h:r.height,L:L,az:Math.atan2(o.x,o.z),po:Math.acos(Math.max(-1,Math.min(1,o.y/L)))}; pizzico=performance.now(); if(RM.vincoloCamera) RM.vincoloCamera.mano(true); };
+  var muove=function(e){ if(e.pizzicoVisto) return; e.pizzicoVisto=true; var p=pizzicoSi, c=RM.controlli; if(!p || e.touches.length!==2) return; if(e.cancelable && e.currentTarget===scenaDue) e.preventDefault(); var g=dueDita(e), L=Math.max(c.minDistance*1.3,Math.min(c.maxDistance,p.L*p.d/g.d)), az=p.az-(g.x-p.x)/p.h*Math.PI, po=Math.max(.12,Math.min(c.maxPolarAngle,p.po-(g.y-p.y)/p.h*Math.PI*.5));
+    c.object.position.set(c.target.x+L*Math.sin(po)*Math.sin(az),c.target.y+L*Math.cos(po),c.target.z+L*Math.sin(po)*Math.cos(az)); c.dispatchEvent({type:'start'}); document.body.classList.add('roma-vicina'); };
+  scenaDue.addEventListener('touchstart',giu,{passive:false}); scenaDue.addEventListener('touchmove',muove,{passive:false});
+  document.addEventListener('touchstart',giu,{passive:true}); document.addEventListener('touchmove',muove,{passive:true});      // un dito può cadere sulla barra del tempo o sulle linguette: lì si ascolta senza fermare lo scorrimento della pagina
+  var staccate=function(e){ if(!pizzicoSi || e.touches.length>1) return; pizzicoSi=null; pizzico=performance.now(); };
+  window.addEventListener('touchend',staccate); window.addEventListener('touchcancel',staccate);
+  ['gesturestart','gesturechange'].forEach(function(n){ document.addEventListener(n,function(e){ e.preventDefault(); },{passive:false}); });
+}
+RM.toccoApre=function(){ if(pizzicoSi || (pizzico && performance.now()-pizzico<450)) return true; if(tocco && !document.body.classList.contains('roma-grande')){ grande(true); return true; } return false; };
 function grande(si){
   document.body.classList.toggle('roma-grande',si); $('btnGrande').setAttribute('aria-pressed',si?'true':'false'); $('btnGrande').textContent=si?'✕':'⤢';
   $('btnGrande').setAttribute('aria-label',si?'Esci dallo schermo intero':'Scena a tutto schermo'); $('btnGrande').title=si?'Chiudi':'Tutto schermo';
@@ -510,7 +526,7 @@ $('vociStrumenti').addEventListener('click',function(){ setTimeout(function(){ s
 (function(){ var s=$('strumenti'); function mis(){ var w=Math.round(s.getBoundingClientRect().width); if(w) document.body.style.setProperty('--str-w',w+'px'); } mis(); if(window.ResizeObserver) new ResizeObserver(mis).observe(s); })();      // la larghezza del menu: a tutto schermo la legenda «Che cosa sappiamo» gli sta a sinistra (css/stile.css)
 $('btnPiu').addEventListener('click',function(){ if(RM.zoom) RM.zoom(.62); });
 $('btnMeno').addEventListener('click',function(){ if(RM.zoom) RM.zoom(1.6); });
-$('btnInsieme').addEventListener('click',function(){ if(schedaDi) chiudiScheda(); else if(RM.vistaInsieme) RM.vistaInsieme(); });
+$('btnInsieme').addEventListener('click',function(){ document.body.classList.remove('roma-vicina'); if(schedaDi) chiudiScheda(); else if(RM.vistaInsieme) RM.vistaInsieme(); });
 $('btnEsplora').addEventListener('click',function(){ grande(true); });
 window.addEventListener('resize',function(){ if(document.body.classList.contains('roma-grande')){ var tp=document.querySelector('.tempo'); if(tp) document.body.style.setProperty('--tempo',tp.offsetHeight+'px'); } setTimeout(scostaScena,0); });
 $('btnGrande').addEventListener('click',function(){ grande(!document.body.classList.contains('roma-grande')); });
