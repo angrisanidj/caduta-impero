@@ -2031,3 +2031,11 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1809 | SENZA SOLDI, carta finale: i confini del 476 sono quelli della carta della pagina, con le stesse incertezze. |
 | 1810 | IMMAGINI: se la rete manca per più di venti secondi il quadro parte senza il suo disegno, che compare quando arriva. |
 | 1811 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1812 | INFOGRAFICHE, FLUIDITÀ: il banco (390x760, processore rallentato quattro volte) non riproduce gli scatti visti sull'iPhone né prima né dopo; la correzione toglie una causa trovata nel codice, la conferma può venire solo dal telefono. |
+| 1813 | BARBARI: la strada dei Vandali dal Reno alla Spagna passa per Reims, Amiens e l'Aquitania secondo l'elenco di Girolamo; è una linea, non un itinerario documentato. Il finale (tre domande) resta da rifinire. |
+| 1814 | BARBARI, carta del 568: i colori delle terre sono quelli della carta della pagina a quell'anno. |
+| 1815 | ARTÙ, Vallo: le rupi a nord del fortino sono ravvivate, perché le quote pubbliche arrotondano le pareti; torri, merli e tetti restano una ricostruzione. |
+| 1816 | CORTEI DEL 590: quante persone, vesti, croci e strade sono uno schema; Gregorio di Tours dà i sette gruppi e le chiese di partenza. |
+| 1817 | NAVI: numero, posizioni e ordine in cui le navi scompaiono sono uno schema; anche l'ultima, sulla rotta Costantinopoli-Sicilia-Roma. |
+| 1818 | GOTI: le figure del mosaico sono nostre, ispirate a Sant'Apollinare Nuovo; nave con le insegne e gesti dei senatori sono illustrazione. |
+| 1819 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |

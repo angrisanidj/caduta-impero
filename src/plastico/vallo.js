@@ -10,43 +10,52 @@ function lisc(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2
 function h2(i,j){ var s=Math.sin(i*127.1+j*311.7)*43758.5453; return s-Math.floor(s); }
 function rum(x,z){ var i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j; u=u*u*(3-2*u); v=v*v*(3-2*v); return (h2(i,j)*(1-u)+h2(i+1,j)*u)*(1-v)+(h2(i,j+1)*(1-u)+h2(i+1,j+1)*u)*v; }
 function fbm(x,z){ return rum(x,z)*.5+rum(x*2.1+7,z*2.1+3)*.28+rum(x*4.3+1,z*4.3+9)*.14+rum(x*8.7+5,z*8.7+2)*.08; }
-/* la linea del muro: [distanza d verso est, scarto x (positivo = sud), quota]; interpolata morbida */
-var LINEA=[[-60,-3,15],[-30,-2,10],[-12,-1,5.5],[0,0,2.8],[14,0,.6],[26,0,0],[52,0,.2],[70,.5,1.6],[98,3,6],[135,7,11],[180,7,13.5],[225,1,12],[275,-7,6],[320,-12,5],[375,-19,13],[440,-28,24],[520,-34,31],[640,-32,33],[780,-14,31],[950,14,38],[1150,44,42],[1450,90,41],[1900,170,46],[2600,300,44]];
-function linea(d){ var L=LINEA,i=1; while(i<L.length-1&&L[i][0]<d) i++; var a=L[Math.max(0,i-2)],b=L[i-1],c=L[i],e=L[Math.min(L.length-1,i+1)],t=Math.max(0,Math.min(1,(d-b[0])/(c[0]-b[0]))),o=[]; for(var k=1;k<3;k++){ var m1=(c[k]-a[k])/(c[0]-a[0])*(c[0]-b[0]), m2=(e[k]-b[k])/(e[0]-b[0])*(c[0]-b[0]), t2=t*t,t3=t2*t; o.push((2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*c[k]+(t3-t2)*m2); } return o; }
+/* RIFATTO il 25 dicembre 2026 (l'utente: «La parte del Vallo si può ancora migliorare»): il terreno e il tracciato sono quelli veri del fortino 39, Castle Nick (quote di Terrain Tiles, muro e lago di OpenStreetMap, in vallo-suolo.js),
+   visti dalla spalla a ovest come nella fotografia guardata. Le rupi a nord sono ravvivate: le quote pubbliche arrotondano le pareti. */
+var VS=window.VALLO_SUOLO;
+function griglia(g,x,d){ var i=(d-g.d0)/g.p, j=(x-g.x0)/g.p; i=Math.max(0,Math.min(g.nd-1.001,i)); j=Math.max(0,Math.min(g.nx-1.001,j)); var a=Math.floor(i),b=Math.floor(j),u=i-a,v=j-b,k=a*g.nx+b,q=g.q; return ((q[k]*(1-v)+q[k+1]*v)*(1-u)+(q[k+g.nx]*(1-v)+q[k+g.nx+1]*v)*u)/10; }
+function quota(x,d){ var a=VS.vic, m=Math.min(d-a.d0,a.d0+a.p*(a.nd-1)-d,x-a.x0,a.x0+a.p*(a.nx-1)-x), f=lisc(0,60,m); return f>=1?griglia(a,x,d):f<=0?griglia(VS.lon,x,d):griglia(a,x,d)*f+griglia(VS.lon,x,d)*(1-f); }
+function asse(d){ var L=VS.muro,i=1; while(i<L.length-1&&L[i][0]<d) i++; var a=L[Math.max(0,i-2)],b=L[i-1],c=L[i],e=L[Math.min(L.length-1,i+1)],t=Math.max(0,Math.min(1,(d-b[0])/(c[0]-b[0]))), m1=(c[1]-a[1])/(c[0]-a[0])*(c[0]-b[0]), m2=(e[1]-b[1])/(e[0]-b[0])*(c[0]-b[0]), t2=t*t,t3=t2*t; return (2*t3-3*t2+1)*b[1]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*c[1]+(t3-t2)*m2; }
+function linea(d){ var x=d>22&&d<48?0:d>12&&d<=22?asse(12)*(1-lisc(12,22,d)):d>=48&&d<60?asse(60)*lisc(48,60,d):asse(d), y=(quota(x,d-3)+quota(x,d)+quota(x,d+3))/3, f=lisc(14,25,d)*(1-lisc(45,56,d)); return [x,y*(1-f)-.1*f]; }
 /* quota del terreno: x verso sud, d verso est */
-function suolo(x,d){ var q=linea(d), s=x-q[0], h=q[1], rupe=lisc(300,420,d)*(1-lisc(900,1150,d));
-  if(s<0){ var n=-s-2.5, giu=h+26, lar=34-22*rupe+8*(fbm(d*.02,3)-.5); if(n<=0) return h; var f=lisc(-lar*.4,lar,n)*1.0; f=Math.max(0,(f-lisc(-lar*.4,lar,0))/(1-lisc(-lar*.4,lar,0))); f=f*(1-.42*rupe)+.42*rupe*lisc(lar*.7,lar+75,n); return h-giu*f+(1.4*(fbm(x*.06,d*.06)-.5))*lisc(0,14,n)*4*(1-.5*f)-(1-rupe)*1.2*lisc(0,8,n); }
-  var m=Math.max(0,s-24), g=h-.05*Math.min(s,24)-m*(.13+.10*lisc(0,20,h))+(fbm(x*.022+3,d*.022)-.5)*15*lisc(10,90,s)+(fbm(x*.1,d*.1)-.5)*1.6*lisc(24,50,s); return Math.max(g,-24+6*fbm(x*.01,d*.01)); }
+function suolo(x,d){ var q=linea(d), s=x-q[0], y, ru=lisc(205,250,d)*(1-lisc(520,640,d)), f;
+  if(s<-2.5&&s>-70&&ru>0){ var u=(-s-2.5)/67.5, w=lisc(.03,.34,u)*.55+u*.45; y=quota(q[0]-2.5-(w*ru+u*(1-ru))*67.5,d); } else y=quota(x,d);
+  f=lisc(9,1.5,Math.abs(s)); y=y*(1-f)+(q[1]-(s<0?.25:.1))*f;      // la sede del muro
+  f=lisc(-9,-1,x)*(1-lisc(22,34,x))*lisc(15,25,d)*(1-lisc(45,57,d)); y=y*(1-f)-.15*f;      // il piano del fortino
+  return y+(fbm(x*.11,d*.11)-.5)*1.3*lisc(4,16,Math.abs(s))*(1-f)+(fbm(x*.45+3,d*.45)-.5)*.5*lisc(2.5,6,Math.abs(s))*(1-f); }
 function castro(x,d){ return x>-3&&x<24&&d>24&&d<46; }
 var HAZE='#c9d6d8';
 function foschia(c,dist){ var f=1-Math.exp(-Math.pow(dist/1500,1.15)); return mix(c,HAZE,f*.92); }
-function terra(G,cam){ var i,j,NZ=300,NX=300; G.tipo=3; var D=[],d=-22; for(i=0;i<=NZ;i++){ D.push(d); d+=.4*Math.pow(1.0247,i); }
-  function P(i,j){ var d=D[i], u=j/NX*2-1, lar=34+(d+22)*.92, x=8+(u*.55+.45*u*u*u)*lar; return [x,suolo(x,d),-d]; }
+function terra(G,cam){ var i,j,NZ=380,NX=360; G.tipo=3; var D=[],d=-14; for(i=0;i<=NZ;i++){ D.push(d); d+=.3*Math.pow(1.0195,i); }
+  function P(i,j){ var d=D[i], u=j/NX*2-1, lar=30+(d+16)*.86, x=8+(u*.5+.5*u*u*u)*lar; return [x,suolo(x,d),-d]; }
   var R=[]; for(i=0;i<=NZ;i++){ R.push([]); for(j=0;j<=NX;j++) R[i].push(P(i,j)); }
   function col(p,q,r){ var x=p[0],d=-p[2],s=x-linea(d)[0],dist=Math.hypot(x-cam[0],p[2]-cam[2]), ux=q[0]-p[0], uy=q[1]-p[1], vz=r[2]-p[2], vy=r[1]-p[1], pend=Math.hypot(uy/(ux||1),vy/(vz||1)), a=fbm(x*.03,d*.03), b=fbm(x*.16+4,d*.16);
-    var c=mix('#66733f','#8b8f57',a*1.25-.1); c=mix(c,'#a89b66',lisc(.42,.72,b)*.62); c=mix(c,mix('#6d5a55','#7c6a4c',b),lisc(.5,.68,fbm(x*.035+9,d*.035+2))*.8*lisc(14,60,Math.abs(s)+d*.12)); c=mix(c,'#4f5a34',lisc(.6,.75,fbm(x*.33+2,d*.33+8))*.35*(1-lisc(60,200,d)));      // erba, erba secca, brughiera
-    if(s<-3) c=mix(c,'#717d48',.35); var ro=lisc(.62,1.2,pend+(b-.5)*.7); c=mix(c,mix('#6f6b62','#a39d90',Math.pow(rum(d*.55+x*.07,p[1]*.5+x*.2),1.2)),ro);      // rupe di dolerite a colonne: toni verticali
-    if(s>-1.6&&s<7&&d<900) c=mix(c,'#a89a68',.35*lisc(.35,.7,fbm(x*.4,d*.09))*(1-lisc(2.2,6,Math.abs(s-3.4))));      // il sentiero dietro il muro
+    var c=mix('#5f7a35','#87974a',a*1.25-.1); c=mix(c,'#a9a25c',lisc(.45,.74,b)*.5); c=mix(c,mix('#7a6350','#86794c',b),lisc(.54,.7,fbm(x*.02+9,d*.02+2))*.7*lisc(20,80,Math.abs(s)+d*.1)); c=mix(c,'#46592c',lisc(.58,.76,fbm(x*.33+2,d*.33+8))*.4*(1-lisc(60,200,d)));      // erba, erba secca, brughiera
+    var ro=lisc(.72,1.15,pend+(b-.5)*.55)*(s<0?1:.75); c=mix(c,mix('#5f5c56','#aba596',Math.pow(rum(d*.5+x*.09,p[1]*.35+x*.2),1.1)),ro); if(ro>.3) c=mix(c,'#3f3d39',lisc(.62,.8,rum(d*.95,p[1]*.12))*.55*ro);      // rupe di dolerite a colonne: toni verticali
+    if(s>14&&s<80&&d>52&&d<130) c=mix(c,mix('#7f7f68','#a29f86',b),lisc(.58,.68,fbm(x*.13+21,d*.2+4))*.55);      // affioramenti sul dosso a sud, come nella fotografia
+    if(s>-1.6&&s<7&&d<900) c=mix(c,'#a89a68',.4*lisc(.35,.7,fbm(x*.4,d*.09))*(1-lisc(2.2,6,Math.abs(s-3.4))));      // il sentiero dietro il muro
+    c=mix(c,'#33402a',.42*lisc(.47,.6,fbm(x*.0052+3.3,d*.0036+1.7))*lisc(60,170,dist));      // le ombre delle nuvole
+    c=mix(c,'#26331c',.3); c=mix(c,'#1f2917',.5*(1-lisc(1.4,6,Math.abs(s)))*(1-lisc(300,900,d)));      // il prato più scuro del muro, e ancora di più al suo piede
     if(s>1&&x>1&&castro(x,d)) c=mix('#a2916c','#8f7d58',b);
     return foschia(c,dist); }
   for(i=0;i<NZ;i++) for(j=0;j<NX;j++){ var a=R[i][j],b=R[i][j+1],c=R[i+1][j+1],e=R[i+1][j]; G.quad(a,b,c,e,col(a,b,e)); }
   G.tipo=0; }
-/* il lago sotto le rupi, a nord */
-function lago(G,cam){ G.tipo=0; var y=-24.2,c=[-175,430],i,n=40,p=[]; for(i=0;i<n;i++){ var a=i/n*2*PI; p.push([c[0]+Math.cos(a)*(72+10*Math.sin(a*3)),y,-(c[1]+Math.sin(a)*(150+18*Math.cos(a*2)))]); } for(i=0;i<n;i++) G.tri([c[0],y,-c[1]],p[i],p[(i+1)%n],foschia('#7f9fb0',420)); }
+/* il lago sotto le rupi, a nord: il contorno vero di Crag Lough */
+function lago(G,cam){ var y=VS.ql+1.1, p=VS.lago.slice(0,-1).map(function(q){ return new THREE.Vector2(q[1],-q[0]); }); G.tipo=0; THREE.ShapeUtils.triangulateShape(p,[]).forEach(function(t){ var a=p[t[0]],b=p[t[1]],c=p[t[2]]; if((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)>0){ var k=b; b=c; c=k; } G.tri([a.x,y,a.y],[b.x,y,b.y],[c.x,y,c.y],foschia('#6f97b4',Math.hypot(a.x,a.y))); }); }
 /* il muro: tratti che seguono il terreno, facce di conci, cima piana col camminamento e merli a nord */
-function muro(G,cam){ var d=-20, H=4.3, B=1.25, passo, prec=null, k=0; G.tipo=1;
+function muro(G,cam){ var d=-13.4, H=4.3, B=1.25, passo, prec=null, k=0; G.tipo=1;
   function sez(d){ var q=linea(d), e=linea(d+.5), a=Math.atan2(e[0]-q[0],.5); return {x:q[0],y:q[1],nx:Math.cos(a),nz:Math.sin(a),d:d}; }
   function pt(s,o,h){ return [s.x+s.nx*o,s.y+h,-s.d+s.nz*o]; }
-  while(d<1700){ passo=d<120?1.5:d<320?3:d<700?7:18; if(d>25.2&&d<43.8){ prec=null; d=44; continue; } var s=sez(d), t=sez(Math.min(d+passo,d<25.3?25.3:1e9)), dist=Math.hypot(s.x-cam[0],-d-cam[2]), c=foschia(tn('#a89c83',.1),dist), cs=foschia(tn('#b0a58d',.08),dist);
+  while(d<1300){ passo=d<130?1.4:d<320?3:d<700?6:16; if(d>25.2&&d<43.8){ prec=null; d=44; continue; } var s=sez(d), t=sez(Math.min(d+passo,d<25.3?25.3:1e9)), dist=Math.hypot(s.x-cam[0],-d-cam[2]), lon=lisc(108,125,d), c=foschia(tn(mix('#d3c7a8','#fff6dd',lon),.08),dist*.45), cs=foschia(tn(mix('#e2d8bd','#fffaea',lon),.06),dist*.45);      // pietra chiara, più chiara lontano, dove il muro volta le spalle al sole (l'utente: «Fai in modo che il Vallo sia più visibile rispetto allo sfondo»)
     G.quad(pt(s,B,-1.4),pt(t,B,-1.4),pt(t,B,H),pt(s,B,H),c); G.quad(pt(t,-B,-2.6),pt(s,-B,-2.6),pt(s,-B,H),pt(t,-B,H),c); G.tipo=2; G.quad(pt(s,B,H),pt(t,B,H),pt(t,-B,H),pt(s,-B,H),cs); G.tipo=1;
     if(d<420){ var pz=d<120?1:2, w; G.quad(pt(s,-B+.5,H),pt(t,-B+.5,H),pt(t,-B+.5,H+.75),pt(s,-B+.5,H+.75),c).quad(pt(t,-B,H),pt(s,-B,H),pt(s,-B,H+.75),pt(t,-B,H+.75),c).quad(pt(s,-B+.5,H+.75),pt(t,-B+.5,H+.75),pt(t,-B,H+.75),pt(s,-B,H+.75),cs);
       if((k%2===0)&&h2(k,3)>.06){ var e=t; G.quad(pt(s,-B+.5,H+.75),pt(e,-B+.5,H+.75),pt(e,-B+.5,H+1.5),pt(s,-B+.5,H+1.5),c).quad(pt(e,-B,H+.75),pt(s,-B,H+.75),pt(s,-B,H+1.5),pt(e,-B,H+1.5),c).quad(pt(s,-B+.5,H+1.5),pt(e,-B+.5,H+1.5),pt(e,-B,H+1.5),pt(s,-B,H+1.5),cs).quad(pt(s,-B,H+.75),pt(s,-B+.5,H+.75),pt(s,-B+.5,H+1.5),pt(s,-B,H+1.5),c).quad(pt(e,-B+.5,H+.75),pt(e,-B,H+.75),pt(e,-B,H+1.5),pt(e,-B+.5,H+1.5),c); } }
     d+=passo; k++; } G.tipo=0; }
 /* un muro dritto con merli dalla parte di fuori: da A a B (x,z), y0 piede, H altezza, sp spessore; fuori = verso dove stanno i merli */
-function cinta(G,A,B,y0,H,sp,fu,R,o){ o=o||{}; var dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),ry=Math.atan2(-dz,dx),mx=(A[0]+B[0])/2,mz=(A[1]+B[1])/2,n=[-dz/L*fu,dx/L*fu]; G.tipo=1; G.scatola(mx,y0,mz,L,H,sp,ry,o.col||'#b3a78e'); G.tipo=2; G.scatola(mx,y0+H,mz,L,.06,sp,ry,'#bfb49c'); G.tipo=1; if(o.liscio){ G.tipo=0; return; }
-  var ox=mx+n[0]*(sp/2-.27), oz=mz+n[1]*(sp/2-.27); G.scatola(ox,y0+H,oz,L,.75,.5,ry,'#b3a78e'); var N=Math.max(1,Math.round(L/2.9)), i; for(i=0;i<N;i++){ var u=(i+.5)/N-.5; G.scatola(ox+dx*u,y0+H+.75,oz+dz*u,1.45,.75,.5,ry,G.tono('#b6aa91',.08)); } G.tipo=0; }
+function cinta(G,A,B,y0,H,sp,fu,R,o){ o=o||{}; var dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),ry=Math.atan2(-dz,dx),mx=(A[0]+B[0])/2,mz=(A[1]+B[1])/2,n=[-dz/L*fu,dx/L*fu]; G.tipo=1; G.scatola(mx,y0,mz,L,H,sp,ry,o.col||'#d0c4a5'); G.tipo=2; G.scatola(mx,y0+H,mz,L,.06,sp,ry,'#ddd2b6'); G.tipo=1; if(o.liscio){ G.tipo=0; return; }
+  var ox=mx+n[0]*(sp/2-.27), oz=mz+n[1]*(sp/2-.27); G.scatola(ox,y0+H,oz,L,.75,.5,ry,'#d0c4a5'); var N=Math.max(1,Math.round(L/2.9)), i; for(i=0;i<N;i++){ var u=(i+.5)/N-.5; G.scatola(ox+dx*u,y0+H+.75,oz+dz*u,1.45,.75,.5,ry,G.tono('#d6caac',.08)); } G.tipo=0; }
 /* un muro che segue una spezzata di punti [x,z] (angoli uniti), alto H da y0, spesso sp; fu = da che parte stanno parapetto e merli (+1 a destra di chi cammina) */
-function murata(G,pt,y0,H,sp,fu,chiuso,o){ o=o||{}; var n=pt.length, N=[], i, L=[0], col=o.col||'#a89c83'; function dirz(a,b){ var l=Math.hypot(b[0]-a[0],b[1]-a[1])||1; return [(b[0]-a[0])/l,(b[1]-a[1])/l]; }
+function murata(G,pt,y0,H,sp,fu,chiuso,o){ o=o||{}; var n=pt.length, N=[], i, L=[0], col=o.col||'#cbbf9f'; function dirz(a,b){ var l=Math.hypot(b[0]-a[0],b[1]-a[1])||1; return [(b[0]-a[0])/l,(b[1]-a[1])/l]; }
   for(i=0;i<n;i++){ var a=pt[(i-1+n)%n],b=pt[i],e=pt[(i+1)%n], d1=(i||chiuso)?dirz(a,b):dirz(b,e), d2=(i<n-1||chiuso)?dirz(b,e):d1, m=[-(d1[1]+d2[1]),d1[0]+d2[0]], l=Math.hypot(m[0],m[1])||1, k=1/Math.max(.5,((-d1[1])*m[0]+d1[0]*m[1])/l); N.push([m[0]/l*k,m[1]/l*k]); if(i) L.push(L[i-1]+Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1])); }
   var M=chiuso?n:n-1; if(chiuso) L.push(L[n-1]+Math.hypot(pt[0][0]-pt[n-1][0],pt[0][1]-pt[n-1][1])); function P(i,of,y){ i=(i+n)%n; return [pt[i][0]+N[i][0]*of,y,pt[i][1]+N[i][1]*of]; }
   function tratto(i,f0,f1,o0,o1,ya,yb,c){ function Q(f,of,y){ var A=P(i,of,y),B=P(i+1,of,y); return [A[0]+(B[0]-A[0])*f,y,A[2]+(B[2]-A[2])*f]; } G.tipo=1; G.quad(Q(f0,o1,ya),Q(f1,o1,ya),Q(f1,o1,yb),Q(f0,o1,yb),c).quad(Q(f1,o0,ya),Q(f0,o0,ya),Q(f0,o0,yb),Q(f1,o0,yb),c); G.tipo=2; G.quad(Q(f0,o1,yb),Q(f1,o1,yb),Q(f1,o0,yb),Q(f0,o0,yb),mix(c,'#fff4dc',.08)); G.tipo=1; G.quad(Q(f0,o0,ya),Q(f0,o1,ya),Q(f0,o1,yb),Q(f0,o0,yb),c).quad(Q(f1,o1,ya),Q(f1,o0,ya),Q(f1,o0,yb),Q(f1,o1,yb),c); }
@@ -60,7 +69,7 @@ var SOLD={veste:'#a5502f',calzoni:'#6b5a43',elmo:'#a9adad',cresta:false,scudo:{c
 function om(G,x,y,z,fx,fz,posa,o){ return PL.uomo(G,Object.assign({x:x,y:y,z:z,ry:Math.atan2(-fz,fx),posa:posa},o)); }
 function pecora(G,x,y,z,ry,k,R){ var P=new PL.Penna(G,M0().makeTranslation(x,y,z).multiply(M0().makeRotationY(ry)).multiply(M0().makeScale(k,k,k)),9), l=R()<.8?'#e2dac6':'#8d7a64', t=R()<.6?'#4a3d33':'#d8ccb4', giu=R()<.6; P.ell(V(0,.55,0),[.46,.27,.24],l).ell(V(-.2,.6,0),[.26,.24,.24],l).ell(V(.22,.6,0),[.24,.22,.22],l); [[.28,.12],[.26,-.12],[-.3,.12],[-.28,-.12]].forEach(function(q){ P.arto(V(q[0],.38,q[1]),V(q[0],.02,q[1]),.045,.035,t); }); if(giu) P.arto(V(.42,.6,0),V(.62,.3,0),.1,.085,l).ell(V(.68,.2,0),[.13,.075,.07],t); else P.arto(V(.42,.68,0),V(.56,.88,0),.1,.08,l).ell(V(.66,.9,0),[.14,.08,.075],t); }
 /* ---------- quadro 2: il fortino miliario 39 dopo il 383, da ovest verso est; a sinistra il nord ---------- */
-Q.vallo=function(){ PL.pietra=.3; PL.scala=1; PL.grana=1; PL.tegola=.62; PL.malta=.7; var G=new S(), R=dado(39), cam=[15.5,31,9], i;
+Q.vallo=function(){ PL.pietra=.2; PL.scala=1; PL.grana=1; PL.tegola=.62; PL.malta=.7; var G=new S(), R=dado(39), cam=[13.5,27.5,15], i;
   terra(G,cam); lago(G,cam); muro(G,cam);
   /* il fortino: lato nord sul filo del muro, 15,5 m da ovest a est e 19 da nord a sud; angoli a sud smussati */
   var W=26.2,E=43.8,Nn=0,Sd=20.2,y0=-1.2,H=6.4, zW=-W, zE=-E, t=2.5, xn=0;
@@ -73,22 +82,25 @@ Q.vallo=function(){ PL.pietra=.3; PL.scala=1; PL.grana=1; PL.tegola=.62; PL.malt
     function fin(x,z,nx,nz,w,hh,yb){ var ry=Math.atan2(nx,nz), c=Math.cos(ry), se=Math.sin(ry), i, P=[]; for(i=0;i<=8;i++){ var an=PI*i/8; P.push([Math.cos(an)*w/2,yb+hh-w/2+Math.sin(an)*w/2]); } P.push([-w/2,yb]); P.push([w/2,yb]); function W(q){ return [x+q[0]*c+nx*.03,q[1],z-q[0]*se+nz*.03]; } G.tipo=0; for(i=1;i<P.length-1;i++) G.tri(W(P[0]),W(P[i]),W(P[i+1]),'#2c2620'); G.tipo=1; }
     [-1.6,1.6].forEach(function(z){ fin(cx+a,-35+z,1,0,.75,1.5,yt+1.4); fin(cx-a,-35+z,-1,0,.75,1.5,yt+1.4); }); fin(cx,-35+b,0,1,.95,2.1,yt+.05); fin(cx,-35-b,0,-1,.95,2.1,yt+.05); })();
   /* i due alloggi ai lati della strada interna: muri bassi di pietra, tetti di lastre (ipotesi) */
-  [[-29.9,1],[-40.1,-1]].forEach(function(q){ var z=q[0]; G.tipo=1; G.scatola(9.6,y0,z,12.4,3.3,3.5,0,'#a99c82'); G.tipo=0; [5.2,9.6,14].forEach(function(x){ G.scatola(x,y0+1.1,z-q[1]*1.76,1,1.75,.08,0,'#4a3626'); G.scatola(x,y0+2.85,z-q[1]*1.78,1.3,.16,.12,0,'#6b4e34'); }); tettoF(G,9.6,y0+3.35,z,12.4,3.5,1.5,0,'#8c8172',4); });
+  [[-29.9,1],[-40.1,-1]].forEach(function(q){ var z=q[0]; G.tipo=1; G.scatola(9.6,y0,z,12.4,3.3,3.5,0,'#a99c82'); G.tipo=0; [5.2,9.6,14].forEach(function(x){ G.scatola(x,y0+1.1,z-q[1]*1.76,1,1.75,.08,0,'#4a3626'); G.scatola(x,y0+2.85,z-q[1]*1.78,1.3,.16,.12,0,'#6b4e34'); }); tettoF(G,9.6,y0+3.35,z,12.4,3.5,1.5,0,'#8d8270',2); });
   /* il forno nell'angolo sud-est, con la legna */
   var P=new PL.Penna(G,M0(),14); G.tipo=1; G.cilindro(16.4,y0+1.1,-40.2,1.15,.55,'#9d927b',18); G.tipo=0; P.ell(V(16.4,y0+1.62,-40.2),[1.08,.72,1.08],'#a08d70'); P.disco(V(15.36,y0+1.85,-39.9),V(-1,.15,.25),.36,.32,'#2a1c14',.1); G.cilindro(16.4,y0+2.25,-40.2,.16,.16,'#7d6c55',8); for(i=0;i<9;i++) P.arto(V(13.9+i%3*.22,y0+1.25+Math.floor(i/3)*.2,-38.2),V(13.9+i%3*.22,y0+1.25+Math.floor(i/3)*.2,-39.4),.1,.1,'#6b4a30');
   /* la torretta abbandonata, piu' avanti: solo il giro basso dei muri */
-  (function(){ var d=118,q=linea(d),x=q[0]+3.4,y=suolo(x,d)-.5; G.tipo=1; [[0,-2.7,5.6,1,1.9],[0,2.7,5.6,1,1.1],[2.7,0,1,5.6,1.5]].forEach(function(b,i){ for(var k=0;k<4;k++){ var a=(k-1.5)/4; G.scatola(x+b[0]+(b[2]>2?a*b[2]:0),y,-d+b[1]+(b[3]>2?a*b[3]:0),b[2]>2?b[2]/4:b[2],b[4]+R()*.9,b[3]>2?b[3]/4:b[3],0,foschia('#a89c83',118)); } }); G.tipo=0; })();
+  (function(){ var d=88,q=linea(d),x=q[0]+3.6,y=suolo(x,d)-.6; G.tipo=1; [[0,-2.7,5.6,1,1.9],[0,2.7,5.6,1,1.1],[2.7,0,1,5.6,1.5]].forEach(function(b,i){ for(var k=0;k<4;k++){ var a=(k-1.5)/4; G.scatola(x+b[0]+(b[2]>2?a*b[2]:0),y,-d+b[1]+(b[3]>2?a*b[3]:0),b[2]>2?b[2]/4:b[2],b[4]+R()*.9,b[3]>2?b[3]/4:b[3],0,foschia('#a89c83',88)); } }); G.tipo=0; })();
   /* sassi delle rupi, ciuffi d'erba in primo piano */
-  for(i=0;i<70;i++){ var dd=300+R()*430, ql=linea(dd), sx=ql[0]-9-R()*16, yy=suolo(sx,dd), rr=.5+R()*1.1; G.tipo=1; G.scatola(sx,yy-rr*.4,-dd,rr*1.7,rr*1.2,rr*1.4,R()*3,foschia(mix('#77746c','#97928a',R()),dd)); G.tipo=0; }
-  for(i=0;i<5200;i++){ var a=-6+Math.pow(R(),1.3)*92, x=a>24&&a<46?(R()<.5?22.5+R()*22:-3-R()*10):(-14+R()*52), li=linea(a)[0]; if(Math.abs(x-li)<1.7) x=li+2+R()*3; var y=suolo(x,a), c1=mix('#6d7a42','#b0a268',R()), k; for(k=0;k<4;k++){ var u=x+(R()-.5)*.3,w=-a+(R()-.5)*.3,hh=.16+R()*.32; G.tri([u-.035,y,w],[u+.035,y,w],[u+(R()-.5)*.28,y+hh,w],c1); } }
+  (function(){ var P=new PL.Penna(G,M0(),7); function sasso(x,d,r){ var y=suolo(x,d); G.tipo=6; for(var k=0;k<3;k++) P.ell(V(x+(R()-.5)*r*1.6,y+r*.08,-d+(R()-.5)*r*1.6),[r*(.5+R()*.5),r*(.32+R()*.3),r*(.4+R()*.45)],foschia(mix('#85817a','#b3ad9d',R()),d+15),[R(),R()*3,R()*.6]); G.tipo=0; }
+    for(i=0;i<90;i++){ var dd=215+R()*330, ql=linea(dd); sasso(ql[0]-16-R()*26,dd,.7+R()*1.3); }
+    for(i=0;i<1500;i++){ var d=54+R()*76, li=linea(d)[0], x=li+14+R()*62; if(fbm(x*.13+21,d*.2+4)>.6) sasso(x,d,.22+R()*.5); }
+    for(i=0;i<26;i++){ var a=-12+R()*60, x1=linea(a)[0]+(R()<.4?-4-R()*9:22+R()*26); sasso(x1,a,.2+R()*.35); } })();
+  for(i=0;i<15000;i++){ var a=-13+Math.pow(R(),1.5)*105, x=a>24&&a<46?(R()<.6?22.8+R()*26:-3-R()*14):(-24+R()*72), li=linea(a)[0]; if(Math.abs(x-li)<1.8) x=li+2+R()*3; if(x>1&&x<22&&a>25&&a<45) continue; var y=suolo(x,a), c1=mix(mix('#5d7a34','#8f9a4c',R()),'#b7ab68',R()*R()), k; for(k=0;k<4;k++){ var u=x+(R()-.5)*.3,w=-a+(R()-.5)*.3,hh=.14+R()*.3; G.tri([u-.035,y,w],[u+.035,y,w],[u+(R()-.5)*.28,y+hh,w],c1); } }
   /* gente: due di guardia fermi, uno alla porta sud, uno al forno, uno che parla nella strada (la sentinella che cammina è una figura della pagina) */
   om(G,-.9,y0+H+4.4+.04,-33.9,-1,.1,'fermo',Object.assign({},SOLD,{lancia:true})); om(G,Sd+2.6,suolo(Sd+2.6,33.2)+.02,-33.2,1,.25,'fermo',Object.assign({},SOLD,{lancia:true,manto:'#5a6a4a'}));
   om(G,14.7,y0+1.22,-38.7,1,-.5,'porta',{veste:'#c3a878',calzoni:'#6b5a43',capelli:'#3a281a',pelle:'#d1a074',alto:1.72,fine:12}); om(G,11.4,y0+1.22,-35.2,-1,.1,'parla',{veste:'#8a6a4a',calzoni:'#5a4a38',capelli:'#6b4a2a',pelle:'#d8a77e',barba:1,alto:1.76,fine:12,manto:'#7a3a2c'}); om(G,9.9,y0+1.22,-35,1,-.05,'fermo',{veste:'#a5502f',calzoni:'#6b5a43',capelli:'#4a3323',pelle:'#c98f68',alto:1.74,fine:12});
   /* il gregge sul prato a sud, col pastore: chi resta vive di quello che trova */
   [[30,40],[32,42.5],[28.6,43.5],[34,39.5],[36.2,43],[31.6,46],[38,41],[35,47],[29.5,48.5],[40,45.5],[33.4,50]].forEach(function(q){ pecora(G,q[0],suolo(q[0],q[1])+.02,-q[1],R()*6.28,1.15,R); }); om(G,26.6,suolo(26.6,46.5)+.02,-46.5,1,.1,'fermo',{veste:'#b9a47a',calzoni:'#6b5a43',capelli:'#4a3323',pelle:'#d1a074',alto:1.72,fine:12,manto:'#7d6a4a',bastone:1,lancia:[.05,1,0],asta:[.55,.95]});
   var g=new THREE.Group(); g.add(G.maglia()); var yb=y0+H;
-  return {gruppo:g,vista:{fov:47,da:cam,a:[15.5-7.5,31-35,-81],cx:14,cz:-60,w:150,vicino:.5,lontano:5000},opzioni:{raggio:125,ombra:4096,nb:.05,sole:[.62,.62,.5],csole:[1.16,1.05,.86],ccielo:[.78,.88,1.04],isole:1.32,icielo:.95,amb:.2,espo:1.02,
-    punti:[[16.4,y0+2.4,-40.2,'forno'],[9.6,y0+4.9,-29.9,'alloggi'],[.4,yb+5.8,-35,'torre'],[20,yb,-41,'fortino'],[7.4,suolo(7.4,118)+1.4,-118,'torretta'],[-40,30,-430,'rupi'],[linea(8)[0],linea(8)[1]+4.3,-8,'g8'],[linea(16)[0],linea(16)[1]+4.3,-16,'g16'],[linea(24)[0],linea(24)[1]+4.3,-24,'g24'],[linea(24)[0],linea(24)[1]+6.1,-24,'g24t'],[linea(46)[0],linea(46)[1]+4.3,-46,'g46'],[linea(60)[0],linea(60)[1]+4.3,-60,'g60'],[linea(80)[0],linea(80)[1]+4.3,-80,'g80'],[linea(80)[0],linea(80)[1]+6.1,-80,'g80t'],[linea(100)[0],linea(100)[1]+4.3,-100,'g100']]}}; };
+  return {gruppo:g,vista:{fov:43,da:cam,a:[10.5,6.7,-62],cx:14,cz:-50,w:150,vicino:.5,lontano:5000},opzioni:{raggio:105,ombra:4096,nb:.05,sole:[.62,.62,.5],csole:[1.16,1.05,.86],ccielo:[.82,.9,1.02],isole:1.26,icielo:1.12,amb:.3,espo:1.02,
+    punti:[[16.4,y0+2.4,-40.2,'forno'],[9.6,y0+4.9,-29.9,'alloggi'],[.4,yb+5.8,-35,'torre'],[20,yb,-41,'fortino'],[linea(88)[0]+3.6,suolo(linea(88)[0]+3.6,88)+1.6,-88,'torretta'],[-40,30,-430,'rupi'],[-90,VS.ql+1,-600,'lago'],[0,yb+.1,-29,'m29'],[0,yb+.1,-42,'m42']].concat([-1,2,5,8,11,14,17,20,24,46,52,58,64,70,76,82,90,98].map(function(d){ var q=linea(d); return [q[0]+.3,q[1]+4.32,-d,'g'+d]; })).concat([-1,8,17,24,46,58,70,82,98].map(function(d){ var q=linea(d); return [q[0]+.3,q[1]+6.07,-d,'t'+d]; }))}}; };
 /* ---------- quadro 5: la sala di legno di Birdoswald, vista da sud, dentro il forte ormai senza esercito; ovest a sinistra, il Vallo sullo sfondo ---------- */
 Q.sala=function(){ PL.pietra=.3; PL.scala=1; PL.grana=1; PL.tegola=.5; PL.malta=.7; var G=new S(), R=dado(410), i, j, k, X0=-11.5, X1=11.5, Z0=-4.3, Z1=4.3, cam=[2.2,18.4,30];
   function q0(x,z){ var d=Math.max(Math.abs(x)-12.5,Math.abs(z)-5.2,0); return .16*(fbm(x*.18+5,z*.18)-.5)*lisc(0,4,d)+lisc(-30,-60,z)*-.6; }

@@ -477,6 +477,7 @@
 .ig-atto.vis{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s 0s}
 .ig-f{opacity:0;transition:opacity .6s ease}
 .ig-f.vis{opacity:1}
+.ig-fm{visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}.ig-fm.vis{visibility:visible;transition:opacity .6s ease}      /* un quadro nascosto con dentro una carta non si dipinge */
 .ig-omino{fill:#4A4D55;stroke:#4A4D55;stroke-linecap:round;opacity:0;transition:opacity .3s}
 .ig-omino.vis{opacity:1}
 .ig-omino.giu{opacity:0;transition:opacity .5s}
@@ -882,7 +883,7 @@
 .ig-m-schema.ig-f.vis{opacity:1}
 
 /* ---------- aiuti delle infografiche 11-13 (finestra sulla carta, rotte, segni) ---------- */
-.ig-fin-reg{fill-opacity:.5;transition:fill-opacity .8s ease}
+.ig-fin-reg{fill-opacity:.5;transition:fill-opacity .8s steps(7)}
 .ig-fin-reg.acceso{fill-opacity:.78;animation:ig-acceso 1.6s ease-in-out infinite}
 @keyframes ig-acceso{0%,100%{fill-opacity:.78}50%{fill-opacity:.5}}
 .ig-v-fiume.forte{stroke-width:2.2}
@@ -1259,11 +1260,8 @@
 .ig-aq-croce{fill:none;stroke:#7A5617;stroke-width:1.8;stroke-linecap:round}
 .ig-aq-barche-p{fill:#1F6E93;stroke:#fff;stroke-width:1.4}
 .ig-aq-tenda{fill:#E9D7B0;stroke:#5b4f45;stroke-width:.9;stroke-linejoin:round}
-.ig-aq-sx{fill:none;stroke:#F4FBFF;stroke-opacity:.9;stroke-linecap:round;animation:ig-aq-sx 1.4s linear infinite}
-@keyframes ig-aq-sx{to{stroke-dashoffset:var(--sx)}}
-@media (prefers-reduced-motion:reduce){ .ig-aq-sx{animation:none} }
-.ig-aq-spr{fill:#F4FBFF;transform-box:fill-box;transform-origin:center;animation:ig-aq-spr 1.1s ease-out infinite}
-@keyframes ig-aq-spr{0%{transform:scale(.4) translateY(0);opacity:.9}100%{transform:scale(1.5) translateY(-6px);opacity:0}}
+.ig-aq-acque{overflow:hidden;pointer-events:none}
+.ig-aq-acque .ig-g-tela{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
 .ig-aq-goccia.rip{fill:#E3B04B}
 .ig-aq-linea.ripara .ig-aq-condotto{stroke:#D9A441}
 .ig-aq-leg-t{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.1em;fill:#7A1F2B}
@@ -1669,6 +1667,8 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-ci-foglio .ig-ci-didascalia{fill:#754637;font-weight:500;font-style:italic}
 .ig-ci-foglio .ig-ci-parola,.ig-ci-foglio .ig-ci-luogo-t{font-weight:600;fill:#50362a}
 .ig-ci-foglio .ig-ci-luogo-t{stroke:#faf3e3;stroke-width:3px;paint-order:stroke}
+.ig-tr-moti{overflow:hidden;pointer-events:none}
+.ig-ci-gente{overflow:hidden;pointer-events:none}      /* i sette cortei del 590, su tela */
 .ig-ci-scegli{display:block;color:#812234;background:transparent;border:0;text-align:left;text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
 .ig-ci-edizione .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
 .ig-ci-tavola,.ig-ci-fili,.ig-ci-col{opacity:0;transition:opacity .8s}
@@ -2471,6 +2471,8 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-strato.ig-campo{z-index:0;overflow:hidden;border-radius:12px;pointer-events:none}
 .ig-campo canvas{display:block;width:100%;height:100%}
 .ig-grafico.ig-sotto{z-index:0;pointer-events:none;will-change:opacity}
+.ig-strato.ig-viaggio{z-index:0;overflow:hidden;border-radius:12px;pointer-events:none}      /* la carta che si sposta come un'immagine */
+.ig-grafico.ig-soprac{z-index:1;pointer-events:none}      /* ciò che si muove sopra una carta: un disegno suo */
 .ig-grafico.ig-atto-carta{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .ig-grafico.ig-atto-carta.vis{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s 0s}
 .ig-ad-leg-romani{fill:#A32A20;font-weight:700}
@@ -2578,8 +2580,8 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 @keyframes ig-cu-bag{0%{opacity:.35}40%{opacity:.8}70%{opacity:.5}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ig-cu-bag{animation:none}}
 /* I Goti a mosaico (23 dicembre 2026) */
-.ig-goti .ig-go-acqua path{opacity:.8;transition:opacity .5s ease}
-.ig-goti .ig-go-acqua path.via{opacity:0}
+.ig-goti .ig-go-campo{overflow:hidden}
+.ig-goti .ig-go-campo .ig-g-tela{border-radius:0}
 /* ---------- i sacchi rifatti con le tavole 3D (23 dicembre 2026) */
 .ig-sk-li{fill:none;stroke-linecap:round;opacity:0;transition:opacity .5s}.ig-sk-li.vis{opacity:.86}.ig-sk-li.vis.spento{opacity:.16}
 .ig-sk-gu{fill:none;stroke:#6B5A38;stroke-width:1.8;stroke-dasharray:2 2.5}
@@ -2628,8 +2630,8 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-cr-fasce.unica .ig-cr-fase:not(.ora){display:none}
 /* ---------- unione del 23 dicembre 2026: Barbari */
 /* ---------- «I barbari»: una carta sola, gettoni che si muovono (23 dicembre 2026, albero gb) ---------- */
-.ig-bn-carta .ig-fin-reg{fill-opacity:.46;transition:fill .9s ease,fill-opacity .9s ease}
-.ig-bn-carta .ig-fin-orlo{stroke-opacity:.35;transition:stroke .9s ease,stroke-opacity .9s ease}
+.ig-bn-carta .ig-fin-reg{fill-opacity:.46;transition:fill .8s steps(7),fill-opacity .8s steps(7)}      /* a passi: ogni passo ridisegna tutte le regioni, sette bastano (25 dicembre 2026) */
+.ig-bn-carta .ig-fin-orlo{stroke-opacity:.35;transition:stroke .8s steps(7),stroke-opacity .8s steps(7)}
 .ig-gb-nastro{opacity:0;transition:opacity .3s}
 .ig-gb-nastro.vis{opacity:1}
 .ig-gb-n-b{fill:none;stroke:#FFF8E8;stroke-linecap:round;stroke-linejoin:round}
@@ -2805,8 +2807,8 @@ g.off{display:none}
 .ig-pv-pop-c.vis{opacity:1}
 /* ---------- unione del 23 dicembre 2026: Senza soldi e Acquedotti */
 /* ---------- «Senza soldi non c'è esercito», rifatta il 23 dicembre 2026 (classi ig-te-) ---------- */
-.ig-terre .ig-fin-reg{fill-opacity:.86;transition:fill .9s ease,fill-opacity .6s}
-.ig-terre .ig-fin-orlo{stroke-opacity:.55;transition:stroke .9s ease}
+.ig-terre .ig-fin-reg{fill-opacity:.86;transition:fill .8s steps(7),fill-opacity .6s steps(5)}
+.ig-terre .ig-fin-orlo{stroke-opacity:.55;transition:stroke .8s steps(7)}
 .ig-terre .ig-fin-reg.ig-te-ora{stroke:#FFFDF4;stroke-width:2.6px;vector-effect:non-scaling-stroke;fill-opacity:1}
 .ig-te-leg{opacity:1;overflow:visible}
 .ig-te-anno{font-family:var(--cap);font-weight:700;fill:#7A1F2B;font-variant-numeric:tabular-nums}

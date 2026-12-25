@@ -2667,3 +2667,13 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - SENZA SOLDI NON C'È ESERCITO: gli anni che corrono, la cassa che si svuota a poco a poco, le monete che diradano; ultimo quadro con la carta dei regni.
 - I GOTI E ROMA dal telefono, prima apertura: nessun riquadro col punto di domanda (gli altri punti sui Goti sono in lavorazione).
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 314 (25 dicembre 2026, pomeriggio): Goti, Acquedotti, cortei, Artù, Navi, monete, Barbari, fluidità
+- I GOTI E ROMA (493): nave che parte con le insegne, niente luci sparse, senatori che escono, mani del re, braccia ferme.
+- ACQUEDOTTI (537): l'acqua scorre dentro i tre condotti e sotto i mulini.
+- IL CIELO, IL FIUME, LA MALATTIA (542), quadro del 590: i sette cortei.
+- ARTÙ (409): terre romane fino al Vallo, Vallo più visibile, mano sull'elsa nel finale.
+- LE NAVI SCOMPAIONO (395): nessuna nave che si scontra o balla.
+- SENZA SOLDI (476), CAPO BON (468), CARTAGINE (439), CHI GOVERNA (476), PANTHEON (609): dal telefono, se vanno più fluide.
+- I BARBARI (439): fluidità; Vandali dal Reno alla Spagna all'Africa; carta del 568. Il finale non è ancora rifatto.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

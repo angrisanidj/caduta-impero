@@ -33,8 +33,9 @@ MO.posa=function(A,o){ o=o||{}; var W=A.W,H=A.H,N=W*H, dC=A.c.getImageData(0,0,W
     for(k=0;k<n;k++) if(mn[k]){ var nx=mx[k]/mn[k], ny=my[k]/mn[k]; sx[k]=nx; sy[k]=ny; var xi=Math.round(nx), yi=Math.round(ny); if(id[yi*W+xi]===sk[k]) sa[k]=ang(xi,yi); } }
   var n=sx.length, cr=new Float64Array(n), cg=new Float64Array(n), cb=new Float64Array(n), ar=new Float64Array(n), mu=new Float64Array(n), mv=new Float64Array(n); for(i=0;i<N;i++){ k=own[i]; if(k<0) continue; cr[k]+=dC[i*4]; cg[k]+=dC[i*4+1]; cb[k]+=dC[i*4+2]; ar[k]++; }
   var Z=o.z||1, U=MO.tela(W*Z,H*Z); U.scale(Z,Z); U.fillStyle='#3b2a20'; U.fillRect(0,0,W,H); U.globalAlpha=.42; U.drawImage(A.c.canvas,0,0); U.globalAlpha=1;
+  if(A.da){ var MA=MO.tela(W,H), md=MA.createImageData(W,H); for(i=0;i<N;i++) if(id[i]>A.da) md.data[i*4+3]=255; MA.putImageData(md,0,0); U.globalCompositeOperation='destination-in'; U.drawImage(MA.canvas,0,0); U.globalCompositeOperation='source-over'; }      // uno strato solo (A.da = numero dell'ultima campitura del fondo): il resto è trasparente
   var ORI=[[232,186,78],[214,163,56],[242,204,104],[201,146,46],[224,175,66],[250,220,132],[188,132,42]];
-  for(k=0;k<n;k++){ if(ar[k]<3) continue; var r=cr[k]/ar[k], g=cg[k]/ar[k], b=cb[k]/ar[k], C=A.camp[sk[k]], f=1+(R()-.5)*(C.oro?.12:.17), z=C.sz;
+  for(k=0;k<n;k++){ if(ar[k]<3||A.da&&sk[k]<=A.da) continue; var r=cr[k]/ar[k], g=cg[k]/ar[k], b=cb[k]/ar[k], C=A.camp[sk[k]], f=1+(R()-.5)*(C.oro?.12:.17), z=C.sz;
     if(C.oro){ var h=ORI[Math.floor(R()*7)], L=(r+g+b)/3/150; r=lerpM(r,h[0]*L,.75); g=lerpM(g,h[1]*L,.75); b=lerpM(b,h[2]*L,.75); if(R()<.06){ r+=26; g+=26; b+=30; } }
     r=r*f+(R()-.5)*7; g=g*f+(R()-.5)*7; b=b*f+(R()-.5)*7; var t=Math.min(Math.sqrt(ar[k]),z*1.35)*.5, e=C.riga?Math.min(t,z*.5):t, s1=e*.9, j1=z*.055;
     U.save(); U.translate(sx[k],sy[k]); U.rotate(sa[k]+(R()-.5)*.13); var P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(q){ return [q[0]*s1+(R()-.5)*2*j1,q[1]*s1+(R()-.5)*2*j1]; }); U.beginPath(); P.forEach(function(q,h2){ h2?U.lineTo(q[0],q[1]):U.moveTo(q[0],q[1]); }); U.closePath(); U.fillStyle='rgb('+(r|0)+','+(g|0)+','+(b|0)+')'; U.fill();

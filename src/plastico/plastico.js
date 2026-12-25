@@ -62,7 +62,8 @@ vec3 posa(vec2 q,float lu,float al,float giunto,float amp,vec3 c){ float r=floor
   else if(vT<8.5){ float q=fract(vP.y/.3), a=floor(vP.y/.3), u=vP.x*.5+vP.z*.5; c*=.84+.26*r3(vec3(u*1.1,a*3.1,vP.z*.4))+.12*(r3(vec3(u*9.,vP.y*3.,a))-.5); c*=mix(.62,1.,smoothstep(0.,.14,q)*smoothstep(1.,.9,q)); }
   else { float a=r3(vec3(vP.x*1.9+vP.z*.5,2.,vP.z*2.6-vP.x*.6)), b=r3(vec3(vP.x*5.+vP.z,5.,vP.z*7.-vP.x*2.)); c*=.86+.2*a+.12*b; c+=vec3(.13,.2,.2)*smoothstep(.7,.92,b)*smoothstep(.45,.75,a)*.55; }
   if(GRANA>.5&&vT>.5&&vT<7.5&&(vT<2.5||(vT>3.5&&vT<4.5)||vT>5.5)){ float a=r3(vP*vec3(11.,13.,11.)), b=r3(vP*34.); c*=.84+.2*a+.12*b; c=mix(c,c*vec3(1.04,1.,.9),smoothstep(.55,.8,r3(vP*1.7))); }
-  diffuseColor.rgb=c; }`).replace(/PIETRA/g,(window.PL.pietra||1).toFixed(3)).replace(/TEGOLA/g,(window.PL.tegola||1).toFixed(3)).replace(/MALTA/g,(window.PL.malta||.74).toFixed(3)).replace(/SCALA/g,(window.PL.scala||1).toFixed(3)).replace(/GRANA/g,(window.PL.grana?1:0).toFixed(1)); };
+  diffuseColor.rgb=c; }`).replace('#include <dithering_fragment>',window.PL.soloAcqua?'#include <dithering_fragment>\n gl_FragColor=vec4(vec3(step(4.5,vT)*step(vT,5.5)),1.);':'#include <dithering_fragment>')      // PL.soloAcqua: la maschera dell'acqua di una scena, bianca dove si vede l'acqua (acquedotti, 25 dicembre 2026)
+    .replace(/PIETRA/g,(window.PL.pietra||1).toFixed(3)).replace(/TEGOLA/g,(window.PL.tegola||1).toFixed(3)).replace(/MALTA/g,(window.PL.malta||.74).toFixed(3)).replace(/SCALA/g,(window.PL.scala||1).toFixed(3)).replace(/GRANA/g,(window.PL.grana?1:0).toFixed(1)); };
   return MAT; }
 /* la ripresa: vista {cx,cz,w}, tela LxA; campioni di luce; torna un canvas con la trasparenza */
 function scatta(gruppo,vista,L,A,o){ o=o||{}; var N=o.n||120, r=new T.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true}); r.setSize(L,A); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFShadowMap; r.setClearColor(0,0); r.outputEncoding=T.LinearEncoding;
