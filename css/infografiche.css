@@ -33,6 +33,7 @@
 /* una sola infografica: scheda larga */
 .ig-k-grande{flex-direction:row;align-items:stretch;width:100%}
 .ig-k-grande .ig-k-mini{width:42%;max-width:240px;min-height:150px}
+.ig-k-grande .ig-k-play{width:28px;height:28px;right:6px;bottom:6px}
 .ig-k-grande .ig-k-testi{padding:14px 18px 14px 16px;gap:4px}
 .ig-k-grande .ig-k-testi b{font-size:17px}
 .ig-k-grande .ig-k-sotto{font-size:13.5px}
@@ -41,7 +42,7 @@
 .ig-k-pista::-webkit-scrollbar{display:none}
 .ig-k-li{flex:0 0 min(78%,300px);scroll-snap-align:start;display:flex}
 .ig-k-carta{flex-direction:column;width:100%}
-.ig-k-carta .ig-k-mini{width:100%;aspect-ratio:4/3;max-height:170px}
+.ig-k-carta .ig-k-mini{width:100%;aspect-ratio:32/21}
 .ig-k-carta .ig-k-testi{padding:10px 14px 13px;justify-content:flex-start}
 .ig-k-punti{display:flex;justify-content:center;gap:6px;margin:2px 0 0}
 .ig-k-punti i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s,background .2s}

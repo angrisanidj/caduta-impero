@@ -2630,3 +2630,7 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - GOTI: il mosaico che si compone. MONETA e DOVE FINIRONO I ROMANI: i due quadri finali nuovi. ROMA SI SVUOTA e ACQUEDOTTI col telefono coricato.
 - COME SI ABITAVA A ROMA: la vasca dell'atrio senza nessuno dentro l'acqua. VALERIANO: carta e scena una dopo l'altra.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 309 · 25 dicembre 2026 · Anteprime delle infografiche
+- Sotto le tappe: ogni infografica ha ora la sua immagine nello stesso stile, con l'anno nel cartiglio. Guardarle sul PC e sul telefono, anche dove le schede sono in fila (476, 590).
+- Se un soggetto non si riconosce subito, dirlo: si ridisegna quello solo.

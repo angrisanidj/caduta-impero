@@ -1414,3 +1414,9 @@ Immagine: zero pixel diversi nelle viste ferme (sei anni, quattro viste al PC, d
   - MISURE: con la memoria del PC piena (26 MB liberi) i tempi raddoppiano da soli: prima di credere a un peggioramento si guarda la memoria libera e si rifà la coppia.
   - LEZIONE: una scena si giudica a piena grandezza, mai nel foglio di miniature: l'800 bocciato dall'utente era stato dato per buono in piccolo.
   - LEZIONE: l'albero dell'unione va creato da zero (`uni6.sh` in `gvn`): quello vecchio aveva fogli di stile superati e metà delle immagini.
+- 25 DICEMBRE 2026, NOTTE: ANTEPRIME DI UN SOLO MODELLO PER LE 28 INFOGRAFICHE (riserve 1787 e 1788, scheda 309; `img/infografiche/mini/`, `src/mini/anteprime.py`, `css/infografiche.css`).
+  - L'utente: «farei una immagine dello stesso tipo grafico per tutte, al momento sono troppo diverse tra loro. Proponimi un modello»; visto il foglio: «Va bene il modello unico». Carta avorio con doppia cornice d'oro, un tondo col contorno bruno, UN soggetto a tinte piatte come in San Pietro, che può uscire un poco dal tondo, cartiglio bordeaux con l'anno. Colore del tondo: verde-azzurro città e monumenti, rosa guerre e regni, giallo economia, lilla religione e leggende.
+  - Il cartiglio porta l'anno della tappa di casa (`CASA`); Poitiers porta il 732, l'anno della battaglia, perché la sua casa è la tappa del 711.
+  - Disegni simbolici presi dai soggetti già in pagina: corona merlata di Sapore, carro dei Goti, porto rotondo di Cartagine, palazzo di Teodorico del mosaico, sole velato, casa abitata fra case vuote. Nessun fatto nuovo.
+  - Si rifanno con `src/mini/anteprime.py` (scrive la griglia, si fotografa, la taglia). Peso da 828 a circa 555 KB. Nella fila a più schede il riquadro ha la proporzione dell'immagine (32/21), nella scheda larga il bottone è più piccolo.
+  - RICERCA 17-7 (Venere e Roma) arrivata, letta e controllata: `src/testi/dossier/ricerca-17-7-venere-roma.md`. Con questa la Ricerca 17 è completa.
