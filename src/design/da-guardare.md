@@ -2652,3 +2652,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LE MURA: «Chi rialzò le mura?» (gru), «Totila entra a Roma» (squarcio), «Senza calce».
 - COSTANTINOPOLI, ultimo quadro: il Colosseo.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 312 (25 dicembre 2026, primo pomeriggio): Cristianesimo, Navi, immagini
+- IL TRIONFO DEL CRISTIANESIMO dal telefono: i comandi sono quelli delle altre; 303 (il Vaticano con le tombe e l'obelisco), 384 (prima Roma, poi Milano), 630 (le tegole tolte, il carro, San Pietro che si copre), ultimo quadro.
+- LE NAVI SCOMPAIONO, dal primo quadro: le navi seguono la loro rotta senza scatti; nel 235 spariscono poco per volta.
+- ALLA PRIMA APERTURA con una rete lenta: la scritta «Carico il disegno…» e poi la scena intera, in tutte le infografiche.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

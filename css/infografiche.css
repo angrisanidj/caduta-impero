@@ -84,6 +84,9 @@
 /* la copertina */
 .ig-copertina{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:inherit;
   transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+.ig-attende{position:absolute;z-index:5;left:50%;bottom:14px;transform:translate(-50%,6px);padding:6px 14px;border-radius:16px;background:rgba(255,250,238,.94);color:#5d2630;font:600 13px var(--ui);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s;pointer-events:none}
+.ig-aspetta>.ig-attende{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
+.ig-attende::after{content:'\2026'}
 .ig-copertina.via{opacity:0;transform:scale(1.05);visibility:hidden;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
 .ig-copertina.gira>*{animation:ig-su .8s cubic-bezier(.2,.8,.2,1) both}
 .ig-copertina.gira>.ig-cop-tit{animation-delay:.1s}
@@ -1554,15 +1557,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-cr-foglio .ig-cr-parola{font-weight:600;fill:#50362a}
 .ig-cr-scegli{display:block;color:#812234;background:transparent;border:0;text-align:left;text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
 .ig-cr-edizione .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
-@media(max-width:600px) and (max-height:720px){
-  .ig-cr-edizione.ig-piedi .ig-lato .ig-comandi{flex-wrap:wrap;row-gap:0;padding-block:2px calc(5px + env(safe-area-inset-bottom,0px))}
-  .ig-cr-edizione.ig-piedi .ig-comandi .ig-indice{margin-bottom:3px}
-}
-@media(max-width:600px) and (min-height:651px) and (max-height:720px){
-  .ig-cr-edizione.ig-piedi .ig-comandi .ig-b{width:40px;height:40px}
-  .ig-cr-edizione.ig-piedi .ig-comandi .ig-b.ig-b-testo{width:44px;font-size:12px;flex-direction:column;justify-content:center;line-height:1.05;padding:0;gap:0}
-  .ig-cr-edizione.ig-piedi .ig-comandi .ig-scorri{flex:1;order:0;min-width:0}
-}
 .ig-cr-tavola,.ig-cr-nastro{opacity:0;transition:opacity .8s}
 .ig-cr-tavola.vis,.ig-cr-nastro.vis{opacity:1}
 .ig-cr-tempio{opacity:0;transition:opacity .6s}
@@ -1677,10 +1671,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-ci-foglio .ig-ci-luogo-t{stroke:#faf3e3;stroke-width:3px;paint-order:stroke}
 .ig-ci-scegli{display:block;color:#812234;background:transparent;border:0;text-align:left;text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
 .ig-ci-edizione .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
-@media(max-width:600px) and (max-height:650px){
-  .ig-ci-edizione.ig-piedi .ig-lato .ig-comandi{flex-wrap:wrap;row-gap:0;padding-block:2px calc(5px + env(safe-area-inset-bottom,0px))}
-  .ig-ci-edizione.ig-piedi .ig-comandi .ig-indice{margin-bottom:3px}
-}
 .ig-ci-tavola,.ig-ci-fili,.ig-ci-col{opacity:0;transition:opacity .8s}
 .ig-ci-tavola.vis,.ig-ci-fili.vis,.ig-ci-col.vis{opacity:1}
 .ig-ci-acqua{opacity:0;transition:opacity 1.2s}

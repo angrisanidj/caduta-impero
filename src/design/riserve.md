@@ -2019,3 +2019,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1797 | STRADE DEI POPOLI: quando fra due soste passano generazioni (Franchi 235-358, Longobardi 235-493, Burgundi 235-357) la linea unisce soltanto i due luoghi; lo dice la nota sotto la carta. |
 | 1798 | MURA, «Senza calce»: Procopio dice pietre raccolte lì vicino, messe senza ordine né calce, e molti pali fuori; non dice da che parte lavorassero gli uomini. Metterli dentro la città e in cima è una scelta nostra; la gru e la scala del rialzo sono uno schema. |
 | 1799 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1800 | CRISTIANESIMO, 630: come furono portate le tegole di bronzo non si sa; carro, buoi e scala sono uno schema, detto nella nota. |
+| 1801 | CRISTIANESIMO, Vaticano prima della basilica: tombe, obelisco e tomba rotonda sono segni, non la pianta; posti e numero sono uno schema. |
+| 1802 | NAVI: quante navi per rotta è una stima nostra che segue i relitti datati; percorsi e incroci sono uno schema. |
+| 1803 | IMMAGINI ASPETTATE: dopo 8 secondi il quadro parte comunque; con una rete lentissima l'immagine può ancora arrivare a scena cominciata. |
+| 1804 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
