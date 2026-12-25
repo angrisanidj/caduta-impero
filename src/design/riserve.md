@@ -2056,3 +2056,10 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1834 | PONTE MILVIO: sul banco da telefono 2-5 fotogrammi lenti in più in tre giri su tre dopo la correzione delle punte; causa non trovata. |
 | 1835 | BARBARI: il colore di Odoacre (476-493) è una scelta nostra per non dare l'Italia agli Ostrogoti prima del tempo; anche il rosa della Gallia di Siagrio. |
 | 1836 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1837 | DOMUS DEL MENANDRO: persone, mobili, disegno dei dipinti e soffitti sono in parte ipotetici (detto in pagina); il larario sta alle spalle di chi entra e non si vede. Pompei è del 79, oltre un secolo e mezzo prima del 235: detto nel quadro. |
+| 1838 | PIAZZA DEI CINQUECENTO: altezza dei muri, tetti, pavimenti, arredi e figure sono uno schema; la pianta è quella di Meneghini 1999, posata sulla piazza di oggi col contorno di OpenStreetMap. |
+| 1839 | FORO DI NERVA: orti, recinti, animali e arredi del piano alto sono uno schema. |
+| 1840 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1841 | BARBARI SUL TELEFONO: che a chiudere la pagina e a lasciare vuote le carte fosse la memoria delle tele è una deduzione dalle misure (446 MB) e dal tetto di Safari; la prova è l'iPhone dell'utente. |
+| 1842 | TELE PERSE: il controllo guarda un punto solo di ogni carta e ridipinge al più tre volte; vale per le carte e le scene di Barbari, «Chi governa», Poitiers e «Il cielo, il fiume», non per le battaglie, che si ridisegnano da sole a ogni fotogramma. |
+| 1843 | PIENE IN «ROMA SI SVUOTA»: l'area allagata è quella, indicativa, del modello, uguale nel 589 e nel 791; le piene del 716 o 717 e dell'844 non sono disegnate. Strade, navi sul Tevere e tratti di mura abbattuti nel 455 e nel 546 sono uno schema (detto in Fonti). |

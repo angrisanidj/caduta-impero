@@ -251,3 +251,10 @@ COLOSSO E VALLE DEL COLOSSEO (21 dicembre 2026, cercati e non letti):
 - Le apre l'utente: Colini, «Odeum Domitiani?», BullCom 66, 1938, pp. 264-266; Gatti, BullCom 62, 1934, oppure L'Urbe 2, 1937 (Saepta); Lauer 1911 (Laterano, provare Gallica); Baillie Reynolds, JRS 13, 1923, pp. 152-187 (Castra Peregrina).
 - Per la Ricerca 10 dell'assistente: Marmorata (banchina, rampe, anelli); Horti Sallustiani (pianta, altezza dell'aula); Horti di Cesare e di Domizia; Scale Gemonie (tracciato); Area Capitolina e tempio di Giove (recinto, edifici minori, tetto nel IV secolo); tempio dei Castori al Circo Flaminio; Domus Tiberiana (prospetto verso il Foro); Sessorio (Colini 1955); Cavallo di Costantino (base e statua).
 - Non si cercano più, perché non attestate: piante degli Horrea Seiana, di Giunone Moneta e della caserma della I coorte.
+
+## Dopo la Ricerca 22 (25 dicembre 2026; `src/testi/dossier/ricerca-22-letture-facoltative.md`)
+- CO1, fine del Colosso: Ensoli 2007, p. 407 n. 6, scrive che non si sa quando cadde e rimanda al suo saggio del 2000: quel saggio non si cerca più per la data. Resta il 484 di Coates-Stephens, ipotesi.
+- CO2, suolo della valle: TROVATO IN PARTE per il lato nord (Meneghini 2013, p. 405, dal lettore automatico: la pagina va letta prima di costruire). Le quote sul mare restano in Rea 2002, pp. 85-139 (biblioteca).
+- CO3, sepolture nella valle: circa quaranta sul lato nord nei primi anni del V secolo, sopra e sotto mezzo metro di terra (Meneghini 2013).
+- Circo Massimo: Brandizzi Vittucci 1991 (Persée, dal pannello); Zanzi 2018 e Dininno e Sgrulloni 2018 (Bullettino Comunale 119, da p. 273 e da p. 287). Bartoloni 2017 non parla di botteghe: non si cerca più.
+- Non si cercano più in rete: Carboni 2016, Bianchi e Meneghini 2022, De Maria 1988 (solo biblioteca).

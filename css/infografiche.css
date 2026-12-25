@@ -3375,6 +3375,7 @@ g.off{display:none}
 .ig-pv-geo.monti{fill:#7A5347;letter-spacing:.16em}
 .ig-pv-geo.citta{font-style:normal;fill:#4A3A30;letter-spacing:0;stroke-opacity:.9}
 .ig-pv-geo-p{fill:#4A3A30;stroke:#FBF6EA;stroke-width:1.4}
+.ig-ab-luogo{font-family:var(--serif);font-weight:600;font-style:italic;fill:#4A3024;paint-order:stroke;stroke:#FFF9EA;stroke-width:5px;stroke-linejoin:round}.ig-ab-luogo.casa{font-style:normal;font-weight:700;fill:#7E1F2D}
 /* i Sacchi, la Roma disegnata su carta (25 dicembre 2026) */
 .ig-sk-citta canvas,.ig-sk-mini canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 .ig-sk-foglio{opacity:0;transition:opacity .7s}.ig-sk-foglio.vis{opacity:1}

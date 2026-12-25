@@ -2699,3 +2699,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - ROMA SI SVUOTA e DOVE FINIRONO I ROMANI (590): la veduta con le luci; chi cammina.
 - POITIERS (711): l'ultimo quadro.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 317 (25 dicembre 2026, sera): «Come si abitava a Roma»
+- Quadro «Pompei»: si entra dalla porta, si passa l'atrio con la vasca, si arriva al giardino. Le etichette stanno sulla cosa giusta?
+- Quadro «La latrina diventa stalla»: si capisce che la casa è sotto la piazza davanti alla stazione Termini?
+- Quadro «Affitti e incendi»: si vede il fuoco.
+- Quadro «Due case fra gli orti» (Foro di Nerva).
+- «I barbari»: aprirla più volte sul telefono, anche dopo averne aperte altre. Le carte ci sono sempre? Le due scene finali si vedono intere?
+- «Roma si svuota»: la città è nel mezzo? Quadri «590» e «791»: si vede il Tevere che esce e si ritira? Quadri «455» e «546»: si capisce che cosa fanno i Vandali e Totila?
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
