@@ -2708,3 +2708,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «I barbari»: aprirla più volte sul telefono, anche dopo averne aperte altre. Le carte ci sono sempre? Le due scene finali si vedono intere?
 - «Roma si svuota»: la città è nel mezzo? Quadri «590» e «791»: si vede il Tevere che esce e si ritira? Quadri «455» e «546»: si capisce che cosa fanno i Vandali e Totila?
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 318 (25 dicembre 2026, sera): Saraceni per il Tevere, avvicinamenti
+- «Roma si svuota», ultimo quadro (846): le navi risalgono il Tevere fino a San Pietro. Lo stesso nelle «Mura», quadro «Fuori dalle mura».
+- «Come si abitava a Roma»: l'atrio della domus, l'interno della casa di Pompei, la piazza dei Cinquecento e il Foro di Nerva. L'avvicinamento va senza salti?
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
