@@ -2469,6 +2469,9 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 
 /* ---------- la battaglia viva e le carte ferme su uno strato loro (23 dicembre 2026) ---------- */
 .ig-strato.ig-campo{z-index:0;overflow:hidden;border-radius:12px;pointer-events:none}
+.ig-strato.ig-ca-scena{z-index:0;overflow:hidden;pointer-events:none}      /* Campi Catalaunici, il giorno dopo: due tele per le tavole e una per chi si muove */
+.ig-ca-scena canvas{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform,opacity}
+.ig-ad-tag.grande{font-size:15px}
 .ig-campo canvas{display:block;width:100%;height:100%}
 .ig-grafico.ig-sotto{z-index:0;pointer-events:none;will-change:opacity}
 .ig-strato.ig-viaggio{z-index:0;overflow:hidden;border-radius:12px;pointer-events:none}      /* la carta che si sposta come un'immagine */
@@ -3372,3 +3375,37 @@ g.off{display:none}
 .ig-pv-geo.monti{fill:#7A5347;letter-spacing:.16em}
 .ig-pv-geo.citta{font-style:normal;fill:#4A3A30;letter-spacing:0;stroke-opacity:.9}
 .ig-pv-geo-p{fill:#4A3A30;stroke:#FBF6EA;stroke-width:1.4}
+/* i Sacchi, la Roma disegnata su carta (25 dicembre 2026) */
+.ig-sk-citta canvas,.ig-sk-mini canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.ig-sk-foglio{opacity:0;transition:opacity .7s}.ig-sk-foglio.vis{opacity:1}
+.ig-sk-filetto{stroke:#CDB98E;stroke-width:1}
+.ig-sk-segno{fill:var(--c);opacity:.35;transition:opacity .5s}.ig-sk-tab.ora .ig-sk-segno{opacity:1}
+.ig-sk-dove{font-family:var(--serif);font-weight:700}
+.ig-sk-nome{font-family:var(--serif);font-weight:700;fill:#3A2A1E;paint-order:stroke;stroke:#FFFAEC;stroke-width:4.5px;stroke-linejoin:round}
+.ig-sk-filo{fill:none;stroke:#4A3024;stroke-width:1.5}.ig-sk-capo{stroke:#FFFDF4;stroke-width:1.4}
+.ig-sk-anno{paint-order:stroke;stroke:#FFFAEC;stroke-width:6px;stroke-linejoin:round}
+/* la nave d'apertura (25 dicembre 2026): uno strato suo, che si dissolve sopra la carta già pronta */
+.ig-nv-eroe{z-index:1;overflow:hidden;pointer-events:none;will-change:opacity}
+.ig-nv-eroe img{position:absolute;max-width:none;will-change:transform}
+.ig-nv-eroe svg{position:absolute;left:0;top:0;width:100%;height:100%}
+/* la peste che si espande e l'ultimo quadro di Poitiers (25 dicembre 2026) */
+.ig-ci-peste{border-radius:6px;overflow:hidden;pointer-events:none}
+.ig-ci-peste .ig-g-tela{position:absolute;left:0;top:0;width:100%;height:100%}
+.ig-ci-peste svg{position:absolute;left:0;top:0;font-family:var(--serif)}
+.ig-ci-peste .ig-ci-luogo-t{fill:#4a2a22;stroke:#fbf4e4;stroke-width:3.6px;stroke-linejoin:round;paint-order:stroke}
+.ig-ci-quando{font-family:var(--serif);font-weight:600;fill:#812234;stroke:#fbf4e4;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+.ig-po-ultima{overflow:hidden}
+.ig-po-ultima .ig-g-tela{position:absolute;left:0;top:0;width:100%;height:100%}
+/* Roma si svuota (25 dicembre 2026): la veduta al crepuscolo su tele, la fascia di carta coi numeri e la curva */
+.ig-roma-tele canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.ig-roma-tele{background:#39425E;overflow:hidden}
+.ig-roma-nome{font-family:var(--serif);font-weight:700;fill:#FFF6E2;paint-order:stroke;stroke:rgba(24,28,48,.82);stroke-width:4px;stroke-linejoin:round}
+.ig-roma-filo{stroke:#FFF0CF;stroke-width:1.3;opacity:.9}
+.ig-roma-capo{fill:#FFF0CF;stroke:rgba(24,28,48,.8);stroke-width:1}
+.ig-roma-fascia{fill:#FBF7EC}
+.ig-roma-anno{font-family:var(--ui);font-weight:700;letter-spacing:.04em;fill:#7E1F2D;font-variant-numeric:tabular-nums}
+.ig-roma-area{fill:rgba(122,31,43,.26)}
+.ig-roma-area.tutta{fill:rgba(122,31,43,.08)}
+.ig-roma-fine{font-family:var(--serif);font-weight:700;fill:#7E1F2D;opacity:0;transition:opacity .6s}
+.ig-roma-fine.vis{opacity:1}
+.ig-strato.ig-po-ultima,.ig-strato.ig-roma-tele{z-index:0}      /* REGOLA: uno strato che sta sotto il disegno vuole z-index 0, altrimenti copre le scritte (.ig-strato ha 2) */

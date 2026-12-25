@@ -67,6 +67,7 @@ function consiglio(){ AL=1.82; var G=new S(), L=Object.assign({},VI); prato(G,24
   U(G,.74,1.4,2.75,'parla',{fine:26,veste:'#b5352a',orlo:'#e6c15c',calzoni:'#7b5a3c',capelli:'#5a4433',barba:1,manto:'#7a1f2b',clamide:1,ritocca:{L:3,C:0,Bd:[74,-6,8],Bs:[84,62,6],Gd:[8,6,6],Gs:[-8,6,4]}});
   [[-2.5,.2,.5],[-3.1,1.7,.35],[-2.2,-1,-.1]].forEach(function(q,j){ U(G,q[0],q[1],q[2]-.6,'lancia',L); }); [[2.5,.4,2.7],[3.2,1.8,2.9],[2.1,-1,3.2]].forEach(function(q,j){ U(G,q[0],q[1],q[2],'lancia',RO); });
   return esci(G,{cx:0,cz:-.7,w:6.6,el:15,y:.95},{nb:.016,raggio:14}); }
+PL.recintoA={UN:UN,VI:VI,RO:RO,FA:FA,OS:OS,TOR:TOR,RC:RC,NC:NC};      // per recinto-b.js
 PL.opere.recinto={quadri:{
   assedio:function(){ AL=2.55; var G=new S(); prato(G); carri(G); dentro(G); tromba(G,-5.4,5.6,PI*.9+.6); tromba(G,6,5.2,-.8); tromba(G,0,-7.6,PI/2); attila(G,0,.6,-.5,'parla'); fuori(G,1,1,1); frecceATerra(G); scudi(G); return esci(G,LARGA); },
   /* le partenze: tutti ancora attorno al campo; poi senza Visigoti; poi soli Romani */

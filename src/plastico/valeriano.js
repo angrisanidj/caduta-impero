@@ -65,7 +65,8 @@ PL.opere.valeriano={quadri:{
    Le pose sono calcolate: piedi e mani seguono punti veri (schiena di Valeriano, sella) con una cinematica inversa a tre angoli per arto. Il gesto è lo schema di Lattanzio («imposito pede super dorsum»); il resto è mimica nostra */
 /* RIFATTA il 25 dicembre 2026 (l'utente: «fai un check approfondito … la prima volta ha mostrato degli artefatti e le altre comunque è un po' weird»): 66 fotogrammi invece di 40, piu' fitti dove il gesto e' svelto; una pausa col piede sulla schiena, che e' il gesto di cui parla Lattanzio;
    via lo stalliere che stava proprio dietro il cavallo e si confondeva con il re; figure piu' grandi; il mantello non si buca piu'. In pagina ogni fotogramma e' un ritaglio solo (filmato.py, funzione filmato in js/infografiche.js) */
-var SGT=(function(){ var l=[], t; for(t=0;t<1.55;t+=1/12) l.push(t); for(t=1.6;t<2.75;t+=1/13) l.push(t); for(t=2.8;t<3.3;t+=1/6) l.push(t); for(t=3.34;t<5.05;t+=1/14) l.push(t); for(t=5.1;t<6.15;t+=1/7) l.push(t); return l.map(function(q){ return Math.round(q*1000)/1000; }); })();
+/* 25 dicembre 2026, pomeriggio (l'utente: «rendilo solo più fluido»): 24 pose al secondo a passo costante dove ci si muove, 12 dove è quasi fermo (la pausa col piede sulla schiena e l'assestamento sulla sella); 128 pose, numerate con tre cifre */
+var SGT=(function(){ var l=[], t, i; for(t=0;t<2.74;t+=1/24) l.push(t); for(i=0;i<7;i++) l.push(2.75+i/12); for(t=3.3+1/24;t<5.06;t+=1/24) l.push(t); for(i=12;i>=0;i--) l.push(6.1-i/12); return l.map(function(q){ return Math.round(q*1000)/1000; }); })();
 /* il tempo del gesto: identico fino al piede sulla schiena, poi quasi fermo per mezzo secondo */
 function sgOrologio(t){ return t<2.72?t:t<3.3?2.72+(t-2.72)*.24:2.859+(t-3.3); }
 var SGD=PI/180, SGN=SGT.length, SGDUR=6.1, SGS=1.86/1.75, SGMETA={}; window.SGMETA=SGMETA;
@@ -118,8 +119,8 @@ function sgabM(G,i){ var t=i<0?-1:SGT[i], st=i<0?null:sgStato(sgOrologio(t)), G0
   valer(G,-.05,SG_VZ,0,'carponi',{catene:1,manto:null,veste:'#7b2a68',orlo:null,ritocca:{H:st?Math.round(st.vH*200)/200:.45,C:st?Math.round(st.vC/2)*2:12}});
   var V={cx:.08,cz:-.45,w:5.9,el:14,y:1.2};
   if(st){ var u=shapur(G,st.x,st.z,st.ry,'fermo',{y:st.y,manto:'#8c2f4a',mantoLungo:.6,mantoDietro:Math.round(.0062*Math.max(0,st.L-6)*100)/100,ritocca:{L:st.L,H:st.H,C:st.C,Gd:st.Gd,Gs:st.Gs,Bd:st.Bd,Bs:st.Bs}}), m=u.M.elements, cp=u.capo, wp=[m[0]*cp.x+m[4]*cp.y+m[8]*cp.z+m[12],m[1]*cp.x+m[5]*cp.y+m[9]*cp.z+m[13],m[2]*cp.x+m[6]*cp.y+m[10]*cp.z+m[14]];
-    var a=sgProietta(wp,V), b=sgProietta([wp[0],wp[1]+.42,wp[2]],V); SGMETA['sg'+('0'+i).slice(-2)]={t:t,cx:a[0],cy:a[1],top:b[1],err:st.err}; }
+    var a=sgProietta(wp,V), b=sgProietta([wp[0],wp[1]+.42,wp[2]],V); SGMETA['sg'+('00'+i).slice(-3)]={t:t,cx:a[0],cy:a[1],top:b[1],err:st.err}; }
   var fin=esci(G,V,{raggio:12,nb:.02,isole:1.2}); fin.gruppo.add(SG_FERMO); return fin; }
 PL.opere.valeriano.quadri.sgBase=gira(function(){ return sgabM(new S(),-1); },-.62);
-for(var sgi=0;sgi<SGN;sgi++) (function(i){ PL.opere.valeriano.quadri['sg'+('0'+i).slice(-2)]=gira(function(){ return sgabM(new S(),i); },-.62); })(sgi);
+for(var sgi=0;sgi<SGN;sgi++) (function(i){ PL.opere.valeriano.quadri['sg'+('00'+i).slice(-3)]=gira(function(){ return sgabM(new S(),i); },-.62); })(sgi);
 })();

@@ -5,7 +5,8 @@
 import sys, os, json
 from PIL import Image, ImageChops, ImageFilter, ImageDraw
 CART, FONDO, PRE, USC, RID = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5])
-LATO = 2048; SOGLIA = 9; MARG = 12
+LATO = 2048; SOGLIA = 9; MARG = 12; Q = int(os.environ.get('Q', '80'))
+visti = {}      # ritagli identici (stesso posto, stessi punti): si tengono una volta sola
 base = Image.open(FONDO).convert('RGB'); L, A = base.size
 nomi = sorted(f for f in os.listdir(CART) if f.startswith(PRE) and f[len(PRE):-4].isdigit() and f.endswith('.png'))
 pezzi = []; chi = []
@@ -31,7 +32,9 @@ for n in nomi:
         mk = m.crop((x0, y0, x1, y1)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)).point(lambda v: min(255, int(v*1.6)))
         q = im.crop((x0, y0, x1, y1)); w, h = max(1, round((x1-x0)*RID)), max(1, round((y1-y0)*RID))
         if RID < 1: q = q.resize((w, h), Image.LANCZOS); mk = mk.resize((w, h), Image.LANCZOS)
-        q = q.convert('RGBA'); q.putalpha(mk); chi[-1].append(len(pezzi)); pezzi.append([q, x0/L, y0/A, (x1-x0)/L, (y1-y0)/A])
+        q = q.convert('RGBA'); q.putalpha(mk); k_ = (x0, y0, x1, y1, q.tobytes())
+        if k_ not in visti: visti[k_] = len(pezzi); pezzi.append([q, x0/L, y0/A, (x1-x0)/L, (y1-y0)/A])
+        chi[-1].append(visti[k_])
 # scaffali: i ritagli in ordine di altezza
 ord_ = sorted(range(len(pezzi)), key=lambda i: -pezzi[i][0].size[1]); fogli = []; dove = {}
 for i in ord_:
@@ -49,7 +52,7 @@ for k, f in enumerate(fogli):
     LX = max(s[2] for s in f['scaf']); t = Image.new('RGBA', (LX, f['y']), (0, 0, 0, 0))
     for i, d in dove.items():
         if d[0] == k: t.paste(pezzi[i][0], (d[1], d[2]))
-    t.save(USC+str(k)+'.webp', 'WEBP', quality=80, alpha_quality=80, method=4); mis.append([LX, f['y']])
+    t.save(USC+str(k)+'.webp', 'WEBP', quality=Q, alpha_quality=Q, method=6); mis.append([LX, f['y']])
 riga = lambda i: [dove[i][0], dove[i][1], dove[i][2], pezzi[i][0].size[0], pezzi[i][0].size[1]]+[round(v*1000, 1) for v in pezzi[i][1:]]
 tab = [[riga(i) for i in c] or 0 for c in chi]
 print(json.dumps({'fogli': mis, 'tab': tab}, separators=(',', ':')))

@@ -53,6 +53,6 @@ function sprite2(chiave,v){ return sprite(chiave,v); }
 var Q={}; Object.keys(POP).forEach(function(k,i){ Q['car_'+k]=sprite(k,i%3); Q['car2_'+k]=sprite(k,(i+1)%3); });
 /* la carovana che cammina (25 dicembre 2026): dodici momenti di un passo intero, poi un foglio solo con src/plastico/carovane.py */
 if(!PL.opere.popoli) Object.keys(POP).forEach(function(k,i){ for(var n=0;n<12;n++) Q['cam_'+k+'_'+(n<10?'0':'')+n]=sprite(k,i%3,n/12); });
-PL.opere.popoli={quadri:Q}; PL.popoli={G0:G0,gr:gr,posiziona:posiziona,suolo:suolo,carro:carro,gente:gente,carovana:carovana,uomo:uomo,POP:POP,Q:Q};
+PL.opere.popoli={quadri:Q}; PL.popoli={G0:G0,gr:gr,posiziona:posiziona,suolo:suolo,carro:carro,gente:gente,carovana:carovana,uomo:uomo,camm:camm,POP:POP,Q:Q};
 })();
 document.write('<script src=/src/plastico/navi.js><\/script><script src=/src/plastico/popoli-b.js><\/script><script src=/src/plastico/case.js><\/script><script src=/src/plastico/popoli-c.js><\/script>');

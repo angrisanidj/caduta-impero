@@ -2046,3 +2046,13 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1824 | CARTA: tolte le schegge dell'Alvernia e della Provenza; altre schegge fra regioni non si sono cercate a occhio su tutte le tappe. |
 | 1825 | CURIA, 384: studio di Simmaco, stanza di Ambrogio e sala del trono sono ricostruzioni; le parole sono delle fonti. |
 | 1826 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1827 | CAMPI CATALAUNICI: forma e grandezza del campo di Attila, numero e posti degli assedianti, tende e paese sono uno schema. |
+| 1828 | ROMA SI SVUOTA: una luce vale 1.000 abitanti della linea centrale delle stime; il posto delle luci è uno schema, e la veduta è quella del modello nell'anno più vicino. |
+| 1829 | SACCHI: quante case sparissero fra 410, 455 e 546, e dove, è uno schema; le vedute della città sono disegni, non piante. |
+| 1830 | PESTE: le date sono quelle dei luoghi con un nome; fra un luogo e l'altro la macchia è calcolata. Grecia, Illirico e Cirenaica hanno una data nostra. |
+| 1831 | POITIERS: le due direzioni delle «altre mille miglia» sono uno schema delle parole di Gibbon. |
+| 1832 | PANTHEON: la tinta del bronzo invecchiato nel 609 è un'ipotesi. |
+| 1833 | VALERIANO: sul PC i fogli di Shapur in memoria passano da 52 a 68 MB (sui telefoni scendono da 52 a 39); sulla carta i cavalieri passano per un momento sopra «Nisibi». |
+| 1834 | PONTE MILVIO: sul banco da telefono 2-5 fotogrammi lenti in più in tre giri su tre dopo la correzione delle punte; causa non trovata. |
+| 1835 | BARBARI: il colore di Odoacre (476-493) è una scelta nostra per non dare l'Italia agli Ostrogoti prima del tempo; anche il rosa della Gallia di Siagrio. |
+| 1836 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |

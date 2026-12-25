@@ -2687,3 +2687,15 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - IL CIELO, IL FIUME, LA MALATTIA (542), quadro dell'847: la scossa e il crollo.
 - CARTA DELL'IMPERO e Campi Catalaunici (451): niente più mezzaluna presso Orléans.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 316 (25 dicembre 2026, sera): undici infografiche
+- LA CATTURA DI VALERIANO (260): le frecce sulla carta e Shapur che sale a cavallo.
+- PANTHEON (609): la frase sul bronzo scurito.
+- LE NAVI SCOMPAIONO (395): la nave che lascia il posto alla carta.
+- I BARBARI (439): la carta che si sposta, dal telefono; l'Italia di Odoacre prima del 493.
+- CAMPI CATALAUNICI (451): dal campo di Attila in poi.
+- I SACCHI A CONFRONTO (455): lo stile nuovo e le tre città diverse.
+- IL CIELO, IL FIUME, LA MALATTIA (542): la peste dall'Egitto all'Italia.
+- ROMA SI SVUOTA e DOVE FINIRONO I ROMANI (590): la veduta con le luci; chi cammina.
+- POITIERS (711): l'ultimo quadro.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
