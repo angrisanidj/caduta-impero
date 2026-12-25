@@ -23,3 +23,9 @@ Fonte antica: il *Liber Pontificalis* registra il terremoto, senza danni né edi
 Descritto da più fonti con lo stesso aspetto (muro di mattoni che ingloba le colonne della fronte, ingresso al centro, due arconi ai lati): è quello già costruito. QUANDO FU SMONTATO O SEPOLTO NON SI TROVA in fonti aperte. Resta in piedi fino all'852, detto in scheda come non saputo. Il foro ha case dal X secolo (FastiOnline 42566, in sintesi).
 
 Da cercare in biblioteca: Maisto e Vitti, *Bullettino Comunale* 110 (2009); Santangeli Valenzani in Meneghini e Santangeli Valenzani 2007, pp. 115-165; Rizzo, *Römische Mitteilungen* 108 (2001), p. 228; Meneghini, *Archeologia Medievale* XLIX (2022), pp. 13-38 (a pagamento).
+
+## 3. Santa Maria Antiqua (aggiunto il 25 dicembre 2026, dalla Ricerca 17-4; Rushforth 1902, pp. 8-9, riletto da noi)
+
+Sotto Leone IV (847-855) la diaconia passa in una chiesa nuova sulla via Sacra. Lo scavo del 1900 trovò quella vecchia «crushed and buried by the fall of the Imperial buildings overhanging the church»; Rushforth pensa al terremoto dell'847 («perhaps more than a coincidence»), ma scrive anche che «its burial was probably not immediate or complete»: arredi tolti con ordine, vestibolo in uso molto più a lungo, seppellimento finale forse nel 1084. Van Deman 1924, p. 371: abbandonata per lo stato «minaccioso» dei muri sopra.
+
+PER IL MODELLO: oggi la chiesa sparisce nell'848. Nell'852 dovrebbe restare: vuota, col tetto rotto e un mucchio di mattoni sul lato verso il colle (ipotesi, detta in scheda), il vestibolo verso il Foro in piedi.

@@ -4548,3 +4548,12 @@ SCHEMA, senza fonte: le altezze (circa 14 m al centro senza le statue, 8 ai lati
 
 - Letto (già nel progetto): Platner e Ashby, *A Topographical Dictionary*, p. 45: un solo fornice, fondazioni di 9 x 6,3 m, gradini verso la piazza, dedica del 16 d.C. per le insegne di Varo recuperate.
 - NON trovato: ordine, altezza, rilievi, iscrizione. Archivolto, lesene, cornici e attico col riquadro vuoto sono uno schema, detto nella scheda; in rovina dal 700 per scelta nostra.
+
+## Pantheon rifatto (24 dicembre 2026, terzo giro)
+
+- Misure: G. Fontana, tavole XXV (prospetto) e XXVI (sezione e fianco), scala in palmi romani, guardate (`src/prove/fonti-utente/ricerca-13-20261223/`, scheda 5 di `src/testi/dossier/ricerca-13.md`). Dal piano del pronao: cornici a 12,4, 21,4 e 29,5 m; anello fino a 31,5; gradoni fino a 37; orlo dell'occhio a 43; cornice del pronao a 17,5, colmo a 25. Il piano del pronao sta 1,30 m sopra la piazza antica.
+- Controprova sui contorni di OpenStreetMap (relazioni 3373279-3373316, vie 251373429-251373435): fronte dello stilobate a 49,6 m dal centro; blocco intermedio fino a 33 m; gradoni da 24,7 a 18,2 m di raggio. Le due fonti concordano entro 1 m circa.
+- Archi di scarico: posto, luce e altezza da Fontana XXVI, fig. 2; nella seconda fascia tre anelli di bipedali, 11,80 m di luce (Martines 2015, p. 111, dalla Ricerca 13: citato, non riletto intero). Du Pérac 1575, tav. 35, guardata: i mattoni e gli archi a vista, le due fasce di marmo sui fianchi del blocco.
+- Gradinata: Lanciani 1881, p. 262: larga quanto lo spazio fra le colonne d'angolo, il gradino più alto a 4,46 m dalle basi, rappezzata quando l'edificio era già chiesa.
+- IPOTESI, detta in scheda: lo stucco a finti blocchi sul tamburo in età imperiale. Nessun resto misurato lo prova; il confronto è con terme, Curia e basilica di Massenzio. Anni della caduta (500 a zone, 700 il mattone a vista): scelta nostra.
+- NON A POSTO: sulla stessa pianta di OpenStreetMap il centro vero è a (-70,16; -67,44) e l'asse punta circa 4,5 gradi a ovest del nord; nel modello la rotonda sta a (-70; -68), circa 6 m più a nord, e guarda il nord esatto. Non spostata: ne dipendono piazza, terme di Agrippa, vie e case.

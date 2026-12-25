@@ -90,7 +90,7 @@ function arredi(G){
   G.tipo=6; G.scatola(-5.4,0,12.6,3,1,1.2,0,LEG); G.scatola(5.4,0,12.6,3,1,1.2,0,LEG); G.tipo=0; G.scatola(-11.2,0,14.4,1.2,.6,.8,0,'#b8a584'); G.scatola(11.2,0,14.4,1.2,.6,.8,0,'#b8a584');
   /* persone, poche: serve la scala */
   uo(G,TOG,-1.6,0,1.2,-1.2,'parla',{alto:1.72}); uo(G,DON,-.2,0,8.1,-.7,'porta',{alto:1.6});
-  uo(G,SCHI,-6,0,4.3,0,'passo1',{alto:1.7}); uo(G,BAM,1.5,0,4,.5,'corre',{alto:1.1});
+  uo(G,SCHI,-6,0,4.3,0,'passo1',{alto:1.7});      // 25 dicembre 2026: tolto il bambino che correva dentro la vasca (nelle tavole q6 e q8 l'acqua è stata ritoccata, src/prove/notte/bimbo.py)
   uo(G,SCHI,-5.4,0,13.2,-PI/2,'parla',{alto:1.7}); uo(G,TOG,6.2,0,-9.5,-.4,'passo1',{alto:1.72}); uo(G,DON,-6.4,0,-9.2,.8,'fermo',{alto:1.6});
   uo(G,P1,-6.2,.5,-1.7,0,'siede',{alto:1.7}); }
 function tetti(G){
@@ -246,11 +246,12 @@ function tavolaGente(dir){ var G=new S(), EL=14*PI/180, SEN=Math.sin(EL), th=[0,
 /* i tre box del quadro 10: una casa su una zattera di terra, ombra sul foglio, il resto trasparente. «tall» per le colonne, «row» per le righe */
 function boxCasa(che,formato){ var G=new S(), v, w, h;
   function zatt(cx,cz,w,d,col){ G.tipo=1; G.scatola(cx,-.5,cz,w,.5,d,0,col||'#cdbf9f'); G.scatola(cx,-.5,cz,w+.5,.18,d+.5,0,'#b3a587'); G.tipo=0; }
-  if(che==='insula'){ zatt(5.5,0,34,17); mettiIn(G,function(H){ insula(H,{nosuolo:true}); },0,0,1); v={cx:6.8,cz:0,w:37,el:30,y:8.2,ww:48,yy:9,t:{cx:.6,cz:0,w:24,el:34,y:10}}; }
-  else if(che==='domus'){ zatt(0,0,30,33); mettiIn(G,function(H){ pianta(H,false,{nosuolo:true,senzaBase:true}); tetti(H); },0,0,1); v={cx:0,cz:0,w:41,el:30,y:3,ww:46,yy:3,t:{cx:0,cz:3,w:21,el:40,y:3}}; }
-  else { zatt(2,-1.5,24,17); G.tipo=3; G.scatola(2,-.0,-1.5,23.4,.04,16.4,0,'#b3a56f'); G.tipo=0; mettiIn(G,function(H){ casaNerva(H); },-3,-1,1); pozzo(G,-12,4); orto(G,3,5.5,7,4); pecore(G,-4,7.5,3); albero(G,9,4,4.4); v={cx:1,cz:-.5,w:28,el:30,y:3,ww:32,yy:3,t:{cx:-1.5,cz:0,w:17.5,el:36,y:3}}; }
-  var vv=formato==='row'?{cx:v.cx,cz:v.cz,w:v.ww,el:v.el,y:v.yy}:(v.t||{cx:v.cx,cz:v.cz,w:v.w,el:v.el,y:v.y});
-  var r=esci(G,vv,{raggio:48,amb:.5,sole:[-.45,.62,.66],isole:1.25,icielo:.85,espo:1.05,ombraterra:.3},.38); if(formato==='row'){ r.L=1400; r.A=740; } else { r.L=640; r.A=1100; } return r; }
+  if(che==='insula'){ zatt(5.5,0,34,17); mettiIn(G,function(H){ insula(H,{nosuolo:true}); },0,0,1); v={cx:6.8,cz:0,w:37,el:30,y:8.2,ww:50,yy:8.2,t:{cx:.6,cz:0,w:24,el:34,y:10}}; }
+  else if(che==='domus'){ zatt(0,0,30,33); mettiIn(G,function(H){ pianta(H,false,{nosuolo:true,senzaBase:true}); tetti(H); },0,0,1); v={cx:0,cz:0,w:41,el:30,y:3,ww:formato==='rv'?42:50,yy:formato==='rv'?2:2.6,t:{cx:0,cz:3,w:21,el:40,y:3}}; }
+  else { zatt(2,-1.5,24,17); G.tipo=3; G.scatola(2,-.0,-1.5,23.4,.04,16.4,0,'#b3a56f'); G.tipo=0; mettiIn(G,function(H){ casaNerva(H); },-3,-1,1); pozzo(G,-12,4); orto(G,3,5.5,7,4); pecore(G,-4,7.5,3); albero(G,9,4,4.4); v={cx:1,cz:-.5,w:28,el:30,y:3,ww:formato==='rv'?28:33,yy:formato==='rv'?2.6:2.4,t:{cx:-1.5,cz:0,w:17.5,el:36,y:3}}; }
+  if(formato==='row'||formato==='rv'){ var gg=che==='domus'?[[-7,21.5,SCHI,1.3],[5,21,TOG,-1.4],[9,21.8,DON,-1.2]]:che==='nerva'?[[-9,5.6,DON,1.2],[6.4,8.6,SCHI,-2.4]]:[]; gg.forEach(function(q,i){ uo(G,q[2],q[0],0,q[1]-(che==='domus'?5.2:0),q[3],i?'passo1':'parla',{alto:1.7}); }); }      // 24 dicembre 2026: qualcuno davanti alla casa (schema)
+  var vv=formato==='row'||formato==='rv'?{cx:v.cx,cz:v.cz,w:v.ww,el:v.el,y:v.yy}:(v.t||{cx:v.cx,cz:v.cz,w:v.w,el:v.el,y:v.y});
+  var r=esci(G,vv,{raggio:48,amb:.5,sole:[-.45,.62,.66],isole:1.25,icielo:.85,espo:1.05,ombraterra:.3},.38); if(formato==='row'){ r.L=1400; r.A=800; } else if(formato==='rv'){ r.L=1000; r.A=760; } else { r.L=640; r.A=1100; } return r; }
 
 /* ---------- quadro 4: i due palazzi del limite d'altezza. Un piede romano misura circa 29,6 cm: 70 piedi = 20,7 m, 60 piedi = 17,8 m. La pertica a fasce misura dieci piedi per fascia ---------- */
 function palazzo(H,h,col,lato){ var w=11, d=9, hg=4.4, y, k, vf=[], vl=[], xs=[1.5,3.1,4.7,6.3,7.9,9.5], R=dado(Math.round(h)), scuro='#4b382c', cor='#d8c7a4';
@@ -366,8 +367,8 @@ PL.opere.case={quadri:{
   q9tetto:function(){ return tavolaNerva({tettoSolo:true,dim:[1600,1066]}); }, q9tetto_v:function(){ return tavolaNerva({tettoSolo:true,v:{cx:1,cz:-2,w:30,r:4/3},dim:[810,1080]}); },
   q9vicino:function(){ return tavolaNerva({nudo:true,v:{cx:-3,cz:0,w:15,y:3.2},dim:[1600,1066]}); }, q9vicino_v:function(){ return tavolaNerva({nudo:true,v:{cx:-3,cz:0,w:11,y:3.6,r:4/3},dim:[810,1080]}); },
   q10insula:function(){ return boxCasa('insula','tall'); }, q10insula_r:function(){ return boxCasa('insula','row'); },
-  q10domus:function(){ return boxCasa('domus','tall'); }, q10domus_r:function(){ return boxCasa('domus','row'); },
-  q10nerva:function(){ return boxCasa('nerva','tall'); }, q10nerva_r:function(){ return boxCasa('nerva','row'); }
+  q10domus:function(){ return boxCasa('domus','tall'); }, q10domus_r:function(){ return boxCasa('domus','row'); }, q10domus_rv:function(){ return boxCasa('domus','rv'); },
+  q10nerva:function(){ return boxCasa('nerva','tall'); }, q10nerva_r:function(){ return boxCasa('nerva','row'); }, q10nerva_rv:function(){ return boxCasa('nerva','rv'); }
 }};
 PL.casa={citta:citta,isolato:isolato,albero:albero,cespuglio:cespuglio,strada:strada,gente:gente,palazzo:palazzo,mettiIn:mettiIn,letto:letto,tavolo:tavolo,anfora:anfora,colonna:colonna,schiari:schiari,terra:terra};
 })();

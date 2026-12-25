@@ -2616,3 +2616,17 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - CAMPI CATALAUNICI: dalla morte di Teodorico al ritiro dei Romani.
 - I BARBARI: tutta; il Reno, la spiaggia dei Vandali, terre o tasse, «Furono vere invasioni?».
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 308 (25 dicembre 2026, notte): infografiche, quarto giro (voti)
+
+- IL TRIONFO DEL CRISTIANESIMO: tutta, è nuova: l'800 è la stessa tavola di San Pietro; 380, 384 (Roma e Milano), 593, 609, 756 ridisegnati.
+- COME SI ABITAVA A ROMA: l'ultimo quadro, con le tre case intere. VALERIANO sul PC.
+- ACQUEDOTTI, NAVI, DOVE FINIRONO I ROMANI, ADRIANOPOLI, ARTÙ, COSTANTINOPOLI: che cosa è cambiato è nella voce di storia.
+- SUL TELEFONO CORICATO: Valeriano, Acquedotti, Sacchi, Dove finirono i Romani, Capo Bon.
+- CAPO BON: le tre flotte, i fanti, il finale. CHI GOVERNA: la tavola finale.
+- MURA: le piante con le case, gli operai, i Goti. MONETA: il martello e i solidi d'Oriente.
+- ADRIANOPOLI: le prime quattro carte. LE NAVI SCOMPAIONO: nessuna nave sulla terraferma, i nomi sul telefono. DOVE FINIRONO I ROMANI: 545-547, il rilievo del Lazio. ROMA SI SVUOTA sul telefono. IL CIELO: sintomi e bubboni che compaiono.
+- COLOSSEO, PANTHEON, CARTAGINE, CURIA, CAMPI CATALAUNICI, POITIERS, COSTANTINOPOLI: se la gente in movimento aiuta o distrae.
+- IL SACCO DEL 410: tutta, è rifatta: porta Salaria, il Foro, San Pietro con la processione, i giorni. ROMA SI SVUOTA: un fatto per quadro sulla pianta.
+- GOTI: il mosaico che si compone. MONETA e DOVE FINIRONO I ROMANI: i due quadri finali nuovi. ROMA SI SVUOTA e ACQUEDOTTI col telefono coricato.
+- COME SI ABITAVA A ROMA: la vasca dell'atrio senza nessuno dentro l'acqua. VALERIANO: carta e scena una dopo l'altra.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
