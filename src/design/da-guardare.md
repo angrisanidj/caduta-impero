@@ -2658,3 +2658,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LE NAVI SCOMPAIONO, dal primo quadro: le navi seguono la loro rotta senza scatti; nel 235 spariscono poco per volta.
 - ALLA PRIMA APERTURA con una rete lenta: la scritta «Carico il disegno…» e poi la scena intera, in tutte le infografiche.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 313 (25 dicembre 2026, ore 13): Cartagine, Artù, Capo Bon, Chi governa, Senza soldi, immagini
+- LA VENDETTA DI CARTAGINE dal telefono, 149-146 e 146: le case bruciano ognuna per conto suo; dire se va fluida.
+- ARTÙ: il Vallo sulle carte; «Il Vallo non è vuoto» e «La sala di un capo di guerra» in 3D; la spada, l'icona e la miniatura.
+- LA BATTAGLIA DI CAPO BON, ultimo quadro sul telefono: le navi restano nella carta.
+- CHI GOVERNA L'OCCIDENTE, ultimo quadro: ogni blocco ha il suo nome.
+- SENZA SOLDI NON C'È ESERCITO: gli anni che corrono, la cassa che si svuota a poco a poco, le monete che diradano; ultimo quadro con la carta dei regni.
+- I GOTI E ROMA dal telefono, prima apertura: nessun riquadro col punto di domanda (gli altri punti sui Goti sono in lavorazione).
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

@@ -153,9 +153,10 @@ E['cristianesimo']=('fede','394',cristianesimo(),'Il trionfo del Cristianesimo a
 def artu():
     s=P('M140 262Q230 226 320 258T500 250V400H140Z','#a9bd86',0)+P('M140 262Q230 226 320 258T500 250','none',4,VS)
     s+=P('M206 326L222 276L262 250L300 262L336 246L386 258L424 288L440 326Z','#b9b3a6')+L('M262 250L274 290L250 326M336 246L346 284L388 300M346 284L330 326',3.6,'#8d877a')+P('M222 276L262 250L274 290L236 306Z','#d2ccbf',0)+L('M222 276L262 250L274 290',3.6,'#8d877a')
-    s+=P('M306 262V128H334V262Q320 270 306 262Z','#dfe6e8')+L('M320 134V262',3.5,FS)
-    s+=P('M256 116H384V132H256Z',OR)+C(256,124,10,OR)+C(384,124,10,OR)+R(309,62,22,54,LE)+L('M309 76L331 68M309 92L331 84M309 108L331 100',3,LS)+C(320,50,15,OR)+C(320,50,5,RO,3)
-    s+=''.join(L('M%s %sL%s %s'%(320+math.cos(a)*62,196+math.sin(a)*62,320+math.cos(a)*84,196+math.sin(a)*84),5,OR) for a in (-2.75,-2.45,3.14,-.39,-.69,0))
+    # la spada con le proporzioni vere: lama lunga e stretta (piu' di tre quarti fuori dalla roccia), guardia sottile, elsa in alto (25 dicembre 2026: prima sembrava un pugnale)
+    s+=P('M312.4 262V92H327.6V262Q320 267 312.4 262Z','#e3e9ec',3.6)+L('M320 96V236',2.6,FS)
+    s+=R(316,58,8,27,LE,3)+L('M317 66L323 63M317 73L323 70M317 80L323 77',2,LS)+R(293,84,54,8,OR,3.4)+C(320,51,8.5,OR,3.4)+C(320,51,3,RO,2)
+    s+=''.join(L('M%.1f %.1fL%.1f %.1f'%(320+math.cos(a)*q,88+math.sin(a)*q,320+math.cos(a)*(q+20),88+math.sin(a)*(q+20)),5,OR) for a,q in ((-2.62,46),(3.02,46),(2.38,46),(-.52,46),(.12,46),(.76,46)))
     return s
 E['artu']=('fede','409',artu(),'Artù: dalla storia alla leggenda')
 

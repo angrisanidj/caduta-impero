@@ -16,6 +16,7 @@ var VT={cx:40,cz:-85,w:430,el:34,y:0}, VTV={cx:-4,cz:-98,w:305,el:34,y:0}, GIRO=
 function esci(G,v,o,altro){ controllaNavi(); var g=new T.Group(); g.add(G.maglia()); (altro||[]).forEach(function(m){ g.add(m); }); (G.fumi||[]).forEach(function(m){ g.add(m); });
   var r={gruppo:g,vista:v?VTV:VT,opzioni:Object.assign({nb:.05,raggio:300,sole:[-.55,.58,.55],csole:[1.2,1.02,.84],ccielo:[.58,.7,.9],isole:1.2,icielo:.95,amb:.24,espo:1.05,ombra:4096},o||{}),L:v?810:1350,A:v?1080:900};
   var h=new T.Group(); g.rotation.y=GIRO; h.add(g); r.gruppo=h; var cx=r.vista.cx, cz=r.vista.cz; r.vista=Object.assign({},r.vista,{cx:cx*cos(GIRO)+cz*sin(GIRO),cz:-cx*sin(GIRO)+cz*cos(GIRO)});
+  if(r.opzioni.punti) r.opzioni.punti=r.opzioni.punti.map(function(q){ return [q[0]*cos(GIRO)+q[2]*sin(GIRO),q[1],-q[0]*sin(GIRO)+q[2]*cos(GIRO)].concat(q.slice(3)); });
   if(r.opzioni.fuochi) r.opzioni.fuochi=r.opzioni.fuochi.map(function(f){ return Object.assign({},f,{x:f.x*cos(GIRO)+f.z*sin(GIRO),z:-f.x*sin(GIRO)+f.z*cos(GIRO)}); });
   return r; }
 /* ---- il suolo ---- */
@@ -278,12 +279,13 @@ function foglio(v,sto,k){ var key=sto+v; var r=FCACHE[key]||(FCACHE[key]=stato(v
   e.L=v?540:900; e.A=v?720:600; return e; }
 /* la tavola di base: ora del giorno, case arse e accese; luci di fuoco che si riflettono sui muri (senza fiamme: stanno nei fogli) */
 var NOTTE={raggio:300,nb:.1,sole:[-.72,.12,.38],csole:[.95,.34,.16],ccielo:[.2,.17,.32],isole:.6,icielo:.3,amb:.05,espo:1.15};
-function luciFuoco(F,fronte,n){ var K=chiaviFuoco(F,fronte).filter(function(e){ return e.stato==='viva'; }), out=[], passo=Math.max(1,Math.floor(K.length/n)); K.forEach(function(e,i){ if(i%passo===0&&out.length<n) out.push({x:e.q[0],y:e.q[1]+3,z:e.q[2],col:'#ff7a28',f:5,d:52}); }); return out; }
+function puntiFuoco(F,fronte){ return chiaviFuoco(F,fronte).filter(function(e){ return e.stato!=='inizio'; }).map(function(e){ var q=e.q; return [q[0],q[1],q[2],+q[4].toFixed(1),+q[3].toFixed(1),e.stato==='viva'?1:0,+e.p.toFixed(2)]; }); }      // case che ardono, per le fiamme disegnate dalla pagina (25 dicembre 2026)
+function luciFuoco(F,fronte,n,forza){ var K=chiaviFuoco(F,fronte).filter(function(e){ return e.stato==='viva'; }), out=[], passo=Math.max(1,Math.floor(K.length/n)); K.forEach(function(e,i){ if(i%passo===0&&out.length<n) out.push({x:e.q[0],y:e.q[1]+3,z:e.q[2],col:'#ff6420',f:forza||1.9,d:46}); }); return out; }
 function Qfuoco(v){ var r=stato(v,'fuoco'), G=r.G; flottaRomana(G); diga(G); campoRomano(G); flotta(G,{rotonda:5}); scipione(G);
-  var op=Object.assign({},NOTTE,{fuochi:luciFuoco(r.F,ARSI.fuoco.fronte,44).concat([{x:kt.BIRSA[0],y:hC(kt.BIRSA[0],kt.BIRSA[1])+4,z:kt.BIRSA[1]+16,col:'#ff8a30',f:5,d:70}])}); return esci(G,v,op); }
+  var op=Object.assign({},NOTTE,{fuochi:luciFuoco(r.F,ARSI.fuoco.fronte,44).concat([{x:kt.BIRSA[0],y:hC(kt.BIRSA[0],kt.BIRSA[1])+4,z:kt.BIRSA[1]+16,col:'#ff6a24',f:1.6,d:70}]),punti:puntiFuoco(r.F,ARSI.fuoco.fronte)}); return esci(G,v,op); }
 function Qassedio(v){ var r=stato(v,'assedio'), G=r.G, R0=dado(70); flottaRomana(G); diga(G); campoRomano(G); flotta(G,{rotonda:10,onerarie:[[kt.COM[0]-10,12,-PI/2,.8],[kt.COM[0]+9,30,-PI/2,.8]]});
   [[50,-56,'passo1'],[56,-62,'passo2'],[62,-70,'passo1'],[68,-76,'passo2'],[74,-84,'passo1'],[44,-52,'passo2'],[52,-66,'passo1']].forEach(function(q,i){ persona(G,'rom',q[0]+(i%2)*3,q[1],-PI/2-.5,q[2],2.7,{fine:7}); });
-  var op=Object.assign({},SOLE_TRAMONTO,{csole:[1.5,.78,.42],fuochi:luciFuoco(r.F,ARSI.assedio.fronte,16)}); return esci(G,v,op); }
+  var op=Object.assign({},SOLE_TRAMONTO,{csole:[1.5,.78,.42],fuochi:luciFuoco(r.F,ARSI.assedio.fronte,16,1.3),punti:puntiFuoco(r.F,ARSI.assedio.fronte)}); return esci(G,v,op); }
 /* Scipione in primo piano, di spalle, sulla punta del molo, con due ufficiali (figure ingrandite circa otto volte: lo dice la nota) */
 function scipione(G){ var B=kt.BIRSA, px=95, pz=kt.zc(95)-3, ang=Math.atan2(-(B[1]-pz),B[0]-px); persona(G,'rom',px,pz,ang,'fermo',9.5,{fine:10,manto:'#a8372c',elmo:null}); persona(G,'rom',px+11,pz+3,ang+.2,'fermo',7.5,{fine:8}); persona(G,'rom',px-10,pz,ang-.2,'fermo',7.5,{fine:8}); }
 Q.fuoco3=function(){ return Qfuoco(0); }; Q.fuoco3_v=function(){ return Qfuoco(1); };

@@ -2024,3 +2024,10 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1802 | NAVI: quante navi per rotta è una stima nostra che segue i relitti datati; percorsi e incroci sono uno schema. |
 | 1803 | IMMAGINI ASPETTATE: dopo 8 secondi il quadro parte comunque; con una rete lentissima l'immagine può ancora arrivare a scena cominciata. |
 | 1804 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |
+| 1805 | CARTAGINE: quali case brucino e in che ordine è uno schema; le fonti danno solo i giorni e le tre vie. Sull'iPhone la fluidità non è misurata. |
+| 1806 | ARTÙ, Vallo: merli, altezza (3,7 m da Beda, forse di più), torre, tetti e pastore sono una ricostruzione, detta nella nota. |
+| 1807 | ARTÙ, sala di Birdoswald: travi curve, zolle e paglia sono l'ipotesi degli scavatori; capo, uomini e focolare sono nostri. |
+| 1808 | SENZA SOLDI: fra una tappa e l'altra la quota di territorio è interpolata; monete, cassa e soldati seguono la quota e non indicano entrate vere, che le fonti non danno. |
+| 1809 | SENZA SOLDI, carta finale: i confini del 476 sono quelli della carta della pagina, con le stesse incertezze. |
+| 1810 | IMMAGINI: se la rete manca per più di venti secondi il quadro parte senza il suo disegno, che compare quando arriva. |
+| 1811 | NON PROVATI in questo giro: iPhone e Android veri, Safari, Firefox. |

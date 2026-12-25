@@ -1,5 +1,5 @@
 /* «Senza soldi non c'è esercito»: le quattro scene del circolo (la terra, le tasse, la paga, i soldati) e la cassa dello Stato in cinque livelli.
-   node src/plastico/scatta.mjs cassa <uscita> 1500x1000 50 [terra,tasse,paga,soldati,c0..c4]
+   node src/plastico/scatta.mjs cassa <uscita> 1500x1000 50 [terra,tasse,paga,soldati,m00..m23]
    Sono SCHEMI: campi, banco dell'esattore, fila dei soldati pagati, colonna in marcia e forziere non seguono un rilievo o una pittura precisa; le vesti dei soldati sono rosse come nelle altre tavole (colore di parte). */
 (function(){ var S=PL.Solidi, dado=PL.dado, V=PL.v3, PI=Math.PI, M0=function(){ return new THREE.Matrix4(); };
 function mix(a,b,t){ return '#'+new THREE.Color(a).lerp(new THREE.Color(b),Math.max(0,Math.min(1,t))).getHexString(); }
@@ -42,6 +42,26 @@ function anfora(G,x,y,z,h,col){ var P=new PL.Penna(G,M0().makeTranslation(x,y,z)
 function sala(G,col){ PL.scala=.4; lastre(G,-15,15,-3.8,14,'#d6c8aa'); G.tipo=7; G.scatola(0,0,-4,30,6.4,.4,0,'#ead9b4'); G.scatola(0,0,-3.79,30,1.15,.03,0,'#a4503c'); G.tipo=0; G.scatola(0,1.15,-3.785,30,.06,.05,0,'#f4ead0'); G.scatola(0,1.24,-3.79,30,.05,.03,0,'#6f8f7a'); G.scatola(0,0,-3.77,30,.14,.07,0,'#8a7a62');
   for(var i=-4;i<5;i++){ G.scatola(i*3.1+.4,0,-3.72,.46,4.6,.2,0,'#f0e4c8'); G.scatola(i*3.1+.4,0,-3.7,.6,.28,.28,0,'#e2d3b2'); G.scatola(i*3.1+.4,4.3,-3.7,.62,.24,.28,0,'#f4ead0'); G.scatola(i*3.1+1.95,1.62,-3.775,1.9,1.9,.02,0,i%2?'#c98f4e':'#8fa08a'); G.scatola(i*3.1+1.95,1.72,-3.77,1.7,1.7,.02,0,'#f1e4c4'); }
   G.tipo=6; G.scatola(-1.1,1.9,-3.55,1.9,.07,.42,0,'#7a5230'); G.scatola(-1.1,2.45,-3.55,1.9,.07,.42,0,'#7a5230'); [-2,-.2].forEach(function(x){ G.scatola(x,1.6,-3.55,.08,1.35,.42,0,'#6b4526'); }); G.tipo=0; for(i=0;i<11;i++){ var c=['#e8d9b4','#d9c49a','#efe3c4'][i%3], m=new THREE.Matrix4().makeTranslation(-1.85+(i%6)*.29,i<6?2.05:2.6,-3.5).multiply(new THREE.Matrix4().makeRotationX(PI/2)); G.geo(new THREE.CylinderGeometry(.075,.075,.4,12),m,c); } }
+/* 25 dicembre 2026 (l'utente: «fai in modo che la riduzione delle entrate si possa vedere più gradualmente in "tasse", ma anche in maniera più continua»): un forziere solo, di tre quarti, in 24 pose
+   (m00 colmo … m23 vuoto). Le monete sono sempre le stesse e scendono col livello: fra una posa e l'altra non saltano */
+function forziere3(G,liv){ var K=M0().makeRotationY(-.42), P=new PL.Penna(G,K,12), R=dado(57), i; PL.scala=1;
+  function box(cx,cy,cz,sx,sy,sz,col,m0){ var m=M0().makeTranslation(cx,cy,cz); G.geo(new THREE.BoxGeometry(sx,sy,sz),new THREE.Matrix4().multiplyMatrices(K,m0?m0.clone().multiply(m):m),col); }
+  var LE=['#8f6034','#85572d','#96683a','#7f5229'], FE='#4d5259', FC='#6a7077';
+  G.tipo=6; box(0,.05,0,1.96,.1,1.08,'#5a3b22');
+  [0,1,2].forEach(function(r){ var y=.21+r*.215; box(0,y,.53,2,.207,.09,LE[r]); box(0,y,-.53,2,.207,.09,LE[(r+1)%4]); box(-.955,y,0,.09,.207,.98,LE[(r+2)%4]); box(.955,y,0,.09,.207,.98,LE[(r+3)%4]); });
+  G.tipo=0; [-1,1].forEach(function(l){ box(l*.93,.4,.535,.2,.8,.115,FE); box(l*.985,.4,.46,.045,.8,.2,FE); box(l*.985,.4,-.46,.045,.8,.2,FE); }); [-.42,.42].forEach(function(x){ box(x,.4,.565,.11,.78,.05,FE); [.12,.34,.56,.72].forEach(function(y){ P.ell(V(x,y,.592),[.028,.028,.02],FC); }); });
+  [-1,1].forEach(function(l){ [.12,.34,.56,.72].forEach(function(y){ P.ell(V(l*.93,y,.6),[.028,.028,.02],FC); }); });
+  box(0,.755,.535,2.03,.05,.12,FC); box(0,.755,-.535,2.03,.05,.12,FC); box(-.965,.755,0,.1,.05,1.1,FC); box(.965,.755,0,.1,.05,1.1,FC);      // il bordo di ferro
+  box(0,.5,.57,.34,.34,.05,'#c99a3c'); box(0,.5,.6,.26,.26,.03,'#e2bd62'); P.ell(V(0,.53,.62),[.035,.035,.02],'#3a2a18'); box(0,.47,.62,.03,.09,.02,'#3a2a18');
+  /* il coperchio, basso e a cassetta, aperto all'indietro: si vede l'interno */
+  var L=M0().makeTranslation(0,.79,-.56).multiply(M0().makeRotationX(-1.86)); function lx(cx,cy,cz,sx,sy,sz,col){ box(cx,cy,cz,sx,sy,sz,col,L); }
+  G.tipo=6; for(i=0;i<5;i++) lx(0,.2,.112+i*.224,1.96,.07,.218,LE[i%4]); lx(0,.1,.045,2,.2,.08,LE[1]); lx(0,.1,1.075,2,.2,.08,LE[2]); [-1,1].forEach(function(l){ lx(l*.96,.1,.56,.08,.2,.96,LE[3]); });
+  G.tipo=0; lx(0,0,.045,2.02,.04,.1,FC); lx(0,0,1.075,2.02,.04,.1,FC); [-1,1].forEach(function(l){ lx(l*.965,0,.56,.1,.04,1.1,FC); }); [-.42,.42].forEach(function(x){ lx(x,.155,.56,.11,.03,.96,FE); [.16,.42,.7,.96].forEach(function(z){ var q=L.clone().multiply(M0().makeTranslation(x,.135,z)); G.geo(new THREE.SphereGeometry(.028,10,8),new THREE.Matrix4().multiplyMatrices(K,q),FC); }); });
+  /* le monete */
+  G.tipo=0; var ys=.12+.6*liv, cols=['#f3cc55','#e8b83c','#fbe08a','#d9a52c','#f0c24a'], N=1500, vive=Math.round(N*Math.min(1,Math.pow(liv/.24,1.15)));
+  if(liv>.2) box(0,(.1+ys-.06)/2,0,1.8,Math.max(.01,ys-.16),.94,'#b98a28');
+  for(i=0;i<N;i++){ var u=(R()*2-1)*.86, v=(R()*2-1)*.44, j=R(), tx1=(R()-.5)*.75, tz1=(R()-.5)*.75, g2=.25*Math.max(0,liv-.25)*(1-Math.pow(u/.93,2))*(1-Math.pow(v/.5,2)), spl=liv<.24?.03+(ys-.1)*j:ys+j*.03; if(i>=vive) continue;
+    P.disco(V(u,liv<.24?.1+spl*.8:spl+g2,v),V(tx1,1,tz1),.068,.068,cols[i%5],.02); } }
 PL.opere.cassa={quadri:{
   /* la terra: aratura coi buoi in primo piano, mietitori nel grano, covoni, la fattoria */
   terra:function(){ var G=new S(), R=dado(21), i; PL.scala=.4;
@@ -85,7 +105,9 @@ PL.opere.cassa={quadri:{
     var Pe=new PL.Penna(G,M0(),5); for(i=0;i<900;i++){ var gx=-14+R()*28, gz=R()<.35?3+R()*4:-3.4-R()*11; for(j=0;j<4;j++) Pe.arto(V(gx,0,gz),V(gx+(R()-.5)*.3,.14+R()*.24,gz+(R()-.5)*.2),.018,.005,['#7f8f45','#6d7d3a','#96a05a'][j%3],true); }
     [[-3.2,-8.6,2.5],[2.6,-9.6,2.3],[7,-8.4,2.6],[12,-14,5]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],9+k,k%2); });
     return esci(G,{cx:2.5,cz:-.5,w:10.8,el:14,y:1.75},{raggio:14,nb:.015,ombra:4096},null); },
+  /* 24 pose, dalla cassa colma alla vuota */
   c0:function(){ return cas(1); }, c1:function(){ return cas(.75); }, c2:function(){ return cas(.5); }, c3:function(){ return cas(.25); }, c4:function(){ return cas(.04); }
 }};
+(function(){ for(var k=0;k<24;k++) (function(q){ PL.opere.cassa.quadri['m'+(q<10?'0':'')+q]=function(){ var G=new S(); forziere3(G,1-q/23); return esci(G,{cx:.03,cz:-.4,w:3.2,el:36,y:.78},{raggio:5,nb:.01,amb:.3,ombra:2048,punti:[[0,.8,0],[-.8,.76,.5],[.8,.76,.5]]},null,720,640); }; })(k); })();
 function cas(liv){ var G=new S(); forziere(G,0,0,0,0,liv,1); return esci(G,{cx:0,cz:.35,w:4.0,el:44,y:.35},{raggio:5,nb:.01,amb:.26},null,760,640); }
 })();
