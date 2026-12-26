@@ -1223,15 +1223,16 @@ var modTombe=(function(){
   var lista=null, m=null, ultimo=null, TINTE=[new THREE.Color(1,1,1), RM.col(0xf2cdb6), RM.col(0xdad6c4)], SPOGLIA=RM.col(0xb9ab98);
   function prepara(){
     lista=[]; var T=(window.RM_TOPO||{}), S=T.strade||[], LG=T.stradeLarghe||[], posti=RM.portePosti||[], case_=RM.isolati||[], zone=RM.zone||[], camp=RM.campateAcquedotti||[], hq=RM.hSuolo||RM.h;
+    var RC=case_.map(function(b){ return Math.hypot(Math.max(b.w||0,b.w0||0),Math.max(b.d||0,b.d0||0))/2; });      // il raggio di ogni casa una volta sola (26 dicembre 2026, costruzione svelta)
     function occupato(x,z,r){
       if(RM.distFiume(x,z)<7) return true;
       if(RM.distLinea(x,z,RM.MURA,true)<1.3+r) return true;
       var cs=RM.campoStrade?RM.campoStrade(x,z):null; if(cs && cs.e<.12+r*.7) return true;
       for(var i=0;i<posti.length;i++) if(Math.hypot(x-posti[i].x,z-posti[i].z)<3.2) return true;
-      for(i=0;i<zone.length;i++){ var q=zone[i]; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+r) return true; }
+      for(i=0;i<zone.length;i++){ var q=zone[i], far=q.r+(q.a?(q.t||0)+Math.abs(q.a)+Math.abs(q.b):0)+r+1e-4; if(Math.abs(x-q.x)>far || Math.abs(z-q.z)>far) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+r) return true; }      // prima la distanza dei centri (26 dicembre 2026)
       for(i=0;i<RM.HORTI.length;i++){ q=RM.HORTI[i]; if(Math.hypot(x-q[0],z-q[1])<q[2]+1) return true; }
       for(i=0;i<camp.length;i++){ q=camp[i]; if(Math.abs(x-q.x)<6 && Math.hypot(x-q.x,z-q.z)<1.2+r+q.len*.5) return true; }
-      for(i=0;i<case_.length;i++){ var b=case_[i], R=Math.hypot(Math.max(b.w||0,b.w0||0),Math.max(b.d||0,b.d0||0))/2; if(Math.abs(x-b.x)<R+r+.3 && Math.hypot(x-b.x,z-b.z)<R+r+.3) return true; }
+      for(i=0;i<case_.length;i++){ var b=case_[i], R=RC[i]; if(Math.abs(x-b.x)<R+r+.3 && Math.hypot(x-b.x,z-b.z)<R+r+.3) return true; }
       for(i=0;i<lista.length;i++) if(Math.hypot(x-lista[i].x,z-lista[i].z)<lista[i].r+r+.25) return true;
       return false; }
     VIE.forEach(function(v,iv){

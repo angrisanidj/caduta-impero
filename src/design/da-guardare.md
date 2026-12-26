@@ -2762,3 +2762,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 ## Scheda 326 (26 dicembre 2026): la città segue la linea del tempo a ogni qualità
 - Roma in 3D sul computer, dal menu «Qualità»: passare da «bassa» ad «alta» e poi muovere la linea del tempo; case, gente e mura devono cambiare insieme ai monumenti.
+
+## Scheda 327 (26 dicembre 2026): la città intera anche nelle finestre basse
+- Roma in 3D dal computer, finestra bassa come al solito: Foro nel 300, basilica Giulia e tempio di Vespasiano (statue sul bordo, archi tondi, colonne scanalate, iscrizione); Pantheon da terra.
+- Se la città va a scatti più di prima, dire in che luogo e in che anno.
+
+## Scheda 328 (26 dicembre 2026): si entra prima nella Roma in 3D, dal computer
+- Aprire Roma in 3D dal PC: il velo deve durare meno di prima. Appena dentro, muoversi e cambiare anno: se qualcosa compare con un attimo di ritardo è previsto, se manca per più di mezzo minuto è un difetto da dire. Nei primi dodici secondi circa va un po' a scatti, poi deve scorrere: se resta a scatti, dirlo.
+- Sul Galaxy, se si vuole: `roma.html?ingresso=svelto` e dire se si apre e quanto ci mette.

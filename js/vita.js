@@ -1245,7 +1245,10 @@ function banchiVisibili(on){ mMerc.visible=on && mMerc.count>0; }
 var CANT=[]; (RM.MONUMENTI||[]).forEach(function(m){ var st=D.MONUMENTI&&D.MONUMENTI[m.id]; if(m.x==null||!st||st[0][1]!=='assente'||!st[1]) return;
   CANT.push({x:m.x, z:m.z, da:(D.CANTIERI&&D.CANTIERI[m.id])||st[1][0]-6, a:st[1][0]}); });
 (function(){ if(!RM.MURA) return; var k, q; for(k=0;k<RM.MURA.length;k+=Math.max(1,Math.floor(RM.MURA.length/4))){ q=RM.MURA[k]; CANT.push({x:q[0], z:q[1], da:271, a:280, mura:true}); } })();      // quattro tratti delle mura di Aureliano
-function puntoVicino(x,z,dmax){ var m=dmax*dmax, r=-1, j, q, d; for(j=0;j<NCAMP;j++){ q=vie[CAMP[j*3]].p[CAMP[j*3+1]]; d=(q.x-x)*(q.x-x)+(q.z-z)*(q.z-z); if(d<m){ m=d; r=j; } } return r; }
+var VCX=null, VCZ=null;      // 26 dicembre 2026 (costruzione svelta): le coordinate dei punti delle vie in fila, lette una volta sola (le vie non si spostano)
+function puntoVicino(x,z,dmax){ var m=dmax*dmax, r=-1, j, q, d, dx, dz;
+  if(!VCX){ VCX=new Float64Array(NCAMP); VCZ=new Float64Array(NCAMP); for(j=0;j<NCAMP;j++){ q=vie[CAMP[j*3]].p[CAMP[j*3+1]]; VCX[j]=q.x; VCZ[j]=q.z; } }
+  for(j=0;j<NCAMP;j++){ dx=VCX[j]-x; dz=VCZ[j]-z; d=dx*dx+dz*dz; if(d<m){ m=d; r=j; } } return r; }
 CANT.forEach(function(c){ c.j=puntoVicino(c.x,c.z,30); });
 var cV=new Uint16Array(NC), cC=new Float32Array(NC), cR=new Float32Array(NC), cT=new Float32Array(NC), cVel=new Float32Array(NC), cDir=new Float32Array(NC), cVira=new Float32Array(NC), cTipo=new Uint8Array(NC), nCar=0, nMul=0;
 for(i=0;i<NC;i++){ cR[i]=8+rndV()*22; cT[i]=(rndV()*2-1)*cR[i]; cVel[i]=(i<NCAR?.045:.06)*(.85+.3*rndV()); cDir[i]=rndV()<.5?-1:1; }      // carri a passo di bue (circa 0,9 m/s), muli un poco più svelti

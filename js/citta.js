@@ -84,11 +84,20 @@ function distPrime(x,z){ if(RM.STRADE.length<=VIE_PRIME) return RM.distStrade(x,
    fuori posto (sul tracciato della Felice e su una corda dentro la città). Portata l'arcata dietro le mura, lì nascevano tre case che nessuna fonte vuole: due nel terreno
    del palazzo imperiale fra il circo e le mura, una dentro il lato nord del circo Variano. Qui si tiene libero ciò che era libero: [x, z, raggio]. */
 var SENZA_CASE=[[265.09,35.14,1],[271.69,39.52,1],[287.31,49.67,1],[64.171,169.439,1],[71.121,-121.659,1],[75.219,-125.476,1],[79.316,-129.293,1],[83.413,-133.11,1],[16.406,-59.569,1],[-16.55,-19.26,1],[-13.3,-14.7,1],[-37.392,9.377,1],[-79.045,-6.34,1],[-77.39,-.99,1],[-75.735,4.359,1],[-70.385,2.705,1],[-65.92,-39.71,.6]];      // l'ultima (22 dicembre 2026, Diribitorio dei Saepta): la casa-isolato a (-65,92; -39,71) stava per metà sotto l'angolo sud-ovest del Diribitorio; gli ultimi quattro prima di lei (18 dicembre 2026, piazza del circo Flaminio e tempio dei Castori, src/testi/dossier/fori-e-riva-tevere.md, sezione 13): le quattro case-isolato col centro dentro il lastricato della piazza (PIAZZE, più sotto) o sotto il tempio (voce castoriflaminio in js/monumenti.js), riconosciute dal posto (erano le 1978, 1984, 1979 e 1980 della sezione 13.6); le Notizie degli Scavi lì danno lastricato di travertino; la casa a (-84,395; -4,685) tocca la piazza con uno spigolo e resta (la piazza la esclude da sé)      // il quinto dalla fine (18 dicembre 2026, l'utente: «Questa casa?»): l'insula di 43 x 43 m sopra il muro a gradoni del Foro Olitorio, sul pendio del Campidoglio (suolo da 0 a 17 m sotto il suo rettangolo); le fonti lette per il tratto (Montalbano fig. 5, src/testi/dossier/fori-e-riva-tevere.md, sezioni 9-12) lì danno il muro e il pendio, non case, e dietro il muro non c'è un ripiano dove posarla      // gli ultimi due (17 dicembre 2026, Campidoglio 2 bis): sulla cima dell'Arx, sotto il tempio di Giunone Moneta spostato, e sul fianco est dell'Arx, dove col colle nuovo nasceva una casa      // l'ultimo (11 dicembre 2026, terme di Costantino, passo 3.2): sotto la rotonda sud delle terme; la zona nuova vi spiana RM.h e lì nasceva una casa (vissuta fino al cantiere) che prima la scarpata del colle teneva nuda      // gli ultimi quattro (11 dicembre 2026, terme di Diocleziano, passo 2.2 ter): il corridoio fra il lato nord-ovest delle terme e l'Alta Semita, dove passava il vicus Longus fino alla piega tolta; tagliata la via, lì nascevano cinque case (vissute fino al cantiere del 298) che il modello non ha mai avuto, e sulla linea del vicus di prima delle terme (src/testi/dossier/terme-e-vie.md, «Diocleziano, le vie attorno»): quattro posti si tengono liberi; il quinto, (87.511; -136.927), la sessione principale lo ha lasciato nascere, perché la via nuova di traverso toglie una casa a (74.938; -117.561) e il numero delle case deve restare 2.393 (con 2.392 la classe «gente» del collaudo si muoveva negli anni tardi)      // il quarto (11 dicembre 2026, terme di Caracalla, passo 2.1 bis (a)): dentro il recinto, presso l'angolo di fondo est, dove una casa (vissuta solo fino al cantiere del 208) è nata quando l'ultimo tratto dell'Antoniniano è passato dietro il muro di fondo; il modello non vi ha mai avuto case: si tiene libero ciò che era libero, perché il numero delle case resti 2.393
+/* 26 dicembre 2026 (costruzione svelta): come (prime?distPrime:distStrade)(x,z)<2.5, ma si misurano solo le vie il cui riquadro può arrivare a 2,5 (per le altre la distanza è di sicuro maggiore
+   e il minimo sotto 2,5 non cambia). Una via con un tratto lungo zero si misura sempre: il suo NaN rendeva falsa la risposta, e resta così. */
+var RIQUADRI=new WeakMap();
+function riquadro(l){ var r=RIQUADRI.get(l), k; if(r && r.n===l.length) return r; r={n:l.length, x0:1e9, x1:-1e9, z0:1e9, z1:-1e9, nulla:false};
+  for(k=0;k<l.length;k++){ r.x0=Math.min(r.x0,l[k][0]); r.x1=Math.max(r.x1,l[k][0]); r.z0=Math.min(r.z0,l[k][1]); r.z1=Math.max(r.z1,l[k][1]); if(k && l[k][0]===l[k-1][0] && l[k][1]===l[k-1][1]) r.nulla=true; }
+  RIQUADRI.set(l,r); return r; }
+function presso(x,z,prime){ var S=RM.STRADE, solo=prime && S.length>VIE_PRIME, n=solo?VIE_PRIME:S.length, d=1e9, i, l, r, m=2.5+1e-6;
+  for(i=0;i<n;i++){ l=solo&&VIE_NASCITA[i]||S[i]; r=riquadro(l); if(!r.nulla && (x<r.x0-m || x>r.x1+m || z<r.z0-m || z>r.z1+m)) continue; d=Math.min(d,RM.distLinea(x,z,l,false)); }
+  return d<2.5; }
 function libero(x,z,margine,prime){      // prime: solo le vie e le zone che decidono dove nascono le case (si veda VIE_PRIME)
-  if(RM.distFiume(x,z)<9.5 || (prime?distPrime(x,z):RM.distStrade(x,z))<2.5) return 0;
+  if(RM.distFiume(x,z)<9.5 || presso(x,z,prime)) return 0;
   for(var s=0;s<SENZA_CASE.length;s++) if(Math.hypot(x-SENZA_CASE[s][0],z-SENZA_CASE[s][1])<SENZA_CASE[s][2]+margine) return 0;
   var i, q, fino=1;
-  for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(prime && q.tardi) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+margine){ if(!(q.dal>0)) return 0; fino=fino>1?Math.min(fino,q.dal):q.dal; } }      // un rettangolo (RM.dZona, js/base.js) arriva fino al bordo della sua sfumatura, cioè al muro della piattaforma
+  for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(prime && q.tardi) continue; var far=q.r+(q.a?(q.t||0)+Math.abs(q.a)+Math.abs(q.b):0)+margine+1e-4; if(Math.abs(x-q.x)>far || Math.abs(z-q.z)>far) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+margine){ if(!(q.dal>0)) return 0; fino=fino>1?Math.min(fino,q.dal):q.dal; } }      // un rettangolo (RM.dZona, js/base.js) arriva fino al bordo della sua sfumatura, cioè al muro della piattaforma
   for(i=0;i<RM.HORTI.length;i++){ q=RM.HORTI[i]; if(Math.hypot(x-q[0],z-q[1])<q[2]+1) return 0; }
   for(i=0;i<RM.campateAcquedotti.length;i++){ q=RM.campateAcquedotti[i]; if(Math.abs(x-q.x)<6 && Math.hypot(x-q.x,z-q.z)<3.5+q.len*.25) return 0; }   // né sotto le arcate degli acquedotti
   return fino;
@@ -231,8 +240,11 @@ var TOLTI=[]; RM.isolatiTolti=TOLTI;
   if(!ZT.length && !tarde) return;
   function tocca(b,w,d,m,n){ var ca=Math.cos(b.ry), sa=Math.sin(b.ry), u, v, i, q, px, pz; m=m||.4; n=n||1;      // m: distanza minima dalla zona; n: punti per mezzo lato (parte() ne prova di più: la casa spostata può cadere fra due punti)
     if(tarde && sullaVia({x:b.x,z:b.z,ry:b.ry,w:w,d:d},grigliaTarde)) return true;
+    var VZ=[], g=Math.sqrt(w*w+d*d)/2, lim, far, ex, ez;      // 26 dicembre 2026 (costruzione svelta): solo le zone che possono arrivare a un punto del lotto (distanza dei centri, mezza diagonale del lotto e della zona, 1 mm di margine)
+    for(i=0;i<ZT.length;i++){ q=ZT[i]; lim=q.r+(q.a?q.t||0:0)+m; far=lim+g+(q.a?Math.sqrt(q.a*q.a+q.b*q.b):0)+1e-4; ex=b.x-q.x; ez=b.z-q.z; if(!(far>0 && ex*ex+ez*ez>far*far)) VZ.push(q); }
+    if(!VZ.length) return false;
     for(u=-n;u<=n;u++) for(v=-n;v<=n;v++){ px=b.x+u/n*w/2*ca+v/n*d/2*sa; pz=b.z-u/n*w/2*sa+v/n*d/2*ca;
-      for(i=0;i<ZT.length;i++){ q=ZT[i]; if(RM.dZona(q,px,pz)<q.r+(q.a?q.t||0:0)+m) return true; } }
+      for(i=0;i<VZ.length;i++){ q=VZ[i]; if(RM.dZona(q,px,pz)<q.r+(q.a?q.t||0:0)+m) return true; } }
     return false; }
   function vicinaTarda(b){ if(!tarde) return false; for(var i=VIE_PRIME;i<RM.STRADE.length;i++) if(RM.distLinea(b.x,b.z,RM.STRADE[i],false)<2.5) return true; return false; }
   var resta=[];
@@ -2879,8 +2891,10 @@ RM.vicoli=(function(){
   var FILA=[];
   function pota(){ var giro, tolto=true;
     FILA.forEach(function(f){ f.zv=f.P.some(function(r){ return inZV(r.x,r.z); }); });
+    /* 26 dicembre 2026 (costruzione svelta): il rettangolo di ogni corsa, sui campioni di partenza (la potatura ne toglie solo, quindi resta buono), allargato della mezza larghezza più grande */
+    FILA.forEach(function(g){ var x0=1e9, x1=-1e9, z0=1e9, z1=-1e9, w=0; g.P.forEach(function(a){ var x=a.x+g.nx*a.off, z=a.z+g.nz*a.off; if(x<x0) x0=x; if(x>x1) x1=x; if(z<z0) z0=z; if(z>z1) z1=z; if(a.hw>w) w=a.hw; }); w+=.12+1e-6; g.x0=x0-w; g.x1=x1+w; g.z0=z0-w; g.z1=z1+w; });
     function tocca(f,r){ var x=r.x+f.nx*r.off, z=r.z+f.nz*r.off; if(Math.hypot(x+43.71,z+14.37)<.45) return true;      // il capo del tratto d'accesso alla Crypta di Balbo (ACCESSI, più sotto)
-      return FILA.some(function(g){ if(g===f || !g.P.length) return false; for(var k=0;k<g.P.length-1;k++){ var a=g.P[k], b=g.P[k+1], ax=a.x+g.nx*a.off, az=a.z+g.nz*a.off, dx=b.x+g.nx*b.off-ax, dz=b.z+g.nz*b.off-az;
+      return FILA.some(function(g){ if(g===f || !g.P.length || x<g.x0 || x>g.x1 || z<g.z0 || z>g.z1) return false; for(var k=0;k<g.P.length-1;k++){ var a=g.P[k], b=g.P[k+1], ax=a.x+g.nx*a.off, az=a.z+g.nz*a.off, dx=b.x+g.nx*b.off-ax, dz=b.z+g.nz*b.off-az;
         var t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1))); if(Math.hypot(ax+dx*t-x,az+dz*t-z)<a.hw+.12) return true; } return false; }); }
     for(giro=0;giro<30&&tolto;giro++){ tolto=false; FILA.forEach(function(f){ if(!f.zv || !f.P.length) return; [1,0].forEach(function(fin){ var P=f.P, r=P[fin?P.length-1:0]; if(!r || r.via || !inZV(r.x,r.z) || tocca(f,r)) return;
       tolto=true; while(P.length){ r=P[fin?P.length-1:0]; if(tocca(f,r)) break; if(fin) P.pop(); else P.shift(); } if(P.length<3) P.length=0; }); }); } }

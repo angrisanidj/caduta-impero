@@ -35,12 +35,23 @@ C.prototype.dentro=function(x,y,z,ry,fn){
   this.pila.push(this.pila[this.pila.length-1].clone().multiply(m)); fn(this); this.pila.pop(); return this;
 };
 /* aggiunge una geometria di three, già posizionata in coordinate locali */
+/* 26 dicembre 2026 (costruzione svelta): con l'indice (scatole, cilindri, torniti: quasi tutte) prima si faceva la copia senza indice (toNonIndexed) e la si trasformava vertice per vertice,
+   anche quelli ripetuti; ora ogni vertice si trasforma una volta, con gli stessi conti di three (applyMatrix4, applyNormalMatrix) e lo stesso arrotondamento a 32 bit (GP, GN), e le terne
+   si leggono dall'indice: stessi numeri nello stesso ordine. this.pos, nor, col, tip, fil restano liste vere, con lo stesso contenuto. */
+var GP=new Float32Array(3072), GN=new Float32Array(3072), v3=new THREE.Vector3(), NM=new THREE.Matrix3();
 C.prototype.geo=function(g,colore){
-  var q=g.index?g.toNonIndexed():g; q.applyMatrix4(this.pila[this.pila.length-1]);
-  var p=q.attributes.position.array, v=q.attributes.normal.array, i, cc=q.attributes.color?q.attributes.color.array:null;      // una geometria può portare i suoi colori, vertice per vertice (la patina delle statue)
-  for(i=0;i<p.length;i++){ this.pos.push(p[i]); this.nor.push(v[i]); }
-  var tp=tipoDi(colore)+this.lt; if(this.finti&&tp===0&&colore===P.intonaco){ tp=.015; colore=STUCCO_T; } for(i=0;i<p.length;i+=3){ if(cc) this.col.push(cc[i],cc[i+1],cc[i+2]); else this.col.push(colore.r,colore.g,colore.b); this.tip.push(tp); this.fil.push(this.fc); }
-  if(q!==g) q.dispose(); g.dispose(); return this;
+  var m=this.pila[this.pila.length-1], I=g.index?g.index.array:null, P, N, cc, i, j, k, nv, n;
+  if(I){ var p=g.attributes.position.array, v=g.attributes.normal.array, L=g.attributes.position.count*3;
+    if(GP.length<L){ GP=new Float32Array(L*2); GN=new Float32Array(L*2); }
+    NM.getNormalMatrix(m);
+    for(k=0;k<L;k+=3){ v3.set(p[k],p[k+1],p[k+2]).applyMatrix4(m); GP[k]=v3.x; GP[k+1]=v3.y; GP[k+2]=v3.z; v3.set(v[k],v[k+1],v[k+2]).applyNormalMatrix(NM); GN[k]=v3.x; GN[k+1]=v3.y; GN[k+2]=v3.z; }
+    P=GP; N=GN; n=I.length; }
+  else { g.applyMatrix4(m); P=g.attributes.position.array; N=g.attributes.normal.array; n=P.length/3; }
+  cc=g.attributes.color?g.attributes.color.array:null;      // una geometria può portare i suoi colori, vertice per vertice (la patina delle statue)
+  var tp=tipoDi(colore)+this.lt; if(this.finti&&tp===0&&colore===RM.P.intonaco){ tp=.015; colore=STUCCO_T; }
+  var pos=this.pos, nor=this.nor, col=this.col, tip=this.tip, fil=this.fil, fc=this.fc, r=cc?0:colore.r, gr=cc?0:colore.g, bl=cc?0:colore.b;
+  for(j=0;j<n;j++){ i=I?I[j]:j; k=i*3; pos.push(P[k],P[k+1],P[k+2]); nor.push(N[k],N[k+1],N[k+2]); if(cc) col.push(cc[k],cc[k+1],cc[k+2]); else col.push(r,gr,bl); tip.push(tp); fil.push(fc); }
+  g.dispose(); return this;
 };
 /* triangolo in coordinate locali, normale dal verso dei vertici */
 C.prototype.tri=function(p0,p1,p2,colore){
@@ -48,7 +59,8 @@ C.prototype.tri=function(p0,p1,p2,colore){
   a.set(p0[0],p0[1],p0[2]).applyMatrix4(m); b.set(p1[0],p1[1],p1[2]).applyMatrix4(m); c.set(p2[0],p2[1],p2[2]).applyMatrix4(m);
   n.crossVectors(ab.subVectors(b,a),ac.subVectors(c,a)).normalize();
   this.pos.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z);
-  var tp=tipoDi(colore)+this.lt, sf=this.sf; if(this.finti&&tp===0&&colore===P.intonaco){ tp=.015; colore=STUCCO_T; } for(var i=0;i<3;i++){ this.nor.push(n.x,n.y,n.z); this.col.push(colore.r,colore.g,colore.b); this.tip.push(tp); this.fil.push(sf?sf[i]:this.fc); }
+  var tp=tipoDi(colore)+this.lt, sf=this.sf; if(this.finti&&tp===0&&colore===P.intonaco){ tp=.015; colore=STUCCO_T; }
+  var nx=n.x, ny=n.y, nz=n.z, r=colore.r, g=colore.g, bl=colore.b; this.nor.push(nx,ny,nz,nx,ny,nz,nx,ny,nz); this.col.push(r,g,bl,r,g,bl,r,g,bl); this.tip.push(tp,tp,tp); if(sf) this.fil.push(sf[0],sf[1],sf[2]); else this.fil.push(this.fc,this.fc,this.fc);      // tre vertici in un colpo (26 dicembre 2026)
   return this;
 };
 C.prototype.quad=function(p0,p1,p2,p3,colore){ return this.tri(p0,p1,p2,colore).tri(p0,p2,p3,colore); };
@@ -318,12 +330,13 @@ C.prototype.fine=function(fn){ var a=this.tip.length; fn(this); this.segnaFini(a
 C.prototype.segnaFini=function(a){ if(this.tip.length>a) (this.fini||(this.fini=[])).push(a,this.tip.length); return this; };
 C.prototype.geometria=function(){
   var g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(this.pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(this.col,3)); g.setAttribute('tipo',new THREE.Float32BufferAttribute(this.tip,1));
-  if(this.conFascia||this.conScale||this.conStatue) g.setAttribute('fila',new THREE.Float32BufferAttribute(this.fil,1));      // solo dove ci sono fasce o scale: altrove l'attributo manca e vale zero
+  g.setAttribute('position',new THREE.BufferAttribute(f32(this.pos),3)); g.setAttribute('normal',new THREE.BufferAttribute(f32(this.nor),3)); g.setAttribute('color',new THREE.BufferAttribute(f32(this.col),3)); g.setAttribute('tipo',new THREE.BufferAttribute(f32(this.tip),1));
+  if(this.conFascia||this.conScale||this.conStatue) g.setAttribute('fila',new THREE.BufferAttribute(f32(this.fil),1));      // solo dove ci sono fasce o scale: altrove l'attributo manca e vale zero
   if(this.fini&&RM.vertici&&!RM.telDef&&!RM.piccolo){ var fa=new Float32Array(this.tip.length); for(var fi=0;fi<this.fini.length;fi+=2) fa.fill(1,this.fini[fi],this.fini[fi+1]); g.setAttribute('fine',new THREE.Float32BufferAttribute(fa,1)); }      // segno provvisorio: RM.vertici lo toglie
   if(RM.vertici) RM.vertici.registra(g);      // i vertici doppi si tolgono a costruzione finita (js/base.js, RM.vertici)
   return g;
 };
+function f32(a){ var n=a.length, f=new Float32Array(n), i; for(i=0;i<n;i++) f[i]=a[i]; return f; }      // la stessa copia (arrotondata a 32 bit) di new Float32Array(lista), più svelta (26 dicembre 2026)
 C.prototype.maglia=function(materiale){ if(this.conFascia&&materiale&&materiale.defines) materiale.defines.RM_LOD=''; var m=new THREE.Mesh(this.geometria(),materiale); m.castShadow=m.receiveShadow=true; return m; };
 
 RM.Costruttore=C;
@@ -409,8 +422,9 @@ RM.togliFondiDoppi=function(g,ymax,sotto,alza){
   if(!tolti) return g;
   var n=new THREE.BufferGeometry();
   Object.keys(g.attributes).forEach(function(nome){ var at=g.attributes[nome], s=at.itemSize, src=at.array, dst=new Float32Array((nt-tolti)*3*s), j=0;
-    for(t=0;t<nt;t++){ if(via[t]) continue; for(k=0;k<3*s;k++) dst[j++]=src[t*3*s+k]; }
-    n.setAttribute(nome,new THREE.Float32BufferAttribute(dst,s)); });
+    var t1, o, e;      // i triangoli di seguito che restano si copiano insieme (26 dicembre 2026, costruzione svelta)
+    for(t=0;t<nt;t=t1){ if(via[t]){ t1=t+1; continue; } for(t1=t+1;t1<nt && !via[t1];t1++); o=t*3*s; e=t1*3*s; if(e>src.length) e=src.length; if(e-o>48){ dst.set(src.subarray(o,e),j); j+=(t1-t)*3*s; } else for(k=o;k<t1*3*s;k++) dst[j++]=src[k]; }
+    n.setAttribute(nome,new THREE.BufferAttribute(dst,s)); });      // dst è già a 32 bit (26 dicembre 2026)
   n.computeBoundingBox(); n.userData.fondiTolti=tolti; n.userData.fondiAlzati=alzati; g.dispose(); if(RM.vertici) RM.vertici.registra(n); return n; };      // 22 dicembre 2026: anche la geometria nuova si registra: le varianti degli anni fuori scena all'apertura restavano senza vertici riusati e coi dettagli minuti sempre accesi
 /* «Che cosa sappiamo davvero»: i materiali possono prendere la tinta della loro classe di certezza
    (A: posizione e forma certe; B: posizione certa, forma ricostruita; C: ipotesi). RM.sapere.q va da 0 (colori veri) a 1 (tinta piena);

@@ -118,9 +118,10 @@ var CAMPID={box:[-48,4,-40,24], passo:.2, g:null,
 RM.AC_POL=[[7,-2.5],[7,4.3],[5,7],[3.1,8],[1,9.2],[-2.6,9.2],[-4.8,7],[-5.5,6.2],[-5.5,-1],[-3.6,-4],[-1,-4.9]];      // il recinto dell'area Capitolina nel riferimento del tempio di Giove ((-29; 0), giro 0,5): lo legge anche js/monumenti.js (AC_POL); il muro è spesso 2 m attorno a questa linea
 CAMPID.area=RM.AC_POL.map(function(p){ var c=Math.cos(.5), s=Math.sin(.5); return [-29+p[0]*c+p[1]*s, -p[0]*s+p[1]*c]; });
 function dPoli(P,x,z){      // distanza col segno da un poligono chiuso: positiva dentro
-  var m=1e9, dentro=false, i, j;
-  for(i=0,j=P.length-1;i<P.length;j=i++){ var ax=P[j][0], az=P[j][1], bx=P[i][0], bz=P[i][1], dx=bx-ax, dz=bz-az, t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));
-    m=Math.min(m,Math.hypot(ax+dx*t-x,az+dz*t-z)); if((az>z)!==(bz>z) && x<dx*(z-az)/dz+ax) dentro=!dentro; }
+  var m=1e9, m2=1e18*(1+1e-9), dentro=false, i, j;
+  for(i=0,j=P.length-1;i<P.length;j=i++){ var ax=P[j][0], az=P[j][1], bx=P[i][0], bz=P[i][1], dx=bx-ax, dz=bz-az, t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz))), X=ax+dx*t-x, Y=az+dz*t-z;
+    if(!(X*X+Y*Y>=m2)){ m=Math.min(m,Math.hypot(X,Y)); m2=m*m*(1+1e-9); }      // un lato di sicuro più lontano del minimo trovato non lo cambia (il NaN passa come prima)
+    if((az>z)!==(bz>z) && x<dx*(z-az)/dz+ax) dentro=!dentro; }
   return dentro?m:-m; }
 function campiNaturale(x,z){      // il colle naturale, in metri sul mare
   var d20=dPoli(CAMPID.c20,x,z); if(d20<0) return 20+2.5*d20;
@@ -223,7 +224,11 @@ function hZone(x,z,vecchio){
   if(cx>=0 && cz>=0 && cx<IZ.NX && cz<IZ.NZ) lista=IZ.celle[cz*IZ.NX+cx]||NESSUNA;
   nl=lista?lista.length:Z.length;
   for(j=0;j<nl;j++){ i=lista?lista[j]:j; q=Z[i]; if(q.h==null || (q.soloVecchio && !vecchio)) continue; t=q.t||7; d=Math.abs(x-q.x)+Math.abs(z-q.z); if(d>(q.r+(q.R||0)+t)*1.5) continue;      // soloVecchio: la zona del tempio di Giove spiana solo il terreno di prima
-    d=RM.dZona(q,x,z); if(d<q.r+t){ w=1-RM.sfuma(q.r,q.r+t,d); if(w<=0) continue; if(w>meglio) meglio=w; p=w*w; p*=p; p*=p; sp+=p; sh+=p*q.h; } }
+    var R=q.r+t, X=x-q.x, Y=z-q.z, s2; if(q.a){ var X0=Math.max(Math.abs(X*q.c-Y*q.s)-q.a,0); Y=Math.max(Math.abs(X*q.s+Y*q.c)-q.b,0); X=X0; }      // gli stessi scarti di RM.dZona (26 dicembre 2026: la radice solo nella fascia di sfumatura)
+    s2=X*X+Y*Y; if(s2>=R*R*(1+1e-9)) continue;      // di sicuro oltre R: d<R era falso
+    if(q.r>0 && s2<q.r*q.r*(1-1e-9)) w=1;      // di sicuro dentro q.r: il peso era 1
+    else { d=Math.hypot(X,Y); if(!(d<R)) continue; w=1-RM.sfuma(q.r,R,d); if(w<=0) continue; }
+    if(w>meglio) meglio=w; p=w*w; p*=p; p*=p; sp+=p; sh+=p*q.h; }
   if(!meglio) return y;
   if(vecchio) return y*(1-meglio)+sh/sp*meglio;
   var v=y*(1-meglio)+sh/sp*meglio, mk;
@@ -270,7 +275,12 @@ catch(e){ document.getElementById('errore').hidden=false; RM.guasto=true; if(win
 var TOCCO_Q=(function(){ var m=function(q){ return !!(window.matchMedia && window.matchMedia(q).matches); }, dito=navigator.maxTouchPoints>0, ua=navigator.userAgent||'';
   if(m('(pointer:coarse)')) return true; if(!dito) return false; if(/[?&]tocco=si/.test(location.search)) return true;
   return !(m('(pointer:fine)') && m('(hover:hover)') && !/Android|iPhone|iPad|iPod|Mobile|Macintosh/i.test(ua)); })(); RM.tocco=TOCCO_Q;
-var piccolo=Math.min(window.innerWidth,window.innerHeight)<700; RM.piccolo=piccolo;
+/* Il computer (26 dicembre 2026, sera): nessun tocco e uno schermo di almeno 560 punti sul lato corto. Prima ne servivano 700, e un portatile con lo schermo ingrandito da Windows (al 175% restano circa 615 punti)
+   prendeva la regola dei telefoni (60 al secondo o si scende). E `piccolo`, che sceglie le geometrie, le trame e la gente leggere fatte per i telefoni, guardava solo la finestra: un computer con la
+   finestra alta meno di 700 punti (1280 x 599, quella dell'utente) costruiva la Roma dei telefoni. Ora conta solo dove non c'è un computer. ?finestra=prima rimette la regola di prima. */
+var FIN_PRIMA=/[?&]finestra=prima/.test(location.search), LATO_SCH=0; try{ LATO_SCH=Math.min(screen.width,screen.height)||0; }catch(e){}
+var PC_Q=!TOCCO_Q && LATO_SCH>=(FIN_PRIMA?700:560);
+var piccolo=Math.min(window.innerWidth,window.innerHeight)<700 && (FIN_PRIMA || !PC_Q); RM.piccolo=piccolo;
 RM.largW=window.innerWidth; window.addEventListener('resize',function(){ RM.largW=window.innerWidth; },{passive:true});      // la larghezza della finestra per chi la guarda a ogni fotogramma (28 novembre 2026): leggere window.innerWidth dopo che i nomi dei monumenti hanno scritto i loro stili obbliga il browser a rifare l'impaginazione in mezzo al fotogramma
 /* La «veste» (24 novembre 2026, fase 2; l'utente: «dobbiamo fare in modo davvero che migliori l'aspetto di Roma almeno da pc»): suolo, erba, luce, occlusione, acqua, tetti e muri.
    Dal 24 novembre 2026, sera, anche sui telefoni (l'utente: «Secondo te non si può migliorare la qualità della città anche su telefonino?»): il codice nuovo degli shader si compila
@@ -655,7 +665,7 @@ var VESTE_SUOLO_B=['if(uVeste>0.5){',
    Le prime due si usano divise per la loro media: da lontano i mipmap le riducono a 1 e non cambiano il colore, né sfarfallano. */
 function trameVeste(){
   function onda(W,H,disegna){ var c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d'); disegna(g,W,H);
-    var d=g.getImageData(0,0,W,H).data, m=[0,0,0], k, lin=function(v){ return Math.pow(v/255,2.2); };      // three r128 non decodifica le trame passate come uniformi: lo shader le porta in lineare con la potenza 2,2, e la media si fa allo stesso modo
+    var d=g.getImageData(0,0,W,H).data, m=[0,0,0], k, TL=new Float64Array(256), lin=function(v){ return TL[v]; }; for(k=0;k<256;k++) TL[k]=Math.pow(k/255,2.2);      // 26 dicembre 2026 (costruzione svelta): 256 valori possibili, calcolati una volta      // three r128 non decodifica le trame passate come uniformi: lo shader le porta in lineare con la potenza 2,2, e la media si fa allo stesso modo
     for(k=0;k<W*H;k++){ m[0]+=lin(d[k*4]); m[1]+=lin(d[k*4+1]); m[2]+=lin(d[k*4+2]); }
     var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     return {t:t, media:new THREE.Vector3(m[0]/(W*H),m[1]/(W*H),m[2]/(W*H))}; }
@@ -723,8 +733,11 @@ function posaSuolo(){
     var cvF=new THREE.CatmullRomCurve3(pre.concat(Lf,post).map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), nF=Math.round(cvF.getLength());
     cvF.arcLengthDivisions=nF*2; cvF.updateArcLengths();
     for(kk=0;kk<=nF;kk++){ var pF=cvF.getPointAt(kk/nF), chF=Math.floor(pF.x/10)*4096+Math.floor(pF.z/10); (SECCHI[chF]||(SECCHI[chF]=[])).push(pF.x,pF.z); } }
-  function distAcqua(x,z){ var cx=Math.floor(x/10), cz=Math.floor(z/10), m=1e18, a, b, s, q;
-    for(a=-2;a<=2;a++) for(b=-2;b<=2;b++){ s=SECCHI[(cx+a)*4096+cz+b]; if(!s) continue; for(q=0;q<s.length;q+=2) m=Math.min(m,(s[q]-x)*(s[q]-x)+(s[q+1]-z)*(s[q+1]-z)); }
+  var VICINI=[0,0]; (function(){ for(var a=-2;a<=2;a++) for(var b=-2;b<=2;b++) if(a||b) VICINI.push(a,b); })();      // il secchio di mezzo per primo (il minimo non dipende dall'ordine)
+  function distAcqua(x,z){ var cx=Math.floor(x/10), cz=Math.floor(z/10), m=1e18, k, a, b, s, q, lx, lz;
+    for(k=0;k<VICINI.length;k+=2){ a=VICINI[k]; b=VICINI[k+1]; s=SECCHI[(cx+a)*4096+cz+b]; if(!s) continue;
+      lx=a>0?10*(cx+a)-x:a<0?x-10*(cx+a+1):0; lz=b>0?10*(cz+b)-z:b<0?z-10*(cz+b+1):0; if(lx*lx+lz*lz>m*(1+1e-9)+1e-9) continue;      // il secchio intero è più lontano del punto già trovato
+      for(q=0;q<s.length;q+=2) m=Math.min(m,(s[q]-x)*(s[q]-x)+(s[q+1]-z)*(s[q+1]-z)); }
     return m>400?1e9:Math.sqrt(m); }
   for(i=0;i<pos.count;i++){
     x=curva(pos.getX(i)); z=curva(pos.getZ(i));
@@ -2366,9 +2379,8 @@ var TEL_Q={figScena:52000};      // il «telefono» nelle file a quattro gradini
 function completaQ(){ for(var k in RM.QUALITA){ var v=RM.QUALITA[k]; if(Array.isArray(v) && v.length<5) v[4]=(k in TEL_Q)?TEL_Q[k]:v[0]; } }
 var TARDO=1.35;      // 28 novembre 2026, quinto giro: sul banco da telefono la scheda grafica nell'800 sul Foro costa da 1,5 («telefono») a 1,75 volte («massima») il 300; si conta un terzo in più, il resto lo tiene la scala adattiva
 var COSTO=[.95,1,1.15,1.5,1.9];      // costo di un fotogramma per gradino, nell'ordine della scala, rispetto al «telefono»: sulla Radeon a 393 x 852 (densità 3) 0,95 / 1 / 1,05 / 1,2 / 1,35, con la scena che pesa quasi tutto il fotogramma; qui alzati per le schede che pagano soprattutto i pixel (alta 1,56 e massima 2,25 volte i pixel)
-var LATO_SCH=0; try{ LATO_SCH=Math.min(screen.width,screen.height)||0; }catch(e){}
-var PC_Q=!TOCCO_Q && LATO_SCH>=700;      // il PC (25 novembre 2026, si veda in testa al blocco): nessun tocco e uno schermo non piccolo; conta lo schermo, non la finestra (un portatile a 1366 x 768 ha meno di 700 punti d'altezza dentro il browser)
-var PC_SALE=1/42, PC_SCENDE=1/35, PC_PAVIMENTO=1/24, PC_LUNGO=.045, PC_N=90, PC_REGOLA='pc2';      // le soglie del PC, in secondi per fotogramma (si veda in testa al blocco); PC_LUNGO: un fotogramma da 50 millesimi a 60 Hz; PC_N: i fotogrammi guardati per scendere (tutta la finestra, più di due secondi a 40 al secondo: con venti, fra 16,7 e 33,3 millesimi mescolati, la media balla di 4 millesimi e un gradino da 39 al secondo scenderebbe per caso); PC_REGOLA: la versione della regola, nella firma del gradino ricordato
+/* LATO_SCH e PC_Q: in testa al file, accanto a `piccolo` (dal 26 dicembre 2026). Il PC (25 novembre 2026): conta lo schermo, non la finestra (un portatile a 1366 x 768 ha meno di 700 punti d'altezza dentro il browser) */
+var PC_SALE=1/42, PC_SCENDE=1/35, PC_PAVIMENTO=1/24, PC_LUNGO=.045, PC_N=90, PC_REGOLA='pc3';      // le soglie del PC, in secondi per fotogramma (si veda in testa al blocco); PC_LUNGO: un fotogramma da 50 millesimi a 60 Hz; PC_N: i fotogrammi guardati per scendere (tutta la finestra, più di due secondi a 40 al secondo: con venti, fra 16,7 e 33,3 millesimi mescolati, la media balla di 4 millesimi e un gradino da 39 al secondo scenderebbe per caso); PC_REGOLA: la versione della regola, nella firma del gradino ricordato
 var SENZA_AO=/[?&]ao=0/.test(location.search), FIRMA='';      // ?ao=0 spegne l'occlusione d'ambiente (per le prove: le righe orizzontali dell'iPhone, 25 novembre 2026)
 try{ FIRMA=[screen.width,screen.height,Math.round((window.devicePixelRatio||1)*100)].join('x')+(PC_Q?'-'+PC_REGOLA:'')+'-s5'; }catch(e){}      // -s5 (28 novembre 2026, quinto giro): i gradini ricordati prima della scala adattiva erano scelti nel 235 senza margine per i secoli tardi: si rimisura      // sul PC la firma porta la versione della regola: i gradini ricordati con la regola dei telefoni (fino al 25 novembre 2026) non valgono più
 var P_DEF=PC_Q?2:(piccolo||TOCCO_Q)?1:2, qScelta=null, qUrl=(/[?&]qualita=(bassa|telefono|media|alta|massima)/.exec(location.search)||[])[1], memAuto=null;      // senza misura: «telefono» sui dispositivi al tocco e sugli schermi piccoli, «media» sul PC
@@ -2454,6 +2466,7 @@ function misuraAvvio(dt,lavoro,ora,calmo,T){
   var pulito=s<T*1.05 && lunghi<=n*.04 && l<T*.63, lento=s>T*1.12 || lunghi>n*.12;
   if(PC_Q){ pulito=s<suPC(T) && l50<=n*.02 && l<T*.63; lento=s>giuPC(T) || (alta.p!==P_MEDIA && l50>n*.13); }      // sul PC le soglie del PC: si parte da «media», che scende solo sotto i 24 al secondo (il pavimento)
   a.ultima={media:+(s*1000).toFixed(1), lunghi:lunghi, lavoro:+(l*1000).toFixed(1), carico:a.carico, gradino:nomeQ()};
+  if(lento && s<.1 && daVelo(ora)<RODA_2){ a.carico=0; return; }      // ingresso svelto: può essere ancora il rodaggio, si rimisura
   if(a.carico===0){
     if(lento && alta.p>P_MIN && a.scese<2){ a.scese++; mettiAlta(alta.p-1,'misura'); return; }      // lento: un gradino sotto, e si riprova
     if(pulito && !a.scese){ a.carico=1; return; }
@@ -2489,12 +2502,18 @@ function passoAlta(dt,lavoro,ora,calmo){ oraPasso=ora; try{ giudica(dt,lavoro,or
    mentre un cambio di gradino accendeva o spegneva veste, occlusione e figure e rifaceva la mappa delle ombre a un'altra misura. In scena: densità e tela come a scena
    tranquilla, nessuna salita, la misura d'avvio rimandata; si scende solo se la scena proprio non regge (media oltre 1,25 volte il periodo, almeno otto fotogrammi lunghi su venti). */
 function inScena(){ return !!(RM.scenaInCorso && RM.scenaInCorso()); }
+/* Il rodaggio dell'ingresso svelto (26 dicembre 2026, notte). Alzato il velo, la scheda grafica finisce per conto suo di sistemare i programmi appena ricevuti: per una dozzina di secondi (misura su una
+   AMD integrata) la stessa scena, con gli stessi disegni, va a 17-21 fotogrammi al secondo invece di 37, poi torna di colpo al suo ritmo. Chi giudicava allora scendeva a «telefono» e ci restava.
+   Per quindici secondi dal velo la qualità non si giudica; fino a quaranta un giudizio «lento» della misura d'avvio si rifà, salvo sotto i dieci al secondo. */
+var RODA_1=15000, RODA_2=40000;
+function daVelo(ora){ return !pigro ? 1e9 : pigro.dati.alzatoMs ? ora-pigro.dati.alzatoMs : 0; }
+function rodaggio(ora){ return daVelo(ora)<RODA_1; }
 function giudica(dt,lavoro,ora,calmo){
   var sc=inScena(); if(sc) calmo=true;
   if(calmo!==alta.calmo){ alta.calmo=calmo; alta.calmoDa=ora; if(!calmo) alta.calmoD=false; if(aggiornaMisura()) alta.f.length=0; }      // nei voli la tela degli effetti e la densità tornano alla base, a scena tranquilla risalgono
   if(calmo && !alta.calmoD && ora-alta.calmoDa>700){ alta.calmoD=true; if(aggiornaMisura()){ alta.f.length=0; alta.assesta=ora+500; } }      // la densità alta torna dopo 0,7 secondi di calma: un tocco breve non rifà la tela due volte
   if(!altaAdatta || ora<(alta.assesta||0)) return;
-  if(ora-disturbo<1000 || ora-ultimoAnno<1500){ alta.f.length=0; alta.calma=0; return; }
+  if(ora-disturbo<1000 || ora-ultimoAnno<1500 || rodaggio(ora)){ alta.f.length=0; alta.calma=0; return; }
   var T=TQ(), f=alta.f, k, n, s=0, l=0; f.push(dt,lavoro); if(f.length>180) f.splice(0,2);
   if(!avvio.fatta){ if(!sc) misuraAvvio(dt,lavoro,ora,calmo,T); return; }      // in scena la misura aspetta (disegnerebbe la scena due o tre volte per fotogramma)
   if(alta.verifica && f.length>=80){ var v=alta.verifica; alta.verifica=null; for(k=0;k<f.length;k+=2) s+=f[k]; s/=f.length/2;      // una discesa a scena tranquilla che non ha migliorato il ritmo: il freno è altrove, si torna su e non si scende più
@@ -2919,6 +2938,7 @@ function chiaveMat(m){ return (Array.isArray(m.material)?m.material.map(function
    momento d'ozio se ne fanno più d'una, finché non ne nasce uno nuovo. RM.preparaAffretta() passa ciò che resta alla fila di un fotogramma per volta (chi ne ha bisogno subito).
    Serve a: la prima apertura della scheda «Roma» sul telefono (la città sotto il velo, si veda js/pagina.js), la scena dell'800 e le altre scene delle tappe (js/scene-tappe.js).
    ombre:true prepara anche i programmi della mappa delle ombre (disegnandola con quella sola maglia): solo dove la città non si vede, poi la mappa si rifà. */
+var quietiChiesti=0, TETTO_VOLO=+new URLSearchParams(location.search).get('volo')||6;      // ingresso svelto: quante cose della fila hanno già chiesto il loro programma, e quanti programmi insieme (?volo=N per le prove)
 var ultimoTocco=0, quietoInCorso=false, quietoOmbre=false, ombraSporca=false;
 ['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function(t){ window.addEventListener(t,function(){ ultimoTocco=performance.now(); },{capture:true,passive:true}); });
 function ferma(){ var t=performance.now();
@@ -2928,11 +2948,18 @@ var ozio=window.requestIdleCallback||function(f){ return setTimeout(function(){ 
 function giroQuieto(scad){ quietoInCorso=false; if(RM.preparaAlVelo || !quieti.length) return;
   if(!ferma()){ quietoInCorso=true; setTimeout(function(){ ozio(giroQuieto); },250); return; }
   var p0=(renderer.info.programs||[]).length, n=0;
+  /* ingresso svelto: prima si chiedono i programmi di tutta la fila, al più sei in lavorazione (la scheda grafica deve anche disegnare), senza caricare né disegnare nulla; quando ci sono tutti si caricano le cose, come sempre */
+  if(pigro && (quietiChiesti<quieti.length || pigro.inVolo())){ var libero=TETTO_VOLO-pigro.inVolo();
+    if(libero>0 && quietiChiesti<quieti.length) pigro.chiedi(function(){ var t0=performance.now(); while(quietiChiesti<quieti.length && performance.now()-t0<5){ var q=quieti[quietiChiesti++]; if(q.m.parent) RM.prepara([q.m]); if((renderer.info.programs||[]).length-p0>=libero) break; } });
+    quietoInCorso=true; if(quietiChiesti<quieti.length && libero>0) ozio(giroQuieto); else setTimeout(function(){ ozio(giroQuieto); },80); return; }
+  if(pigro && !pigro.dati.programmiMs){ pigro.dati.programmiMs=Math.round(performance.now()); pigro.dati.programmi=p0; }
   while(quieti.length && (n===0 || scad.timeRemaining()>6)){ var e=quieti.shift(); n++; if(!e.m.parent) continue;
+    if(pigro){ quietiChiesti=Math.max(0,quietiChiesti-1); pigro.inizio(); RM.prepara([e.m]); if(pigro.manca && (e.giri=(e.giri||0)+1)<60) quieti.push(e); if((renderer.info.programs||[]).length!==p0 || pigro.manca) break; continue; }
     RM.prepara([e.m],false,e.ombre && RM.fuoriVista);      // i programmi delle ombre solo se la città non si vede: la mappa disegnata con una maglia sola non deve comparire
     if((renderer.info.programs||[]).length!==p0) break; }      // ne è nato uno: si cede il passo
   if(!quieti.length && quietoOmbre){ quietoOmbre=false; RM.chiediOmbra(); }
-  if(quieti.length){ quietoInCorso=true; ozio(giroQuieto); } }
+  if(quieti.length){ quietoInCorso=true; if(pigro && pigro.manca) setTimeout(function(){ ozio(giroQuieto); },60); else ozio(giroQuieto); }
+  else if(pigro && !pigro.dati.tuttoMs) pigro.dati.tuttoMs=Math.round(performance.now()); }
 /* 28 novembre 2026, sera: su Safari per iPhone (al tocco e senza requestIdleCallback) la preparazione di tutti i programmi NON parte più: nel confronto fra le versioni fatto
    dall'utente, la pagina di oggi «com'è in rete» faceva 11 fotogrammi al secondo con fermi oltre il secondo per decine di secondi dopo il caricamento (89 programmi
    contro 54, la scena disegnata una volta e mezza per fotogramma), peggio che con tutti i pixel e senza preparazione (20). ?prepara=1 la riaccende lì. */
@@ -2940,6 +2967,29 @@ function preparaConsentita(){
   return !(/[?&]prepara=0/.test(location.search) || (TOCCO_Q && !window.requestIdleCallback && !/[?&]prepara=1/.test(location.search)));
 }
 var preparaAllAvvio=preparaConsentita();
+/* INGRESSO SVELTO (26 dicembre 2026). Due terzi dell'attesa per entrare a Roma erano i 94 programmi della scheda grafica, preparati tutti dietro il velo: ma la prima veduta ne adopera una parte.
+   Con la copia locale di three (js/three-r128-parallelo.min.js, inserti rmPigro) un programma nuovo si manda alla scheda e non lo si aspetta: finché non è pronto (COMPLETION_STATUS_KHR) le cose che
+   lo adoperano non si disegnano. Dietro il velo si ripete la prima veduta finché non manca più nulla; poi il velo si alza e gli altri programmi si preparano a pagina ferma, pochi per volta (giroQuieto).
+   Chi va in un posto o in un anno che li chiede prima vede una cosa comparire con un attimo di ritardo, invece di una scena ferma. Un cambio di luci (tutti i programmi insieme) aspetta come prima.
+   Solo dove roma.html mette RM_SVELTO: per ora i computer; sui telefoni ?ingresso=svelto. ?ingresso=intero torna a prima. */
+var pigro=(function(){
+  if(!window.RM_SVELTO || !THREE.rmSvelto || !preparaAllAvvio) return null;
+  var gl=renderer.getContext(), ext=null, attesa=new Map(), tenute=new Map(), giro=0, ultimo=-1e9, sonda=0;
+  try{ ext=gl.getExtension('KHR_parallel_shader_compile'); }catch(e){}
+  if(!ext) return null;
+  function completo(p){ return gl.isContextLost() || !!gl.getProgramParameter(p,ext.COMPLETION_STATUS_KHR); }
+  function chiude(p,s){ attesa.delete(p); s.verifica(); io.fatti++; }
+  var io={manca:0, vivo:false, fatti:0, dati:{},
+    occupato:function(ora){ if(!attesa.size) return ora-ultimo<1500; if(ora-sonda>250){ sonda=ora; io.inVolo(); } return attesa.size>0; },      // mentre la scheda grafica prepara programmi i fotogrammi sono più lenti: la qualità automatica non deve giudicare adesso
+    nuovo:function(p,verifica){ ultimo=performance.now(); attesa.set(p,{verifica:verifica,t:performance.now(),giro:-1}); },
+    pronto:function(p){ var s=attesa.get(p); if(!s) return true; if(s.giro!==giro){ s.giro=giro; if(completo(p)){ chiude(p,s); if(io.vivo) RM.chiediOmbra(); return true; } } io.manca++; return false; },
+    /* un disegno per finta: three passa in rassegna le cose e chiede i loro programmi, senza caricare né disegnare nulla (rmLotto). I programmi restano tenuti (chiavi) finché la pagina vive */
+    chiedi:function(disegna){ var L={chiavi:tenute,errore:null,inviato:function(p,verifica){ io.nuovo(p,verifica); }}, rt=renderer.getRenderTarget(); renderer.rmLotto=L; try{ disegna(); }catch(e){ L.errore=e; } finally{ renderer.rmLotto=null; renderer.setRenderTarget(rt); } if(L.errore) console.warn('Ingresso svelto, richiesta',L.errore); gl.flush(); },
+    forza:function(p){ var s=attesa.get(p); if(s) chiude(p,s); },
+    inizio:function(){ giro++; io.manca=0; },
+    inVolo:function(){ var n=0, t=performance.now(); attesa.forEach(function(s,p){ if(completo(p)){ chiude(p,s); if(io.vivo) RM.chiediOmbra(); return; } if(t-s.t>90000){ attesa.delete(p); return; } n++; }); return n; } };
+  renderer.rmPigro=io; RM.svelto=io.dati; return io;
+})();
 /* Prova con la sola copia locale di r128. Il giro di raccolta non consuma la coda della 03.
    La cache di three tiene un riferimento in più per chiave fino al primo disegno completo. */
 var chiudiParallelo=null;
@@ -3118,8 +3168,11 @@ RM.vertici=(function(){
     var T=1; while(T<n*2 && T<32768) T*=2; if(!cacheV) cacheV=new Int32Array(32768); cacheV.fill(0,0,T);
     if(!idxV || idxV.length<n) idxV=new Uint32Array(n);
     var W=[]; for(k=0;k<nk;k++){ if(!scarto[k] || scarto[k].length<n*dim[k]) scarto[k]=new Uint32Array(n*dim[k]); W.push(scarto[k]); }
-    var mask=T-1, nu=0, idx=idxV, WP=W[0], WN=N?W[1]:null;
-    for(i=0;i<n;i++){ var i3=i*3;
+    var mask=T-1, nu=0, idx=idxV, WP=W[0], WN=N?W[1]:null, troppi=n*.9, esteso=false;
+    /* 26 dicembre 2026 (costruzione svelta): quasi tutte le geometrie sono posizione, normale, colore (3 numeri) più tipo e a volte fila (1): per quelle lo stesso giro è scritto per esteso,
+       senza i cicli dentro il ciclo (stessa impronta, stessa tabella, stessi confronti: stesso risultato). Si smette appena i vertici nuovi superano il 90%: la geometria resta com'era */
+    if((nk===4||nk===5) && dim[0]===3 && dim[1]===3 && dim[2]===3 && dim[3]===1 && (nk===4||dim[4]===1)){ nu=esteso_(P,V[1],V[2],V[3],nk===5?V[4]:null,W,n,mask,troppi,cacheV,idx); if(nu<0) return 0; esteso=true; }
+    if(!esteso) for(i=0;i<n;i++){ var i3=i*3;
       h=Math.imul(2166136261^P[i3],16777619); h=Math.imul(h^P[i3+1],16777619); h=Math.imul(h^P[i3+2],16777619); if(N){ h=Math.imul(h^N[i3],16777619); h=Math.imul(h^N[i3+1],16777619); h=Math.imul(h^N[i3+2],16777619); }
       p=(h^(h>>>15))&mask; u=cacheV[p];
       if(u){ var j3=(u-1)*3;
@@ -3127,7 +3180,7 @@ RM.vertici=(function(){
           for(k=N?2:1;k<nk;k++){ z=dim[k]; w=V[k]; var o2=W[k], x=i*z, y=(u-1)*z, e=x+z; while(x<e && w[x]===o2[y]){ x++; y++; } if(x<e) break; }
           if(k===nk){ idx[i]=u-1; continue; } } }
       for(k=0;k<nk;k++){ z=dim[k]; w=V[k]; var o3=W[k], x2=i*z, y2=nu*z; for(c=0;c<z;c++) o3[y2+c]=w[x2+c]; }
-      idx[i]=nu; cacheV[p]=++nu; }
+      idx[i]=nu; cacheV[p]=++nu; if(nu>troppi) return 0; }
     if(nu>n*.9) return 0;
     for(k=0;k<nk;k++){ a=A[nomi[k]]; z=dim[k]; var b=new THREE.BufferAttribute(new Float32Array(W[k].slice(0,nu*z).buffer),z,a.normalized); b.usage=a.usage; g.setAttribute(nomi[k],b); }
     var ix; if(nu<65536){ ix=new Uint16Array(n); for(i=0;i<n;i++) ix[i]=idx[i]; } else ix=idx.slice(0,n);
@@ -3135,12 +3188,26 @@ RM.vertici=(function(){
     g.dispose();      // se il primo disegno parziale l'aveva già caricata, la scheda grafica lascia i vecchi tamponi e prende i nuovi
     dati.prima+=n; dati.dopo+=nu; dati.geo++; g.userData.vertici=[n,nu];
     return 1; }
+  function esteso_(P,N,C,Q,F,W,n,mask,troppi,cache,idx){
+    var WP=W[0], WN=W[1], WC=W[2], WQ=W[3], WF=F?W[4]:null, nu=0, i, i3, h, p, u, j, j3, a, b, c, d, e, f, g0, g1, g2, q, s;
+    for(i=0,i3=0;i<n;i++,i3+=3){
+      a=P[i3]; b=P[i3+1]; c=P[i3+2]; d=N[i3]; e=N[i3+1]; f=N[i3+2]; g0=C[i3]; g1=C[i3+1]; g2=C[i3+2]; q=Q[i]; s=F?F[i]:0;
+      h=Math.imul(2166136261^a,16777619); h=Math.imul(h^b,16777619); h=Math.imul(h^c,16777619); h=Math.imul(h^d,16777619); h=Math.imul(h^e,16777619); h=Math.imul(h^f,16777619);
+      p=(h^(h>>>15))&mask; u=cache[p];
+      if(u){ j=u-1; j3=j*3;
+        if(a===WP[j3] && b===WP[j3+1] && c===WP[j3+2] && d===WN[j3] && e===WN[j3+1] && f===WN[j3+2] && g0===WC[j3] && g1===WC[j3+1] && g2===WC[j3+2] && q===WQ[j] && (!F || s===WF[j])){ idx[i]=j; continue; } }
+      j3=nu*3; WP[j3]=a; WP[j3+1]=b; WP[j3+2]=c; WN[j3]=d; WN[j3+1]=e; WN[j3+2]=f; WC[j3]=g0; WC[j3+1]=g1; WC[j3+2]=g2; WQ[nu]=q; if(F) WF[nu]=s;
+      idx[i]=nu; cache[p]=++nu; if(nu>troppi) return -1; }
+    return nu; }
   /* I dettagli minuti segnati da B.fine (js/costruttore.js) passano in coda, a gruppi interi di tre vertici: g.userData.grosso è quanti ne restano davanti */
   function inCoda(g){ var F=g.attributes.fine, f=F.array, n=F.count, i, k, j, nome, a, z, d, s, nG=0; g.deleteAttribute('fine');
     if(g.index || (g.userData&&g.userData.codaFissa)) return; for(i=0;i<n;i+=3) if(!f[i]) nG+=3; if(nG===n || nG===0) return;
     for(nome in g.attributes){ a=g.attributes[nome]; if(a.count!==n || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) return; }
     for(nome in g.attributes){ a=g.attributes[nome]; z=a.itemSize*3; s=a.array; d=new s.constructor(s.length); j=0; k=nG/3*z;
-      for(i=0;i<n;i+=3){ var o=i/3*z, e=o+z; if(f[i]) while(o<e) d[k++]=s[o++]; else while(o<e) d[j++]=s[o++]; } a.array=d; a.needsUpdate=true; }
+      var i1, o, e, m, fi;      // a blocchi: i triangoli di seguito con lo stesso segno si copiano insieme (26 dicembre 2026, costruzione svelta)
+      for(i=0;i<n;i=i1){ fi=!!f[i]; for(i1=i+3;i1<n && !!f[i1]===fi;i1+=3); o=i*a.itemSize; e=i1*a.itemSize; if(e>s.length) e=s.length; m=fi?k:j;
+        if(e-o>48) d.set(s.subarray(o,e),m); else while(o<e) d[m++]=s[o++]; if(fi) k+=(i1-i)*a.itemSize; else j+=(i1-i)*a.itemSize; }
+      a.array=d; a.needsUpdate=true; }
     g.userData.grosso=nG; dati.fini=(dati.fini||0)+n-nG; }
   function applica(){
     var t0=performance.now(), esclusi=new Set(), scelti=new Set(), i, g;
@@ -3159,6 +3226,13 @@ RM.vertici=(function(){
   dati.registra=function(g){ if(NO || dati.fatto) return; g.addEventListener('dispose',morta); reg.push(WR?new WeakRef(g):g); };      // le geometrie del costruttore, anche quelle che non stanno in scena (varianti degli anni)
   return dati; })();
 RM.preparaAlVelo=preparaAllAvvio;
+/* Ingresso svelto: roma.html chiama questi due fra un file e l'altro, mentre la città si costruisce. Tre programmi (il materiale dei monumenti e i suoi fratelli) vogliono da soli una ventina di secondi:
+   chiesti prima di costruire i monumenti, la scheda grafica li prepara intanto (26 dicembre 2026). Senza ingresso svelto non fanno nulla. */
+RM.ingresso={
+  pesanti:function(){ if(!pigro || !RM.unoPerTutti) return; var g=new THREE.BoxGeometry(1,1,1), n=g.attributes.position.count, L=[RM.unoPerTutti(),RM.primaProfondita()].map(function(m){ var o=new THREE.Mesh(g,m); o.castShadow=o.receiveShadow=true; if(m.userData.rovina) o.customDepthMaterial=m.userData.ombra; return o; });
+    g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3)); L.forEach(function(o){ scene.add(o); });
+    pigro.chiedi(function(){ L.forEach(function(o){ RM.prepara([o],false,true,true); }); }); L.forEach(function(o){ scene.remove(o); }); g.dispose(); },
+  sguardo:function(){ if(!pigro || !RM.preparaAlVelo) return; var t=performance.now(); pigro.chiedi(function(){ renderer.shadowMap.needsUpdate=true; renderer.setRenderTarget(post?post.tela:null); renderer.render(scene,camera); }); (pigro.dati.sguardi=pigro.dati.sguardi||[]).push([Math.round(t),Math.round(performance.now()-t),renderer.info.programs.length]); } };
 RM.preparaTutto=function(){
   if(!preparaConsentita()) return;
   RM.prepara(scene.children.filter(function(o){ return !o.isLight && !(o.userData && o.userData.copiaDi); }),'quieto',true);
@@ -3172,6 +3246,22 @@ if(RM.preparaAlVelo) document.addEventListener('DOMContentLoaded',function(){
     ombre.length=0; ombraSporca=ombraChiesta=true;
     if(window.RM_carica) RM_carica.citta('Il primo disegno');
   }
+  /* si disegna la prima veduta (sulla tela degli effetti, dietro il velo) finché tutti i suoi programmi ci sono: un giro li chiede, i seguenti trovano ciò che i primi non potevano sapere (gli effetti, le ombre) */
+  function passoSvelto(){
+    if(!iniziato && RM.ingresso) RM.ingresso.sguardo();
+    var D=pigro.dati, t=performance.now();
+    try{
+      if(!iniziato){ iniziato=true; D.inizioMs=Math.round(t); D.giri=0; if(RM.preparaPiena) RM.preparaPiena(); scene.updateMatrixWorld(true); RM.preparaTutto(); }
+      if(t-D.inizioMs<60000 && pigro.inVolo()){ setTimeout(passoSvelto,40); return; }
+      pigro.inizio(); D.giri++; renderer.shadowMap.needsUpdate=true;
+      if(post && post.attivo) post.disegna(scene,camera,1); else renderer.render(scene,camera);
+      if(pigro.manca && t-D.inizioMs<60000){ setTimeout(passoSvelto,40); return; }
+    }catch(e){ console.warn('Ingresso svelto interrotto',e); }
+    D.alVelo=renderer.info.programs.length; D.pronteMs=Math.round(performance.now()); D.restano=quieti.length;
+    RM.preparaAlVelo=false; ombraSporca=ombraChiesta=true;
+    if(window.RM_carica) RM_carica.citta('Il primo disegno');
+  }
+  if(pigro){ if(window.RM_carica) RM_carica.citta('Preparo la grafica'); requestAnimationFrame(passoSvelto); return; }
   function passo(){
     var inizio=performance.now();
     try{
@@ -3364,6 +3454,7 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
     if(iv>0 && iv<.2 && !document.hidden){ vuoti.push(iv); if(vuoti.length>60) vuoti.shift(); if(vuoti.length>=30 && vuoti.length%10===0) periodoV=mediana(vuoti); }      // senza disegnare: il battito dello schermo
     return; }
   tsV=0;      // il prossimo richiamo senza disegno non misura dal disegno di adesso
+  if(pigro) pigro.inizio();
   if(!RM.ritmoLibero && !RM.ritmo30 && ts!=null){
     if(aspettaBattito(ts)) return;
   } else battitoPrima=disegnoPrima=0;
@@ -3371,7 +3462,8 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
   var grezzo=orologio.getDelta(), dt=Math.min(grezzo,.1), ora=performance.now();
   RM.dtScena=Math.min(grezzo,.25);      // 28 novembre 2026, sesto giro: il tempo delle scene delle tappe (js/scene-tappe.js) col tetto di un quarto di secondo, non di un decimo: a 9 fotogrammi al secondo la scena non dura di più; il tetto resta contro i salti dopo un cambio di finestra
   var escluso=riposo && riposo.escludi;      // anche il primo disegno dopo il riposo comprende una parte della pausa
-  if(!escluso && !document.hidden && grezzo<.4 && ora-ultimoAnno>400){      // le pause (scheda nascosta, caricamento) e il viaggio fra due tappe non contano
+  var occupata=!!(pigro && pigro.occupato(ora));
+  if(!escluso && !occupata && !document.hidden && grezzo<.4 && ora-ultimoAnno>400){      // le pause (scheda nascosta, caricamento) e il viaggio fra due tappe non contano
     if(scalda>0) scalda--; else if(!provaQ && !inScena() && avvio.fatta && ALTA===1 && DENS<=PR0+.001 && (altaAdatta?alta.p===0:true)){ somma+=grezzo; quanti++; }      // il regolatore di prima: in automatica solo in «bassa» (sopra, il ritmo lo guarda la scala della qualità), con una scelta a mano dove la tela è a 1
     if(quanti>=50){ regola(somma/quanti); somma=0; quanti=0; }
   }
@@ -3403,10 +3495,10 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
     var dd=camera.position.distanceTo(controlli.target)||1, mv=(camera.position.distanceTo(occhioPrima)+controlli.target.distanceTo(puntoPrima))/dd/Math.max(dt,.001);
     occhioPrima.copy(camera.position); puntoPrima.copy(controlli.target);
     var lavF=(performance.now()-ora)/1000, calmoF=!volo && ora-ultimoAnno>1500 && mv<.15;
-    passoAlta(iv>0&&iv<.4?iv:grezzo,lavF,ora,calmoF);
-    RM.scalaAdatta.passo(iv,lavF,ora,calmoF);
+    if(!occupata){ passoAlta(iv>0&&iv<.4?iv:grezzo,lavF,ora,calmoF);
+      RM.scalaAdatta.passo(iv,lavF,ora,calmoF); }
   }
-  if(!RM.disegnata && document.readyState!=='loading' && contenitore.clientWidth>40 && contenitore.clientHeight>40){ RM.disegnata=true; if(chiudiParallelo) chiudiParallelo(ora); if(window.RM_carica) RM_carica.cittaPronta(); }      // il primo disegno della città intera (tutti i file eseguiti): si toglie il velo dell'attesa (index.html). Sul telefono con la scheda della carta aperta la città non si disegna: il velo resta finché non la si apre
+  if(!RM.disegnata && document.readyState!=='loading' && contenitore.clientWidth>40 && contenitore.clientHeight>40 && !(pigro && pigro.manca && ora-(pigro.dati.pronteMs||0)<9000)){ RM.disegnata=true; if(pigro){ pigro.vivo=true; pigro.dati.alzatoMs=Math.round(ora); if(quieti.length && !quietoInCorso){ quietoInCorso=true; setTimeout(function(){ ozio(giroQuieto); },1200); } } if(chiudiParallelo) chiudiParallelo(ora); if(window.RM_carica) RM_carica.cittaPronta(); }      // il primo disegno della città intera (tutti i file eseguiti): si toglie il velo dell'attesa (index.html). Sul telefono con la scheda della carta aperta la città non si disegna: il velo resta finché non la si apre
   RM.tsCitta=ts;      // per le prove: quale battito ha disegnato davvero
   RM.lavoro=performance.now()-ora;      // millesimi di lavoro del processore in questo fotogramma (per la prova della qualità)
 })();
