@@ -5,8 +5,26 @@ from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D=sys.argv[1].rstrip('/')+'/'; U=R+'/img/infografiche/plastico/colosseo/'; EL=20; PX=46
 def pulita(im):
     im=im.convert('RGBA'); a=im.getchannel('A').point(lambda v: 0 if v<=22 else min(255,int((v-22)*255/233))); v=Image.new('RGBA',im.size,(0,0,0,0)); v.paste(im,(0,0),a.point(lambda x:255 if x else 0)); v.putalpha(a); return v
-for n in ['navi2','marinai2']:
-    v=pulita(Image.open(D+n+'.png')); v.save(U+n+'.webp','WEBP',quality=82,alpha_quality=85,method=5); print(n,v.size,os.path.getsize(U+n+'.webp')//1024,'KB')
+v=pulita(Image.open(D+'marinai2.png')); v.save(U+'marinai2.webp','WEBP',quality=82,alpha_quality=85,method=5); print('marinai2',v.size,os.path.getsize(U+'marinai2.webp')//1024,'KB')
+# Le navi (navi3.webp, da navi2.png), 26 dicembre 2026: dall'iPhone si vedeva un lampo dietro le barche. Ogni posa ha il suo rumore di resa, e l'ombra dell'albero sull'acqua cambiava da una cella all'altra:
+# tutto cio' che non e' remo e' ora la mediana delle 32 pose, uguale in tutte; via la macchia d'ombra staccata dallo scafo; i bordi della cella sfumano a zero
+def navi(src,dst,FW=336,FH=210):
+    S=pulita(Image.open(src)); O=S.copy()
+    for r in range(2):
+        F=[S.crop(((k%8)*FW,(k//8)*FH,(k%8)*FW+FW,(k//8)*FH+FH)) for k in range(r*32,r*32+32)]; P=[list(f.getdata()) for f in F]; M=[(0,0,0,0)]*(FW*FH)
+        for i in range(FW*FH):
+            p=sorted((d[i] for d in P),key=lambda p:(p[3],p[0]+p[1]+p[2]))[16]; x=i%FW; y=i//FW; X=x if r==0 else FW-1-x; b=min(x,FW-1-x)
+            if X>250 and y<128 and p[3]<95: p=(0,0,0,0)
+            if b<16 and p[3]<170: p=(p[0],p[1],p[2],int(p[3]*max(0,b-1)/15))
+            M[i]=p
+        X0,X1=(52,268) if r==0 else (FW-268,FW-52)
+        for k in range(32):
+            d=list(M)
+            for y in range(146,FH):
+                for x in range(X0,X1): d[y*FW+x]=P[k][y*FW+x]
+            n=Image.new('RGBA',(FW,FH)); n.putdata(d); kk=r*32+k; O.paste(n,((kk%8)*FW,(kk//8)*FH))
+    O.save(dst,'WEBP',quality=82,alpha_quality=85,method=5); print('navi3',O.size,os.path.getsize(dst)//1024,'KB')
+navi(D+'navi2.png',U+'navi3.webp')
 CE=math.cos(math.radians(EL)); out={}
 for n,yc in [('gus',1.35),('gua0',1.35),('gua1',1.35),('pin0',1.1),('pin1',1.1),('pex0',1.1),('pex1',1.1)]:
     F=[pulita(Image.open(D+f'{n}_{i:03d}.png')) for i in range(1 if n=='gus' else 32)]; W,H=F[0].size

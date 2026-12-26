@@ -36,10 +36,29 @@ Errore nostro corretto: fino alla versione 0741 l'infografica mostrava una torre
 
 Circa 1,5 m di acqua: stima moderna (Grout). Navi: numero e misura non detti. Coleman 1993 non letto.
 
-## 5. Mura Leonine (Gibson e Ward-Perkins 1983; il PDF è arrivato, le figure 2-5 vanno ancora misurate)
+## 5. Mura Leonine (S. Gibson e B. Ward-Perkins, «The Surviving Remains of the Leonine Wall. Part II: the Passetto», PBSR 51, 1983, pp. 222-239: LETTO; fig. 6, la ricostruzione, GUARDATA)
 
-Muro alto 7-8 m (1983, p. 236), torri larghe 6,6 m che sporgono 2,6; cima delle torri forse a padiglione, senza merli (1979, p. 54); merli murati visti sulle cortine. Giro delle Mura Leonine: chi le cambia cambia anche `cittaLeonina`.
+| Che cosa | Misura o forma | Stato |
+|---|---|---|
+| Muro | pieno, spesso circa 2,50 m, alto 7-8 m coi merli | LETTO |
+| Cammino e merli | cammino in cima, merli sul filo esterno | LETTO |
+| Paramento | mattoni di riuso; verso l'interno filari di blocchi di tufo al piede, fino a 3 m | LETTO |
+| Torri | rettangolari, larghe 6,60 m, 2,60 m fuori e 0,70 dentro; una ogni 140 m circa; tre finestre ad arco davanti, una per lato, tre verso il Borgo | LETTO |
+| Tetto a padiglione delle torri | ricostruzione degli autori | IPOTESI LORO |
+| Latrina a sbalzo accanto alle torri | ne resta una, forse un'altra | LETTO; nel modello a tutte: schema |
+| Arcate verso il Borgo | XII secolo, non di Leone IV | LETTO: tolte dal modello e dalla cinta delle infografiche |
 
-## 6. Cortile basso della Domus Augustana (Voigts 2012; il PDF è arrivato)
+ERRORI NOSTRI corretti: mura tutte di tufo, arcate del XII secolo date a Leone IV, torri troppo grandi e troppo fitte. Altezza della gronda, misura e passo dei merli e delle finestre: schema, dalla fig. 6.
 
-Cortile circa 24 × 26,6 m con 8 × 10 pilastri; piano terra circa 10,1 m, ordine superiore 6,2-6,25. Piano terra: cipollino, giallo antico, proconnesio; piano superiore: cipollino e portasanta, MAI pavonazzetto.
+## 6. Cortile basso della Domus Augustana (F. Voigts, «Das zweigeschossige Peristyl der Domus Augustana», in N. Sojc, Domus Augustana, 2012: LETTO; figg. 14, 21 e 23 GUARDATE)
+
+| Che cosa | Misura o forma |
+|---|---|
+| Cortile aperto | circa 24 x 26,6 m; 8 x 10 pilastri; passo 3,43 m sui lati corti, 2,95 m sui lunghi |
+| Portici | larghi circa 5 m, su quattro lati e due piani |
+| Piano di sotto | pilastri larghi 1,46 m, semicolonne ioniche di 6,64 m (giallo antico, cipollino, marmo bianco), trabeazione 1,62 m, attico fino a 10,10 m |
+| Piano di sopra | colonne corinzie di 5,02 m (cipollino e portasanta, MAI pavonazzetto), trabeazione 1,18 m, parapetti di 1 m, tetto piano a 7,8 m dal pavimento di sopra |
+| Oecus 320 | a nord-ovest, tre arcate di mezzo con due colonne fra i pilastri e un frontone appena rilevato: ipotesi di Voigts |
+| Rovina | lenta, a pezzi; nell'VIII secolo il piano di sopra forse ancora usato, quello di sotto in parte interrato (Augenti 1996, citato lì); i pilastri di sotto portati via solo in età moderna |
+
+Schema nel modello: ordine dei colori delle colonne, porte, finestre, quali arcate cadono.

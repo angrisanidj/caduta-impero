@@ -40,7 +40,9 @@ function citta(G){ var R=dado(29), i;
   OSM.st.forEach(function(s,i){ if(s.n.indexOf('Fori')>=0||s.t==='service') return; H.via(G,s.q,s.w+3.2,'#cfc6b4',.3+(i%7)*.006,1); });
   OSM.st.forEach(function(s,i){ var fori=s.n.indexOf('Fori')>=0, serv=s.t==='service'; H.via(G,s.q,serv&&!fori?3.5:s.w,serv?'#aaa398':'#6f6b68',.42+(i%9)*.006+(serv?-.1:0),serv?1:0); if(s.w>=12){ var L=percorso(s.q,0)[3]; for(var d0=4;d0<L-2;d0+=9){ var p=percorso(s.q,d0/L); if(ELL(p[0],p[1])>1.05&&Math.abs(p[0])<290&&Math.abs(p[1])<290) G.scatola(p[0],suolo(p[0],p[1])+.66,p[1],3.4,.05,.3,-p[2],'#e7e2d5'); } } }); }
 function isolati(G){ var R=dado(33), MU=['#d9b489','#c9906a','#e2cba2','#cf9f76','#e8d9b8','#c57f5c','#d6a577'];
-  OSM.ed.forEach(function(q,i){ var cx=0,cz=0; q.forEach(function(p){ cx+=p[0]/q.length; cz+=p[1]/q.length; }); if(Math.hypot(cx/94,cz/78)<1.2) return; if(cx<-150&&cx>-300&&cz>-70&&cz<40) return; /* sul tempio di Venere e Roma, gia' disegnato */
+  OSM.ed.forEach(function(q,i){ var cx=0,cz=0; q.forEach(function(p){ cx+=p[0]/q.length; cz+=p[1]/q.length; }); if(Math.hypot(cx/94,cz/78)<1.2) return; if(Math.hypot(cx+130,cz+37)<9||Math.hypot(cx+115,cz-89)<9) return; /* la base del Colosso e l'arco sono gia' disegnati (baseVecchie, arcoCostantino): OpenStreetMap li segna «building», e qui diventavano due case (26 dicembre 2026, l'utente: «sei sicuro degli edifici che si trovano dove c'era Colosso e Meta Sudans?») */
+    if(cx>-126&&cx<-98&&cz>20&&cz<78){ steso(G,q,'#ab8d6e',.6,2,.05); return; } /* accanto alla Meta Sudans restano solo fondazioni a filo del suolo (fotografia di Aeroshot): prima salivano come muri */
+    if(cx<-150&&cx>-300&&cz>-70&&cz<40) return; /* sul tempio di Venere e Roma, gia' disegnato */
     var w=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; q.forEach(function(p){ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); z0=Math.min(z0,p[1]); z1=Math.max(z1,p[1]); }); if((x1-x0)*(z1-z0)<900&&cz<-120&&cx>60) return; /* lassu' a nord-est un recinto piccolo e chiaro non si capiva */ var piccolo=(x1-x0)*(z1-z0)<150, rud=cz>40&&cx<-95; /* a ovest e a sud-ovest sono ruderi e basamenti del Palatino */
     if(rud||piccolo) palazzo(G,q,R,piccolo?2.6:3.6+R()*2,'#b98f6c',0); else palazzo(G,q,R,13+((i*7)%5)*1.6,MU[(i*5)%MU.length],(i%3)?1:0); });
   OSM.rov.forEach(function(q){ palazzo(G,q,R,1.4+R()*1.4,'#b07f60',0); }); }
@@ -56,7 +58,8 @@ function gente(G){ var R=dado(63), i, n=0;
   for(i=0;i<900&&n<330;i++){ var a=R()*6.28, r=1.04+R()*.22, x=94*r*Math.cos(a), z=78*r*Math.sin(a); if(a>1.9&&a<3.6&&R()<.4){} if(!suStrada(x,z,.6)){ turista(G,x,z,R); n++; } }
   for(i=0;i<260;i++){ var x2=-150+R()*70, z2=10+R()*120; if(inPiazza(x2,z2)) turista(G,x2,z2,R); }
   /* gruppi con la guida */ [[-112,44],[-60,100],[40,103],[-118,86],[-4,108]].forEach(function(g){ for(var k=0;k<14;k++) turista(G,g[0]+(R()-.5)*9,g[1]+(R()-.5)*6,R); }); }
-function baseVecchie(G){ G.tipo=1; G.cilindro(-123.3,suolo(-123.3,56.5),56.5,8.4,.55,'#c9bca2',32); G.scatola(H.COLX,suolo(H.COLX,H.COLZ),H.COLZ,17,.75,14,0,'#c9bca2'); G.tipo=0; G.scatola(H.COLX,suolo(H.COLX,H.COLZ)+.75,H.COLZ,13,.2,10,0,'#a8a873'); }
+function baseVecchie(G){ G.tipo=1; G.cilindro(-123.3,suolo(-123.3,56.5),56.5,8.4,.55,'#c9bca2',32); G.scatola(H.COLX,suolo(H.COLX,H.COLZ),H.COLZ,17,.75,14,0,'#c9bca2'); G.tipo=0; G.scatola(H.COLX,suolo(H.COLX,H.COLZ)+.75,H.COLZ,13,.2,10,0,'#a8a873');
+  /* la macchia di alberi bassi che oggi copre il basamento di tufo (fotografia di Aeroshot) */ var R=dado(19); [[-5,-2.6],[-1.6,1.6],[2,-2.4],[5.2,1.8],[-4.6,2.8],[1.6,3.4],[5.4,-2.8]].forEach(function(p){ H.albero(G,H.COLX+p[0],H.COLZ+p[1],5.6+R()*1.4,R); }); }
 function colosseoOggi(G){ H.ipogei(G); H.anelloFuori(G,{quota:H.speronata,senzaLoggia:1,atticoCol:TRS}); H.anelloDentro(G,H.orlo); H.ossatura(G,H.rovinaDentro(.45)); H.speroni(G); }
 function oggiT(G){ citta(G); baseVecchie(G); H.venereRoma(G,2); H.arcoCostantino(G); isolati(G); verde(G); traffico(G); gente(G); colosseoOggi(G); }
 function folla80(G){ var R=dado(71), V=['#8d3b34','#9b7a52','#a98f6a','#4f6d74','#7a5034','#c9b38f'];

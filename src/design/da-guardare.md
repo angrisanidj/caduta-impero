@@ -2734,3 +2734,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - L'inaugurazione: la Meta Sudans in cantiere, in basso a sinistra.
 - Oggi: prima la fotografia, poi la linea fra il 320 e oggi. Si trascina col dito?
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 322 (26 dicembre 2026): le infografiche dal PC
+- Dal tuo PC: qualunque infografica deve partire da sola dal primo quadro, con comandi e indice a destra, senza disegni tagliati.
+- In alto a destra c'è «Senza movimento»: apre la versione ferma.
+- «Il Colosseo» dal telefono, quadro delle navi: il lampo c'è ancora?
+- «Il Colosseo», ultimo quadro, metà «oggi»: a sinistra del Colosseo non ci sono più le due case; al loro posto il basamento con gli alberi e i resti a terra (che rifaccio meglio subito dopo).
+- NON PROVATI: il tuo portatile vero, iPhone e Android veri, Safari, Firefox.
