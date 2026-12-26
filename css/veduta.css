@@ -1,0 +1,16 @@
+/* La veduta di Roma nella pagina leggera e il bottone che apre la città (26 dicembre 2026; js/veduta.js) */
+.riquadro.roma.veduta{background:#C9BA98}
+.riquadro.veduta #scena{position:absolute;inset:0;overflow:hidden}
+.riquadro.veduta .ved{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.riquadro.veduta .ved.vis{opacity:1}
+.riquadro.veduta::after{background:linear-gradient(180deg,rgba(40,20,10,.34) 0%,rgba(40,20,10,0) 24%,rgba(40,14,10,0) 62%,rgba(40,10,12,.42) 100%)}
+.entra-roma{position:absolute;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:13px;min-height:56px;padding:8px 24px 8px 18px;border-radius:999px;background:var(--porpora);border:1px solid rgba(241,217,154,.75);color:#FFF7E6;text-decoration:none;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(34,6,11,.8)}
+.entra-roma:hover{background:#8D2634} .entra-roma:focus-visible{outline:3px solid var(--gold3);outline-offset:3px}
+.entra-roma svg{flex:none;color:var(--gold3)} .entra-roma span{display:block;line-height:1.2}
+.entra-roma b{display:block;font-family:var(--serif);font-weight:600;font-size:19px} .entra-roma small{display:block;margin-top:2px;font-family:var(--ui);font-size:13px;color:#F1DDB8}
+.riquadro.veduta .evento{display:none!important}
+.sk-3d{flex:none;display:flex;width:auto;margin:10px 12px 12px!important;align-items:center;justify-content:center;text-align:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;background:var(--porpora);color:#FFF7E6;font-family:var(--ui);font-size:15px;font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){ .riquadro.veduta .ved{transition:none} }
+/* nella pagina leggera la scheda di un monumento può coprire la veduta: qui sotto non c'è una città da guardare */
+@media (min-width:701px){ .riquadro.veduta #scheda{width:min(360px,calc(100% - 24px));max-height:calc(100% - 100px)} }
+@media (max-width:560px){ .riquadro.veduta #scheda:not(.sk-aperta){max-height:48vh;max-height:48dvh} }

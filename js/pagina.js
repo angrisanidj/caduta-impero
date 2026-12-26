@@ -506,7 +506,7 @@ if(tocco){
   ['gesturestart','gesturechange'].forEach(function(n){ document.addEventListener(n,function(e){ e.preventDefault(); },{passive:false}); });
 }
 RM.toccoApre=function(){ if(pizzicoSi || (pizzico && performance.now()-pizzico<450)) return true; if(tocco && !document.body.classList.contains('roma-grande')){ grande(true); return true; } return false; };
-function grande(si){
+function grande(si){ if(window.RM_SOLO) si=true;      // in roma.html la città è sempre a pagina piena (js/solo-roma.js)
   document.body.classList.toggle('roma-grande',si); $('btnGrande').setAttribute('aria-pressed',si?'true':'false'); $('btnGrande').textContent=si?'✕':'⤢';
   $('btnGrande').setAttribute('aria-label',si?'Esci dallo schermo intero':'Scena a tutto schermo'); $('btnGrande').title=si?'Chiudi':'Tutto schermo';
   if(si){ var tp=document.querySelector('.tempo'); document.body.style.setProperty('--tempo',(tp?tp.offsetHeight:92)+'px'); }      // i comandi stanno sopra la linea del tempo, quanto è alta
@@ -561,8 +561,8 @@ var ultimo=performance.now(), contaGiri=0, riavvolgimento=false;
 var daIndirizzo=tappaDaIndirizzo(location.hash);
 if(!RM.preparaAlVelo) setTimeout(function(){ if(RM.preparaTutto) RM.preparaTutto(); },2500);      // i programmi della scheda grafica di tutta la città, a pagina ferma (js/base.js, 28 novembre 2026): sul telefono mentre la città sta sotto il velo, così la prima apertura di «Roma» e le scene delle tappe non li compilano tutti insieme
 if(daIndirizzo>=0){ vai(daIndirizzo,true); }
-else{                                   // apertura dalla fine: la città del 550, poi il riavvolgimento
-  anno=550; vai(0); riavvolgimento=true; vel=(550-T[0].anno)/4.5; applica();      // il riavvolgimento non si consuma dietro il velo dei programmi; una tappa scelta sulla carta ha subito la precedenza
+else{                                   // apertura dalla fine: la città del 550, poi il riavvolgimento; nella pagina leggera (RM.spenta) si parte subito dal 235
+  if(RM.spenta) vai(0,true); else { anno=550; vai(0); riavvolgimento=true; vel=(550-T[0].anno)/4.5; applica(); }      // il riavvolgimento non si consuma dietro il velo dei programmi; una tappa scelta sulla carta ha subito la precedenza
 }
 avvio=false;
 window.addEventListener('hashchange',function(){ var i=tappaDaIndirizzo(location.hash); if(i>=0 && i!==idx) vai(i,true); });      // un indirizzo scritto a mano, o un link interno
@@ -677,7 +677,7 @@ window.addEventListener('hashchange',function(){ var i=tappaDaIndirizzo(location
   quandoLetto.push(scrivi);      // letto: via avviso e velo
   scrivi();
 })();
-window.RM_pagina={vai:vai, ferma:ferma, spie:SPIE, quando:function(f){ ascolto.push(f); }, tappa:function(){ return idx; }, annoOra:function(){ return anno; }, anno:function(y){ anno=meta=y; applica(true); }};      // anno(y): porta la scena a un anno qualsiasi senza cambiare tappa (js/confronto.js)
+window.RM_pagina={vai:vai, ferma:ferma, spie:SPIE, quando:function(f){ ascolto.push(f); }, tappa:function(){ return idx; }, annoOra:function(){ return anno; }, anno:function(y){ anno=meta=y; applica(true); }, grande:grande, schedaAperta:function(){ return schedaDi?schedaDi.id:''; }};      // anno(y): porta la scena a un anno qualsiasi senza cambiare tappa (js/confronto.js)
 })();
 
 /* il piede a voci che si aprono: un collegamento a #fonti, #come o #licenze (il menu in testa, un indirizzo con l'ancora) apre la voce e ci porta */

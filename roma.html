@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roma in 3D · Come finisce un impero</title>
+<meta name="description" content="Dal 235 all'852, la storia dell'Occidente romano in 59 tappe. Segui sulla carta i confini che cambiano, esplora Roma in 3D e leggi come i testimoni dell'epoca raccontarono quegli eventi.">
+<meta name="theme-color" content="#4A1119">
+<link rel="icon" type="image/svg+xml" href="img/icona.svg">
+<link rel="icon" type="image/png" href="img/icona-48.png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Come finisce un impero">
+<meta property="og:description" content="Dal 235 all'852, la storia dell'Occidente romano in 59 tappe. Segui sulla carta i confini che cambiano, esplora Roma in 3D e leggi come i testimoni dell'epoca raccontarono quegli eventi.">
+<meta property="og:url" content="https://angrisanidj.github.io/caduta-impero/">
+<meta property="og:image" content="https://angrisanidj.github.io/caduta-impero/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Apertura della pagina con il titolo e tre dati di sintesi. Sotto, la carta dei regni romano-barbarici nel 476 e una veduta di Roma dall'alto.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/stile.css?v=20261226-1740">
+<link rel="stylesheet" href="css/solo-roma.css?v=20261226-1740">
+</head>
+<body class="solo-roma"><script src="js/diario.js?v=20261226-1740"></script><!-- tempo-attesa già qui: la linea del tempo resta nascosta mentre la pagina si carica (dal 26 novembre 2026 la carta si vede prima che js/pagina.js sia arrivato, e la linea compariva sopra la carta, vuota); poi la governa js/pagina.js -->
+<div class="sipario" id="sipario"><!-- il velo della città (26 dicembre 2026; l'utente: «fare un velo carino ogni volta che la carica»): la veduta di Roma nell'anno scelto, il titolo della tappa e l'avanzamento; js/solo-roma.js -->
+  <div class="sipario-figura" id="siparioFigura" aria-hidden="true"></div>
+  <a class="velo-indietro" id="veloIndietro" href="index.html" aria-label="Torna alla pagina">‹ Torna alla storia</a>
+  <div class="sipario-dentro">
+    <p class="sipario-occhiello">Roma in 3D</p>
+    <p class="sipario-titolo" id="veloAnno">Roma</p>
+    <p class="velo-tappa" id="veloTappa"></p>
+    <div class="sipario-linea" aria-hidden="true"><i id="siparioOro"></i></div>
+    <p class="sipario-fase" id="siparioFase" role="status">Apro la città</p>
+  </div>
+</div>
+<script>/* La ricaduta (si veda js/base.js, CADUTA): il segno «rm-viva» c'è solo mentre la pagina è davanti; chi la lascia, la ricarica o la mette dietro lo toglie */
+window.RM_ricaduta=(function(){ var K='rm-viva', ora=false; try{ var v=+sessionStorage.getItem(K); ora=/[?&]ricaduta=1/.test(location.search) || (v>0 && Date.now()-v<120000); sessionStorage.removeItem(K); }catch(e){}
+  function segna(si){ try{ if(si) sessionStorage.setItem(K,Date.now()); else sessionStorage.removeItem(K); }catch(e){} }
+  function vede(){ segna(document.visibilityState==='visible'); }
+  segna(true); setInterval(function(){ if(document.visibilityState==='visible') segna(true); },5000); document.addEventListener('visibilitychange',vede); window.addEventListener('pagehide',function(){ segna(false); }); window.addEventListener('pageshow',vede);
+  return {ora:ora}; })();
+document.documentElement.classList.add('col-sipario');
+if(RM_ricaduta.ora) document.getElementById('siparioFase').textContent='La pagina si era chiusa da sola: la riapro più leggera';</script>
+<noscript><style>.sipario{display:none}</style></noscript>
+
+
+<main>
+  <section class="scene" id="scene" data-vista="roma">
+    
+
+    
+
+    <figure class="riquadro roma">
+      <div id="scena" aria-label="Modello tridimensionale di Roma"></div>
+      <div class="carica" id="caricaRoma"><div class="carica-dentro" role="status"><p class="carica-titolo">Roma in 3D</p><p class="carica-fase">I dati</p><span class="carica-filo" aria-hidden="true"><i></i></span></div></div>
+      <p class="conta"><span class="etichetta">Roma</span><b id="abitanti">—</b><span id="abitantiNota">abitanti, stima</span></p>
+      <div class="strumenti" id="strumenti">
+        <button class="apri" id="btnStrumenti" type="button" aria-expanded="false" aria-controls="vociStrumenti">Strumenti</button>
+        <div class="voci" id="vociStrumenti">
+          <button class="notte" id="btnNotte" type="button" aria-pressed="false">Notte</button>
+          <button class="pellegrino" id="btnPellegrino" type="button" aria-pressed="false">Percorso del pellegrino</button>
+          <button class="pellegrino confronta" id="btnConfronto" type="button" aria-pressed="false">Prima e dopo</button>
+          <button class="pellegrino sapere" id="btnSapere" type="button" aria-pressed="false">Che cosa sappiamo</button>
+          <button class="pellegrino" id="btnStrade" type="button" aria-pressed="true" title="I nomi antichi delle strade principali">Nomi delle strade</button>
+          <button class="pellegrino" id="btnColli" type="button" aria-pressed="true" title="I nomi dei colli di Roma">Nomi dei colli</button>
+          <button class="pellegrino" id="btnRegioni" type="button" aria-pressed="false" title="Le quattordici regioni di Augusto e i quartieri con un nome antico">Regioni e quartieri</button>
+          <button class="pellegrino" id="btnAcqua" type="button" aria-pressed="false" title="Mostra l'acqua sugli acquedotti in funzione: è uno schema, il canale vero era coperto">Acqua negli acquedotti</button>
+          <button class="pellegrino qualita" id="btnQualita" type="button" title="Qualità della città: automatica, bassa, media, alta, massima">Qualità · automatica</button>
+        </div>
+      </div>
+      <div class="comandi-scena">
+        <button id="btnInsieme" type="button" aria-label="Torna alla vista d'insieme" title="Vista d'insieme" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></button>
+        <button id="btnPiedi" type="button" aria-pressed="false" aria-label="Scendi a piedi nella città (versione beta)" title="Scendi a piedi nella città: versione beta, in prova" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="13" cy="4.5" r="2.2" fill="currentColor"/><path d="M10 21l2-6-2.5-2.5 1-5.5 3.5 1.5 2.5 3M12 15l3 2.5 1 3.5M9.5 7L7 11.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A piedi <small class="beta">beta</small></span></button>
+        <button id="btnMeno" type="button" aria-label="Allontana" title="Allontana">−</button>
+        <button id="btnPiu" type="button" aria-label="Avvicina" title="Avvicina">+</button>
+        <button class="grande" id="btnGrande" type="button" aria-pressed="false" aria-label="Scena a tutto schermo" title="Tutto schermo">⤢</button>
+      </div>
+      <button class="esplora" id="btnEsplora" type="button">Tocca la città per esplorarla</button>
+      <aside class="legenda-sapere nota-acqua" id="notaAcqua" aria-live="polite" hidden></aside>
+      <aside class="legenda-sapere" id="legendaSapere" hidden>
+        <p><i class="cA"></i><span><b>Posizione e pianta certe.</b><em> L'edificio è ancora in piedi oppure ne conosciamo l'intera pianta grazie ai rilievi.</em></span></p>
+        <p><i class="cB"></i><span><b>Sappiamo dove sorgeva l'edificio.</b><em> Per ricostruirne l'aspetto ci basiamo sugli scavi, sulle piante antiche o sui resti sopravvissuti alle trasformazioni successive.</em></span></p>
+        <p><i class="cC"></i><span><b>La posizione o la forma sono ipotetiche.</b><em> È il caso, per esempio, delle singole case che il modello mostra nei quartieri abitati o in rovina.</em></span></p>
+        <p class="nota">I colori indicano quanto conosciamo la posizione e la pianta di ciascun edificio. I dettagli architettonici sono schematici. La scheda racconta quando e come il monumento cambiò o cadde in rovina.</p>
+      </aside>
+      <div class="confronto" id="confronto" hidden></div>
+      <aside class="scheda itinerario" id="itinerario" hidden aria-live="polite"></aside>
+      <p class="evento" id="evento" aria-live="polite"></p>
+      <aside class="scheda" id="scheda" hidden></aside>
+      <p class="errore" id="errore" hidden>La scena 3D di Roma non parte: il browser non dà la grafica. Se è successo dopo un blocco, chiudi e riapri il browser. Il resto della pagina funziona.</p>
+    </figure>
+  </section>
+
+  <nav class="tempo" aria-label="Linea del tempo">
+    <div class="comandi">
+      <button type="button" id="btnPrima" aria-label="Tappa precedente">‹</button>
+      <button type="button" id="btnPlay">▶ Riproduci</button>
+      <button type="button" id="btnDopo" aria-label="Tappa successiva">›</button>
+    </div>
+    <div class="linea" id="linea"></div>
+  </nav>
+
+  <section class="atto-scheda" id="attoScheda" hidden aria-label="L'atto in breve"></section>
+
+  <div class="colonne">
+    <article class="tappa" aria-live="polite">
+      <p class="atto" id="tAtto"></p>
+      <h2 id="tTitolo"></h2>
+      <p class="testo" id="tTesto"></p>
+      <div class="in-citta" id="tCitta" hidden></div>
+      <nav class="da-leggere" id="tDaLeggere" aria-label="Da leggere in questa tappa" hidden></nav>
+      <aside class="protagonisti" id="tChi" hidden>
+        <p class="etichetta">Protagonisti <span class="suggerimento" id="tChiNota" hidden>· tocca un'immagine per ingrandirla e vederne fonte e licenza</span></p>
+        <ul id="tChiElenco"></ul>
+      </aside>
+      <aside class="voce" id="tVoce" hidden>
+        <p class="etichetta" id="tVoceTitolo">Una voce di allora</p>
+        <div id="tVoci"></div>
+      </aside>
+      <aside class="storici leggenda" id="tLeggenda" hidden>
+        <p class="etichetta">Fra storia e leggenda</p>
+        <p id="tLeggendaTesto"></p>
+      </aside>
+      <aside class="storici" id="tStorici" hidden>
+        <p class="etichetta">Le interpretazioni degli storici</p>
+        <p id="tStoriciTesto"></p>
+      </aside>
+    </article>
+
+    <div class="lato">
+      <section class="cruscotto" id="cruscotto" aria-label="Indicatori"></section>
+      <section class="stato-roma">
+        <p class="etichetta">I monumenti di Roma <span class="suggerimento" id="monumentiNota">· seleziona un nome per aprire la scheda</span></p>
+        <p class="legenda">
+          <span class="st uso">in uso</span><span class="st chiuso">in disuso</span><span class="st abbandonato">abbandonato, in piedi</span><span class="st spogliato">spogliato di materiali</span><span class="st cava">usato come cava</span><span class="st bruciato">bruciato</span><span class="st crollato">danneggiato da un terremoto</span>
+        </p>
+        <ul class="monumenti" id="elencoMonumenti"></ul>
+        <button type="button" class="tutti" id="btnMonumenti" aria-expanded="false" aria-controls="elencoMonumenti">Mostra tutti</button>
+      </section>
+    </div>
+  </div>
+  </main>
+
+
+
+<script>/* attesa delle due scene (css/stile.css, «Attesa delle due scene»): le fasi le scrivono i piccoli script qui sotto, fra un file e l'altro; la carta si scopre appena disegnata, prima dei file della città (qui sotto, dopo js/mappa.js), la città dopo il suo primo disegno (js/base.js) */
+window.RM_carica=(function(){ function el(id){ return document.getElementById(id); } function scrivi(id,t){ var e=el(id), p=e&&e.querySelector('.carica-fase'); if(p) p.textContent=t; }
+  function via(id){ var e=el(id); if(!e||e.classList.contains('via')) return; e.classList.add('via'); setTimeout(function(){ e.hidden=true; },420); }
+  /* Il sipario (22 dicembre 2026; l'utente: «la pagina dovrebbe caricarsi tutta prima di apparire»). La linea d'oro va, per ogni fase, fino alla quota scritta qui (percento del lavoro) nel tempo
+     che la fase prende di solito (secondi): la muove il browser anche mentre il codice è fermo a costruire. Si alza quando la città è disegnata; sul telefono, con la carta davanti, la città non
+     si disegna: basta che sia costruita e coi programmi pronti. Se qualcosa non arriva si alza lo stesso: 60 secondi dopo il caricamento, 120 in tutto. */
+  var FASI={'In attesa della carta':[4,1],'Il terreno e la luce':[12,2],'I monumenti':[40,4],'Le mura e i ponti':[46,1.5],'Le case':[62,3],'La gente e le barche':[70,2],'Le scene delle tappe':[76,2],'Il primo disegno':[80,2],'Preparo la grafica':[98,9]}, alzato=false, fatto=0, tempi=[];
+  function sipario(t){ var f=FASI[t], o=el('siparioOro'), p=el('siparioFase'); if(p && !(window.RM_ricaduta && RM_ricaduta.ora)) p.textContent=t; if(f && o && f[0]>fatto){ fatto=f[0]; o.style.transitionDuration=f[1]+'s'; o.style.transform='scaleX('+f[0]/100+')'; } }
+  function alza(){ if(alzato) return; alzato=true; tempi.push(['pronta',Math.round(performance.now())]); if(window.RM_diario) RM_diario.apertura(tempi); var e=el('sipario'), o=el('siparioOro'); document.documentElement.classList.remove('col-sipario'); if(!e) return;
+    if(o){ o.style.transitionDuration='.3s'; o.style.transform='scaleX(1)'; } e.classList.add('via'); setTimeout(function(){ e.remove(); },1000); }
+  function pronta(){ var r=window.RM; return !!(r && (r.guasto || r.disegnata || (r.statoMonumento && !r.preparaAlVelo && el('scene').getAttribute('data-vista')!=='roma' && !r.contenitoreInVista()))); }
+  function guarda(){ if(alzato) return; if(pronta()) alza(); else setTimeout(guarda,120); }
+  window.addEventListener('load',function(){ guarda(); setTimeout(alza,60000); }); setTimeout(alza,120000);
+  return { tempi:function(){ return tempi; }, citta:function(t){ tempi.push([t,Math.round(performance.now())]); scrivi('caricaRoma',t); sipario(t); }, carta:function(t){ scrivi('caricaCarta',t); }, cartaPronta:function(){ via('caricaCarta'); }, cittaPronta:function(){ via('caricaRoma'); if(document.readyState!=='loading') alza(); }, alzato:function(){ return alzato; } }; })();</script>
+<script>window.RM_SOLO=true;</script>
+<script src="js/dati.js?v=20261226-1740"></script>
+<script>RM_carica.carta('La carta'); RM_carica.citta('In attesa della carta');</script>
+<script>/* La carta prima della città (26 novembre 2026). I file della città, qui sotto, tengono occupato il browser per qualche secondo: la carta della tappa d'apertura si disegna prima,
+   appena caricato js/mappa.js, così è sullo schermo mentre la città si costruisce. Che il browser ridisegni qui, prima di js/base.js, non è una regola: Chrome ed Edge lo fanno dopo uno script lungo
+   come questo (misurato il 26 novembre 2026 in tutte le aperture provate); Safari non si è potuto provare, e nel caso peggiore la carta compare quando compariva prima.
+   Gli indirizzi delle tappe stanno qui, perché carta e js/pagina.js scelgano la stessa tappa: l'anno (#552), per gli intermezzi l'anno col nome (#284-moneta, #395-commerci,
+   #439-barbari, #476-esercito, #590-citta). I vecchi #tappa-N contavano le tappe: con le tre tappe del 23 novembre dalla 34 in poi portavano alla tappa sbagliata; si traducono
+   secondo la numerazione rimasta in rete dalla notte del 22 alla mattina del 23 novembre (51 tappe, VECCHIE); i link ancora più vecchi, di quando le tappe erano 47, non si distinguono.
+   js/pagina.js, a città pronta, chiede la stessa tappa e trova la carta già disegnata (js/mappa.js, anticipo); se qui qualcosa va storto, la disegna lui come prima. */
+window.RM_indirizzi=(function(){ var T=window.RM_DATI.TAPPE;
+  function chiave(t){ return t.intermezzo?t.anno+'-'+String(t.titolo).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(la|il|lo|le|i|gli)\s+|^l['’]/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):String(t.anno); }
+  var VECCHIE='235 251 260 271 274 284i 293 301 312 330 357 363 378 384 394 395 395i 402 406 409 410 418 429 439 439i 451 455 458 468 472 476 476i 493 526 537 542 546 568 589 593 609 663 711 727 756 780 791 800 801 846 852'.split(' ');
+  function tappa(h){
+    var m=/^#tappa-(\d+)$/.exec(h), i, v;
+    if(m){ v=VECCHIE[parseInt(m[1],10)-1]; if(!v) return -1; for(i=0;i<T.length;i++) if(String(T[i].anno)===v.replace('i','') && !!T[i].intermezzo===(v.slice(-1)==='i')) return i; return -1; }
+    if(h==='#476-citta') h='#590-citta';      // «La città» spostata in fondo all'atto V il 23 novembre 2026: il vecchio indirizzo resta valido
+    for(i=0;i<T.length;i++) if('#'+chiave(T[i])===h) return i;
+    return -1;
+  }
+  return { chiave:chiave, tappa:tappa }; })();
+(function(){ var i=RM_indirizzi.tappa(location.hash), t=RM_DATI.TAPPE[i>=0?i:0];      // senza indirizzo, la prima tappa: js/pagina.js apre lì (la città dal 550, che si riavvolge)
+  if(t && window.RM_SOLO){ var an=t.intermezzo?t.titolo:'Roma nel '+t.anno; if(!t.intermezzo&&t.anno>=800&&t.anno<900) an='Roma nell’'+t.anno; document.getElementById('veloAnno').textContent=an; document.getElementById('veloTappa').textContent=t.intermezzo?'':t.titolo; document.getElementById('veloIndietro').href='index.html#'+RM_indirizzi.chiave(t); var im=new Image(), q=matchMedia('(max-aspect-ratio:1/1)').matches?'_v':''; im.onload=function(){ var f=document.getElementById('siparioFigura'); if(f){ f.style.backgroundImage='linear-gradient(180deg,rgba(40,7,13,.16) 0%,rgba(40,7,13,0) 34%,rgba(44,8,15,.62) 70%,rgba(34,6,11,.94) 100%),url('+im.src+')'; f.classList.add('viva'); } }; im.src='img/vedute/'+t.anno+q+'.webp'; }
+  if(!window.RM_mappa || !t) return;
+  try{ RM_mappa.mostra(t.regioni,t.anno,t.luoghi,t.scena,t.passi,true); }catch(e){ setTimeout(function(){ throw e; },0); return; }      // l'errore resta in console; il velo lo toglie js/pagina.js
+  RM_carica.cartaPronta(); })();
+RM_carica.citta('Il terreno e la luce');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var q=new URLSearchParams(location.search), modo=q.get('parallelo');
+if(modo==='auto'){
+  /* Indizio locale, mai una lettura della cache della GPU. Due arrivi alla città nella stessa versione. */
+  var chiave='roma.avvii', firma=document.querySelector('link[href*="css/stile.css"]').href+'|'+(q.get('qualita')||'')+'|'+(q.get('fronti')||'');
+  var a={firma:firma,n:0}, ora=Date.now();
+  try{
+    var v=JSON.parse(localStorage.getItem(chiave));
+    if(v && v.firma===firma && ora>=v.ora && ora-v.ora<86400000 && (v.n===1 || v.n===2)) a=v;
+  }catch(e){}
+  window.RM_avvii={precedenti:a.n, segna:function(){
+    try{ localStorage.setItem(chiave,JSON.stringify({firma:firma,n:a.n+1,ora:Date.now()})); }catch(e){}
+  }};
+  if(a.n===2) return;
+}
+if(modo==='1' || modo==='auto'){
+  document.write('<script src="js/three-r128-parallelo.min.js?v=20261226-1740"><\/script>');
+}
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/roma-topo.js?v=20261226-1740"></script>
+<script src="js/base.js?v=20261226-1740"></script>
+<script src="js/costruttore.js?v=20261226-1740"></script>
+<script>RM_carica.citta('I monumenti');</script>
+<script src="js/monumenti.js?v=20261226-1740"></script>
+<script src="js/rilievi.js?v=20261226-1740"></script>
+<script src="js/nuclei.js?v=20261226-1740"></script>
+<script>RM_carica.citta('Le mura e i ponti');</script>
+<script src="js/mura.js?v=20261226-1740"></script>
+<script>RM_carica.citta('Le case');</script>
+<script src="js/citta.js?v=20261226-1740"></script>
+<script>RM_carica.citta('La gente e le barche');</script>
+<script src="js/vita.js?v=20261226-1740"></script>
+<script src="js/eventi.js?v=20261226-1740"></script>
+<script src="js/pagina.js?v=20261226-1740"></script>
+<script>RM_carica.cartaPronta(); RM_carica.citta('Le scene delle tappe');      /* cartaPronta qui non fa nulla se la carta è già scoperta: serve solo se il disegno anticipato non è riuscito */</script>
+<script src="js/scene-tappe.js?v=20261226-1740"></script>
+<script>RM_carica.citta('Il primo disegno');</script>
+<script src="js/strade-nomi.js?v=20261226-1740"></script>
+<script src="js/camera.js?v=20261226-1740"></script>
+<script src="js/regioni.js?v=20261226-1740"></script>
+<script src="js/itinerario.js?v=20261226-1740"></script>
+<script src="js/confronto.js?v=20261226-1740"></script>
+<script src="js/cammina.js?v=20261226-1740"></script>
+<script src="js/solo-roma.js?v=20261226-1740"></script>
+</body>
+</html>

@@ -1,60 +1,7 @@
 /* Infografiche animate (js/infografiche.js, 23 novembre 2026; rifatte lo stesso giorno). L'invito sotto il testo della tappa e la finestra con la regia.
    Il palco è disegnato in pixel veri (viewBox = misure del riquadro): le scritte hanno qui la loro grandezza reale. */
 
-/* ---------- l'invito ---------- */
-/* ---------- i richiami alle infografiche: schede con miniatura (sostituiscono le regole «.ig-inviti», «.ig-invito», «.ig-inv-icona», «.ig-testi», «.ig-inv-occh», «.ig-inv-sotto», «.ig-play» di questo file, righe 5-20) ---------- */
-.colonne>.tappa{min-width:0}      /* senza questo la fila allarga la colonna e, sul telefono, tutta la pagina */
-.ig-inviti{max-width:44em;margin:18px 0 8px}
-.ig-inviti[hidden]{display:none}
-.ig-k{position:relative;display:flex;font:inherit;font-family:var(--ui);color:var(--ink);text-align:left;cursor:pointer;background:linear-gradient(180deg,#fff,#FBF8F2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--ombra);overflow:hidden;padding:0;transition:transform .2s ease,box-shadow .25s ease,border-color .2s ease}
-.ig-k:hover{transform:translateY(-1px);border-color:var(--gold2);box-shadow:0 2px 4px rgba(34,28,24,.06),0 14px 28px -16px rgba(122,31,43,.5)}
-.ig-k:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.ig-k-mini{position:relative;display:block;flex:none;overflow:hidden;background:var(--vino)}
-.ig-k-mini img{display:block;width:100%;height:100%;object-fit:cover}
-.ig-k-glifo{display:grid;place-items:center;color:var(--gold3);background:radial-gradient(120% 120% at 28% 16%,var(--vino-chiaro),var(--vino) 58%,var(--vino-scuro))}
-.ig-k-glifo::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(135deg,rgba(241,217,154,.07) 0 2px,transparent 2px 12px)}
-.ig-k-glifo svg{position:relative;width:44%;height:auto;max-width:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
-.ig-k-play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--porpora);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 10px -3px rgba(34,7,11,.7);transition:transform .2s}
-.ig-k-play svg{width:16px;height:16px;margin-left:2px}
-.ig-k:hover .ig-k-play{transform:scale(1.1)}
-.ig-k-testi{display:flex;flex-direction:column;gap:2px;min-width:0;justify-content:center}
-.ig-k-occh{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--oro-t)}
-.ig-k-testi b{font-family:var(--cap);font-size:15px;font-weight:600;color:var(--porpora);line-height:1.22}
-.ig-k-sotto{font-size:12.5px;line-height:1.3;color:var(--muted)}
-.ig-k-dura{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.3;font-weight:600;color:var(--porpora);font-variant-numeric:lining-nums tabular-nums}
-.ig-k-dura svg{width:13px;height:13px;flex:none}
-.ig-k-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;min-height:30px}
-.ig-k-etic,.ig-k-conta{font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-t)}
-.ig-k-frecce{display:flex;gap:8px;margin-left:auto}
-.ig-k-fr{width:44px;height:44px;margin:-7px 0;border-radius:50%;display:grid;place-items:center;color:var(--porpora);background:#fff;border:1px solid var(--line);box-shadow:var(--ombra);cursor:pointer;padding:0}
-.ig-k-fr svg{width:20px;height:20px}
-.ig-k-fr:disabled{opacity:.4;cursor:default}
-.ig-k-fr:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-/* una sola infografica: scheda larga */
-.ig-k-grande{flex-direction:row;align-items:stretch;width:100%}
-.ig-k-grande .ig-k-mini{width:42%;max-width:240px;min-height:150px}
-.ig-k-grande .ig-k-play{width:28px;height:28px;right:6px;bottom:6px}
-.ig-k-grande .ig-k-testi{padding:14px 18px 14px 16px;gap:4px}
-.ig-k-grande .ig-k-testi b{font-size:17px}
-.ig-k-grande .ig-k-sotto{font-size:13.5px}
-/* più infografiche: fila a scorrimento con aggancio */
-.ig-k-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}
-.ig-k-pista::-webkit-scrollbar{display:none}
-.ig-k-li{flex:0 0 min(78%,300px);scroll-snap-align:start;display:flex}
-.ig-k-carta{flex-direction:column;width:100%}
-.ig-k-carta .ig-k-mini{width:100%;aspect-ratio:32/21}
-.ig-k-carta .ig-k-testi{padding:10px 14px 13px;justify-content:flex-start}
-.ig-k-punti{display:flex;justify-content:center;gap:6px;margin:2px 0 0}
-.ig-k-punti i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s,background .2s}
-.ig-k-punti i.on{width:18px;border-radius:3px;background:var(--porpora)}
-@media (max-width:560px){
-  .ig-k-grande .ig-k-mini{width:38%;min-height:132px}
-  .ig-k-grande .ig-k-testi{padding:10px 12px}
-  .ig-k-grande .ig-k-testi b{font-size:15px}
-  .ig-k-grande .ig-k-sotto{font-size:12.5px}
-}
-@media (prefers-reduced-motion:reduce){ .ig-k,.ig-k-play,.ig-k-punti i{transition:none} .ig-k:hover{transform:none} }
-
+/* gli inviti sotto il testo della tappa stanno in css/inviti.css (26 dicembre 2026): questo file arriva solo quando si apre un'infografica (js/inviti.js, prepara) */
 /* ---------- la finestra ---------- */
 .ig-finestra{width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--carta,#F6F4EF);color:var(--ink);
   box-shadow:0 30px 80px -20px rgba(20,10,6,.65);overflow:auto;overscroll-behavior:contain}
@@ -3098,17 +3045,6 @@ g.off{display:none}
 .ig-targa-t{font-family:var(--serif);font-weight:600;fill:#2A231D}
 .ig-cx-tcard{fill:#FFFCF3;fill-opacity:.96;stroke:#D9C79E}
 .ig-cx-titolo{font-weight:600;fill:#2A231D}
-/* i richiami nelle altre tappe */
-.ig-k-anche{margin:12px 0 0}
-.ig-k-anche-t{display:block;margin:0 0 6px;font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-t)}
-.ig-k-anche-f{display:flex;flex-wrap:wrap;gap:6px 8px}
-.ig-k-r{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 14px 5px 10px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font-family:var(--ui);text-align:left;cursor:pointer;max-width:100%}
-.ig-k-r:hover{border-color:var(--gold2);background:#FFF9EC}
-.ig-k-r:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.ig-k-r svg{flex:none;width:22px;height:22px;color:var(--porpora)}
-.ig-k-r span{display:flex;flex-direction:column;min-width:0}
-.ig-k-r b{font-size:13.5px;font-weight:600;line-height:1.25;color:var(--porpora)}
-.ig-k-r small{font-size:12px;line-height:1.3;color:var(--muted)}
 /* il riquadro a misura sul telefono in piedi, dove la carta non arrivava in fondo */
 @media(max-width:600px){
   .ig-piedi.ig-adrianopoli .ig-palco{height:clamp(300px,51dvh,430px)}

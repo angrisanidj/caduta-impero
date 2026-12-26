@@ -2746,3 +2746,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «Il Colosseo» (tappa 357): quadro «Navi nell'arena?» (acqua), «Si abita al Colosseo», «Cade il lato sud», «La cava», «La croce, gli speroni, gli scavi», «Oggi» (tendina: muretti e cerchio al posto delle macchie scure). Guardare dal telefono se l'acqua si muove dolce e senza lampi.
 - «Gli acquedotti» (tappa 537): quadri 537, 554, 602, 776: la rottura arretra a gradini e poggia sul pilone.
 - «Come si abitava a Roma» (tappa 235): ultimo quadro del Foro di Nerva, fascia di marmo continua sul muro.
+
+## Scheda 324 (26 dicembre 2026): la pagina senza velo, Roma in una pagina sua
+- Apri la pagina dal telefono e dal computer: deve comparire subito, senza velo, e restare aperta. Scorri una decina di tappe, apri tre o quattro infografiche di fila.
+- Tocca «Entra nella Roma in 3D»: velo con la Roma di quell'anno, poi la città a pagina piena. Cambia anno lì dentro, tocca il cartiglio col titolo, poi «Chiudi»: devi ritrovarti nella storia, sull'anno a cui eri arrivato.
+- Nell'elenco dei monumenti apri il Pantheon e tocca «Vedilo nella Roma in 3D». Alla tappa del 410 tocca «Guarda la scena» fra le letture.
+- Se il telefono chiude o ricarica la pagina: riaprila con `?diario=1` in fondo all'indirizzo, tocca «Copia» e mandami il testo. Serve anche dopo un ingresso riuscito in città: ci sono i tempi.
+- «Il Colosseo» (tappa 357), ultimo quadro: i cartellini della tendina non si coprono più.
