@@ -28,7 +28,7 @@ PL.reggiaNerone=reggiaNerone;
 function vestiboloNerone(G){ var y=suolo(-215,-30)*.75+3, ry=-.12, C=Math.cos(ry), s=Math.sin(ry); G.tipo=1; G.scatola(-222,-3,-28,128,y+3,86,ry,TR); G.tipo=0;
   [-68,-28,12].forEach(function(z){ G.scatola(-222,y,z,124,.6,10,ry,MA); for(var i=-60;i<=60;i+=4.6) [-3.8,3.8].forEach(function(b){ G.cilindro(-222+i*C+b*s,y+.6,z-i*s+b*C,.5,6,MA,6); }); G.scatola(-222,y+6.6,z,124,1,10,ry,MA); G.tetto(-222,y+7.6,z,124,10,1.8,ry,TEG,MA); });
   return y; }
-function statuaOro(G,x,z,y){ var g=new S(); H.colosso(g,true,true); var dx=x+117,dz=z+46.5,dy=y-suolo(-117,-46.5), c=new THREE.Color(ORO).convertSRGBToLinear(); for(var i=0;i<g.p.length;i+=3){ G.p.push(g.p[i]+dx,g.p[i+1]+dy,g.p[i+2]+dz); G.n.push(g.n[i],g.n[i+1],g.n[i+2]); var base=g.c[i]>.3&&g.c[i+1]>.3&&g.c[i+2]>.3; G.c.push(base?g.c[i]:c.r,base?g.c[i+1]:c.g,base?g.c[i+2]:c.b); G.t.push(g.t[i/3]); } }
+function statuaOro(G,x,z,y){ var g=new S(); H.colosso(g,true,true); var dx=x-H.COLX,dz=z-H.COLZ,dy=y-suolo(H.COLX,H.COLZ), c=new THREE.Color(ORO).convertSRGBToLinear(); for(var i=0;i<g.p.length;i+=3){ G.p.push(g.p[i]+dx,g.p[i+1]+dy,g.p[i+2]+dz); G.n.push(g.n[i],g.n[i+1],g.n[i+2]); var base=g.c[i]>.3&&g.c[i+1]>.3&&g.c[i+2]>.3; G.c.push(base?g.c[i]:c.r,base?g.c[i+1]:c.g,base?g.c[i+2]:c.b); G.t.push(g.t[i/3]); } }
 
 /* ---- il ninfeo sul fianco del Celio, contro il basamento del tempio di Claudio: tre ordini di nicchie, quattro bacini ---- */
 function ninfeo(G,acqua){ var cx=70,cz=108,ry=-2.6, y=suolo(cx,cz)+2, C=Math.cos(ry), s=Math.sin(ry); function q(a,b){ return [cx+a*C+b*s,cz-a*s+b*C]; }

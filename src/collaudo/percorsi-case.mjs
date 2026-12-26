@@ -7,10 +7,10 @@ const R=process.env.RADICE?path.resolve(process.env.RADICE):path.resolve(path.di
 const js=fs.readFileSync(path.join(R,'js','infografiche.js'),'utf8'), D0=js.indexOf('function disegnaAbitare('), D1=js.indexOf('\nvar INFO=',D0), T=js.slice(D0,D1);
 /* un elenco letterale [ … ] a partire da una posizione */
 function elenco(s,da){ let i=s.indexOf('[',da), n=0, q=null, j=i; for(;j<s.length;j++){ const c=s[j]; if(q){ if(c==='\\') j++; else if(c===q) q=null; continue; } if(c==="'"||c==='"'||c==='`') q=c; else if(c==='[') n++; else if(c===']'&&--n===0) break; } return s.slice(i,j+1); }
-const HG=4.4,HP=3.1,TOP=HG+4*HP, valuta=x=>Function('HG','HP','TOP','return '+x)(HG,HP,TOP);
+const HG=5.3,HP=3.1,TOP=HG+4*HP, valuta=x=>Function('HG','HP','TOP','return '+x)(HG,HP,TOP);
 const folla=(nome)=>{ const k=T.indexOf(nome); if(k<0) throw new Error('non trovo '+nome); return valuta(elenco(T,k+nome.length)); };
 const vq=VERT, CA=(h,v)=>vq?Object.assign({a:.28,r:4/3},h,v):Object.assign({a:.28,r:2/3},h), riga=T.match(/var C1=CA\([\s\S]*?C9Z=CA\([^;]*;/)[0].replace('var ','return {}, '), C=Function('CA',T.match(/var C1=CA\([\s\S]*?C9Z=CA\([^;]*;/)[0]+' return {C1,C3,C4,C5,C6,C6Z,C7,C8,C9,C9Z};')(CA);
-const CQ=vq?{cx:.8,cz:0,w:22.5,el:14,y:9.6,a:.28,r:4/3}:{cx:1.6,cz:0,w:35,el:14,y:9.6,a:.28,r:2/3}, CAM=valuta(elenco(T,T.indexOf('CAM=['))), s=VERT?'_v':'';
+const CQ=vq?{cx:.8,cz:0,w:22.5,el:14,y:10.3,a:.28,r:4/3}:{cx:1.6,cz:0,w:36.5,el:14,y:10.1,a:.28,r:2/3}, CAM=valuta(elenco(T,T.indexOf('CAM=['))), s=VERT?'_v':'';
 const box=T.slice(T.indexOf('if(i===0){ vita.push(Folla(')), bx=[0,1,2].map(i=>{ let k=-1; for(let j=0;j<=i;j++) k=box.indexOf('Folla(gi,pj,',k+1); return valuta(elenco(box,k+10)); });
 const L=[ ['q1'+s,C.C1,folla('f1=Folla(SC[0].gb,j1,')], ['q2aperta'+s,CQ,folla('var ROTTE=').concat(folla('fl2=POCO?null:Folla(gP,pjQ,'))], ['q3aperta'+s,C.C3,folla('f3=Folla(SC[2].gb,j3,')], ['q4'+s,C.C4,folla('f4=Folla(SC[3].gb,j4,')], ['q5'+s,C.C5,folla('f5=Folla(SC[4].gb,j5,')],
   ['q6aperta'+s,C.C6,folla('f6=Folla(SC[5].gu,j6,')], ['q7'+s,C.C7,folla('f7=Folla(SC[6].gb,j7,')], ['q9nuda'+s,C.C9,folla('f9=Folla(SC[8].gu,j9,')] ].concat(VERT?[]:[['q10insula_r',CAM[0],bx[0]],['q10domus_r',CAM[1],bx[1]],['q10nerva_r',CAM[2],bx[2]]]);

@@ -3410,3 +3410,17 @@ g.off{display:none}
 .ig-roma-fine{font-family:var(--serif);font-weight:700;fill:#7E1F2D;opacity:0;transition:opacity .6s}
 .ig-roma-fine.vis{opacity:1}
 .ig-strato.ig-po-ultima,.ig-strato.ig-roma-tele{z-index:0}      /* REGOLA: uno strato che sta sotto il disegno vuole z-index 0, altrimenti copre le scritte (.ig-strato ha 2) */
+/* Il Colosseo, «Che cosa manca?»: il confronto a tendina (25 dicembre 2026) */
+.ig-strato.ig-pd.ig-cx-tenda{overflow:hidden;background:#EADFC4}
+.ig-cx-strato,.ig-cx-tav,.ig-cx-tsvg{position:absolute;left:0;top:0;width:100%;height:100%}
+.ig-cx-tav{object-fit:cover;pointer-events:none}
+.ig-cx-tsvg{overflow:hidden;pointer-events:none}
+.ig-cx-lama{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#FFFAEE;box-shadow:0 0 4px rgba(60,35,15,.5);pointer-events:none}
+.ig-cx-tenda .ig-pd-maniglia{width:44px;height:44px;margin:-22px 0 0 -22px;background:#FFFAEE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M18 15l-8 7 8 7M26 15l8 7-8 7' fill='none' stroke='%237A1F2B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/44px no-repeat;box-shadow:0 1px 6px rgba(60,35,15,.45)}
+.ig-cx-tenda .ig-pd-maniglia:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px #7A1F2B}
+.ig-strato.ig-cx-fuori{overflow:hidden;background:#EADFC4;border-radius:4px;pointer-events:none;z-index:2}
+.ig-cx-fuori .ig-cx-mondo{position:absolute;transform-origin:0 0}
+.ig-cx-fuori .ig-cx-mondo>img{position:absolute;display:block;max-width:none}
+.ig-cx-fuori canvas{position:absolute;left:0;top:0}
+.ig-strato.ig-cx-attori{overflow:hidden;pointer-events:none;z-index:2}
+.ig-cx-attori>canvas,.ig-cx-attori>svg{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}

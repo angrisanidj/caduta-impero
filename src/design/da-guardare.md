@@ -2719,3 +2719,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Stesso quadro, da vicino: sul mezzanino si vedono il letto e chi ci dorme? I cartellini indicano la cosa giusta?
 - I titoli dicono «L'insula» e il testo spiega che gli alloggi si davano in affitto.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 320 (26 dicembre 2026): il Colosseo in 16 quadri e l'insula corretta
+- «Il Colosseo», tappa del 357: scorre sul telefono senza scatti? Il cantiere, le navi, i gladiatori col monaco, la cava e le auto?
+- Le navi non si toccano, l'arbitro e il monaco stanno a terra, le auto girano intorno e non dentro.
+- Ultimo quadro: la tendina fra l'80 e oggi si trascina col dito?
+- «Come si abitava a Roma»: pianterreno più alto, scala di mattoni fino in cima, finestrelle sopra le botteghe, visi del colore giusto.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

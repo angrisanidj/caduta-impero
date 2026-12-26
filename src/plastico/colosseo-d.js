@@ -8,9 +8,10 @@ var VV={cx:-15,cz:-14,w:480}, VVV={cx:-40,cz:-14,w:440};
 duo('valle2',function(G){ var R=dado(3);
   H.terreno(G,{pieno:1,colore:function(x,z){ var e=Math.hypot((x-18)/92,(z+14)/44); return misto('#7f9368',PR,(e-.95)*3.2); }});
   G.tipo=5; for(var k=0;k<40;k++){ var a=k*pi/20,b=a+pi/20; function p(t){ var r=1+.12*Math.sin(t*3+1); return [14+50*r*Math.cos(t),.35,-14+17*r*Math.sin(t)]; } G.tri([14,.35,-14],p(b),p(a),'#86aaa0'); }
-  G.tipo=3; for(k=0;k<26;k++){ var t0=k/26,t1=(k+1)/26, q0=[64+t0*150,-13-t0*16+Math.sin(t0*9)*3], q1=[64+t1*150,-13-t1*16+Math.sin(t1*9)*3]; G.tipo=5; G.quad([q0[0],.3,q0[1]-1.6],[q1[0],.3,q1[1]-1.6],[q1[0],.3,q1[1]+1.6],[q0[0],.3,q0[1]+1.6],'#86aaa0'); } G.tipo=0;      // il ruscello a est, nel punto piu' basso
-  H.via(G,[[-290,10],[-190,38],[-103.6,50.9],[-20,100],[80,140],[190,160],[290,190]],8,'#d8c49c',.5,3);
-  H.via(G,[[-170,-200],[-140,-90],[-103.6,50.9],[-96,140],[-110,240]],8,'#d8c49c',.5,3);
+  /* il ruscello arriva da est (dalla parte di via Labicana), per il terreno basso, ed entra nello stagno: stessi punti in RUSCELLO di js/infografiche.js */
+  var RS=[[58,-13],[92,-4],[112,12],[132,30],[160,42],[200,49],[250,56],[334,60]]; G.tipo=5; for(k=0;k<RS.length-1;k++){ var A=RS[k],B=RS[k+1],L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.ceil(L/4),nx=-(B[1]-A[1])/L*2.4,nz=(B[0]-A[0])/L*2.4; for(var j=0;j<n;j++){ var x0=A[0]+(B[0]-A[0])*j/n,z0=A[1]+(B[1]-A[1])*j/n,x1=A[0]+(B[0]-A[0])*(j+1.04)/n,z1=A[1]+(B[1]-A[1])*(j+1.04)/n; function v(x,z){ return [x,suolo(x,z)+.3,z]; } G.tri(v(x0-nx,z0-nz),v(x0+nx,z0+nz),v(x1+nx,z1+nz),'#86aaa0'); G.tri(v(x0-nx,z0-nz),v(x1+nx,z1+nz),v(x1-nx,z1-nz),'#86aaa0'); } } G.tipo=0;
+  H.via(G,[[-290,10],[-190,42],[-123.3,56.5],[-20,100],[80,140],[190,160],[290,190]],8,'#d8c49c',.5,3);
+  H.via(G,[[-170,-200],[-140,-90],[-123.3,56.5],[-96,140],[-110,240]],8,'#d8c49c',.5,3);
   H.metaSudans(G,0);      // la fontana di Augusto sull'incrocio
   /* santuario: un tempietto con quattro colonne, schema */ var sx=-142,sz=90,sy=suolo(sx,sz); G.tipo=1; G.scatola(sx,sy,sz,14,1.2,11,.2,MA); [-5,-1.7,1.7,5].forEach(function(u){ G.cilindro(sx+u*Math.cos(.2)+4.4*Math.sin(.2),sy+1.2,sz-u*Math.sin(.2)+4.4*Math.cos(.2),.45,5,MA,8,.4); }); G.scatola(sx,sy+1.2,sz,10,5,6,.2,'#e8dcc0'); G.tetto(sx,sy+6.2,sz,13,11,2.6,.2,TE,MA); G.tipo=0;
   [[-168,12,.3],[-150,-30,.8],[-60,98,.1],[-30,128,.4],[-190,70,.2],[-125,128,-.2],[40,130,.1],[-92,-30,.5]].forEach(function(q,i){ H.casa(G,q[0],q[1],14+R()*8,9+R()*3,5+(i%3)*1.6,q[2]); });
@@ -24,11 +25,11 @@ duo('abitato2',abitatoF,V3,V3);
 /* ---------- i crolli, a stati ---------- */
 function crepe(G,k0,k1){ var R=dado(41), c='#2b221b'; G.tipo=0; for(var k=k0;k<=k1;k++){ var a=(k+.5)*d, y=2+R()*4, i; for(i=0;i<9;i++){ var a1=a+(R()-.5)*.018, y1=y+3.8+R()*1.6; G.quad(P(94.3,a-.004,y-.18),P(94.3,a1-.004,y1-.18),P(94.3,a1+.004,y1+.18),P(94.3,a-.004,y+.18),c); a=a1; y=y1; if(y>34) break; } } }
 function quotaTratto(k0,k1){ return function(k){ k=(k+80)%80; if(k>=k0&&k<=k1){ var e=Math.min(k-k0,k1-k); return e===0?30:e===1?14:0; } return 48.5; }; }
-function statoCrollo(G,n){ H.medioevo(G); H.piazza(G,{manca:function(k){ return n>=2?(k>3&&k<39):(k>4&&k<38); }}); H.arena(G,'#b0a06c',3);
+function statoCrollo(G,n){ H.medioevo(G); H.piazza(G,{manca:function(k){ return k>3&&k<39; }}); H.arena(G,'#b0a06c',3);      /* nord, gradoni, strutture e piante sono gli stessi in tutti gli stati: cambia solo il lato sud (25 dicembre 2026) */
   var qu=n<=1?H.intero:n===2?quotaTratto(10,28):H.rottura;
-  H.anelloFuori(G,{quota:qu,senzaLoggia:n>=2,atticoCol:TRS}); if(n>=2) H.anelloDentro(G,H.orlo); H.gradinate(G,{resta:H.restaMarmo(n>=3?.2:.42,2),senzaBocche:1}); H.ossatura(G,H.rovinaDentro(n>=3?.3:.12));
-  if(n===1) crepe(G,14,24); if(n===2) H.cumulo(G,{k0:9,k1:29,r0:76,r1:114,h:13,blocchi:900,col:'#d3bd94',seme:33}); if(n===3) H.cumulo(G,{k0:3,k1:41,r0:76,r1:121,h:17,blocchi:1700,col:'#d3bd94'});
-  H.cespugli(G,n>=2?60:200,15+n,function(R){ if(R()<.5){ var a=R()*6.28,r=R(); return [40*r*Math.cos(a),0,24*r*Math.sin(a)]; } var b=R()*6.28,p=E(50+R()*10,b); return [p[0],8,p[1]]; }); }
+  H.anelloFuori(G,{quota:qu,senzaLoggia:1,atticoCol:TRS}); H.anelloDentro(G,H.orlo); H.gradinate(G,{resta:H.restaMarmo(.2,2),senzaBocche:1}); H.ossatura(G,H.rovinaDentro(.3));
+  if(n===2){ H.cumulo(G,{k0:9,k1:29,r0:76,r1:114,h:13,blocchi:900,col:'#d3bd94',seme:33}); H.cumulo(G,{k0:6,k1:32,r0:80,r1:95,h:6,blocchi:300,col:'#c9b28a',seme:35}); } if(n===3) H.cumulo(G,{k0:3,k1:41,r0:76,r1:121,h:17,blocchi:1700,col:'#d3bd94'});
+  H.cespugli(G,220,15,function(R){ if(R()<.5){ var a=R()*6.28,r=R(); return [40*r*Math.cos(a),0,24*r*Math.sin(a)]; } var b=R()*6.28,p=E(50+R()*10,b); return [p[0],8,p[1]]; }); }
 [0,1,2,3].forEach(function(n){ duo('crl'+n,function(G){ statoCrollo(G,n); },V3,V3); });
 
 /* ---------- la fortezza dei Frangipane, costruita a stati: murature delle arcate a est, torre, palazzo, cortile, porta ---------- */

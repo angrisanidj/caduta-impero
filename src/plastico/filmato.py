@@ -5,7 +5,7 @@
 import sys, os, json
 from PIL import Image, ImageChops, ImageFilter, ImageDraw
 CART, FONDO, PRE, USC, RID = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5])
-LATO = 2048; SOGLIA = 9; MARG = 12; Q = int(os.environ.get('Q', '80'))
+LATO = 2048; SOGLIA = 9; MARG = 12; RETT = int(os.environ.get('RETT', '2')); Q = int(os.environ.get('Q', os.environ.get('QUAL', '80')))
 visti = {}      # ritagli identici (stesso posto, stessi punti): si tengono una volta sola
 base = Image.open(FONDO).convert('RGB'); L, A = base.size
 nomi = sorted(f for f in os.listdir(CART) if f.startswith(PRE) and f[len(PRE):-4].isdigit() and f.endswith('.png'))
@@ -27,11 +27,20 @@ for n in nomi:
     chi.append([]); mb = m.filter(ImageFilter.MedianFilter(9)); bb = mb.getbbox()      # il ritaglio si misura senza le briciole lontane; la maschera tiene il dettaglio
     if not bb: continue
     # maschera: cio' che cambia, allargato e sfumato; fuori resta il fondo della tavola, che e' identico
-    for bb in dividi(mb, bb):
+    rett = dividi(mb, bb)
+    while len(rett) < RETT:      # con la variabile RETT=3 il rettangolo piu' grande si taglia ancora
+        k = max(range(len(rett)), key=lambda i: area(rett[i])); altri = dividi(mb, rett[k])
+        if len(altri) < 2: break
+        rett[k:k+1] = altri
+    for bb in rett:
         x0, y0, x1, y1 = max(0, bb[0]-MARG), max(0, bb[1]-MARG), min(L, bb[2]+MARG), min(A, bb[3]+MARG)
         mk = m.crop((x0, y0, x1, y1)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)).point(lambda v: min(255, int(v*1.6)))
         q = im.crop((x0, y0, x1, y1)); w, h = max(1, round((x1-x0)*RID)), max(1, round((y1-y0)*RID))
         if RID < 1: q = q.resize((w, h), Image.LANCZOS); mk = mk.resize((w, h), Image.LANCZOS)
+        if os.environ.get('SFUMA'):      # dove due ritagli si toccano l'orlo sfuma in pochi pixel: senza, si vede una riga scura (i colori del vuoto entrano nella compressione)
+            R = Image.new('L', (w, h), 0); D = ImageDraw.Draw(R)
+            for i in range(5): D.rectangle([i, i, w-1-i, h-1-i], outline=min(255, i*64))
+            if w > 10 and h > 10: D.rectangle([5, 5, w-6, h-6], fill=255); mk = ImageChops.multiply(mk, R)
         q = q.convert('RGBA'); q.putalpha(mk); k_ = (x0, y0, x1, y1, q.tobytes())
         if k_ not in visti: visti[k_] = len(pezzi); pezzi.append([q, x0/L, y0/A, (x1-x0)/L, (y1-y0)/A])
         chi[-1].append(visti[k_])
@@ -51,7 +60,12 @@ mis = []
 for k, f in enumerate(fogli):
     LX = max(s[2] for s in f['scaf']); t = Image.new('RGBA', (LX, f['y']), (0, 0, 0, 0))
     for i, d in dove.items():
-        if d[0] == k: t.paste(pezzi[i][0], (d[1], d[2]))
+        if d[0] == k:
+            if os.environ.get('SFUMA'):      # il colore dell'orlo si ripete nel margine, trasparente
+                q = pezzi[i][0]
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    o = q.copy(); o.putalpha(0); t.paste(o, (d[1]+dx, d[2]+dy))
+            t.paste(pezzi[i][0], (d[1], d[2]))
     t.save(USC+str(k)+'.webp', 'WEBP', quality=Q, alpha_quality=Q, method=6); mis.append([LX, f['y']])
 riga = lambda i: [dove[i][0], dove[i][1], dove[i][2], pezzi[i][0].size[0], pezzi[i][0].size[1]]+[round(v*1000, 1) for v in pezzi[i][1:]]
 tab = [[riga(i) for i in c] or 0 for c in chi]
