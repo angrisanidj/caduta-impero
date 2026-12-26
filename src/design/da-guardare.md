@@ -2726,3 +2726,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Ultimo quadro: la tendina fra l'80 e oggi si trascina col dito?
 - «Come si abitava a Roma»: pianterreno più alto, scala di mattoni fino in cima, finestrelle sopra le botteghe, visi del colore giusto.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 321 (26 dicembre 2026): il Colosseo, seconda correzione
+- Tappa del 357, «Il Colosseo». Primo quadro: lago senza barche, con le greggi a destra.
+- Navi nell'arena: niente scie, pubblico di persone. Le navi restano come ti piacevano?
+- 1130: la torre è attaccata all'anfiteatro, le guardie stanno dentro il camminamento di legno, gli altri a terra. Si capisce?
+- L'inaugurazione: la Meta Sudans in cantiere, in basso a sinistra.
+- Oggi: prima la fotografia, poi la linea fra il 320 e oggi. Si trascina col dito?
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
