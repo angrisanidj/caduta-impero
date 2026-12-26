@@ -75,4 +75,5 @@ for(var e=0;e<8;e++) (function(e){ Q['ele'+e]=function(){ PL.scala=.3; var G=new
 /* i tre monumenti da vicino, per i riquadri sotto la veduta: stessa luce, stessa direzione di vista */
 [['m',-123.3,56.5,28,8],['c',H.COLX,H.COLZ,46,19],['a',-112.6,89.5,35,11]].forEach(function(t){ Q['fuoriz_'+t[0]]=function(){ PL.scala=.3; var G=new S(), x=t[1], z=t[2], c=Math.cos(GIRO), s=Math.sin(GIRO); valle(G); meta(G); baseColosso(G); statua(G); arco(G); var r=vista(G,{cx:x*c+z*s,cz:-x*s+z*c,w:t[3],y:t[4],el:EL}); r.opzioni.raggio=60; r.L=460; r.A=460; return r; }; });
 PL.colH.fuori={meta:meta,arco:arco,statua:statua,baseColosso:baseColosso,AZ:AZ,GIRO:GIRO,VF:VF,VFq:VFq};
+H.arcoL=arco;      // l'arco con le volte vere, per colosseo-p.js
 })();

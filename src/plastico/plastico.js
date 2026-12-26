@@ -60,6 +60,15 @@ vec3 posa(vec2 q,float lu,float al,float giunto,float amp,vec3 c){ float r=floor
   else if(vT<6.5){ c*=.8+.3*r3(vec3(vP.x*3.,vP.y*3.,vP.z*3.)); }
   else if(vT<7.5){ c*=.76+.3*m+.22*f; }
   else if(vT<8.5){ float q=fract(vP.y/.3), a=floor(vP.y/.3), u=vP.x*.5+vP.z*.5; c*=.84+.26*r3(vec3(u*1.1,a*3.1,vP.z*.4))+.12*(r3(vec3(u*9.,vP.y*3.,a))-.5); c*=mix(.62,1.,smoothstep(0.,.14,q)*smoothstep(1.,.9,q)); }
+  else if(vT>9.5){ /* 10: l'acqua dell'arena (naumachia): bassa, chiara sull'orlo, coi riflessi del podio e del pubblico presso la riva di fondo; misure dell'arena 43 x 27 */
+    float e=length(vec2(vP.x/43.,vP.z/27.)); vec2 q=vec2(vP.x,vP.z*1.12); q+=2.4*vec2(r3(vec3(q*.21,3.))-.5,r3(vec3(q*.21,9.))-.5);
+    float a=r3(vec3(q*.5,1.)), b=r3(vec3(q*1.15+4.,2.)), h=r3(vec3(q*2.6,6.)), l=r3(vec3(q*.085,5.)), riva=smoothstep(.62,1.,e);
+    float cr=pow(1.-abs(2.*a-1.),5.)*.6+pow(1.-abs(2.*b-1.),6.)*.4;
+    c=mix(vec3(.030,.165,.190),vec3(.125,.370,.350),clamp(riva*.75+l*.45,0.,1.)); c+=vec3(.085,.165,.150)*cr*(.45+.55*riva); c*=.9+.14*h+.06*b;
+    float zr=-27.*sqrt(max(0.,1.-vP.x*vP.x/1849.)), s=vP.z-zr+(a-.5)*2.6+(b-.5)*1.5;
+    float pod=1.-smoothstep(3.4,5.2,s), ge=smoothstep(3.4,5.2,s)*(1.-smoothstep(8.,25.,s));
+    c=mix(c,vec3(.56,.50,.38),pod*.40); c=mix(c,vec3(.40,.36,.28)*(.7+.6*r3(vec3(vP.x*1.5,s*.45,7.))),ge*.30);
+    c*=1.-.30*smoothstep(.972,1.,e); }
   else { float a=r3(vec3(vP.x*1.9+vP.z*.5,2.,vP.z*2.6-vP.x*.6)), b=r3(vec3(vP.x*5.+vP.z,5.,vP.z*7.-vP.x*2.)); c*=.86+.2*a+.12*b; c+=vec3(.13,.2,.2)*smoothstep(.7,.92,b)*smoothstep(.45,.75,a)*.55; }
   if(GRANA>.5&&vT>.5&&vT<7.5&&(vT<2.5||(vT>3.5&&vT<4.5)||vT>5.5)){ float a=r3(vP*vec3(11.,13.,11.)), b=r3(vP*34.); c*=.84+.2*a+.12*b; c=mix(c,c*vec3(1.04,1.,.9),smoothstep(.55,.8,r3(vP*1.7))); }
   diffuseColor.rgb=c; }`).replace('#include <dithering_fragment>',window.PL.soloAcqua?'#include <dithering_fragment>\n gl_FragColor=vec4(vec3(step(4.5,vT)*step(vT,5.5)),1.);':'#include <dithering_fragment>')      // PL.soloAcqua: la maschera dell'acqua di una scena, bianca dove si vede l'acqua (acquedotti, 25 dicembre 2026)

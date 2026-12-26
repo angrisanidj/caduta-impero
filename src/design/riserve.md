@@ -2080,3 +2080,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1858 | FINESTRE BASSE: in San Pietro, Artù, Goti, Mura, Costantinopoli e «Come si abitava a Roma» la colonna del testo scorre di 40-160 punti per arrivare a «Fonti e avvertenze»; comandi sempre visibili. |
 | 1859 | NAVI NELL'ARENA: il lampo è tolto alla radice delle due cause trovate e misurato sul banco (393x660, Edge); sull'iPhone vero va confermato. |
 | 1860 | COLOSSEO DI OGGI: le forme dei resti a terra vengono da OpenStreetMap e dalla fotografia di Aeroshot; disegnate piatte sembrano ombre (osservazione dell'utente): da rifare come muretti nel giro dopo. |
+| 1861 | COLOSSEO IN ROVINA: quali volte e quali gradinate restassero in piedi nel IX, XII e XVIII secolo non lo dice nessuna fonte letta; schema, detto in «Fonti e avvertenze». |
+| 1862 | COLOSSEO DI OGGI: numero e forma dei singoli setti, altezza dei muretti, alberi dei parchi, automobili, persone e case sono schema; i cantieri e i ponteggi del 2021 non ci sono. CHIUDE la 1860. |
+| 1863 | ACQUA DELLA NAUMACHIA: profondità (circa un metro e mezzo) e colore sono schema; il movimento non è provato sull'iPhone vero. |
+| 1864 | NELLA CITTÀ il Colosseo in rovina ha ancora le strutture di prima: si aggiorna nel giro della valle del Colosseo. |
+| 1865 | ACQUEDOTTI: punto e forma della rottura sono schema. |

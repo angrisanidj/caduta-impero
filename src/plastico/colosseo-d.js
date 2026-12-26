@@ -19,14 +19,14 @@ duo('valle2',function(G){ var R=dado(3);
   for(var i=0;i<110;i++){ var q=[18+(R()-.5)*180,-14+(R()-.5)*60]; G.tipo=3; G.cilindro(q[0],0,q[1],.5+R()*.5,1.4+R()*1.4,G.tono('#7f8f4e',.3),5,.05); } G.tipo=0; },VV,VVV);
 
 /* ---------- l'abitato: l'anello esterno ancora intero (80 arcate), ripari, recinti ---------- */
-function abitatoF(G){ H.medioevo(G); H.piazza(G,{manca:function(k){ return k>4&&k<38; }}); H.arena(G,'#b9a070',3); H.anelloFuori(G,{quota:H.intero,atticoCol:TRS}); H.gradinate(G,{resta:H.restaMarmo(.5,1),senzaBocche:1}); H.ossatura(G,H.rovinaDentro(.12)); H.ripari(G); H.sparsi(G,150,function(R){ var a=(.08+R()*.84)*pi,r=1.02+R()*.16; return [100*r*Math.cos(a),84*r*Math.sin(a)]; },12,1.6); H.sparsi(G,60,function(R){ var a=R()*6.28,r=R(); return [38*r*Math.cos(a),22*r*Math.sin(a)]; },13,1.3); H.cespugli(G,120,14,function(R){ var a=R()*6.28,r=R(); return [40*r*Math.cos(a),0,24*r*Math.sin(a)]; }); }
+function abitatoF(G){ H.medioevo(G); H.piazza(G,{manca:function(k){ return k>4&&k<38; }}); H.arena(G,'#b9a070',3); H.anelloFuori(G,{quota:H.intero,atticoCol:TRS}); H.anelloDentro(G); H.gradinate(G,{resta:H.restaMarmo(.5,1),senzaBocche:1}); H.ossatura(G,H.rovinaDentro(.12)); H.ripari(G); H.sparsi(G,150,function(R){ var a=(.08+R()*.84)*pi,r=1.02+R()*.16; return [100*r*Math.cos(a),84*r*Math.sin(a)]; },12,1.6); H.sparsi(G,60,function(R){ var a=R()*6.28,r=R(); return [38*r*Math.cos(a),22*r*Math.sin(a)]; },13,1.3); H.cespugli(G,120,14,function(R){ var a=R()*6.28,r=R(); return [40*r*Math.cos(a),0,24*r*Math.sin(a)]; }); }
 duo('abitato2',abitatoF,V3,V3);
 
 /* ---------- i crolli, a stati ---------- */
 function crepe(G,k0,k1){ var R=dado(41), c='#2b221b'; G.tipo=0; for(var k=k0;k<=k1;k++){ var a=(k+.5)*d, y=2+R()*4, i; for(i=0;i<9;i++){ var a1=a+(R()-.5)*.018, y1=y+3.8+R()*1.6; G.quad(P(94.3,a-.004,y-.18),P(94.3,a1-.004,y1-.18),P(94.3,a1+.004,y1+.18),P(94.3,a-.004,y+.18),c); a=a1; y=y1; if(y>34) break; } } }
 function quotaTratto(k0,k1){ return function(k){ k=(k+80)%80; if(k>=k0&&k<=k1){ var e=Math.min(k-k0,k1-k); return e===0?30:e===1?14:0; } return 48.5; }; }
 function statoCrollo(G,n){ H.medioevo(G); H.piazza(G,{manca:function(k){ return k>3&&k<39; }}); H.arena(G,'#b0a06c',3);      /* nord, gradoni, strutture e piante sono gli stessi in tutti gli stati: cambia solo il lato sud (25 dicembre 2026) */
-  var qu=n<=1?H.intero:n===2?quotaTratto(10,28):H.rottura;
+  var tr=quotaTratto(10,28), rotto=function(k){ k=(k+80)%80; return k>5&&k<35?(k>12&&k<28?34+Math.sin(k*1.7)*5:41+Math.sin(k)*4):48.5; }, qu=n<=1?rotto:n===2?function(k){ return Math.min(tr(k),rotto(k)); }:H.rottura;      /* si parte dall'attico gia' rotto a sud della tavola «abitato» */
   H.anelloFuori(G,{quota:qu,senzaLoggia:1,atticoCol:TRS}); H.anelloDentro(G,H.orlo); H.gradinate(G,{resta:H.restaMarmo(.2,2),senzaBocche:1}); H.ossatura(G,H.rovinaDentro(.3));
   if(n===2){ H.cumulo(G,{k0:9,k1:29,r0:76,r1:114,h:13,blocchi:900,col:'#d3bd94',seme:33}); H.cumulo(G,{k0:6,k1:32,r0:80,r1:95,h:6,blocchi:300,col:'#c9b28a',seme:35}); } if(n===3) H.cumulo(G,{k0:3,k1:41,r0:76,r1:121,h:17,blocchi:1700,col:'#d3bd94'});
   H.cespugli(G,220,15,function(R){ if(R()<.5){ var a=R()*6.28,r=R(); return [40*r*Math.cos(a),0,24*r*Math.sin(a)]; } var b=R()*6.28,p=E(50+R()*10,b); return [p[0],8,p[1]]; }); }
@@ -57,6 +57,6 @@ duo('cava2',function(G){ H.medioevo(G); H.piazza(G,{manca:function(k){ return k>
 /* ---------- gli speroni: prima senza, poi Stern, poi anche Valadier ---------- */
 function sper(G,n){ H.ottocento(G); H.arena(G,'#c9b283',3); H.anelloFuori(G,{quota:H.speronata,senzaLoggia:1,atticoCol:TRS}); H.anelloDentro(G,H.orlo); H.ossatura(G,H.rovinaDentro(.45));
   if(n>=1){ H.sperone(G,H.NORD1+1,1,45,11); }
-  if(n>=2){ [[43,12.6,0],[42,12.6,0],[41,12.6,0],[43,24.6,1],[42,24.6,1],[43,36.7,2]].forEach(function(q){ var i=q[2],p=H.PIANI[i]; [94,86.5].forEach(function(r,j){ H.ordine(G,{r:r,y0:p[0],y1:p[1],luce:4.3,alta:p[2],soglia:i?1.1:.3,spesso:2.4,col:'#c0704d',tipo:2,bay:function(k){ return k===q[0]?{}:false; }}); }); H.corona(G,84.5,94.9,p[1],p[1]+.8,MA,q[0],q[0]+1,2); }); } }
+  if(n>=2) H.valadier(G); }
 [0,1,2].forEach(function(n){ duo('sp'+n,function(G){ sper(G,n); },V3,V3); });
 })();

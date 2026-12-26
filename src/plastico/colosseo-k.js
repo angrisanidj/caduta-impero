@@ -73,5 +73,5 @@ function imperoT(G){ var R=dado(6); H.terreno(G,{colore:function(x,z){ return mi
    g.add(G.maglia(PL.materia())); return {gruppo:g,vista:VC,opzioni:{velo:0,raggio:230,ombra:4096,isole:1.45,icielo:1.65}}; };
   Q[t[0]+'_q']=function(){ var r=Q[t[0]](); r.vista=VCq; r.L=1080; r.A=940; return r; }; });
 delete Q.oggi_v;
-H.OSM=OSM;
+H.OSM=OSM; H.oggiK={dentro:dentro,suStrada:suStrada,inCasa:inCasa,inPiazza:inPiazza,ELL:ELL,steso:steso,palazzo:palazzo,auto:auto,turista:turista,percorso:percorso,traffico:traffico,VC:VC,VCq:VCq};      // per colosseo-p.js, che rifa' «oggi» sulle fotografie
 })();

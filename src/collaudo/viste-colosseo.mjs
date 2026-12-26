@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..','..'), leggi=f=>fs.readFileSync(path.join(R,f),'utf8');
 const ctx={console}; ctx.window=ctx; ctx.self=ctx; vm.createContext(ctx);
-const PL=['js/three-r128-parallelo.min.js','src/plastico/plastico.js','src/plastico/corpi.js','src/plastico/figure.js','src/plastico/schiere.js','src/plastico/colosseo-suolo.js','src/plastico/colosseo.js',...'bcdefghijklmn'.split('').map(l=>'src/plastico/colosseo-'+l+'.js').filter(f=>fs.existsSync(path.join(R,f)))];
+const PL=['js/three-r128-parallelo.min.js','src/plastico/plastico.js','src/plastico/corpi.js','src/plastico/figure.js','src/plastico/schiere.js','src/plastico/colosseo-suolo.js','src/plastico/colosseo.js',...'bcdefghijklmnp'.split('').map(l=>'src/plastico/colosseo-'+l+'.js').filter(f=>fs.existsSync(path.join(R,f)))];
 for(const f of PL) vm.runInContext(leggi(f),ctx,{filename:f});
 const Q=ctx.PL.opere.colosseo.quadri, js=leggi('js/infografiche.js').replace(/\r/g,'');
 const pezzo=(re)=>{ const m=js.match(re); if(!m) throw new Error('non trovato '+re); return m[0]; };

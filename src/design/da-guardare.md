@@ -2741,3 +2741,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «Il Colosseo» dal telefono, quadro delle navi: il lampo c'è ancora?
 - «Il Colosseo», ultimo quadro, metà «oggi»: a sinistra del Colosseo non ci sono più le due case; al loro posto il basamento con gli alberi e i resti a terra (che rifaccio meglio subito dopo).
 - NON PROVATI: il tuo portatile vero, iPhone e Android veri, Safari, Firefox.
+
+## Scheda 323 (26 dicembre 2026): rovine che stanno in piedi, Colosseo di oggi, acqua della naumachia
+- «Il Colosseo» (tappa 357): quadro «Navi nell'arena?» (acqua), «Si abita al Colosseo», «Cade il lato sud», «La cava», «La croce, gli speroni, gli scavi», «Oggi» (tendina: muretti e cerchio al posto delle macchie scure). Guardare dal telefono se l'acqua si muove dolce e senza lampi.
+- «Gli acquedotti» (tappa 537): quadri 537, 554, 602, 776: la rottura arretra a gradini e poggia sul pilone.
+- «Come si abitava a Roma» (tappa 235): ultimo quadro del Foro di Nerva, fascia di marmo continua sul muro.
