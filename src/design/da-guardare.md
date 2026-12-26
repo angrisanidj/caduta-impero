@@ -2759,3 +2759,6 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «Gli acquedotti» (tappa 537), quadri 537, 554, 602 e i ponteggi: il muro rotto non deve più sembrare una scala. Sul telefono, quadro della Sabbatina: tutti i nomi si devono leggere.
 - Roma in 3D sul computer: se la qualità automatica scende, la città non deve più fermarsi per mezzo minuto.
 - Ponte Milvio, Dove finirono i Romani, Adrianopoli, Poitiers, Pantheon, Capo Bon, I sacchi: nessuna scritta sopra un'altra, anche col telefono coricato.
+
+## Scheda 326 (26 dicembre 2026): la città segue la linea del tempo a ogni qualità
+- Roma in 3D sul computer, dal menu «Qualità»: passare da «bassa» ad «alta» e poi muovere la linea del tempo; case, gente e mura devono cambiare insieme ai monumenti.

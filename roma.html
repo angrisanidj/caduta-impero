@@ -22,10 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/stile.css?v=20261226-2003">
-<link rel="stylesheet" href="css/solo-roma.css?v=20261226-2003">
+<link rel="stylesheet" href="css/stile.css?v=20261226-2055">
+<link rel="stylesheet" href="css/solo-roma.css?v=20261226-2055">
 </head>
-<body class="solo-roma"><script src="js/diario.js?v=20261226-2003"></script><!-- tempo-attesa già qui: la linea del tempo resta nascosta mentre la pagina si carica (dal 26 novembre 2026 la carta si vede prima che js/pagina.js sia arrivato, e la linea compariva sopra la carta, vuota); poi la governa js/pagina.js -->
+<body class="solo-roma"><script src="js/diario.js?v=20261226-2055"></script><!-- tempo-attesa già qui: la linea del tempo resta nascosta mentre la pagina si carica (dal 26 novembre 2026 la carta si vede prima che js/pagina.js sia arrivato, e la linea compariva sopra la carta, vuota); poi la governa js/pagina.js -->
 <div class="sipario" id="sipario"><!-- il velo della città (26 dicembre 2026; l'utente: «fare un velo carino ogni volta che la carica»): la veduta di Roma nell'anno scelto, il titolo della tappa e l'avanzamento; js/solo-roma.js -->
   <div class="sipario-figura" id="siparioFigura" aria-hidden="true"></div>
   <a class="velo-indietro" id="veloIndietro" href="index.html" aria-label="Torna alla pagina">‹ Torna alla storia</a>
@@ -162,7 +162,7 @@ window.RM_carica=(function(){ function el(id){ return document.getElementById(id
   window.addEventListener('load',function(){ guarda(); setTimeout(alza,60000); }); setTimeout(alza,120000);
   return { tempi:function(){ return tempi; }, citta:function(t){ tempi.push([t,Math.round(performance.now())]); scrivi('caricaRoma',t); sipario(t); }, carta:function(t){ scrivi('caricaCarta',t); }, cartaPronta:function(){ via('caricaCarta'); }, cittaPronta:function(){ via('caricaRoma'); if(document.readyState!=='loading') alza(); }, alzato:function(){ return alzato; } }; })();</script>
 <script>window.RM_SOLO=true;</script>
-<script src="js/dati.js?v=20261226-2003"></script>
+<script src="js/dati.js?v=20261226-2055"></script>
 <script>RM_carica.carta('La carta'); RM_carica.citta('In attesa della carta');</script>
 <script>/* La carta prima della città (26 novembre 2026). I file della città, qui sotto, tengono occupato il browser per qualche secondo: la carta della tappa d'apertura si disegna prima,
    appena caricato js/mappa.js, così è sullo schermo mentre la città si costruisce. Che il browser ridisegni qui, prima di js/base.js, non è una regola: Chrome ed Edge lo fanno dopo uno script lungo
@@ -206,35 +206,35 @@ if(modo==='auto'){
   if(a.n===2) return;
 }
 if(modo==='1' || modo==='auto'){
-  document.write('<script src="js/three-r128-parallelo.min.js?v=20261226-2003"><\/script>');
+  document.write('<script src="js/three-r128-parallelo.min.js?v=20261226-2055"><\/script>');
 }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="js/roma-topo.js?v=20261226-2003"></script>
-<script src="js/base.js?v=20261226-2003"></script>
-<script src="js/costruttore.js?v=20261226-2003"></script>
+<script src="js/roma-topo.js?v=20261226-2055"></script>
+<script src="js/base.js?v=20261226-2055"></script>
+<script src="js/costruttore.js?v=20261226-2055"></script>
 <script>RM_carica.citta('I monumenti');</script>
-<script src="js/monumenti.js?v=20261226-2003"></script>
-<script src="js/rilievi.js?v=20261226-2003"></script>
-<script src="js/nuclei.js?v=20261226-2003"></script>
+<script src="js/monumenti.js?v=20261226-2055"></script>
+<script src="js/rilievi.js?v=20261226-2055"></script>
+<script src="js/nuclei.js?v=20261226-2055"></script>
 <script>RM_carica.citta('Le mura e i ponti');</script>
-<script src="js/mura.js?v=20261226-2003"></script>
+<script src="js/mura.js?v=20261226-2055"></script>
 <script>RM_carica.citta('Le case');</script>
-<script src="js/citta.js?v=20261226-2003"></script>
+<script src="js/citta.js?v=20261226-2055"></script>
 <script>RM_carica.citta('La gente e le barche');</script>
-<script src="js/vita.js?v=20261226-2003"></script>
-<script src="js/eventi.js?v=20261226-2003"></script>
-<script src="js/pagina.js?v=20261226-2003"></script>
+<script src="js/vita.js?v=20261226-2055"></script>
+<script src="js/eventi.js?v=20261226-2055"></script>
+<script src="js/pagina.js?v=20261226-2055"></script>
 <script>RM_carica.cartaPronta(); RM_carica.citta('Le scene delle tappe');      /* cartaPronta qui non fa nulla se la carta è già scoperta: serve solo se il disegno anticipato non è riuscito */</script>
-<script src="js/scene-tappe.js?v=20261226-2003"></script>
+<script src="js/scene-tappe.js?v=20261226-2055"></script>
 <script>RM_carica.citta('Il primo disegno');</script>
-<script src="js/strade-nomi.js?v=20261226-2003"></script>
-<script src="js/camera.js?v=20261226-2003"></script>
-<script src="js/regioni.js?v=20261226-2003"></script>
-<script src="js/itinerario.js?v=20261226-2003"></script>
-<script src="js/confronto.js?v=20261226-2003"></script>
-<script src="js/cammina.js?v=20261226-2003"></script>
-<script src="js/solo-roma.js?v=20261226-2003"></script>
+<script src="js/strade-nomi.js?v=20261226-2055"></script>
+<script src="js/camera.js?v=20261226-2055"></script>
+<script src="js/regioni.js?v=20261226-2055"></script>
+<script src="js/itinerario.js?v=20261226-2055"></script>
+<script src="js/confronto.js?v=20261226-2055"></script>
+<script src="js/cammina.js?v=20261226-2055"></script>
+<script src="js/solo-roma.js?v=20261226-2055"></script>
 </body>
 </html>

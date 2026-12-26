@@ -426,9 +426,11 @@ function vistaCitta(){ var sc=$('scene'), s=document.querySelector('.schede');
    per RM_pagina.anno (infografiche, «Prima e dopo») e all'apertura della scheda «Roma» tutto resta in una volta. ?pezzi=0 spegne i pezzi (per le prove). */
 var PEZZI=!!RM.tocco && !/[?&]pezzi=0/.test(location.search), arrivo=null;
 if(RM.PEZZO_MS==null) RM.PEZZO_MS=6;
+/* un modulo che va in errore non ferma più quelli dopo (26 dicembre 2026): l'errore resta visibile in console e nei collaudi, perché si rilancia fuori dal giro */
+function chiama(f,y){ try{ return f(y); } catch(e){ setTimeout(function(){ throw e; },0); return true; } }
 function avanzaArrivo(){ var a=arrivo; if(!a) return; var scad=performance.now()+RM.PEZZO_MS;
   RM.aPezzi=true; RM.scadenza=scad;
-  try{ do { if(RM.moduli[a.i](a.anno)!==false) a.i++; } while(a.i<RM.moduli.length && performance.now()<scad); }
+  try{ do { if(chiama(RM.moduli[a.i],a.anno)!==false) a.i++; } while(a.i<RM.moduli.length && performance.now()<scad); }
   finally{ RM.aPezzi=false; }
   if(a.i>=RM.moduli.length && arrivo===a){ if(a.ancora){ a.ancora=false; a.i=0; } else { arrivo=null; if(listaDopo){ listaDopo=false; if(voci.length){ ultimaLista=performance.now(); scriviMonumenti(); scriviScheda(); } } } } }      // ancora: chi ha chiesto di nuovo lo stesso anno mentre si lavorava (la notte che sfuma) lo riavrà da capo; poi l'elenco dei monumenti (si veda applica)
 RM.arrivoInCorso=function(){ return !!arrivo; };
@@ -438,9 +440,9 @@ function applica(forza){
   else { var tutto=forza||primaApplica||!PEZZI; primaApplica=false; cittaDopo=false;
   if(tutto){ arrivo=null;
     RM.inViaggio=viaggio;      // nel viaggio fra due tappe i moduli pesanti possono saltare un passo (RM.saltaPasso in js/base.js); all'arrivo mai
-    try{ for(i=0;i<RM.moduli.length;i++) RM.moduli[i](anno); } finally{ RM.inViaggio=false; } }
+    try{ for(i=0;i<RM.moduli.length;i++) chiama(RM.moduli[i],anno); } finally{ RM.inViaggio=false; } }
   else if(viaggio){ arrivo=null; RM.inViaggio=true;
-    try{ for(i=0;i<RM.moduli.length;i++){ f=RM.moduli[i]; if(f.arrivo!=null){ if(!(f.arrivo>0) || ora-(f.tViaggio||-1e9)<f.arrivo) continue; f.tViaggio=ora; } f(anno); } } finally{ RM.inViaggio=false; } }
+    try{ for(i=0;i<RM.moduli.length;i++){ f=RM.moduli[i]; if(f.arrivo!=null){ if(!(f.arrivo>0) || ora-(f.tViaggio||-1e9)<f.arrivo) continue; f.tViaggio=ora; } chiama(f,anno); } } finally{ RM.inViaggio=false; } }
   else if(arrivo && arrivo.anno===anno){ arrivo.ancora=true; avanzaArrivo(); }
   else { arrivo={anno:anno, i:0}; avanzaArrivo(); } }
   scriviSpie();
