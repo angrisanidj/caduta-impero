@@ -1,5 +1,5 @@
 /* Scritte che si coprono o escono dal disegno (26 dicembre 2026; l'utente, dal telefono, sull'ultimo quadro del Colosseo: «la scritta che va sopra l'altra»).
-   Apre le infografiche, cinque istanti per quadro, con le transizioni spente, e confronta i riquadri di tutte le scritte che si vedono nel palco: due che si sovrappongono, o una che esce dal palco, si stampano.
+   Apre le infografiche, cinque istanti per quadro, con le transizioni spente, e confronta i riquadri di tutte le scritte che si vedono nel palco: due che si sovrappongono, o una che esce dal palco, si stampano. TOCCA: le righe si sfiorano per 1-3 punti (con l'alone bianco attorno alle lettere una copre l'altra: sulla carta degli Acquedotti il controllo di prima non le vedeva).
    node src/collaudo/scritte.mjs [chiavi separate da virgole] [LxA]      esce con 1 se trova qualcosa. PORTA (8779). Di norma 393x660, il telefono dell'utente: provare anche 812x375 e 1280x599.
    È un setaccio: una scritta coperta da un pezzo del disegno, o due scritte che si danno il cambio, si guardano in fotografia. */
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import http from 'node:http'; import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const CONTROLLO=String.raw`window.auditScritte=async function(k){ var st=documen
   for(j=0;j<Q.length;j++){ var a=Q[j].f, b=Q[j+1]?Q[j+1].f:1;
     for(w=0;w<U.length;w++){ RM_infografiche.vai(a+(b-a)*U[w]); await new Promise(function(r){ setTimeout(r,25); }); var P=palco.getBoundingClientRect(), L=riquadri(), p, q;
       for(p=0;p<L.length;p++){ var A=L[p], fuori=Math.max(P.left-A.x0,A.x1-P.right,P.top-A.y0,A.y1-P.bottom); if(fuori>3&&A.x1>P.left&&A.x0<P.right&&A.y1>P.top&&A.y0<P.bottom) segna(j,U[w],'ESCE '+Math.round(fuori)+' punti: '+A.s.slice(0,40),'e'+A.s);
-        for(q=p+1;q<L.length;q++){ var B=L[q]; if(A.s===B.s) continue; var ox=Math.min(A.x1,B.x1)-Math.max(A.x0,B.x0), oy=Math.min(A.y1,B.y1)-Math.max(A.y0,B.y0); if(ox>3&&oy>3) segna(j,U[w],'SOPRA '+Math.round(ox)+'x'+Math.round(oy)+': '+A.s.slice(0,34)+' / '+B.s.slice(0,34),A.s+'|'+B.s); } } } }
+        for(q=p+1;q<L.length;q++){ var B=L[q]; if(A.s===B.s) continue; var ox=Math.min(A.x1,B.x1)-Math.max(A.x0,B.x0), oy=Math.min(A.y1,B.y1)-Math.max(A.y0,B.y0); if(ox>3&&oy>3||ox>6&&oy>1) segna(j,U[w],(oy>3?'SOPRA ':'TOCCA ')+Math.round(ox)+'x'+Math.round(oy)+': '+A.s.slice(0,34)+' / '+B.s.slice(0,34),A.s+'|'+B.s); } } } }
   function segna(j,u,t,ch){ ch=j+ch.replace(/\d/g,'#'); if(visti[ch]){ visti[ch][3]++; return; } var o=visti[ch]=[j+1,u,t,1]; out.push(o); }
   st.remove(); return out; };`;
 let ws,n=0,esito=0; const att={};

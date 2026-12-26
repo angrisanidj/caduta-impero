@@ -539,7 +539,7 @@ RM.ombraFissa=function(o){
    Solo sui dispositivi al tocco (TOCCO_Q). RM.ombreSempre=true rimette la regola di prima (per le prove nella stessa pagina). */
 var ombraMoto=-1e9, ombraVista={x:1e9,z:1e9,d:0};
 RM.frame.push(function(){
-  if(!sole.castShadow || ombraFissa) return;
+  if(!sole.castShadow || ombreVia || ombraFissa) return;
   var dist=camera.position.distanceTo(controlli.target), lato=Math.max(70,Math.min(420,dist*1.25)), x=lato>=420?10:controlli.target.x, z=lato>=420?0:controlli.target.z, ora=performance.now();
   if(Math.abs(x-ombraVista.x)+Math.abs(z-ombraVista.z)>dist*4e-4 || Math.abs(dist-ombraVista.d)>dist*4e-4) ombraMoto=ora;      // si muove ciò da cui dipende il riquadro: il punto guardato e la distanza (non la sola rotazione; non il dito giù e fermo: «premuto» può restare acceso, per esempio dopo il pointerdown finto di ?guarda)
   ombraVista.x=x; ombraVista.z=z; ombraVista.d=dist;
@@ -2267,13 +2267,17 @@ if(window.ResizeObserver) new ResizeObserver(misura).observe(contenitore);
    - dopo sei medie di fila a pieno ritmo si prova a risalire di un gradino di risoluzione; se non regge si torna giù e non si riprova più; in tutto si risale al massimo tre volte.
    I fotogrammi in cui l'anno sta cambiando non contano: lì si ricostruisce mezza città. ?qualita=fissa lo spegne (per le prove). RM.livello = gradino corrente, 0 = tutto. */
 RM.livello=0;
+/* Le ombre spente (26 dicembre 2026): prima si metteva sole.castShadow=false, e per three una luce senza ombra vuole programmi diversi: al primo fotogramma se ne rifacevano una quarantina tutti insieme,
+   e la città restava ferma mezzo minuto (misurato: 26,9 e 33,6 s), proprio sui computer più lenti. Ora la luce resta com'è: la mappa delle ombre non si rifà più e lo scarto della profondità (bias) porta
+   tutta la scena oltre il fondo della mappa, dove lo shader di three risponde «al sole» senza leggerla. Nessun programma nuovo. */
+var ombreVia=false, biasOmbre=0;
 var PR0=renderer.getPixelRatio(), prReg=PR0, PR_MIN=PR0>1?1:.8, GRADINI=[];
 (function(){ var q=PR0; while(q>PR_MIN+.01){ q=Math.round(q*.82*100)/100; if(q-PR_MIN<.2) q=PR_MIN; GRADINI.push(q); } GRADINI.push('ombre','leggero'); })();
 function metti(n){                                   // porta la scena al gradino n
   var pr=PR0, ombre=true, leggero=false, k, g;
   for(k=0;k<n;k++){ g=GRADINI[k]; if(typeof g==='number') pr=g; else if(g==='ombre') ombre=false; else leggero=true; }
   if(Math.abs(prReg-pr)>.001){ prReg=pr; misura(); }
-  if(sole.castShadow!==ombre){ sole.castShadow=ombre; renderer.shadowMap.needsUpdate=true; }
+  if(ombreVia===ombre){ ombreVia=!ombre; if(ombreVia){ biasOmbre=sole.shadow.bias; sole.shadow.bias=10; sole.shadow.autoUpdate=false; } else { sole.shadow.bias=biasOmbre; sole.shadow.autoUpdate=true; renderer.shadowMap.needsUpdate=true; } }
   RM.leggero=leggero;
   RM.livello=n;
 }
@@ -2546,7 +2550,7 @@ RM.qualita={ nomi:NOMI_Q, scala:SCALA.map(function(g){ return NOMI_Q[g]; }), gra
 applicaQ();
 /* le file dei moduli caricati dopo (js/scene-tappe.js) si completano e si riapplicano a pagina pronta */
 document.addEventListener('DOMContentLoaded',function(){ applicaQ(); });
-RM.regolatore={ gradini:GRADINI, regola:regola, stato:function(){ return {livello:RM.livello, pr:renderer.getPixelRatio(), ombre:sole.castShadow, leggero:!!RM.leggero, fermo:fermo, noSalita:noSalita, ris:ALTA, qualita:nomeQ()}; },
+RM.regolatore={ gradini:GRADINI, regola:regola, stato:function(){ return {livello:RM.livello, pr:renderer.getPixelRatio(), ombre:sole.castShadow&&!ombreVia, leggero:!!RM.leggero, fermo:fermo, noSalita:noSalita, ris:ALTA, qualita:nomeQ()}; },
   alta:{ stato:function(){ return {gradino:nomeQ(), ris:ALTA, adatta:altaAdatta, ritorni:alta.ritorni, spenta:alta.spenta, motivo:alta.motivo, partenza:NOMI_Q[SCALA[alta.partenza]], misura:avvio.fatta, blocco:Math.max(0,Math.round(alta.blocco-performance.now()))}; }, passo:passoAlta,
     azzera:function(){ altaAdatta=!qScelta; avvio.fatta=true; avvio.carico=0; alta.partenza=P_DEF; mettiAlta(P_DEF,'azzera'); riparti(); alta.calmo=true; } } };      // per le prove
 /* ---- La scala adattiva (28 novembre 2026, quinto giro della fluidità sul telefono; l'utente dall'iPhone: «Inizialmente andava a 60 FPS anche in qualità massima ora invece
@@ -3383,6 +3387,7 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
   controlli.update();
   if(RM.dopoControlli) RM.dopoControlli();      // 5 dicembre 2026: la camera del visitatore non entra nel terreno, nell'acqua, nelle case e nei muri (js/camera.js)
   if(ombraChiesta && (ombraSporca || (ora-ombraFatta>(TOCCO_Q?200:66) && !(TOCCO_Q && ora-ultimoAnno<150)))){ renderer.shadowMap.needsUpdate=true; ombraChiesta=false; ombraSporca=false; ombraFatta=ora; }      // 28 novembre 2026: sui dispositivi al tocco nel viaggio fra due tappe la mappa delle ombre aspetta l'arrivo (ogni rifacimento è un secondo disegno di tutta la città). Prima (27 novembre 2026, notte) nel viaggio la mappa delle ombre si rifaceva cinque volte al secondo, non quindici: sul banco da telefono ogni rifacimento costava da 5 a 24 millesimi di scheda grafica; all'arrivo si rifà sempre una volta dopo l'ultimo cambio, come prima
+  if(ombreVia && sole.shadow.bias!==10){ biasOmbre=sole.shadow.bias; sole.shadow.bias=10; }      // chi rifà il riquadro delle ombre (scene, interni) ne riscrive lo scarto
   if(rifai){ rifai=false; misura(); }      // un cambio di densità chiesto dopo il fotogramma di prima: la tela della pagina si rifà qui, prima di disegnare, e non resta vuota sullo schermo
   if(post && post.attivo){
     if(Math.abs(post.tela.width-renderer.domElement.width*ALTA)>renderer.domElement.width*ALTA*.02) misura();      // chi ha disegnato fuori dal ciclo (i fotogrammi delle infografiche) ha rimesso la tela a 1

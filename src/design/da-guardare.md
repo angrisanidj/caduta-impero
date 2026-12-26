@@ -2753,3 +2753,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Nell'elenco dei monumenti apri il Pantheon e tocca «Vedilo nella Roma in 3D». Alla tappa del 410 tocca «Guarda la scena» fra le letture.
 - Se il telefono chiude o ricarica la pagina: riaprila con `?diario=1` in fondo all'indirizzo, tocca «Copia» e mandami il testo. Serve anche dopo un ingresso riuscito in città: ci sono i tempi.
 - «Il Colosseo» (tappa 357), ultimo quadro: i cartellini della tendina non si coprono più.
+
+## Scheda 325 (26 dicembre 2026): il 1932 corretto, la rottura degli acquedotti, il blocco nella città
+- «Il Colosseo» (tappa 357), quadro «La via dell'Impero»: prima della strada si devono vedere il Foro Romano già scavato, a destra, e in basso il recinto del Foro di Traiano in mezzo alle case; dopo, i fori ai due lati della via.
+- «Gli acquedotti» (tappa 537), quadri 537, 554, 602 e i ponteggi: il muro rotto non deve più sembrare una scala. Sul telefono, quadro della Sabbatina: tutti i nomi si devono leggere.
+- Roma in 3D sul computer: se la qualità automatica scende, la città non deve più fermarsi per mezzo minuto.
+- Ponte Milvio, Dove finirono i Romani, Adrianopoli, Poitiers, Pantheon, Capo Bon, I sacchi: nessuna scritta sopra un'altra, anche col telefono coricato.

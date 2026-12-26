@@ -21,6 +21,24 @@ function fuoco(G,x,z){ var P=new PL.Penna(G,M0(),8), y=YT(x,z); G.tipo=6; for(va
 function solido(G,p,col){ var m=[0,0,0]; p.forEach(function(q){ m[0]+=q[0]/8; m[1]+=q[1]/8; m[2]+=q[2]/8; });
   [[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]].forEach(function(f){ var a=p[f[0]],b=p[f[1]],c=p[f[2]],d=p[f[3]], ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
     if((uy*vz-uz*vy)*(a[0]+c[0]-2*m[0])+(uz*vx-ux*vz)*(a[1]+c[1]-2*m[1])+(ux*vy-uy*vx)*(a[2]+c[2]-2*m[2])>0) G.quad(a,b,c,d,col); else G.quad(a,d,c,b,col); }); }
+/* la testa rotta: per ognuno dei tre strati del muro (davanti, mezzo, dietro) fin dove arriva ogni corso. Corsi 0-7 la muratura sotto il canale (y 10-14), 8 il fondo, 9-12 le spallette.
+   eB al piede, eF al fondo del canale, eT in cima; verso = +1 se la rottura è a destra. Ogni strato ha tratti quasi a piombo e una mensola larga, a quote diverse; andando in su non esce mai. */
+function testa(verso,eB,eF,eT,seme){ var R=dado(seme), D1=verso*(eB-eF), D2=verso*(eF-eT);
+  var tratto=function(n,D,mens){ var w=[], tot=0, k; for(k=0;k<n;k++){ w[k]=R()<.3?.03+R()*.09:0; } mens.forEach(function(m){ w[m[0]]=0; }); for(k=0;k<n;k++) tot+=w[k]; var f=tot>D*.2?D*.2/tot:1; tot*=f; for(k=0;k<n;k++) w[k]*=f; mens.forEach(function(m){ w[m[0]]=(D-tot)*m[1]; }); return w; };      // a piombo, con mensole larghe
+  var strato=function(m1,m2,rientro,D2s){ var d=[rientro], a=tratto(8,D1-rientro,m1), b=tratto(4,D2s,[[m2,1]]), k; for(k=0;k<8;k++) d.push(d[k]+a[k]); for(k=0;k<4;k++) d.push(d[8+k]+b[k]); return d; };
+  var dav=strato([[1,1]],1,0,D2+.55), die=strato([[5,1]],3,.1+R()*.15,D2*.4);      // una sola mensola per faccia, a quote diverse; in cima la spalletta davanti è molto più rotta di quella dietro
+  var mez=dav.map(function(v,i){ return i>=8?D1+(i-8)*.45*D2/1.8:Math.max(v,die[i])+(i%3?.22:.45); }); mez[7]=Math.min(mez[7],D1); for(i=6;i>=0;i--) mez[i]=Math.min(mez[i],mez[i+1]);
+  var u=function(v){ return eB-verso*v; }; return {verso:verso,dav:dav.map(u),mez:mez.map(u),die:die.map(u)}; }
+/* un corso dall'attacco (fisso) al bordo rotto e: l'ultimo blocco ha una lunghezza sua, spesso uno spigolo saltato, a volte un angolo di pochi gradi */
+function corso(G,A,R,fisso,e,verso,y,h,v0,v1,col,o){ o=o||{}; if(verso*(e-fisso)<.05) return; var L=Math.min(.68+R()*1.0,verso*(e-fisso)), c=e-verso*L, lui=G.tono(col,o.tono==null?.13:o.tono);
+  var pezzo=function(pts,tinta){ var P3=function(q,v){ var t=A.T(q[0],v); return [t[0],q[1],t[1]]; }, i, j, m=pts.length; for(i=0;i<m;i++){ j=(i+1)%m; G.quad(P3(pts[i],v0),P3(pts[j],v0),P3(pts[j],v1),P3(pts[i],v1),tinta); } for(i=1;i<m-1;i++){ G.tri(P3(pts[0],v0),P3(pts[i],v0),P3(pts[i+1],v0),tinta); G.tri(P3(pts[0],v1),P3(pts[i],v1),P3(pts[i+1],v1),tinta); } };
+  var rett=function(a,b,tinta){ if(Math.abs(b-a)>.04) pezzo([[a,y],[b,y],[b,y+h],[a,y+h]],tinta); };
+  if(o.tacca&&verso*(c-fisso)>1.2){ var t1=c-verso*R()*.08, t0=t1-verso*(.4+R()*.25); rett(fisso,t0,col); rett(t1,c,col); } else rett(fisso,c,col);
+  var pts=[[c,y],[e,y],[e,y+h],[c,y+h]], caso=R();
+  if(caso<.34){ var cu=Math.min(L*.6,.16+R()*.34), ch=h*(.35+R()*.45); pts=[[c,y],[e,y],[e,y+h-ch],[e-verso*cu,y+h],[c,y+h]]; }
+  else if(caso<.5){ var cu2=Math.min(L*.5,.12+R()*.24), ch2=h*(.3+R()*.35); pts=[[c,y],[e-verso*cu2,y],[e,y+ch2],[e,y+h],[c,y+h]]; }
+  if(o.libero&&R()<.7){ var an=verso*(.018+R()*.035), cs=Math.cos(an), sn=Math.sin(an); pts=pts.map(function(q){ return [c+(q[0]-c)*cs-(q[1]-y)*sn, y+(q[0]-c)*sn+(q[1]-y)*cs]; }); }
+  pezzo(pts,lui); }
 /* ---- l'arcata: pile e campate separate, ognuna con il suo stato; il canale in cima ---- */
 function arcata(G,o){ var W=o.w||5, P=o.p||2.4, H=o.H||14, Th=o.T||3.2, an=o.ang||0, c=Math.cos(an), s=Math.sin(an), n=o.n, i, A={W:W,P:P,H:H,Th:Th,ry:an,c:c,s:s};
   A.X=function(k){ return k*(W+P); }; A.T=function(u,v){ return [o.x+u*c+v*s,o.z-u*s+v*c]; };
@@ -28,45 +46,62 @@ function arcata(G,o){ var W=o.w||5, P=o.p||2.4, H=o.H||14, Th=o.T||3.2, an=o.ang
   for(i=0;i<=n;i++){ var h=o.pila&&o.pila[i]!=null?o.pila[i]:H; if(h<=0) continue; var t=A.T(A.X(i)+P/2,Th/2); G.scatola(t[0],-.4,t[1],P,h+.4,Th,an,(o.colPila&&o.colPila[i])||VEC); }
   for(i=0;i<n;i++){ var st=o.baia&&o.baia[i]||'ok'; if(st==='manca'||st==='parz') continue; var u0=A.X(i)+P, p0=A.T(u0,0), p1=A.T(u0+W,0), col=st==='nuova'?NUO:VEC, Hb=o.Hbaia&&o.Hbaia[i]||H;
     G.pannello(p0,p1,0,Hb,[{u:W/2,w:W-.06,b:0,h:Math.min(H*.62,Hb-1),arco:true}],Th,[A.s,A.c],col); if(Hb>H*.62+1){ var ra=(W-.06)/2, yi=Math.min(H*.62,Hb-1)-ra, cu=u0+W/2, kg; G.tipo=0; for(kg=0;kg<15;kg++){ var ag=PI*(kg+.5)/15, pg=A.T(cu+Math.cos(ag)*(ra+.42),Th/2); G.geo(new THREE.BoxGeometry(.84,(ra+.42)*PI/15-.045,Th+.16),new THREE.Matrix4().makeTranslation(pg[0],yi+Math.sin(ag)*(ra+.42),pg[1]).multiply(new THREE.Matrix4().makeRotationY(an)).multiply(new THREE.Matrix4().makeRotationZ(ag)),G.tono(col,.12)); } [u0-P/2,u0+W+P/2].forEach(function(ui,q){ if(q===0&&i>0&&(o.baia?o.baia[i-1]:'ok')!=='manca'&&(o.baia?o.baia[i-1]:'ok')!=='parz') return; var pi2=A.T(ui,Th/2); G.scatola(pi2[0],yi-.42,pi2[1],P+.4,.42,Th+.4,an,mix(col,'#f3e6cc',.25)); }); G.tipo=1; } }
-  A.canale=function(u0,u1,q){ q=q||{}; var y0=q.H==null?H:q.H, col=q.col||VEC, r0=q.rotto0?1:0, r1=q.rotto1?1:0, R=dado(61+Math.round(u0*7+u1*3));
+  A.canale=function(u0,u1,q){ q=q||{}; var y0=q.H==null?H:q.H, col=q.col||VEC, T0=q.t0||null, T1=q.t1||null, R=dado(61+Math.round(u0*7+u1*3));
     var box=function(a,b,v,y,h,w,c){ if(b-a<.05) return; var t=A.T((a+b)/2,v); G.scatola(t[0],y,t[1],b-a,h,w,an,c||col); };
-    G.tipo=0; box(u0+(r0?.1:-.1),u1-(r1?.1:-.1),Th/2,y0-.12,.42,Th+.55,mix(col,'#f3e6cc',.25)); G.tipo=1; box(u0,u1,Th/2,y0,.55,2.9);      // cornice solo dove sotto c'è il muro
-    var muro=function(v,y,n,hc,a,b,k0){ var c0=.3+k0*.3, c1=.3+k0*.3; for(var k=0;k<n;k++){ c0+=.18+R()*R()*.75; c1+=.18+R()*R()*.75; var i0=r0?Math.min(c0,.5+(k+k0)*.55):0, i1=r1?Math.min(c1,.5+(k+k0)*.55):0; box(a(k)+i0,b-i1,v,y+k*hc,hc,.5); } };      // ogni corso più corto di quello sotto
+    /* un pezzo lungo in uno strato, con i capi rotti presi dalla testa: k = corso, st = strato */
+    var lungo=function(a,b,v0,v1,y,h,k,st,c,o){ if(!T0&&!T1){ box(a,b,(v0+v1)/2,y,h,v1-v0,c); return; } var ea=T0?Math.max(a,T0[st][k]):a, eb=T1?T1[st][k]:b; if(eb-ea<.05) return; var m=T0&&T1?(ea+eb)/2:(T1?ea:eb);
+      if(T1) corso(G,A,R,m,eb,1,y,h,v0,v1,c,o); else box(m,eb,(v0+v1)/2,y,h,v1-v0,c); if(T0) corso(G,A,R,m,ea,-1,y,h,v0,v1,c,o); else box(ea,m,(v0+v1)/2,y,h,v1-v0,c); };
+    var chiaro=mix(col,'#f3e6cc',.25), scuro=mix(col,'#8d7a5c',.3);
+    if(!T0&&!T1){ G.tipo=0; box(u0-.1,u1+.1,Th/2,y0-.12,.42,Th+.55,chiaro); G.tipo=1; box(u0,u1,Th/2,y0,.55,2.9); }
+    else { G.tipo=0; lungo(u0-.1,u1+.1,-.275,Th*.34,y0-.12,.42,7,'die',chiaro,{tono:.05}); lungo(u0-.1,u1+.1,Th*.34,Th*.66,y0-.12,.42,7,'mez',chiaro,{tono:.05}); lungo(u0-.1,u1+.1,Th*.66,Th+.275,y0-.12,.42,7,'dav',chiaro,{tono:.05});
+      G.tipo=1; lungo(u0,u1,.15,1.1,y0,.55,8,'die',col); lungo(u0,u1,1.1,2.1,y0,.55,8,'mez',scuro); lungo(u0,u1,2.1,3.05,y0,.55,8,'dav',col); }
+    var muro=function(v,y,n,hc,a,b,st){ for(var k=0;k<n;k++) lungo(a(k),b,v-.25,v+.25,y+k*hc,hc,9+k,st,col); };
     var sempre=function(){ return u0; }, a0=q.tetto!=null?Math.max(q.tetto,u0):null, fine=q.fino!=null?Math.min(q.fino,u1):u1;
-    muro(Th/2-1.2,y0+.55,4,.475,sempre,u1,0); box(u0+(r0?.3:0),u1-(r1?.3:0),Th/2+1.2,y0+.55,.3,.5);
+    muro(Th/2-1.2,y0+.55,4,.475,sempre,u1,'die'); lungo(u0,u1,Th/2+.95,Th/2+1.45,y0+.55,.3,9,'dav',col);
     if(a0!=null&&fine>a0){ var apre=a0>u0+.01;      // dove c'è la volta anche la spalletta davanti sale fino all'imposta; dove manca resta bassa
-      muro(Th/2+1.2,y0+.85,4,.4,function(k){ return apre?Math.max(u0,a0-1.5+k*.45+(k%2)*.12):u0; },fine+(fine<u1?.55:0),.4);
-      var va=a0+(r0?1.9:0), vb=fine-(r1?1.9:0), yc=y0+2.45, k, N=9;
-      for(k=0;k<N;k++){ var g0=PI*k/N, g1=PI*(k+1)/N, alto=Math.sin((g0+g1)/2), s0=va+(r0||apre?alto*.85+R()*.25:0), s1=vb-(r1||fine<u1?alto*.85+R()*.25:0); if(s1-s0<.2) continue;
+      var T1s=T1; muro(Th/2+1.2,y0+.85,4,.4,function(k){ return !apre?u0:Math.max(u0,T0||T1?a0-[1.6,1.5,1.45,.15][k]:a0-1.5+k*.45+(k%2)*.12); },fine+(fine<u1?.55:0),'dav');
+      var va=a0, vb=fine; if(T0) va=Math.max(va,Math.max(T0.dav[12],T0.die[12])+.25); if(T1) vb=Math.min(vb,Math.min(T1.dav[12],T1.die[12])-.25);
+      var yc=y0+2.45, k, N=9; G.tipo=1;
+      for(k=0;k<N;k++){ var g0=PI*k/N, g1=PI*(k+1)/N, alto=Math.sin((g0+g1)/2), s0=va+(T0?R()*.22+(alto>.9?.55:0):apre?(T1?R()*.22+(alto>.9?.55:0):alto*.85+R()*.25):0), s1=vb-(T1?R()*.22+(alto>.9?.55:0):fine<u1?alto*.85+R()*.25:0); if(s1-s0<.2) continue;
         var Q=function(u,g,r){ var t=A.T(u,Th/2+Math.cos(g)*r); return [t[0],yc+Math.sin(g)*r,t[1]]; }, p=[Q(s0,g0,1.0),Q(s1,g0,1.0),Q(s1,g1,1.0),Q(s0,g1,1.0),Q(s0,g0,1.45),Q(s1,g0,1.45),Q(s1,g1,1.45),Q(s0,g1,1.45)];
         solido(G,p,G.tono(col,.05)); } }
     if(q.acqua&&!PL.pianoAcqua) PL.pianoAcqua={y:y0+1.05,o:A.T(u0,Th/2),u:[c,-s],v:[s,c]};      // il piano dell'acqua: serve a chi fa scorrere i riflessi (js/infografiche.js, ACQUA_AQ)
     if(q.acqua){ G.tipo=5; box(u0,u1,Th/2,y0+.55,.5,1.9,'#4d9fd0'); G.tipo=0; }
     G.tipo=0; };
-  /* la rottura di testa: corsi che arretrano salendo. fisso = il lato attaccato al muro intero, verso = +1 se la rottura è a destra; corsi = [y sotto, y sopra, fin dove arriva] dal basso */
-  A.capo=function(fisso,verso,corsi,seme){ var R=dado(seme||13), lim=[null,null]; G.tipo=1; corsi.forEach(function(k){ var hc=k[1]-k[0];
-      [[Th*.25,.5],[Th*.75,.8]].forEach(function(f,fi){ var e=k[2]-verso*R()*R()*f[1]*.45, due=R()<.45?2:1; for(var j=0;j<due;j++){ if(j) e-=verso*(.2+R()*.3); if(lim[fi]!=null) e=verso>0?Math.min(e,lim[fi]):Math.max(e,lim[fi]); lim[fi]=e; var a=Math.min(fisso,e), b=Math.max(fisso,e), t=A.T((a+b)/2,f[0]); G.scatola(t[0],k[0]+j*hc/due,t[1],b-a,hc/due,Th/2,an,VEC); }      // mai più fuori del corso sotto
-        if(R()<.45){ var t2=A.T(e-verso*(.34+R()*.08),f[0]+(R()-.5)*.6); G.scatola(t2[0],k[1],t2[1],.3+R()*.2,.24,.5+R()*.4,an+R()*.16-.08,G.tono(VEC,.14)); } }); }); G.tipo=0; };
-  /* un pilone rimasto da solo: la cima è rotta a corsi, ogni concio poggia su quelli sotto */
-  A.monco=function(i,yb,yt,seme){ var R=dado(seme||17), lo=0, hi=P, vl=0, vh=Th, y=yb, n=Math.max(1,Math.round((yt-yb)/.42)), hc=(yt-yb)/n, k; G.tipo=1;
-    for(k=0;k<n;k++){ if(R()<.5) lo+=.1+R()*.25; else hi-=.1+R()*.25; if(R()<.55){ if(R()<.5) vl+=.15+R()*.3; else vh-=.15+R()*.3; } if(hi-lo<.6||vh-vl<.8) break;
-      var u=lo; while(u<hi-.05){ var w=Math.min(hi-u,.6+R()*.7); if(hi-u-w<.3) w=hi-u; var salta=k>n-3&&R()<.25; if(!salta){ var t=A.T(A.X(i)+u+w/2,(vl+vh)/2); G.scatola(t[0],y,t[1],w,hc,vh-vl,an,G.tono(VEC,.05)); } else break; u+=w; }
-      hi=Math.max(lo+.6,u); y+=hc; }
+  /* la muratura sotto il canale alla testa rotta: tre strati che si rompono in punti diversi; fisso = il lato attaccato al muro intero */
+  A.capo=function(fisso,T,seme){ var R=dado(seme||13), verso=T.verso, y=10, k, hc=.5, scuro=mix(VEC,'#8d7a5c',.3); G.tipo=1;
+    var strati=[['die',0,Th*.34,VEC],['mez',Th*.34,Th*.66,scuro],['dav',Th*.66,Th,VEC]];
+    for(k=0;k<8;k++){ strati.forEach(function(st){ var E=T[st[0]], e=E[k], sopra=E[k+1], mensola=verso*(e-sopra)>.55, faccia=st[0]!=='mez';
+        var sporge=faccia&&k>0&&!mensola&&verso*(E[k-1]-e)<.2&&R()<.22?.2+R()*.16:0;      // un blocco sporge di meno di un terzo, sul corso di sotto che lo porta
+        corso(G,A,R,fisso,e+verso*sporge,verso,y+k*hc,hc,st[1],st[2],st[3],{tacca:faccia&&k>1&&k<7&&R()<.13,libero:mensola});
+        if(mensola&&faccia&&R()<.75){ var t2=A.T(sopra+verso*(.25+R()*.3),(st[1]+st[2])/2+(R()-.5)*.3); G.scatola(t2[0],y+(k+1)*hc,t2[1],.35+R()*.35,.2+R()*.16,.4+R()*.4,an+R()*.7-.35,G.tono(VEC,.2)); } }); }
     G.tipo=0; };
+  /* un pilone rimasto da solo: la cima è spezzata di sbieco, a schegge di muratura di altezze diverse (alta da un capo, bassa dall'altro) */
+  A.monco=function(i,yb,yt,seme){ var R=dado(seme||17), verso=R()<.5?1:-1, us=[0,.45+R()*.2,1.0+R()*.25,1.6+R()*.25,P], vs=[0,Th*(.3+R()*.15),Th*(.62+R()*.15),Th], h=[], a, b;
+    for(a=0;a<5;a++){ h[a]=[]; for(b=0;b<4;b++){ var k=us[a]/P; if(verso<0) k=1-k; var v=yt-.25-(yt-yb-.6)*k+(R()-.5)*.8; if(a===2&&b===1) v-=.5; h[a][b]=Math.max(yb+.06,Math.min(yt+.15,v)); } }      // le quote sono comuni ai pezzi vicini
+    var P3=function(a,b,y){ var t=A.T(A.X(i)+us[a],vs[b]); return [t[0],y,t[1]]; }, lati=function(a0,b0,a1,b1){ G.tipo=1; G.quad(P3(a0,b0,yb),P3(a1,b1,yb),P3(a1,b1,h[a1][b1]),P3(a0,b0,h[a0][b0]),VEC); };
+    for(a=0;a<4;a++){ lati(a,0,a+1,0); lati(a,3,a+1,3); } for(b=0;b<3;b++){ lati(0,b,0,b+1); lati(4,b,4,b+1); }
+    for(a=0;a<4;a++) for(b=0;b<3;b++){ G.tipo=7; var col=G.tono(mix(VEC,'#8d7a5c',.25),.22), q=[P3(a,b,h[a][b]),P3(a+1,b,h[a+1][b]),P3(a+1,b+1,h[a+1][b+1]),P3(a,b+1,h[a][b+1])]; G.tri(q[0],q[1],q[2],col); G.tri(q[0],q[2],q[3],G.tono(col,.2));
+      if(R()<.4){ var t=A.T(A.X(i)+(us[a]+us[a+1])/2,(vs[b]+vs[b+1])/2), y=Math.min(h[a][b],h[a+1][b],h[a][b+1],h[a+1][b+1]); G.tipo=1; G.scatola(t[0],y-.05,t[1],.4+R()*.25,.38,.4+R()*.3,an+R()*.6-.3,G.tono(VEC,.15)); } }
+    G.tipo=0; };
+  /* il moncone dell'arco caduto: pochi cunei che escono dal pilone i, retti dall'imposta; lato = +1 se l'arco era a destra del pilone */
+  A.moncone=function(i,lato,nd,nt,seme){ var R=dado(seme||19), ra=(W-.06)/2, yi=H*.62-ra, cu=lato>0?A.X(i)+P+W/2:A.X(i)-W/2; G.tipo=0;
+    [[Th*.74,nd],[Th*.26,nt]].forEach(function(f){ for(var kg=0;kg<f[1];kg++){ var ag=PI*(kg+.5)/15; if(lato>0) ag=PI-ag; var rad=kg===f[1]-1?.6+R()*.2:.84, rr=ra+rad/2, pg=A.T(cu+Math.cos(ag)*rr,f[0]); G.geo(new THREE.BoxGeometry(rad,(ra+.42)*PI/15-.045,Th*.5+.08),new THREE.Matrix4().makeTranslation(pg[0],yi+Math.sin(ag)*rr,pg[1]).multiply(new THREE.Matrix4().makeRotationY(an)).multiply(new THREE.Matrix4().makeRotationZ(ag)),G.tono(VEC,.14)); } }); };
   A.cascata=function(u,q){ q=q||{}; var y0=(q.H==null?H:q.H)+1.05, i2, tp=A.T(u,Th/2); G.tipo=5; var T=Math.sqrt(2*y0/9.8), cx, cy, tx=A.T(u,Th/2), px=0;
     var PC=new PL.Penna(G,M0(),16), an3=[], NC=26; for(i2=0;i2<=NC;i2++){ var tt=T*i2/NC, pp=A.T(u+3*tt+.1,Th/2), vx=3, vy=-9.8*tt, vl=Math.hypot(vx,vy); an3.push([V(pp[0],y0-4.9*tt*tt,pp[1]),V(s,0,c),V(-vy/vl*c,vx/vl,vy/vl*s),.95-.2*tt/T,.24+.2*tt/T]); } PL.gettoAcqua=an3.map(function(q){ return [q[0].x,q[0].y,q[0].z]; }); PC.pelle(an3,'#8cc6e4',{n:18,pieghe:9,prof:.05}); G.tipo=0; var RC=dado(77), pz=A.T(u+3*T+.2,Th/2); for(i2=0;i2<34;i2++){ var aS=RC()*6.28,qS=.3+RC()*1.7; PC.ell(V(pz[0]+Math.cos(aS)*qS,.15+RC()*(1.7-qS*.7),pz[1]+Math.sin(aS)*qS),[.1+RC()*.14,.08+RC()*.1,.1+RC()*.14],'#eef7fb'); } G.tipo=5;
     var pe=A.T(u+3*T+.4,Th/2); G.cilindro(pe[0],.0,pe[1],3.3,.08,'#4d9fd0',18); G.cilindro(pe[0],.06,pe[1],1.7,.05,'#a5d3ec',14); G.tipo=0; return pe; };
   /* i conci caduti: blocchi interi di tufo, da mezzo metro a un metro e trenta, inclinati e uno sull'altro; più fitti ai piedi della rottura (uc), radi lontano. Mai dentro un pilone né sopra le persone (fuori) */
   A.sassi=function(u0,u1,nn,seme,q){ q=q||{}; var R=dado(seme||4), i3, C=.35, alt={}, uc=q.uc==null?(u0+u1)/2:q.uc, sp=q.sp||4, fuori=q.fuori||[], TUFO=['#b49b76','#c4ad86','#a68d6b','#bfa47a','#ab9677','#cdb892'];
     var H0=function(u,v){ return alt[Math.round(u/C)+'_'+Math.round(v/C)]||0; }, gauss=function(){ return (R()+R()+R()-1.5)/1.5; }; G.tipo=0;
-    for(i3=0;i3<nn;i3++){ var prova, u, v, ok=false, lx=.5+Math.pow(R(),1.7)*.8, ly=.34+R()*.3, lz=.42+R()*.45, r=Math.hypot(lx,lz)/2;
+    for(i3=0;i3<nn*1.15;i3++){ var prova, u, v, ok=false, cl=R(), gr=cl<.13, md=cl<.55, lx=gr?1.15+R()*.6:md?.55+R()*.4:.22+R()*.26, ly=gr?.55+R()*.22:md?.3+R()*.18:.16+R()*.14, lz=gr?.65+R()*.35:md?.4+R()*.25:.2+R()*.16, r=Math.hypot(lx,lz)/2;
       for(prova=0;prova<30&&!ok;prova++){ var lontano=R()<.14; u=lontano?u0+R()*(u1-u0):uc+gauss()*sp; v=Th/2+.5+gauss()*(lontano?6:3.3); if(u<u0||u>u1) continue; ok=true;
         for(var j=0;j<=n;j++){ var hj=o.pila&&o.pila[j]!=null?o.pila[j]:H; if(hj>0&&u>A.X(j)-r*.75&&u<A.X(j)+P+r*.75&&v>-r*.75&&v<Th+r*.75) ok=false; }
         fuori.forEach(function(f){ if(Math.hypot(u-f[0],v-f[1])<f[2]+r*.6) ok=false; }); }
       if(!ok) continue;
       var m=new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler((R()-.5)*.6,R()*6.28,(R()-.5)*.6,'YXZ')), e=m.elements, giu=(Math.abs(e[1])*lx+Math.abs(e[5])*ly+Math.abs(e[9])*lz)/2;
-      var h0=H0(u,v), hm=Math.max(h0,H0(u+r*.5,v),H0(u-r*.5,v),H0(u,v+r*.5),H0(u,v-r*.5)), base=Math.min(1.35,h0*.45+hm*.55), t=A.T(u,v);
-      m.setPosition(t[0],YT(t[0],t[1])+base+giu-.1-(h0<hm?.06:0),t[1]); G.geo(new THREE.BoxGeometry(lx,ly,lz),m,G.tono(TUFO[Math.floor(R()*TUFO.length)],.12));
+      var h0=H0(u,v), hm=Math.max(h0,H0(u+r*.5,v),H0(u-r*.5,v),H0(u,v+r*.5),H0(u,v-r*.5)), base=Math.min(.95,h0*.45+hm*.55), t=A.T(u,v);
+      m.setPosition(t[0],YT(t[0],t[1])+base+giu-.1-(h0<hm?.06:0)-(h0===0&&R()<.3?ly*(.3+R()*.25):0),t[1]); var informe=R()<.22?.42:.17, angoli=[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(function(k){ var w=V(k[0]*lx/2*(1-R()*informe),k[1]*ly/2*(1-R()*informe),k[2]*lz/2*(1-R()*informe)).applyMatrix4(m); return [w.x,w.y,w.z]; });      // conci coi canti rotti, qualche pezzo informe, qualcuno mezzo interrato
+      G.tipo=7; solido(G,angoli,G.tono(TUFO[Math.floor(R()*TUFO.length)],.14)); G.tipo=0;
       for(var du=-r*.7;du<=r*.7;du+=C) for(var dv=-r*.7;dv<=r*.7;dv+=C){ var k=Math.round((u+du)/C)+'_'+Math.round((v+dv)/C); alt[k]=Math.max(alt[k]||0,base+ly*.85); } }
     /* scaglie minute attorno */
     for(i3=0;i3<nn*1.3;i3++){ var us=uc+gauss()*sp*1.7, vs=Th/2+1+gauss()*7, ts=A.T(us,vs), z=.1+R()*.2; if(us<u0-1||us>u1+1||H0(us,vs)>0||(vs>-.2&&vs<Th+.2&&us<u0+1)) continue; G.scatola(ts[0],YT(ts[0],ts[1])-.04,ts[1],z*1.6,z,z*1.2,R()*6,G.tono(TUFO[Math.floor(R()*TUFO.length)],.15)); }
@@ -88,8 +123,8 @@ PL.opere.acque={quadri:{
   fine776:function(){ return arcateScena({nuova:true,acquaOk:true,v:{cx:-3,cz:3,w:36,el:42,y:0}}); },
   campo:function(){ return campoScena(false); }, partenza:function(){ return campoScena(true); },
   taglio:function(){ var G=new S(), R=dado(9), i; campagna(G,{A:70}); var A=arcata(G,{x:-16,z:-3,ang:-.22,n:4,baia:['ok','manca','manca','ok'],pila:[14,10,4.6,10,14]}); G.tipo=1;
-    A.capo(A.X(1),1,[[10,11.05,A.X(1)+2.3],[11.05,11.45,A.X(1)+1.6],[11.45,12.8,A.X(1)+1.4],[12.8,13.2,A.X(1)+.95],[13.2,14,A.X(1)+.85]],21); A.capo(A.X(3)+A.P,-1,[[10,11.05,A.X(3)+.05],[11.05,11.45,A.X(3)+.4],[11.45,12.8,A.X(3)+.55],[12.8,13.2,A.X(3)+.95],[13.2,14,A.X(3)+1.05]],22); A.monco(2,4.6,6.2,23);
-    A.canale(A.X(0),A.X(1)+.75,{acqua:true,rotto1:true}); A.canale(A.X(3)+1.15,A.X(4)+A.P,{acqua:false,rotto0:true,tetto:A.X(3)+4}); var pe=A.cascata(A.X(1)+.75); A.sassi(A.X(1)+1,A.X(3)+2,150,3,{uc:A.X(1)+6,sp:6.5,fuori:[[11,4.6,1],[12.9,5.6,1],[14.8,4.9,1],[16.7,5.8,1],[A.X(2)+5,A.Th+9,4]]});
+    var Ts=testa(1,A.X(1)+2.35,A.X(1)+.85,A.X(1)+.1,21), Td=testa(-1,A.X(3)+.05,A.X(3)+.8,A.X(3)+1.25,22); A.capo(A.X(1),Ts,121); A.capo(A.X(3)+A.P,Td,122); A.moncone(1,1,3,2,1); A.moncone(3,-1,2,4,2); A.monco(2,4.6,6.5,23);
+    A.canale(A.X(0),A.X(1)+.75,{acqua:true,t1:Ts}); A.canale(A.X(3)+1.15,A.X(4)+A.P,{acqua:false,t0:Td,tetto:A.X(3)+4}); var pe=A.cascata(A.X(1)+.75); A.sassi(A.X(1)+1,A.X(3)+2,150,3,{uc:A.X(1)+6,sp:6.5,fuori:[[11,4.6,1],[12.9,5.6,1],[14.8,4.9,1],[16.7,5.8,1],[A.X(2)+5,A.Th+9,4]]});
     /* il pilastro mezzo demolito, la fune tesa dalla cima e i Goti che tirano */
     var tp=A.T(A.X(2)+A.P/2,A.Th/2), tc=A.T(A.X(2)+A.P/2,A.Th+3), Pn=new PL.Penna(G,M0(),6); Pn.arto(V(tp[0],5.8,tp[1]),V(tc[0]+9*Math.cos(-.22-.2),.9,tc[1]+9*Math.sin(.22+.2)+6),.035,.035,'#7a6038',true);
     var base=A.T(A.X(2)+A.P/2,A.Th+2.5); for(i=0;i<6;i++) uom(G,base[0]+4+i*1.05,base[1]+6.2+i*.3,PI+.72,'spinge',Object.assign({},GO,{scudo:null,alto:1.9,fine:14,lancia:null}));
@@ -180,8 +215,8 @@ function termeScena(tombe,vt){ var G=new S(), R=dado(18), i, x, z, LB=14, LP=11;
       G.tipo=3; G.scatola(-8.0,0,-2.0,2.4,.35,1.3,.2,'#7a5c3c'); G.scatola(-7.8,.35,-2.0,1.8,.2,.9,.2,'#8a6c4a'); G.tipo=0; } })();
   return esci(G,Object.assign({cx:0,cz:.2,w:28,el:40,y:1.6},vt||{}),{raggio:34,nb:.04},null); }
 function rovinaScena(pergamena,vt){ var G=new S(), R=dado(22), i; campagna(G,{A:70,a:'#a9b062',b:'#7f9650'}); var A=arcata(G,{x:-16,z:-5,ang:-.25,n:4,baia:['ok','ok','manca','manca'],pila:[14,14,10,5,1.3],Hbaia:[14,10],colPila:[]});
-  A.capo(A.X(1)+A.P,1,[[10,11,A.X(2)+2.25],[11,11.35,A.X(2)+1.35],[11.35,12.75,A.X(2)+1.05],[12.75,13.15,A.X(2)+.15],[13.15,14,A.X(2)-.2]],31); A.monco(3,5,6.6,32); A.monco(4,1.3,2.6,33);
-  A.canale(A.X(0),A.X(2)-.65,{acqua:false,rotto1:true,tetto:A.X(1)+1.2}); A.sassi(A.X(1)+A.P+1,A.X(4)+5,230,4,{uc:A.X(2)+4.5,sp:7.5,fuori:pergamena?[[A.X(2)+3,A.Th+4.5,1.3],[A.X(2)+4.4,A.Th+5.3,1.2]]:[[A.X(3)+2,A.Th+5,1.6],[A.X(2)+5,A.Th+9.6,4.4]]});
+  var Tr=testa(1,A.X(2)+2.35,A.X(2)+1.55,A.X(2)+1.15,31); A.capo(A.X(1)+A.P,Tr,131); A.moncone(2,1,4,2,3); A.monco(3,5,6.6,32); A.monco(4,1.3,2.6,33);
+  A.canale(A.X(0),A.X(2)-.65,{acqua:false,t1:Tr,tetto:A.X(1)+1.2}); A.sassi(A.X(1)+A.P+1,A.X(4)+5,230,4,{uc:A.X(2)+4.5,sp:7.5,fuori:pergamena?[[A.X(2)+3,A.Th+4.5,1.3],[A.X(2)+4.4,A.Th+5.3,1.2]]:[[A.X(3)+2,A.Th+5,1.6],[A.X(2)+5,A.Th+9.6,4.4]]});
   A.edera([[A.X(1)+1.7,6.25,A.Th+.22],[A.X(2)+1.6,10,A.Th+.06],[A.X(0)+1.2,13.9,A.Th+.3]].concat(pergamena?[]:[[A.X(2)+.6,6.25,A.Th+.22],[A.X(3)+.7,5.6,A.Th+.08],[A.X(0)+1.4,6.25,A.Th+.22]]),3);
   for(i=0;i<(pergamena?4:8);i++){ var q=A.T(A.X(2)+R()*A.X(3),R()*12-3); cespo(G,q[0],q[1],.45+R()*.35,i,'#5b7d3a'); }
   /* il mulino sul pendio, con la ruota ferma e il canaletto a secco */
@@ -193,8 +228,8 @@ function rovinaScena(pergamena,vt){ var G=new S(), R=dado(22), i; campagna(G,{A:
   return esci(G,Object.assign({cx:-3,cz:2.5,w:29,el:11,y:7.9},vt||{}),{raggio:38,nb:.05},null); }
 /* i ponteggi: due campate nuove (una finita, una sotto la centina), gru con la ruota, muratori su assi di legno, mattoni e calce a terra */
 function ponteggiScena(fine,vt){ var G=new S(), R=dado(31), i; campagna(G,{A:70}); var A=arcata(G,{x:-16,z:-6,ang:-.3,n:4,baia:['ok','nuova','parz','ok'],pila:[14,14,10,10,14],colPila:[]});
-  A.capo(A.X(2),1,[[10,11.05,A.X(2)+2.4],[11.05,11.45,A.X(2)+1.7],[11.45,12.8,A.X(2)+1.5],[12.8,13.2,A.X(2)+1.05],[13.2,14,A.X(2)+.95]],41); A.capo(A.X(3)+A.P,-1,[[10,11,A.X(3)],[11,12,A.X(3)+.4],[12,13,A.X(3)+.85],[13,14,A.X(3)+1.3]],42);
-  A.canale(A.X(0),A.X(1)+A.P/2,{acqua:false}); A.canale(A.X(1)+A.P/2,A.X(2)+.9,{acqua:false,col:'#e6cfa4',rotto1:true,tetto:A.X(1)+A.P}); A.canale(A.X(3)+1.5,A.X(4)+A.P,{acqua:false,rotto0:true,tetto:A.X(3)+1.5});
+  var Ts2=testa(1,A.X(2)+2.4,A.X(2)+1.65,A.X(2)+1.25,41), Td2=testa(-1,A.X(3),A.X(3)+.7,A.X(3)+1.05,42); A.capo(A.X(2),Ts2,141); A.capo(A.X(3)+A.P,Td2,142);
+  A.canale(A.X(0),A.X(1)+A.P/2,{acqua:false}); A.canale(A.X(1)+A.P/2,A.X(2)+.9,{acqua:false,col:'#e6cfa4',t1:Ts2,tetto:A.X(1)+A.P}); A.canale(A.X(3)+1.5,A.X(4)+A.P,{acqua:false,t0:Td2,tetto:A.X(3)+1.5});
   /* la centina di legno nella campata 2 e i conci già posati */
   var cu=A.X(2)+A.P+A.W/2, ct=A.T(cu,A.Th/2), r=A.W/2-.1, hy=H0(A)-0, i2;
   function H0(a){ return a.H*.62-r; }
