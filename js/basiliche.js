@@ -303,30 +303,30 @@ function arcata(B,xa,xb,z,yi,w,d,u0,u1,su,col,r){ arcata0(MUTO,xa,xb,z,yi,w,d,u0
    capo: 0 arco intero; 1 l'attacco sta sul pilastro di sinistra, -1 su quello di destra */
 var GHI=.056;
 function curvaFuori(e,R){ var q=(R+e)/(R+GHI); return q>=1?0:(R*.92+GHI)*Math.sqrt(1-q*q); }      // quanto è alta sull'imposta la curva di fuori, a distanza e dal filo dell'arco verso il pilastro (negativa: verso il vuoto)
-function arcoPieno(B,c,R,z,yi,d,capo,su,col,s,tl){ var V=RV(), h2=V.h2, tA=Math.acos(R/(R+GHI)), M=capo<0?-1:1, nf=capo&&!tl?4:1, fette=[], i, j, n=tl?8:16;
+function arcoPieno(B,c,R,z,yi,d,capo,su,col,s,tl){ var V=RV(), h2=V.h2, tA=Math.acos(R/(R+GHI)), M=capo<0?-1:1, nf=capo?4:1, fette=[], i, j, n=16;
   function P(t,rr,zz){ return [c-M*(R+rr)*Math.cos(t), yi+(R*.92+rr)*Math.sin(t), zz]; }
   if(!capo){ var U=[], a0=c-R, fu=function(u){ return yi+curvaFuori(Math.abs(a0+u-c)-R,R); }; for(i=0;i<=n;i++) U.push(c-(R+GHI)*Math.cos(tA+(Math.PI-2*tA)*i/n)-a0); U[0]=0; U[n]=2*R;
     V.corpo(B,[a0,z],[c+R,z],d,0,function(u){ return Math.max(fu(u)+.03,su(a0+u)); },{seme:s, col:col, U:U, perdita:.34, sotto:function(u){ return fu(u)-.004; }, chiusi:[false,false]}); }
   for(j=0;j<nf;j++) fette.push(capo?tA*(nf>1?.62+.36*h2(j,s+60):.85):Math.PI);
-  function disegna(B,fine){ var K=fine?84:14, l0=B.lt, k, q, ex, tE, zA, zB;
+  function disegna(B,fine){ var K=fine?(tl?32:84):14, l0=B.lt, k, q, ex, tE, zA, zB;
     function q4(a,b,e,g,nx,ny,nz,cl){ var ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2], vx=e[0]-a[0], vy=e[1]-a[1], vz=e[2]-a[2]; if((uy*vz-uz*vy)*nx+(uz*vx-ux*vz)*ny+(ux*vy-uy*vx)*nz>=0) B.quad(a,b,e,g,cl); else B.quad(a,g,e,b,cl); }
     function r0(t,te){ return !capo||t<te-1e-6?0:Math.min(GHI,R/Math.cos(t)-R); }      // oltre la rottura resta solo ciò che sta sopra il pilastro
     B.lt=.4865; for(q=-1;q<=1;q+=2){ ex=z+q*(d/2+.0012); tE=fette[q<0?0:nf-1]; var fin=capo?tA:Math.PI, faccia=function(ta,tb,cl){ if(tb-ta<1e-5) return; var ra=r0(ta,tE), rb=r0(tb-2e-6,tE); q4(P(ta,ra,ex),P(tb,rb,ex),P(tb,GHI,ex),P(ta,GHI,ex),0,0,q,cl); };
       for(k=0;k*Math.PI/K<fin-1e-6;k++){ var h0=h2(k*3+q,s), t0=k*Math.PI/K, t1=Math.min(fin,(k+1)*Math.PI/K), tm=fine?t0+Math.PI/K*(.83+.06*h0):t1, cl=h0<.4?MT:h0<.7?MT2:h0<.85?MT4:MT3, pz=[[t0,Math.min(tm,t1),cl]]; if(fine&&t1>tm) pz.push([tm,t1,MALTA_G]);
         if(fine) q4(P(t0,GHI,ex),P(t1,GHI,ex),P(t1,GHI,ex-q*.004),P(t0,GHI,ex-q*.004),-M*Math.cos(t0),Math.sin(t0),0,MALTA_G);      // l'orlo di fuori, che entra nel muro
         pz.forEach(function(p){ if(capo&&p[0]<tE&&p[1]>tE){ faccia(p[0],tE,p[2]); faccia(tE,p[1],p[2]); } else faccia(p[0],p[1],p[2]); }); } }
-    for(j=0;j<nf;j++){ tE=fette[j]; zA=z-d/2+d*j/nf-(j?0:.0012); zB=z-d/2+d*(j+1)/nf+(j<nf-1?0:.0012); var m=capo?(fine?5:3):(fine?20:10); B.lt=l0;
-      for(k=0;k<m;k++){ var u0=tE*k/m, u1=tE*(k+1)/m, um=(u0+u1)/2; q4(P(u0,0,zA),P(u1,0,zA),P(u1,0,zB),P(u0,0,zB),M*Math.cos(um),-Math.sin(um),0,col); }      // l'intradosso
+    for(j=0;j<nf;j++){ tE=fette[j]; zA=z-d/2+d*j/nf-(j?0:.0012); zB=z-d/2+d*(j+1)/nf+(j<nf-1?0:.0012); var m=tl?Math.ceil(tE*K/Math.PI-1e-6):capo?(fine?5:3):(fine?20:10); B.lt=l0;
+      for(k=0;k<m;k++){ var u0=tl?k*Math.PI/K:tE*k/m, u1=tl?Math.min(tE,(k+1)*Math.PI/K):tE*(k+1)/m, um=(u0+u1)/2; q4(P(u0,0,zA),P(u1,0,zA),P(u1,0,zB),P(u0,0,zB),M*Math.cos(um),-Math.sin(um),0,col); }      // l'intradosso
       if(!capo) continue; B.lt=V.TIPO; var rE=r0(tE,0), xb=c-M*R, yE=P(tE,rE,0)[1], yT=yi+curvaFuori(0,R)+.004, N=V.NUCLEO, dx=M*Math.sin(tE), dy=Math.cos(tE);
       q4(P(tE,0,zA),P(tE,rE,zA),P(tE,rE,zB),P(tE,0,zB),dx,dy,0,N[Math.floor(4*h2(j,s+61))]);      // la testa rotta
       if(yT>yE) q4([xb,yE,zA],[xb,yT,zA],[xb,yT,zB],[xb,yE,zB],M,0,0,N[Math.floor(4*h2(j,s+62))]);      // il filo del pilastro sopra la rottura
       if(j){ var tp=fette[j-1], ta=Math.min(tp,tE), tb=Math.max(tp,tE); q4(P(ta,0,zA),P(tb,0,zA),P(tb,r0(tb,0),zA),P(ta,r0(ta,0),zA),0,0,tE>tp?-1:1,N[(j+s)%4]); } }
     B.lt=l0; }
-  if(tl) disegna(B,false); else { B.lontano(function(B){ disegna(B,false); }); B.medioFine(function(B){ disegna(B,true); }); } }
+  if(tl) disegna(B,true); else { B.lontano(function(B){ disegna(B,false); }); B.medioFine(function(B){ disegna(B,true); }); } }      // sul telefono nel corpo dell'edificio: i pezzi «solo da vicino» stanno fuori dal passaggio della profondità e da vicino costavano 1,5 ms
 /* 27 dicembre 2026: il muro sopra un pilastro, fra un arco e l'altro (prima ogni arco reggeva solo il suo pezzo e fra due archi restava una fessura fino all'imposta). capo: 0 fra due archi interi, -1 o 1 dove
    da quella parte l'arco è caduto e il muro scende rotto verso il vuoto */
 function rinfianco(B,x,z,yi,w,d,su,col,capo,R,attacco){ var s=semeDi(x,z,w+.5), a=x-w/2, k=.42+.3*RV().h2(s,5);
-  if(B.archiPieni&&R){ var sx=capo!==-1||attacco, dx=capo!==1||attacco, G=(RM.piccolo||RM.telDef?[0,.35,1]:[0,.08,.22,.42,.68,1]).map(function(q){ return q*GHI; }), Uw=G.concat(G.map(function(q){ return w-q; }).reverse());      // R: raggio degli archi vicini; attacco: dalla parte caduta resta l'attacco dell'arco
+  if(B.archiPieni&&R){ var sx=capo!==-1||attacco, dx=capo!==1||attacco, G=[0,.08,.22,.42,.68,1].map(function(q){ return q*GHI; }), Uw=G.concat(G.map(function(q){ return w-q; }).reverse());      // R: raggio degli archi vicini; attacco: dalla parte caduta resta l'attacco dell'arco
     RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+.2,h-(h-yi)*k*q*q); },{seme:s, col:col, U:Uw, perdita:.34, sotto:function(u){ return yi+Math.max(0,Math.max(sx?curvaFuori(u,R):0,dx?curvaFuori(w-u,R):0)-.004); }, chiusi:[capo<0,capo>0]}); return; }
   RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+(capo?.21:.05),h-(h-yi)*k*q*q); },{seme:s, col:col, passo:.03, perdita:.34, sotto:function(){ return yi; }, chiusi:[capo<0,capo>0]}); }
 /* un pezzo caduto: un solido inclinato come è finito */
