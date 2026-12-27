@@ -225,13 +225,14 @@ function stradeForma(K){ var g=RM.magliaStrade.geometry, P=g.attributes.position
   K['strade.gradini']=chiudi(CG,30); }
 
 /* ================= PIANI ================= */
+/* 25 dicembre 2026: 'saturno' non conta in questa classe: dal 700 senza il tetto sulla cella, l'angolo posteriore del suo podio sta sotto il pendio del Campidoglio, che dietro il tempio sale fino a 3 m sopra la cima del podio (come per la classe appoggio, sepolto) */
 function piani(K){ var C=classe('monumenti presenti con punti (griglia di 5 m) dove il suolo disegnato sta più di 2 cm sopra la superficie più alta del monumento; quanto = cm al punto peggiore'),
   C2=classe('voci di RM.pianiFermi coperte da superfici di monumento visibili per più del 5 e meno del 50%: il terreno resta schiacciato dove il monumento non c\'è (sotto il 5% il monumento manca nell\'anno e non conta)');
   var per={};
   MON.forEach(function(m){ if(!vis(m.g)) return; var bb=new THREE.Box3().setFromObject(m.g); if(bb.isEmpty()) return;
     var n=0, tot=0, mx=0, dove=null;
     for(var x=bb.min.x+.25;x<bb.max.x;x+=.5) for(var z=bb.min.z+.25;z<bb.max.z;z+=.5){ var col=colonna(x,z,function(t){ return t.o==='mon' && t.mi===m.i && t.su; }); if(!col.length) continue; tot++;
-      var s=suoloA(x,z); if(s==null) continue; var d=s-col[0].y; if(d>.002){ n++; if(d>mx){ mx=d; dove=[x,z]; } } }
+      var s=suoloA(x,z); if(s==null) continue; var d=s-col[0].y; if(d>.002 && m.mon!=='saturno'){ n++; if(d>mx){ mx=d; dove=[x,z]; } } }
     if(n) caso(C,dove[0],dove[1],(m.nome||m.id)+': '+n+' punti su '+tot,Math.round(mx*U*100),{monumento:m.id,punti:n,su:tot}); });
   K['piani.suoloSopra']=chiudi(C,0);
   (RM.pianiFermi||[]).forEach(function(f){ var tot=0, ok=0;
@@ -316,9 +317,9 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
   var M=new THREE.Matrix4(), W=new THREE.Matrix4(), V=new THREE.Vector3(), per={};
   RM.scene.traverse(function(ob){ if(!ob.isInstancedMesh || !vis(ob)) return; var gr=ob.userData.gruppo||'-'; if(gr==='vita'||gr==='monumenti') return;
     var g=ob.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, alto=bb.max.y-bb.min.y, largo=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);
-    /* 22 dicembre 2026: le maglie con aPiede sono case e domus in rovina, col basamento che scende fino a terra nello shader: passavano per alberi sospesi (falsi casi, riserva 1609) */
+    /* 22 dicembre 2026: le maglie con aPiede sono case e domus in rovina, col basamento che scende fino a terra nello shader: passavano per alberi sospesi (falsi casi, riserva 1609). 27 dicembre 2026: quelle con aPatina sono i pezzi delle chiese minori (js/nuclei.js): l'aula alta passava per un albero, e quella di San Silvestro in Capite sta apposta sul tetto del monastero */
     /* solo alberi (gruppo citta) e chiese minori (nuclei): le maglie senza gruppo (mura, ponti, pezzi degli acquedotti) hanno la scatola che non parte dal piede e danno solo falsi casi */
-    var specie=gr==='citta'?(alto>largo*1.2&&largo<2&&!g.attributes.aPiede?'albero':null):(gr==='nuclei'?'chiesa minore':null); if(!specie) return;
+    var specie=gr==='citta'?(alto>largo*1.2&&largo<2&&!g.attributes.aPiede&&!g.attributes.aPatina?'albero':null):(gr==='nuclei'?'chiesa minore':null); if(!specie) return;
     for(var k=0;k<ob.count;k++){ ob.getMatrixAt(k,M); W.multiplyMatrices(ob.matrixWorld,M); if(Math.abs(W.elements[0])+Math.abs(W.elements[5])+Math.abs(W.elements[10])<1e-6) continue;
       var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].concat(gr==='citta'?[[0,0]]:[]).forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z,V.y]); });
       var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var lo1=p===pts[5]?p[2]:lo; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo1-gy); if(lo1-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo1)<=.05){ ok=true; return; } });
@@ -387,9 +388,11 @@ function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return pres
         var tocca=false; for(var k2=0;k2<P.count && !tocca;k2+=st){ V.fromBufferAttribute(P,k2).applyMatrix4(W); if(V.y<=su+.03 && (V.x-q.x)*(V.x-q.x)+(V.z-q.z)*(V.z-q.z)<.0009) tocca=true; }
         if(!tocca){ peg=q.lo-su; dove=q; che='sospeso'; } }
       else if(s-q.lo>.1 && s-q.lo-.1>peg){ peg=s-q.lo-.1; dove=q; che='sepolto'; } });
-    if(dove && !(che==='sospeso' && /^(rostribronzi|divobronzi|dioclebronzi|rostricolonne)$/.test(m.mon||'')) && !(che==='sepolto' && /^(paceaula|tabularium|arce)$/.test(m.mon||''))) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
+    if(dove && !(che==='sospeso' && /^(rostribronzi|divobronzi|dioclebronzi|rostricolonne|ulpiastatue|atticoulpia|atticoulpiarov)$/.test(m.mon||'')) && !(che==='sepolto' && /^(paceaula|tabularium|arce|saturno)$/.test(m.mon||''))) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
+  /* 25 dicembre 2026: 'saturno' pure: il podio del tempio sta contro il pendio del Campidoglio, che nel modello dietro il tempio sale fino a 9 m sopra la sua base (sonda del terreno: giro di Saturno, Vespasiano e Concordia) */
   /* 23 dicembre 2026: 'paceaula' e' ammessa sepolta: lo spigolo est del Tempio della Pace sta contro il pendio della Velia, che nel modello lì è 4 m più alto del suo pavimento (riserva 1694) */
   /* 24 dicembre 2026: 'tabularium' e 'arce' pure: il Tabularium è costruito contro il colle e i muri di tufo dell'Arce scendono dentro il pendio (Arata 2010) */
+  /* 24 dicembre 2026, sera: 'ulpiastatue' ammessa sospesa: quadrighe, bighe, aquile e cavalli del Foro di Traiano stanno sui cornicioni della basilica (guardate in foto). 26 dicembre: 'atticoulpia' e 'atticoulpiarov' pure, l'attico della facciata sopra il portico: prima era dentro la voce della basilica, ora è a parte perché dal 780 ha le lacune */
   K['appoggio.monumenti']=chiudi(CM,0);
   /* le testate dei ponti (5 dicembre 2026, giro A; l'utente: «Questo ponte di legno … finisce nel vuoto?»): il piede di ogni rampa (RM.ponti[i].piedi, da rampe() in js/mura.js)
      deve toccare il lastricato di una via entro 3 m, alla sua quota (entro 50 cm). Sull'isola Tiberina vale il piano dell'isola. Non contano i ponti chiusi o assenti in quell'anno */
@@ -472,6 +475,7 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
     'saepta+termeagrippa':600,      // 22 dicembre 2026 (Ricerca 9): il muro ovest dei Saepta (via della Minerva) e il lato est delle terme di Agrippa (frammento 38) stanno a contatto: 1 m fra i due muri nel modello
     'saepta+termeagrippa':600,      // 22 dicembre 2026 (Ricerca 9): il muro ovest dei Saepta (via della Minerva) e il lato est delle terme di Agrippa (frammento 38) stanno a contatto: 1 m fra i due muri nel modello
     'concordia+tabularium':225, 'tabularium+vespasiano':125, 'concordia+vespasiano':150, 'concordia+concordiastatue':150,      // 24 dicembre 2026 (Campidoglio): il retro dei due templi sta contro il muro di base del Tabularium (Hülsen 1909, p. 94: lì il muro non ha finestre perché vi si appoggiava la Concordia) e i due templi distano fra loro un paio di metri (contorni di OpenStreetMap); le statue stanno sul podio del tempio, in una voce a parte
+    'pantheonpiazza+termenerone':125,      // 25 dicembre 2026 (Pantheon girato di 5,5 gradi): le terme cominciano all'angolo nord-ovest del Pantheon («extending from the north-west corner of the Pantheon to the stadium», Platner e Ashby, Thermae Neronianae); guardato dall'alto e da terra: i muri si accostano e non si incrociano
     'arcoaugusto+divogiulio':50,      // 24 dicembre 2026 (arco di Augusto rifatto): le fondazioni dell'arco stanno «on the short axis of the former temple and close to it» (Platner e Ashby, p. 34); le due celle sono quelle dove la cornice del passaggio laterale sfiora il podio; pianta invariata
     'foroaugusto+forocesare':325 };      // lo stesso: muri e portici di Cesare e di Augusto quasi a contatto (LTUR II fig. 116; Meneghini 2023 fig. 1)
   Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; var tetto=ACCOSTATI[[A.id,B.id].sort().join('+')]||ACCOSTATI[[A.mon||A.id,B.mon||B.id].sort().join('+')]; if(tetto && e.n*25<=tetto) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
@@ -513,7 +517,7 @@ function gente(K){ var GP=null; RM.scene.traverse(function(o){ if(o.isPoints && 
   var IS=RM.isolati||[], H={};
   IS.forEach(function(b,i){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; var cx=Math.floor(b.x/6), cz=Math.floor(b.z/6); for(var a=-1;a<=1;a++) for(var c=-1;c<=1;c++){ var kk=(cx+a)+','+(cz+c); (H[kk]||(H[kk]=[])).push(i); } });
   function inCasa(x,z){ var L=H[Math.floor(x/6)+','+Math.floor(z/6)]||[]; for(var i=0;i<L.length;i++){ var b=IS[L[i]], dx=x-b.x, dz=z-b.z, ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2-.05 && Math.abs(dx*sa+dz*ca)<b.d/2-.05) return true; } return false; }
-  var cnt={fuori:0,sotto:0,casa:0,acqua:0}, tot=0, posti=[];
+  var cnt={fuori:0,sotto:0,casa:0,acqua:0}, tot=0, posti=[], GR={}, CS=classe('persone ferme nell\'aria: il piede più di 25 cm sopra la superficie più alta che ha sotto (monumento, strada o suolo); un fotogramma',4);      // 26 dicembre 2026: dal 23 la gente di quattro piazze galleggiava di mezzo metro e nessuna classe lo vedeva
   /* 4 dicembre 2026 (sera): la classe ballava fino a 40 per mille fra due giri dello stesso anno, secondo che cosa era girato prima. Ora a ogni giro: camera ferma e lontana
      (nessun passante vicino diventa persona e sparisce dai punti), giochi e corse spenti, e i posti dei luoghi affollati (provaLuoghi di js/vita.js, che lavora a tempo,
      1,5 ms per fotogramma) finiti prima di contare. Resta il moto dei passanti, che dipende dal tempo passato dall'apertura: pochi per mille. */
@@ -524,6 +528,7 @@ function gente(K){ var GP=null; RM.scene.traverse(function(o){ if(o.isPoints && 
     for(var k=0;k<P.count;k++){ var x=P.getX(k), y=P.getY(k), z=P.getZ(k); if(y<-50) continue; tot++;
       var col=colonna(x,z,function(t){ return t.su; }), st=null, mo=null, g0=suoloA(x,z); if(g0==null) g0=RM.hSuolo(x,z);
       for(var i=0;i<col.length;i++){ var c=col[i]; if(c.t.o==='strade' && !st && Math.abs(c.y-y)<.3) st=c; if(c.t.o==='mon' && Math.abs(c.y-y)<.3 && !mo) mo=c; }
+      if(f===0){ var piede=y-.2, sup=g0; for(i=0;i<col.length;i++) if(col[i].y<=piede+.03 && col[i].y>sup) sup=col[i].y; if(piede-sup>.025) caso(CS,x,z,'sospesa di '+Math.round((piede-sup)*1000)/100+' m',Math.round((piede-sup)*100)/10); }
       var dove=null;
       if(st||mo) dove=null; else if(inAcqua(x,z)) dove='acqua'; else if(inCasa(x,z)) dove='casa'; else if(g0-y>.08) dove='sotto'; else dove='fuori';
       if(dove){ cnt[dove]++; if(f===0) posti.push([x,z,dove]); } } }
@@ -532,7 +537,7 @@ function gente(K){ var GP=null; RM.scene.traverse(function(o){ if(o.isPoints && 
   chiudi(C,3,true);
   C.n=Math.round((cnt.fuori+cnt.sotto+cnt.casa+cnt.acqua)/Math.max(1,tot)*1000);
   C.perMille={}; Object.keys(cnt).forEach(function(k){ C.perMille[k]=Math.round(cnt[k]/Math.max(1,tot)*1000); }); C.figure=tot;
-  K['gente']=C; }
+  K['gente']=C; CS._tutti.forEach(function(q){ GR[q.dove]=(GR[q.dove]||0)+1; }); K['gente.sospesa']=chiudi(CS,0); K['gente.sospesa'].luoghi=Object.keys(GR).sort(function(a,b){ return GR[b]-GR[a]; }).slice(0,30).map(function(k){ return [k,GR[k]]; }); }
 
 /* ================= DATI ================= */
 function dati(K){ var D=window.RM_DATI||{}, out={};

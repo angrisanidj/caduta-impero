@@ -16,7 +16,7 @@ if(!elenco.length) return;
    sotto terra non si vede. Schema. Non sotto l'aula: la stessa forma fa anche l'oratorio sul tetto del monastero di San Silvestro, e lì lo zoccolo entrerebbe nel tetto (e il collaudo, che per la forma prende l'aula alta per un albero, la conta sospesa) */
 function aula(B){      // aula a una navata: muri, tetto a due falde, finestre alte sui fianchi, porta in facciata
   B.scatola(1,1,1,0,0,0,P.mattone).falde(1.03,.3,1.06,0,1,0,P.coppi,0,P.mattone);
-  B.aperture(-.4,.5,.4,.5,5,.62,.22,.06).aperture(.4,-.5,-.4,-.5,5,.62,.22,.06);
+  B.sv=.006; B.infisso='transenna'; B.aperture(-.4,.5,.4,.5,5,.62,.22,.06).aperture(.4,-.5,-.4,-.5,5,.62,.22,.06); B.infisso=null; B.sv=null;      // sv: sul filo del muro (26 dicembre 2026: la maglia è larga 1 e poi si ingrandisce, i 75 cm di norma diventavano quasi due metri di vuoto)
   B.vano(.505,0,0,0,1,.24,.56);
 }
 function basilica(B){      // tre navate: la mediana più alta col cleristorio, le laterali basse con tetto a uno spiovente; tre porte in facciata
@@ -26,8 +26,8 @@ function basilica(B){      // tre navate: la mediana più alta col cleristorio, 
     B.quad([-.51,y1,.25*s],[.51,y1,.25*s],[.51,y0,.51*s],[-.51,y0,.51*s],P.coppi);
     if(s<0) B.quad([-.51,y1,-.25],[-.51,y0,-.51],[.51,y0,-.51],[.51,y1,-.25],P.coppi);
     B.tri([.5,y0,.5*s],[.5,y1,.25*s],[.5,y0,.25*s],P.mattone).tri([-.5,y0,.5*s],[-.5,y0,.25*s],[-.5,y1,.25*s],P.mattone); });
-  B.aperture(-.42,.252,.42,.252,7,.74,.17,.045).aperture(.42,-.252,-.42,-.252,7,.74,.17,.045);      // cleristorio
-  B.aperture(-.4,.5,.4,.5,6,.2,.2,.04).aperture(.4,-.5,-.4,-.5,6,.2,.2,.04);
+  B.sv=.006; B.infisso='transenna'; B.aperture(-.42,.252,.42,.252,7,.74,.17,.045).aperture(.42,-.252,-.42,-.252,7,.74,.17,.045);      // cleristorio
+  B.aperture(-.4,.5,.4,.5,6,.2,.2,.04).aperture(.4,-.5,-.4,-.5,6,.2,.2,.04); B.infisso=null; B.sv=null;
   B.vano(.505,0,0,0,1,.16,.5).vano(.505,0,.375,0,1,.08,.32).vano(.505,0,-.375,0,1,.08,.32);
 }
 function abside(B){ B.cilindro(1,.4,0,-.4,0,P.mattone,null,14).cilindro(1,1,0,0,0,P.mattone,null,14).cono(1.04,.42,0,1,0,P.coppi,14); }      // mezza è dentro la navata
@@ -50,7 +50,7 @@ function chiostro(B){      // monastero: quattro corpi bassi attorno al chiostro
   var k, d=.24;
   for(k=0;k<4;k++) B.dentro(0,0,0,k*PI/2,function(C){
     C.scatola(1-(k%2?2*d:0),1,d,0,0,.5-d/2,P.intonaco).falde(1.02-(k%2?2*d:0),.26,d+.03,0,1,.5-d/2,P.coppi,0,P.intonaco);
-    C.aperture(-.38,.501,.38,.501,6,.55,.14,.04,true).aperture(.3,.5-d-.001,-.3,.5-d-.001,4,.08,.3,.06); });
+    C.sv=.004; C.aperture(-.38,.501,.38,.501,6,.55,.14,.04,true).aperture(.3,.5-d-.001,-.3,.5-d-.001,4,.08,.3,.06); C.sv=null; });
 }
 function rotonda(B){ B.cilindro(.5,.4,0,-.4,0,P.mattone,null,18).cilindro(.5,1,0,0,0,P.mattone,null,18).cono(.54,.36,0,1,0,P.coppi,18); B.vano(.505,0,0,0,1,.18,.5); }
 var MODULI={aula:aula, basilica:basilica, abside:abside, portico:portico, atrio:atrio, chiostro:chiostro, rotonda:rotonda};

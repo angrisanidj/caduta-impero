@@ -42,13 +42,21 @@ RM.vitaFattore=1;          // un altro modulo può diradare la gente per un mome
 RM.vitaEvita=[];           // e tenerla lontana da un luogo: {x, z, r} in unità della scena (oltre alle scene accese, che la vita evita da sola)
 
 /* Le strade sono un nastro 1 m sopra il terreno disegnato (RM.nastro(…,.1) in js/base.js): chi cammina su una strada sta su quel nastro, se no ci affonda (24 novembre 2026) */
-function hVia(x,z){ var a=RM.hRapida(x,z); return RM.hSuolo?Math.max(a,RM.hSuolo(x,z)+RM.VIA_SU):a; }
+function hVia(x,z){ return RM.hSuolo?RM.hSuolo(x,z)+RM.VIA_SU:RM.hRapida(x,z); }      // 26 dicembre 2026: vale il suolo disegnato; RM.hRapida è una griglia larga e sui pendii stava fino a 2,5 m sopra
 /* vie campionate a passo costante, con la quota del nastro in ogni punto: a ogni fotogramma basta un'interpolazione (prima due quote per persona, per fotogramma) */
 var vie=RM.STRADE.map(function(s,i){
   var cv=new THREE.CatmullRomCurve3(s.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), L=cv.getLength(), p=cv.getSpacedPoints(Math.max(2,Math.round(L/2))), y=new Float32Array(p.length), k;
   for(k=0;k<p.length;k++){ var qS=RM.quotaStrada?RM.quotaStrada(p[k].x,p[k].z):null; y[k]=qS!=null?qS:hVia(p[k].x,p[k].z); }      // 4 dicembre 2026: la quota del nastro disegnato, dove c'è (prima RM.hRapida poteva stare sopra il nastro: piedi sospesi sopra la strada)
   return {p:p, y:y, L:L, larga:((window.RM_TOPO||{}).stradeLarghe||[])[i]||.6};
 });
+/* 26 dicembre 2026: la quota sotto chi cammina. Prima un campione ogni 20 m, solo in mezzo alla via, e in mezzo una retta: dove il terreno fa una curva la gente restava in aria di uno o due
+   metri (collaudo, gente.sospesa: 500 persone nel 235). Ora un campione ogni 2,5 m e tre attraverso la via, letti sul lastricato disegnato la prima volta che qualcuno ci passa. */
+function qVia(v,i0,f,lat){ var np=v.p.length, Q=v.qf, W=v.qw, a, b, u, w, A, B, k; if(!Q){ Q=v.qf=new Float32Array(((np-1)*8+1)*3).fill(NaN); W=v.qw=Math.max(.05,.75*(v.larga||.6)); }
+  a=(i0+f)*8; if(a>(np-1)*8-.001) a=(np-1)*8-.001; if(a<0) a=0; b=a|0; u=a-b; w=lat/W; w=w<-1?-1:w>1?1:w; k=w<0?0:1; w=w<0?w+1:w;
+  A=qPunto(v,Q,W,b,k); B=qPunto(v,Q,W,b,k+1); A+=(B-A)*w; B=qPunto(v,Q,W,b+1,k); return A+(B+(qPunto(v,Q,W,b+1,k+1)-B)*w-A)*u; }
+function qPunto(v,Q,W,s,k){ var n=s*3+k, y=Q[n]; if(y===y) return y; var i=Math.min(v.p.length-2,s>>3), f=s/8-i, a=v.p[i], b=v.p[i+1], ex=b.x-a.x, ez=b.z-a.z, el=Math.hypot(ex,ez)||1, x=a.x+ex*f, z=a.z+ez*f, q;
+  if(k!==1){ var xe=x-ez/el*W*(k-1), ze=z+ex/el*W*(k-1), m1; q=RM.quotaStrada?RM.quotaStrada(xe,ze):null; if(q==null){ m1=qPunto(v,Q,W,s,1); q=RM.hSuolo?RM.hSuolo(xe,ze)+.01:m1; if(Math.abs(q-m1)>.2) q=m1; } return Q[n]=q; }      // oltre il ciglio vale il suolo, ma non sui ponti, dove sotto c'è il fiume
+  q=RM.quotaStrada?RM.quotaStrada(x,z):null; return Q[n]=q!=null?q:hVia(x,z); }
 /* A ogni isolato la via più vicina (entro 120 metri): la sua gente cammina lì. Le vie disegnate sono solo le principali: dove le case abitate sono fitte
    ci sono anche i vicoli fra l'una e l'altra, e lì si gira attorno a casa; attorno a una casa sola in mezzo agli orti non cammina nessuno. */
 (function(){
@@ -89,11 +97,12 @@ function rotta(j,b){      // il percorso della persona j, che abita b: [x, z, y,
   var c=b.vl[Math.min(b.vl.length-1,(hh(j,11)*b.vl.length)|0)], L=VLI[c[0]], k=c[1], dir, P=[], i, lat=(hh(j,14)-.5)*.9, sx, sz, ux, uz, ul;
   if(L.c1 && !L.c0) dir=1; else if(L.c0 && !L.c1) dir=-1; else dir=hh(j,12)<.5?-1:1;
   for(i=k;i>=0 && i<L.n;i+=dir){ var a=Math.max(0,i-1), e=Math.min(L.n-1,i+1); ux=L.p[e*4]-L.p[a*4]; uz=L.p[e*4+1]-L.p[a*4+1]; ul=Math.hypot(ux,uz)||1;
-    P.push(L.p[i*4]-uz/ul*lat*L.p[i*4+3], L.p[i*4+1]+ux/ul*lat*L.p[i*4+3], L.p[i*4+2]); }      // un poco di qua o di là dalla mezzeria, dentro il vicolo
+    P.push(L.p[i*4]-uz/ul*lat*L.p[i*4+3], L.p[i*4+1]+ux/ul*lat*L.p[i*4+3], L.p[i*4+2]+(L.s?L.s[i]*lat*((ux*L.nz-uz*L.nx)<0?-1:1):0)); }      // un poco di qua o di là dalla mezzeria, dentro il vicolo
   if(dir>0?L.c1:L.c0){ var ex=P[P.length-3], ez=P[P.length-2], w=viaVicina(ex,ez,2.5);      // il capo sulla via: si svolta e si va avanti per un tratto
     if(w){ var v=vie[w[0]], sv=hh(j,13)<.5?-1:1, m=2+((hh(j,15)*5)|0), lv=(hh(j,16)-.5)*1.2*v.larga, p0;
       for(i=w[1], p0=0;p0<=m && i>=0 && i<v.p.length;i+=sv, p0++){ var a2=v.p[Math.max(0,i-1)], e2=v.p[Math.min(v.p.length-1,i+1)]; ux=e2.x-a2.x; uz=e2.z-a2.z; ul=Math.hypot(ux,uz)||1;
-        P.push(v.p[i].x-uz/ul*lv, v.p[i].z+ux/ul*lv, v.y[i]); } } }
+        var xn=v.p[i].x-uz/ul*lv, zn=v.p[i].z+ux/ul*lv, xo=P[P.length-3], zo=P[P.length-2], s4, yn;
+        for(s4=1;s4<=8;s4++){ var xs=xo+(xn-xo)*s4/8, zs=zo+(zn-zo)*s4/8; yn=RM.quotaStrada?RM.quotaStrada(xs,zs):null; if(yn==null) yn=suVicolo(xs,zs); P.push(xs,zs,yn!=null?yn:hVia(xs,zs)); } } } }      // sulla via un punto ogni 2,5 m, sul lastricato disegnato
   var n=P.length/3, R=new Float32Array(n*4), s=0;
   for(i=0;i<n;i++){ if(i) s+=Math.hypot(P[i*3]-P[i*3-3],P[i*3+1]-P[i*3-2]); R[i*4]=P[i*3]; R[i*4+1]=P[i*3+1]; R[i*4+2]=P[i*3+2]; R[i*4+3]=s; }
   rT[j]=hh(j,17)*s; rV[j]=(hh(j,18)<.5?-1:1)*(.11+.07*hh(j,19)); rS[j]=0;
@@ -406,9 +415,9 @@ RM.vaniScelti=function(){ if(!BC) preparaBanconi(); return soglieScelte; };     
    I quattro di prima (fidato) sono piazze lastricate senza ostacoli; per gli altri i posti si provano uno per uno (liberoQui, più sotto): niente figure dentro un edificio. */
 var LUOGHI=[
   {id:'foro', x:-1.26,z:1.57,ax:6.1,az:3.9, n:240, fidato:true, poli:[[0.86,0.37],[3.37,1.78],[4.31,2.57],[3.33,4.49],[2.99,5.13],[2.53,5.35],[1.45,4.83],[0.24,4.25],[-2.85,2.8],[-4.71,1.94],[-6.83,1.17],[-6.42,0.49],[-6.53,0.45],[-6.28,0],[-5.2,0.48],[-4.06,-1.94],[-3.86,-2.2],[-1.19,-0.77]]},      // il Foro Romano; 21 dicembre 2026 (giro dei Fori): solo dentro il contorno nuovo della piazza (FR_PIAZZA di js/monumenti.js portato sulla scena e ristretto del 3% verso il centro, dentro il gradino); prima l'ellisse x -1.2, z 1.6, 5.5 x 2.2
-  {id:'foroTraiano', x:-1.158,z:-27.917,ax:4.5,az:3.5, n:150, fidato:true},                // il foro di Traiano (21 dicembre 2026, giro dei Fori: segue l'origine nuova della voce, prima -1.3, -27.8)
-  {id:'colosseo', x:57,z:26,ax:13.5,az:12, anello:.82, n:200, fidato:true},             // la spianata attorno al Colosseo
-  {id:'pantheon', x:-70,z:-77,ax:4,az:3, n:80, fidato:true},                           // la piazza davanti al Pantheon
+  {id:'foroTraiano', x:-.61,z:-27.27,ax:7.4,az:7.4, n:150, fidato:true, poli:[[-7.18,-28.52],[-.77,-33.95],[4.96,-27.2],[4.1,-25.43],[.44,-22.32],[-2.22,-22.68]]},                // il foro di Traiano: 24 dicembre 2026 la piazza ristretta fra le file di colonne (x +-4,2 e z da -4,35 a 5,3 in locale), contorno in coordinate del mondo; prima un'ellisse (4,5 x 3,5) attorno all'origine della voce (21 dicembre 2026: -1.158, -27.917)
+  {id:'colosseo', x:58.07,z:25.72,ax:13.5,az:12, anello:.82, n:200, fidato:true, poli:[[46,15.2],[54.6,14],[61,15.6],[62.4,17],[65.9,18.3],[68.8,20],[70.6,26],[68.6,32],[62,35.8],[55,36.8],[48,34.4],[43,32],[41.5,28.6],[46,28.4],[46,25.4],[41.5,25.2],[43,20]]},             // la spianata attorno al Colosseo
+  {id:'pantheon', x:-70.88,z:-76.5,ax:4,az:3, n:80, fidato:true},                           // la piazza davanti al Pantheon
   {id:'caracalla', x:61.1,z:149.75,ax:18,az:18, anello:.4, n:70, mon:'caracalla', a:537},    // terme: i nobili «con circa cinquanta servi» (Ammiano XXVIII 4, 9); i ladri di vesti nelle terme (Digesto I 15, 3, 5); chiuse dal 537 (Procopio V 19, 27); centro della voce caracalla di js/monumenti.js (11 dicembre 2026: prima (59; 150))
   {id:'diocleziano', x:99.49,z:-120.89,ax:19,az:19, anello:.4, n:70, mon:'diocleziano', a:537},      // 11 dicembre 2026 (terme, passo 2.2): segue la voce, prima (101; -122)
   {id:'termeTraiano', x:88.9,z:-.3,ax:14,az:12, anello:.4, n:60, mon:'traiano', a:537},      // 10 dicembre 2026: segue le terme portate al loro posto (riserva 908); 11 dicembre (passo a bis): il centro nuovo del recinto, 14,5 m più a est-sud-est (prima 87,7; -1,2)
@@ -477,6 +486,11 @@ function liberoQui(x,z,anno){      // la quota dove stare, o NaN
     ORIG.set(x,b.max.y+5,z); ray.set(ORIG,GIU); ray.far=b.max.y+20; var hit=ray.intersectObject(O[k],false);
     if(hit.length){ var y=hit[0].point.y; if(y>h+.22) return NaN; if(y>alto) alto=y; } }
   return alto; }
+function quotaPiano(x,z,anno){      // la faccia più alta entro 1,2 m dal suolo: lastricato e gradini
+  var h=RM.hSuolo?RM.hSuolo(x,z):RM.h(x,z), O=ostacoli(anno), alto=h, k, b, hit;
+  for(k=0;k<O.length;k++){ b=O[k].userData.scatolaVita; if(x<b.min.x||x>b.max.x||z<b.min.z||z>b.max.z||b.min.y>h+.12) continue;
+    ORIG.set(x,h+.12,z); ray.set(ORIG,GIU); ray.far=.12; hit=ray.intersectObject(O[k],false); if(hit.length && hit[0].point.y>alto) alto=hit[0].point.y; }
+  return alto; }
 /* i posti di un luogo: candidati fissi (stesso seme a ogni visita), provati a gruppi nei fotogrammi (provaLuoghi) e tenuti per trent'anni */
 function stessaRiva(x0,z0,x1,z1){ for(var t=0;t<=1;t+=.05) if(RM.distFiume(x0+(x1-x0)*t,z0+(z1-z0)*t)<2.6) return false; return RM.dentroMura(x0,z0)===RM.dentroMura(x1,z1); }      // senza passare il fiume né le mura
 function candidati(L){ var r=RM.casuale(L.seme), out=[], tent=0, S=Math.min(300,L.max+40);
@@ -488,13 +502,35 @@ function candidati(L){ var r=RM.casuale(L.seme), out=[], tent=0, S=Math.min(300,
 function provaLuoghi(anno,budget){
   var t0=performance.now(), k, L;
   for(k=0;k<LUOGHI.length;k++){ L=LUOGHI[k]; if(!L.vis) continue;
-    if(L.fidato){ if(!L.ok){ L.ok=candidati(L); L.okY=null; L.nOk=L.ok.length/2; } continue; }
+    if(L.fidato){ if(!L.ok){ L.ok=candidati(L); L.okY=null; L.nOk=L.ok.length/2; }
+      if(!L.okY || Math.abs(anno-L.annoOk)>=30){ var YF=L.provaY||(L.provaY=[]);      // 26 dicembre 2026: la quota vera del lastricato, posto per posto (prima un metro fisso sopra il terreno: dal 23 dicembre, con la piazza più bassa, la gente galleggiava)
+        while(YF.length<L.nOk){ var jf=YF.length*2; YF.push(quotaPiano(L.ok[jf],L.ok[jf+1],anno)); if(performance.now()-t0>budget) return; }
+        L.okY=YF; L.provaY=null; L.annoOk=anno; }
+      continue; }
     if(L.ok && Math.abs(anno-L.annoOk)<30 && !L.prova) continue;
     if(!L.prova){ L.prova={c:candidati(L), j:0, ok:[], y:[]}; }
     var P=L.prova;
     while(P.j<P.c.length/2){ var x=P.c[P.j*2], z=P.c[P.j*2+1], y=liberoQui(x,z,anno); P.j++; if(y===y){ P.ok.push(x,z); P.y.push(y); } if(performance.now()-t0>budget) return; }
     L.ok=P.ok; L.okY=P.y; L.nOk=P.ok.length/2; L.annoOk=anno; L.prova=null; posaBanchi(L); }
+  provaPellegrini(anno);
 }
+/* La quota vera sotto i pellegrini (26 dicembre 2026): fino a oggi stavano un metro fisso sopra il terreno, e nell'800 quattro su cinque galleggiavano di mezzo metro. Una tavoletta di quote
+   sopra l'atrio, il sagrato e il portico, un punto ogni 60 cm, si riempie una volta sola leggendo i triangoli dei monumenti rivolti in su (niente raggi: quelli, uno per punto, chiedevano molti
+   secondi), a pezzi nei fotogrammi e solo quando la camera è vicina. Finché non è pronta vale il suolo. */
+var TP=[{x0:-251,z0:-116,x1:-240.5,z1:-100.5},{x0:-247.5,z0:-111,x1:-179.5,z1:-103}], TP_P=.06, tpV=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
+function provaPellegrini(anno){ if(quotaPellegrini<=.01) return; var C=RM.camera.position; if(Math.min(Math.hypot(C.x+246,C.z+108),Math.hypot(C.x+210,C.z+107))>70) return;
+  for(var k=0;k<2;k++){ var T=TP[k]; if(T.q && Math.abs(anno-T.anno)<30) continue; var w=T.w; if(!w){ T.nx=Math.ceil((T.x1-T.x0)/TP_P)+1; T.nz=Math.ceil((T.z1-T.z0)/TP_P)+1; w=T.w={q:new Float32Array(T.nx*T.nz), riga:0, m:0, i:0, anno:anno, M:ostacoli(anno).filter(function(o){ var b=o.userData.scatolaVita; return b.max.x>T.x0&&b.min.x<T.x1&&b.max.z>T.z0&&b.min.z<T.z1; })}; }
+    if(w.riga<T.nz){ for(var r0=0;r0<24&&w.riga<T.nz;r0++,w.riga++) for(var a=0;a<T.nx;a++){ var x=T.x0+a*TP_P, z=T.z0+w.riga*TP_P; w.q[w.riga*T.nx+a]=RM.hSuolo?RM.hSuolo(x,z):RM.h(x,z); } if(w.riga>=T.nz) w.base=w.q.slice(); return; }
+    var conta=0; while(w.m<w.M.length && conta<9000){ var o=w.M[w.m], g=o.geometry, P=g.attributes.position, I=g.index, n=I?I.count:P.count;
+      for(;w.i<n&&conta<9000;w.i+=3,conta++){ for(var e=0;e<3;e++){ var ix=I?I.getX(w.i+e):w.i+e; tpV[e].set(P.getX(ix),P.getY(ix),P.getZ(ix)).applyMatrix4(o.matrixWorld); }
+        var A=tpV[0], B=tpV[1], D=tpV[2], xa=Math.min(A.x,B.x,D.x), xb=Math.max(A.x,B.x,D.x), za=Math.min(A.z,B.z,D.z), zb=Math.max(A.z,B.z,D.z); if(xb<T.x0||xa>T.x1||zb<T.z0||za>T.z1) continue;
+        var det=(B.x-A.x)*(D.z-A.z)-(D.x-A.x)*(B.z-A.z); if(det>-1e-9) continue;      // solo le facce rivolte in su
+        var i0=Math.max(0,Math.ceil((xa-T.x0)/TP_P)), i1=Math.min(T.nx-1,Math.floor((xb-T.x0)/TP_P)), j0=Math.max(0,Math.ceil((za-T.z0)/TP_P)), j1=Math.min(T.nz-1,Math.floor((zb-T.z0)/TP_P));
+        for(var jz=j0;jz<=j1;jz++) for(var jx=i0;jx<=i1;jx++){ var px=T.x0+jx*TP_P-A.x, pz=T.z0+jz*TP_P-A.z, u=(px*(D.z-A.z)-(D.x-A.x)*pz)/det, v=((B.x-A.x)*pz-px*(B.z-A.z))/det; if(u<-1e-6||v<-1e-6||u+v>1.000001) continue;
+          var y=A.y+u*(B.y-A.y)+v*(D.y-A.y), q=jz*T.nx+jx; if(y>w.q[q] && y<w.base[q]+.16) w.q[q]=y; } }
+      if(w.i>=n){ w.m++; w.i=0; } }
+    if(w.m>=w.M.length){ T.q=w.q; T.anno=w.anno; T.w=null; } return; } }
+function quotaPell(k,x,z){ var T=TP[k]; if(!T.q) return (RM.hSuolo?RM.hSuolo(x,z):RM.hRapida(x,z))+.02; var a=Math.round((x-T.x0)/TP_P), b=Math.round((z-T.z0)/TP_P); if(a<0||b<0||a>=T.nx||b>=T.nz) return RM.hSuolo?RM.hSuolo(x,z):RM.hRapida(x,z); return T.q[b*T.nx+a]; }
 /* pellegrini a San Pietro: metà nell'atrio e sul sagrato, metà in cammino lungo il portico da ponte Elio. Crescono mentre la città cala */
 var pellegrini=[]; for(i=0;i<NG;i++) pellegrini.push({s:rnd(), a:rnd()*6.283, r:Math.sqrt(rnd()), vel:(rnd()<.5?-1:1)*(.0018+.001*rnd()), lato:(rnd()-.5)*1.6});      // a passo d'uomo (prima andavano a sei-dieci metri al secondo)
 /* la via che dal ponte Elio porta a San Pietro: i pellegrini in cammino la seguono, oppure stanno sotto il portico che le corre accanto */
@@ -1385,7 +1421,7 @@ RM.zoneProva=function(confronta){ if(!confronta) return {aPezzi:!!zP, segni:occN
 var VA={quota:1,carri:1,assedio:false,nota:''}, vieDaRifare=true, zoneDaRifare=true;
 function sulla(v,t,lat,o,j){      // mette la persona j sulla via v al punto t (in punti), spostata di lat unità verso destra
   var np=v.p.length; if(t<0) t=0; if(t>np-1.001) t=np-1.001; var i0=t|0, pa=v.p[i0], pb=v.p[i0+1], f=t-i0, ex=pb.x-pa.x, ez=pb.z-pa.z, el=Math.hypot(ex,ez)||1;
-  tX=ex/el; tZ=ez/el; pos[o]=pa.x+ex*f-tZ*lat; pos[o+2]=pa.z+ez*f+tX*lat; piedi[j]=v.y[i0]+(v.y[i0+1]-v.y[i0])*f; pos[o+1]=piedi[j]+.2; }
+  tX=ex/el; tZ=ez/el; pos[o]=pa.x+ex*f-tZ*lat; pos[o+2]=pa.z+ez*f+tX*lat; piedi[j]=qVia(v,i0,f,lat); pos[o+1]=piedi[j]+.2; }
 var tX=0, tZ=1;      // la direzione della via nell'ultimo punto (sulla)
 /* Chi è lontano dalla camera (più di 450 m) si muove un fotogramma su tre, con un passo tre volte più lungo: a quella distanza non si vede, e il lavoro per fotogramma
    cala di quasi due terzi. lontano(o,j): 1 vicino, 3 lontano e tocca a lui, 0 lontano e non tocca a lui (la posizione resta quella di prima). */
@@ -1462,7 +1498,7 @@ function muoviGente(dt){
       if(A!==B2){ var dd=Math.hypot(xb-xa,zb-za)||1; giro[j]=(giro[j]+Math.abs(passo[j])*2.4*dtm/dd)%2; u=giro[j]<1?giro[j]:2-giro[j]; x=xa+(xb-xa)*u; z=za+(zb-za)*u; }
       else if(!PERS_PRIMA && !L.porto){ var gq=n&3, ga=hh(n>>2,23)*6.2832+(gq-1)*2.0944; x=xa+Math.cos(ga)*.12; z=za+Math.sin(ga)*.12; dirF[j]=Math.atan2(xa-x,za-z); grY[j]=gq===2?.3:gq===3?-.3:0; }      // verso il centro del gruppo, senza l'angolo a caso di prima; la testa girata di lato
       else { var ang=hh(j,5)*6.2832, rr=(L.porto&&L.banchi&&L.banchi.indexOf(A)>=0)?.15+.05*(n%3):.06*hh(j,6); x=xa+Math.cos(ang)*rr; z=za+Math.sin(ang)*rr; dirF[j]=Math.atan2(xa-x,za-z)+(rr<.08?ang:0); }
-      y=L.okY?(A!==B2?L.okY[A]+(L.okY[B2]-L.okY[A])*u:L.okY[A]):RM.hRapida(x,z)+.1;
+      y=L.okY?(A!==B2?L.okY[A]+(L.okY[B2]-L.okY[A])*u:L.okY[A]):(RM.hSuolo?RM.hSuolo(x,z):RM.hRapida(x,z))+.05;
       pos[o]=x; pos[o+2]=z; piedi[j]=y; pos[o+1]=y+.2;
       if(occupato(x,z)) pos[o+1]=-60;
     }
@@ -1476,9 +1512,9 @@ function muoviGente(dt){
     else{
       pg.s+=pg.vel*dtm; if(pg.s>1||pg.s<0){ pg.vel=-pg.vel; pg.s=Math.max(0,Math.min(1,pg.s)); }
       if(n%4===0 || !viaPietro){ pos[o]=-180.1-66.8*pg.s; pos[o+2]=-109+4*pg.s+pg.lato*.55; }                                        // sotto il portico, lungo il suo asse
-      else{ var vq=vie[viaPietro.v]; sulla(vq,viaPietro.ia+(viaPietro.ib-viaPietro.ia)*pg.s,pg.lato*vq.larga,o,j); pos[o+1]+=.1; if(occupato(pos[o],pos[o+2])) pos[o+1]=-60; continue; }                      // sulla via, dal ponte alla basilica
+      else{ var vq=vie[viaPietro.v]; sulla(vq,viaPietro.ia+(viaPietro.ib-viaPietro.ia)*pg.s,pg.lato*vq.larga,o,j); if(occupato(pos[o],pos[o+2])) pos[o+1]=-60; continue; }                      // sulla via, dal ponte alla basilica
     }
-    piedi[j]=RM.hRapida(pos[o],pos[o+2])+.1; pos[o+1]=piedi[j]+.2;
+    piedi[j]=quotaPell(n%2?0:1,pos[o],pos[o+2])+.003; pos[o+1]=piedi[j]+.2;
     if(occupato(pos[o],pos[o+2])) pos[o+1]=-60;
   }
   muoviCarri(dtm,fr,nt);
@@ -1502,7 +1538,7 @@ function muoviCarri(dt,fr,nt){
     t=Math.max(0,Math.min(np-1.001,cC[k]+cT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
     if(!v.ok[i0] || !v.ok[i0+1]){ pos[o+1]=-60; continue; }      // fuori dal lastricato
     lat=cDir[k]*fornice(pa.x+ex*f,pa.z+ez*f,cDir[k]*ex/el,cDir[k]*ez/el,Math.min(.12+.25*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]));      // alle porte a due fornici nel centro di quello di destra (fornice, più sopra)      // nelle vie strette resta in carreggiata (prima un mulo poteva camminare sul cordolo)                          // tiene la destra, ma sotto un arco sta nel fornice (strettoie)
-    x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
+    x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=qVia(v,i0,f,lat);
     ang=Math.atan2(ex,ez)+(cDir[k]<0?Math.PI:0)+(cVira[k]>0?Math.PI*cVira[k]*cVira[k]*(3-2*cVira[k]):0);
     if(occupato(x,z)){ pos[o+1]=-60; continue; }
     oT.position.set(x,y,z); oT.rotation.set(0,ang,0); oT.scale.setScalar(1); oT.updateMatrix();      // 26 novembre 2026: sulla quota dei piedi di chi guida (prima 0,8 m più giù: ruote e zampe sparivano nel basolato). 4 dicembre 2026: il commento stava a metà riga e spegneva scale e updateMatrix, così dal 26 novembre tutti i carri e i muli stavano ammucchiati sull'ultimo banco dell'Emporio
@@ -1528,7 +1564,7 @@ function muoviCarri(dt,fr,nt){
       if(aR>.005){ var uu=dO*aR*Math.sin(ph), tu=dO*aR*Math.cos(ph), tl=rR*Math.sin(ph); lat=mR-rR*Math.cos(ph); cxL+=ux*uu; czL+=uz*uu; ang=Math.atan2(ux*tu-uz*tl,uz*tu+ux*tl); }
       else ang+=Math.PI*lVira[k];
     }
-    x=cxL-uz*lat; z=czL+ux*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
+    x=cxL-uz*lat; z=czL+ux*lat; y=qVia(v,i0,f,lat);
     if(occupato(x,z)) continue;
     oT.position.set(x,y,z); oT.rotation.set(0,ang,0); oT.scale.setScalar(1); oT.updateMatrix(); mLett.setMatrixAt(cl,oT.matrix);
     var dxL=x-cpL.x, dyL=y-cpL.y, dzL=z-cpL.z, vic=limL>0 && dxL*dxL+dyL*dyL+dzL*dzL<limL*limL, cL=Math.cos(ang), sL=Math.sin(ang);
@@ -1616,13 +1652,13 @@ var NFU=FONTI.reduce(function(a,f){ return a+f.n; },0), fPos=new Float32Array(NF
 FONTI.forEach(function(f){ for(var k=0;k<f.n;k++){ fFase[fDi.length]=(k+.5*rndF())/f.n; fDi.push(f); } if(f.vivo==null) f.vivo=1; });      // le fasi distribuite lungo la colonna: un filo continuo, non sbuffi
 var gFumo=new THREE.BufferGeometry(), fAlfa=new Float32Array(NFU), fMis=new Float32Array(NFU);
 gFumo.setAttribute('position',new THREE.BufferAttribute(fPos,3)); gFumo.setAttribute('alfa',new THREE.BufferAttribute(fAlfa,1)); gFumo.setAttribute('mis',new THREE.BufferAttribute(fMis,1));
-var texFumo=RM.tela(64,64,function(g){ var q=g.createRadialGradient(32,32,0,32,32,32); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.55,'rgba(255,255,255,.62)'); q.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=q; g.fillRect(0,0,64,64); },false);
+var texFumo=RM.tela(64,64,function(g){ var q=g.createRadialGradient(32,32,0,32,32,32); [[0,.8],[.2,.66],[.4,.42],[.6,.2],[.8,.055],[1,0]].forEach(function(s){ q.addColorStop(s[0],'rgba(255,255,255,'+s[1]+')'); }); g.fillStyle=q; g.fillRect(0,0,64,64); },false);      // 27 dicembre 2026: sfumatura a campana; prima il bordo si vedeva e il filo era una fila di dischi
 var NL=String.fromCharCode(10);
 var matFumo=new THREE.ShaderMaterial({
   transparent:true, depthWrite:false,
   uniforms:{ map:{value:texFumo}, colore:{value:RM.col(0xd2cec7)}, lato:{value:1} },
   vertexShader:['attribute float alfa; attribute float mis; varying float vA; uniform float lato;','void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); float px=mis*projectionMatrix[1][1]*lato/-mv.z;',
-    '  vA=alfa*clamp(px/2.0,0.0,1.0); gl_PointSize=clamp(px,2.0,90.0); gl_Position=projectionMatrix*mv; }'].join(NL),      // la grandezza vera in unità della scena; sotto i due pixel il punto resta di due pixel e sbiadisce
+    '  vA=alfa*clamp(px/2.0,0.0,1.0); gl_PointSize=clamp(px,2.0,150.0); gl_Position=projectionMatrix*mv; }'].join(NL),      // la grandezza vera in unità della scena; sotto i due pixel il punto resta di due pixel e sbiadisce
   fragmentShader:['uniform sampler2D map; uniform vec3 colore; varying float vA;','void main(){ gl_FragColor=vec4(colore,texture2D(map,gl_PointCoord).a*vA);','#include <encodings_fragment>','}'].join(NL)
 });
 var fumo=new THREE.Points(gFumo,matFumo); fumo.frustumCulled=false; fumo.userData.gruppo='vita'; RM.scene.add(fumo);
@@ -1639,15 +1675,15 @@ function muoviFumo(){
   matFumo.uniforms.colore.value.copy(fumoG);
   if(vU>0){ occhioF.copy(RM.camera.position); matFumo.uniforms.colore.value.lerp(fumoV,.42*vU*RM.sfuma(120,400,occhioF.distanceTo(RM.controlli.target))); }
   matFumo.uniforms.colore.value.lerp(fumoN,RM.notte);
-  for(k=0;k<FONTI.length;k++){ f=FONTI[k]; f.lon=vU>0?vU*RM.sfuma(120,400,Math.hypot(f.x-occhioF.x,f.y-occhioF.y,f.z-occhioF.z)):0; }
+  for(k=0;k<FONTI.length;k++){ f=FONTI[k]; var dF1=Math.hypot(f.x-RM.camera.position.x,f.y-RM.camera.position.y,f.z-RM.camera.position.z); f.lon=vU>0?vU*RM.sfuma(120,400,dF1):0; f.vic=1-RM.sfuma(90,260,dF1); }
   var tF=MENO_MOTO?30:tempo, qf=RM.QUALITA.fumo[RM.q]||1;
   for(k=0;k<NFU;k++){
     f=fDi[k]; var o=k*3, v=vivaF(f,qf);
     if(v<=.01){ if(fAlfa[k]!==0){ fAlfa[k]=0; fPos[o+1]=-1e4; } continue; }
     var L=f.lon*Math.min(1,.4/f.larg), al=f.alto*(1+.55*L), p=(fFase[k]+tF*.05*(1+(k%5)*.08))%1, cu=al*.8*Math.pow(p,1.7), on=Math.sin(tF*.5+k*1.7)*.12*p*f.larg*3;      // sale diritta, poi il vento la piega; un poco di ondeggiare. L: i pennacchi già larghi (calcare, terme) crescono poco, sono i fili sottili delle case che si perdevano
     fPos[o]=f.x+VENTO[0]*cu+VENTO[1]*on; fPos[o+1]=f.y+Math.pow(p,1.35)*al; fPos[o+2]=f.z+VENTO[1]*cu-VENTO[0]*on;      // più fitto in basso, dove il filo è sottile
-    fMis[k]=f.larg*(.9+3.2*p)*(1+1.25*L);      // si allarga salendo e si disperde (alla bocca i punti si toccano: un filo, non una fila di perle)
-    fAlfa[k]=Math.min(.5+.04*L,Math.sin(Math.PI*Math.sqrt(p))*(1-.7*p)*f.forza*v*(1+.25*L));
+    fMis[k]=f.larg*(1.25+(3.2+4.6*f.vic)*p)*(1+1.25*L);      // si allarga salendo e si disperde (alla bocca i punti si toccano: un filo, non una fila di perle)
+    fAlfa[k]=Math.min(.5+.04*L,Math.sin(Math.PI*Math.sqrt(p))*(1-.7*p)*f.forza*v*(1+.25*L)*(1.2-.62*f.vic*p));
   }
   gFumo.attributes.position.needsUpdate=true; gFumo.attributes.alfa.needsUpdate=true; gFumo.attributes.mis.needsUpdate=true;
 }
@@ -1793,7 +1829,7 @@ var RIVA_B=[new Float32Array(NR+1),new Float32Array(NR+1)];
 function rivaBuoi(u,s){ var f=Math.max(0,Math.min(NR,u*NR)), k=Math.floor(f), t=f-k, A=RIVA_B[s>0?0:1]; return A[k]+(A[Math.min(NR,k+1)]-A[k])*t; }
 /* i ponti: la corsia passa per il centro dell'arcata più vicina (le arcate dei ponti comuni: centri a 0, ±2,95, ±5,18; il Sublicio di legno: stilate ogni 1,1) */
 var PONTI_B=(RM.ponti||[]).filter(function(p){ return p.id!=='pontefabricio' && p.id!=='pontecestio'; }).map(function(p){ var u=uVicino(p.x,p.z), q=fiume.getPointAt(u), n=normale(u), de=(p.x-q.x)*n[0]+(p.z-q.z)*n[1];
-  var archi=p.id==='pontesublicio'?[-5.55,-4.45,-3.35,-2.25,-1.15,-.05,1.05,2.15,3.25,4.35,5.45]:[-5.18,-2.95,0,2.95,5.18];
+  var archi=p.archiC?p.archiC:p.id==='pontesublicio'?[-5.55,-4.45,-3.35,-2.25,-1.15,-.05,1.05,2.15,3.25,4.35,5.45]:p.id==='ponteelio'?[-2.39,0,2.39]:[-5.18,-2.95,0,2.95,5.18];      // ponte Elio: le tre arcate grandi (24 dicembre 2026)
   return {u:u, de:de, archi:archi}; });
 function corsia(u,lat){ var out=lat, limS=riva(u,1)-.6, limD=riva(u,-1)-.6;
   PONTI_B.forEach(function(p){ var ds=Math.abs(u-p.u)*lungoFiume; if(ds>3.5) return; var best=1e9, c; p.archi.forEach(function(a){ var v=a+p.de; if(Math.abs(a)<4.6 && v<limS && -v<limD && Math.abs(v-lat)<Math.abs(best-lat)) best=v; }); if(best>1e8) return;
@@ -2085,7 +2121,7 @@ if(/[?&]notte=1/.test(location.search)) setTimeout(function(){ var b=document.ge
     erba.visible=geo.instanceCount>0; }
   RM.frame.push(function(){ giro(false); }); RM.erbaSubito=function(){ cI=1e6; giro(true); return coda.length; };      // per le prove
 })();
-RM.vitaProve={luoghi:LUOGHI, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri, muli:mMuli, lettighe:mLett, banchi:function(){ return mBanchi; },
+RM.vitaProve={luoghi:LUOGHI, figure:function(){ return {pos:pos, piedi:piedi, n:NP}; }, quotaPiano:quotaPiano, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri, muli:mMuli, lettighe:mLett, banchi:function(){ return mBanchi; },
   metti:function(quale,x,z,dir){ var best=-1, bt=0, bd=1e9; vie.forEach(function(v,k){ for(var i=0;i<v.p.length-1;i++){ var a=v.p[i], b=v.p[i+1], dx=b.x-a.x, dz=b.z-a.z, L2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/L2)), d=Math.hypot(a.x+dx*t-x,a.z+dz*t-z); if(d<bd){ bd=d; best=k; bt=i+t; } } });      // 4 dicembre 2026, per le catture: mette il primo carro libero (o la prima lettiga) sulla via più vicina al punto, fermo lì per un poco
     if(best<0) return null; if(quale==='lettiga'){ lV[0]=best; lC[0]=bt; lT[0]=0; lDir[0]=dir||1; lR[0]=6; lVira[0]=0; } else { var k=nCarCant; cV[k]=best; cC[k]=bt; cT[k]=0; cDir[k]=dir||1; cR[k]=8; cVira[k]=0; } return [best,bt,bd]; }};      // per le prove
 RM.vitaConta=function(){ var c={persone:0, carri:mCarri.count, muli:mMuli.count, lettighe:mLett.count, mercato:mMerc.visible?mMerc.count:0}, k; for(k=0;k<NP;k++) if(pos[k*3+1]>-50) c.persone++;

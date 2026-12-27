@@ -2770,3 +2770,19 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 ## Scheda 328 (26 dicembre 2026): si entra prima nella Roma in 3D, dal computer
 - Aprire Roma in 3D dal PC: il velo deve durare meno di prima. Appena dentro, muoversi e cambiare anno: se qualcosa compare con un attimo di ritardo è previsto, se manca per più di mezzo minuto è un difetto da dire. Nei primi dodici secondi circa va un po' a scatti, poi deve scorrere: se resta a scatti, dirlo.
 - Sul Galaxy, se si vuole: `roma.html?ingresso=svelto` e dire se si apre e quanto ci mette.
+
+## Scheda 329 · 26 dicembre 2026 · Terzo giro dei monumenti
+- FORO DI TRAIANO nel 300 e nell'800: piazza, esedre, facciata della basilica Ulpia; dall'alto l'emiciclo dei Mercati segue la curva dell'esedra.
+- MAUSOLEO DI ADRIANO: il colonnato attorno al corpo rotondo nel 300, l'orlo rotto della volta nell'800, gli alberi sulla terra, archi e marciapiedi del ponte.
+- PANTHEON dalla piazza: cinque gradini, pronao al suo posto; nell'800 cupola di piombo.
+- BASILICHE EMILIA E GIULIA nel 320, nel 450 e nell'800.
+- VENERE E ROMA dalla via Sacra e dal Colosseo, nel 300, nell'800 (tetto di sole travi) e nell'852 (dopo il crollo).
+- SCALINATE viste da lontano (Saturno, Castori, Magna Mater, Venere e Roma, gradoni del Colosseo): si devono vedere le righe dei gradini, e muovendo la camera non devono tremare. Soprattutto sull'iPhone.
+- PONTI sul Tevere: Probo a monte di Trastevere, Teodosio sotto l'Aventino (nel 385 coi ponteggi), Emilio a sei archi, Sublicio di pietra; archi di Graziano, Valentiniano (nell'800 è caduto nel fiume) e Arcadio.
+- I TRE TEMPLI SOTTO IL CAMPIDOGLIO: Saturno con le due scale, Vespasiano, e la Concordia caduta nell'800.
+- CASE: le due case del Foro di Nerva nell'850; una via con caseggiati nel 300.
+- LE PIETRE DA VICINO, nel 300: cipollino di Antonino e Faustina, graniti di Saturno, giallo antico della Domus Flavia e del foro di Augusto, colonne dell'arco detto di Druso sull'Appia.
+- LE ROVINE: Basilica Giulia dalla piazza nell'800 (niente muri sospesi), Settizodio, muri di marmo che perdono lastre intere; le Mura Leonine di mattoni nell'852.
+- ROVINE DEL FORO nell'800: Basilica Giulia, Emilia, Saturno e piazza di Traiano; suolo con erba bassa, terra e lastre che si leggono; tronchi degli alberi. Voto dei giudici 6,14: le forme dei pilastri e dei crolli sono ancora da rifare.
+- L'ingresso in Roma dal PC: aperture alternate del 27 dicembre, rete e nuova: PC 1280 x 800 40-44 e 45-46 secondi; telefono emulato 40-48 e 43-49 (qui senza il freno della scheda di un telefono vero). La scena di Carlo Magno, la prima volta, resta qualche secondo dietro il velo «Preparo la scena…» (6 s sul telefono emulato): il taglio di San Pietro si prepara lì. Da guardare su un telefono vero: che i monumenti non abbiano buchi o tremolii (la profondità ora si scrive prima anche lì; `?prima=no` torna a com'era)
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

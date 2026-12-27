@@ -740,7 +740,7 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
     /* le parti, in coordinate del lotto (x lungo b.w, z lungo b.d, girate di b.ry); poi nel mondo */
     var W=b.w, Dd=b.d, gi=b.giro%2, hx=b.medRud&&gi?b.d/2:W/2, hz=b.medRud&&gi?W/2:Dd/2, lato=G(b,3.3,4)<.5?-1:1, P={case:[],rec:null,poz:null,orto:null};
     if(b.medSol){
-      var L=Math.min(W-.6,1.2+.7*G(b,4.1,5)), Wd=Math.min(Dd*.45,.6+.35*G(b,3.7,6)), por=G(b,5.1,7)<.5;
+      var L=Math.min(W-.6,1.2+.7*G(b,4.1,5)), Wd=Math.min(Dd*.45,.6+.35*G(b,3.7,6)), por=G(b,5.1,7)<.2;
       var lx=b.medRud?lato*(hx-L/2-.06):lato*(W/2-L/2-.3), lz=b.medRud?hz-Wd/2-.06:Dd/2-Wd/2-.3;
       P.case.push({t:por?0:1,lx:lx,lz:lz,r:0,w:L,h:.82+.13*G(b,4.7,8),d:Wd});
       P.orto={lx:-lato*W*.12,lz:-Dd*.2,w:W*.5,d:Dd*.34};
@@ -783,10 +783,10 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
       var vers=Math.atan2(cx0-e.cx,cz0-e.cz), giro=Math.round(vers/(Math.PI/2))*Math.PI/2+(g3-.5)*.3;      // girate più o meno verso il cortile, mai tutte uguali
       var sopra=preso[e.ix+','+(e.iz+1)]===undefined && e.iz+1<nz && celle.some(function(q){ return q.ix===e.ix && q.iz===e.iz+1; });
       o.sol=sopra && g4<(viaGrande?.3:.08);      // la casa a due piani si accende solo dal 775 (scriviVilla); prima al suo posto una casa a un piano
-      if(o.sol){ preso[e.ix+','+(e.iz+1)]=1; o.t=g1<.5?0:1; o.w=.6+.15*g2; o.d=1.1+.25*g3; o.h=.82+.13*g1; o.lx=e.cx+(g2-.5)*.1; o.lz=e.cz+DL/nz*.5; o.r=(g3-.5)*.12; }      // 6 x 11 fino a 7,5 x 13,5 m, lungo la viuzza: occupa due celle
+      if(o.sol){ preso[e.ix+','+(e.iz+1)]=1; o.t=g1<.2?0:1; o.w=.6+.15*g2; o.d=1.1+.25*g3; o.h=.82+.13*g1; o.lx=e.cx+(g2-.5)*.1; o.lz=e.cz+DL/nz*.5; o.r=(g3-.5)*.12; }      // 6 x 11 fino a 7,5 x 13,5 m, lungo la viuzza: occupa due celle
       else { o.t=g1<.55?2:3; o.w=.38+.24*g2; o.d=.34+.16*g3; o.h=.5+.1*g4; o.lx=e.cx+(g2-.5)*.08; o.lz=e.cz+(g4-.5)*.08; o.r=giro; }      // una stanza da 3,8 x 3,4 a 6,2 x 5 m
       var bordo=e.ix===0||e.iz===0||e.ix===nx-1||e.iz===nz-1; o.rec=!o.sol && bordo && G(b,6.3+k*.07,64+k)<.35;      // sul giro esterno, a volte un recinto basso stretto attorno alla casa e al suo pezzo d'aia (San Pasquale, Foro di Cesare)
-      mondo(o,o.w,o.d,o.r); b.villa.push(o); });
+      mondo(o,o.w,o.d,o.r); b.villa.push(o); }); b.mondoV=mondo;
   });
 })();
 /* i crolli delle piene, assegnati (14 dicembre 2026; la tabella CROLLI_PIENA, più sopra, dove si decide l'anno d'abbandono): dopo i nuclei, perché le casette esistano già */
@@ -798,7 +798,7 @@ RM.CROLLI_PIENA.forEach(function(q){ var m=null, mb=null, dm=.3;
   m.pienaCrollo=q[0]; if(mb) mb.pienaVil=Math.min(mb.pienaVil||9999,q[0]); });
 
 /* ---------- trame ---------- */
-var FIN=[], rf=RM.casuale(21), FACC=!/[?&]facciate=prima/.test(location.search);      // FACC: la facciata calcolata punto per punto (si veda FACC_MURO)
+var FIN=[], rf=RM.casuale(21), FACC=!/[?&]facciate=prima/.test(location.search); var TINTA_M=FACC?'mix(vec3(1.06,1.02,0.9),vec3(0.96,0.88,0.86),step(0.5,fract(vHi*23.7)))':'1.0'; var MATT_S=FACC?'0.75':'0.42';      // 25 dicembre 2026 (giro delle case, Ricerca 18-2): la quota delle insulae a mattone a vista passa dal 42% a circa il 75% (le foto di Ostia: tre facciate su quattro nude); ?facciate=prima torna al 42%      // FACC: la facciata calcolata punto per punto (si veda FACC_MURO)
 /* Insula (26 novembre 2026): la trama di una facciata, dall'alto (gronda) al basso (la base dell'istanza sta 1,5 m sotto terra). A terra sei botteghe a porta larga, con la piattabanda
    di mattoni (dal 3 dicembre 2026; prima un architrave di legno) e la soglia di travertino, e sopra la finestrella del mezzanino, dove stava il bottegaio (Ostia, Caseggiato di Diana, «mezzanine-windows» sopra le porte; Ara Coeli); una fascia; poi quattro file
    fitte di finestre, dieci per fila, l'ultima più bassa sotto le tegole. Numero e misura delle aperture sono una resa: le fonti lette non danno larghezza del fronte né altezza dei piani. */
@@ -1432,7 +1432,7 @@ function hashIstanza(sh){ var A=String.fromCharCode(10);
   sh.uniforms.uVeste=RM.vesteU; }
 function vesteMuri(sh){ hashIstanza(sh);
   sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',
-    'if(uVeste>0.5 && vHi<0.42){ float lm=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11)); vec3 mt=vec3(0.62,0.33,0.2)*(0.82+0.36*fract(vHi*17.3));',      // cortina di mattoni: le finestre (scure) restano scure
+    'if(uVeste>0.5 && vHi<'+MATT_S+'){ float lm=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11)); vec3 mt=vec3(0.62,0.33,0.2)*(0.82+0.36*fract(vHi*17.3));',      // cortina di mattoni: le finestre (scure) restano scure
     '  diffuseColor.rgb=mt*smoothstep(0.02,0.5,lm)*1.15; }'].join(String.fromCharCode(10))); }
 /* Il legno delle insulae (27 novembre 2026; l'utente: «gli edifici non dovrebbero essere molti in legno? Soprattutto le insulae?»; fonti in coda a src/testi/vita-roma-fonti.md,
    «Il legno delle case»). Vitruvio II 8, 20: i muri a graticcio, «craticii», fatti di ritti e traversi («arrectariorum et transversariorum dispositione») e intonacati, presi
@@ -1468,7 +1468,8 @@ var LEGNO_F=['{ float altL=(vSyL-0.15)/max(uBassaL,0.3); float gL=fract(vHi*91.7
 var uSerrata={value:new THREE.Vector2(1,0)};
 function serrataMuri(sh){
   sh.uniforms.uSerrata=uSerrata; var chG=VANI_VERI?'(step(cH(vec3(floor(vUvR.x*256.0/42.7),vHi*57.0,4.0)),0.14)*step(vVano.y,0.5))':'0.0';      // 22 dicembre 2026: una bottega su sette ha le tavole messe anche di giorno (schema); mai quelle col mestiere dipinto
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+'#define BV_CH '+chG+NLc+'uniform vec2 uSerrata; float faSo=0.0;')
+  var muG=VANI_VERI?'(step(1.25,uSerrata.x)*step(cH(vec3(floor(vUvR.x*256.0/42.7),vHi*57.0,9.0)),0.3)*step(vVano.y,0.5))':'0.0';      // 25 dicembre 2026 (giro delle case): fra il 450 e il 600 circa una bottega su tre è murata (mattoni nel vano, Ostia, fig. 1b); schema, la proporzione non è misurata
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+'#define BV_MUR '+muG+NLc+'#define BV_CH max('+chG+',BV_MUR)'+NLc+'uniform vec2 uSerrata; float faSo=0.0;')
     .replace('#include <emissivemap_fragment>',[
       '#include <emissivemap_fragment>',
       'if(uSerrata.x>0.5){',
@@ -1497,6 +1498,7 @@ function serrataMuri(sh){
       '        luce*=0.35+0.65*smoothstep(0.32,1.05,bordo);',
       '        luce*=0.48+0.52*smoothstep(183.0,188.0,botP.y);',
       '        vec3 tavole=mix(vec3(0.15,0.098,0.064),vec3(0.17,0.14,0.11),fract(vHi*31.7+floor(botP.x/42.7)*0.37))*luce*(0.85+0.3*fract(floor(asse)*0.618+vHi*9.0))*(1.0-0.29*porta);',
+      '        tavole=mix(tavole,vec3(0.42,0.22,0.14)*(0.8+0.4*fract(floor(botP.y*0.37)*0.618+floor(botP.x*0.19)*0.31+vHi*9.0)),BV_MUR);',
       '        diffuseColor.rgb=mix(diffuseColor.rgb,tavole,chiusa*botVic);',
       '      }',
       '    }',
@@ -1606,6 +1608,7 @@ function vicinale(p,geoV,raggio,soloVicino){
    In «bassa» e sul «telefono» (RM.QUALITA.degradoCase 0) restano colore, finestre buie, tetti bucati e muri spezzati: niente intonaco, crepe ed erba disegnati. */
 RM.QUALITA.degradoCase=[0,1,1,1,0];      // bassa, media, alta, massima, telefono
 var uDegC={value:RM.QUALITA.degradoCase[RM.q]||0}, NLc=String.fromCharCode(10), TEXC=!!RM.VESTE;
+var uEtaC={value:0}; RM.moduli.push(function(anno){ var t=Math.min(1,Math.max(0,(anno-300)/400)); uEtaC.value=t*t*(3-2*t); });      // 26 dicembre 2026: quanto è vecchio l'intonaco delle case abitate (0 fino al 300, 1 dal 700). In età imperiale le facciate erano tenute: prima un terzo dell'intonaco mancava già nel 300, a chiazze da tuta mimetica. Quanto e dove è schema
 var uPatC={value:0}; RM.moduli.push(function(anno){ uPatC.value=RM.patinaAnno?RM.patinaAnno(anno):0; });      // giro 4b bis (6 dicembre 2026): la patina della città per le rovine delle case (si veda la fine di RUDERE_F)
 var CASA_RUM=['float cH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }',
   'vec2 cH2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }',
@@ -1615,7 +1618,7 @@ var CASA_RUM=['float cH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))
   'float cAb(){ return step(1.5,vDeg.w); }'].join(NLc);      // 1 per la casa romana ancora abitata e rappezzata (27 novembre 2026)
 /* il rumore già pronto (28 novembre 2026; si veda RUM3 in js/costruttore.js): dove c'è WebGL2 cN legge la trama 3D invece di fare otto seni per pixel; stessa grana e scala */
 var RUMC=RM.rumore3||null;
-if(RUMC) CASA_RUM=CASA_RUM.replace(/float cN\(vec3 p\)\{[^}]*\}/,'uniform highp sampler3D tRumC; float cN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return texture(tRumC,(i+f+0.5)*0.015625).r; }');
+if(RUMC) CASA_RUM=CASA_RUM.replace(/float cN\(vec3 p\)\{[^}]*\}/,'uniform highp sampler3D tRumC; float cN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return textureLod(tRumC,(i+f+0.5)*0.015625,0.0).r; }');
 /* 4 dicembre 2026, lo zoccolo: la casa sta sulla quota fine del terreno (RM.h), ma il terreno disegnato (RM.hSuolo, una maglia di 45 m) sul pendio passa più in basso e il piede
    restava sospeso. Senza spostare la casa, i vertici al piede dei muri (y 0, normale orizzontale) scendono di aPiede fino al punto più basso del suolo disegnato sotto il lotto:
    a valle si vede un basamento di muratura, a monte la parte in più resta sotto terra. Pavimenti, cortili e tetti non si muovono. Forma e tinta dello zoccolo sono uno schema. */
@@ -1641,20 +1644,20 @@ var CASA_TETTO=[
   '  #endif',
   '  if(cLeg>0.5) diffuseColor.rgb=cLegC;'].join(NLc);
 var CASA_MURO=[
-  '  vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',
+  '  vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y); vec2 gxC=dFdx(cA); vec2 gyC=dFdy(cA);',
   '  float lu=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11)); float fin=(1.0-smoothstep(0.1,0.2,lu))*step(nA.y,0.5);',      // finestre, porte e botteghe: scure nella trama
   '  float intC=clamp(s1*0.8+s2*0.7,0.0,1.0);',
   '  diffuseColor.rgb*=mix(1.0,0.28,fin*min(1.0,s1*4.0)*(1.0-cAb()))*(1.0-0.14*s1);',      // finestre vuote e buie (imposte e infissi portati via); sporco
   '  if(!gl_FrontFacing) diffuseColor.rgb=mix(diffuseColor.rgb*0.55,vec3(0.34,0.24,0.17),0.6*intC);',      // dentro: muri spogli, dove il tetto e i piani alti sono caduti
   '  #ifdef CASA_TEX',
-  '  else if(uDegC>0.5){ vec4 mA=texture2D(tMacC,cA/2.4+vDeg.w*3.7); vec4 mB=texture2D(tMacC,cA/0.8+vDeg.w*1.3);',
+  '  else if(uDegC>0.5){ vec4 mA=textureGrad(tMacC,cA/2.4+vDeg.w*3.7,gxC/2.4,gyC/2.4); vec4 mB=textureGrad(tMacC,cA/0.8+vDeg.w*1.3,gxC/0.8,gyC/0.8);',
   '    float fwA=max(fwidth(cA.x),fwidth(cA.y))+0.0001; float kF=1.0-smoothstep(0.006,0.025,fwA);',      // dettagli fini solo da vicino
   '    float nI=0.62*mA.g+0.38*mB.b; float eI=fwidth(nI)+0.006; float tI=0.86-0.52*intC;',
   '    float cI=smoothstep(tI-eI,tI+eI,nI)*(1.0-fin); float bI=(1.0-smoothstep(0.0,0.02+eI,tI-nI))*step(nI,tI)*(1.0-fin);',      // intonaco caduto e il suo orlo
   '    vec3 mI=mix(vec3(0.6,0.35,0.23),vec3(0.64,0.55,0.4),smoothstep(0.55,0.7,mA.r))*(0.74+0.3*mB.r);',      // mattone, a tratti tufo
   '    if(kF>0.0) mI*=1.0-0.2*kF*smoothstep(0.35,0.5,abs(fract(vLC.y*28.0)-0.5));',      // filari, da vicino
   '    diffuseColor.rgb=mix(diffuseColor.rgb,mI,cI*0.92*step(0.001,intC)); diffuseColor.rgb*=1.0-0.2*bI*smoothstep(0.0,0.2,intC);',
-  '    float cU=smoothstep(0.55,0.75,texture2D(tMacC,vec2(cA.x/0.5,vLC.y/5.0)+0.53).b); diffuseColor.rgb*=1.0-0.3*cU*s1*smoothstep(0.3,1.0,vYC);',      // colature sotto la gronda
+  '    float cU=smoothstep(0.55,0.75,textureGrad(tMacC,vec2(cA.x/0.5,vLC.y/5.0)+0.53,vec2(gxC.x/0.5,gxC.y/5.0),vec2(gyC.x/0.5,gyC.y/5.0)).b); diffuseColor.rgb*=1.0-0.3*cU*s1*smoothstep(0.3,1.0,vYC);',      // colature sotto la gronda
   '    if(kF>0.0 && s1>0.3){ vec2 pC=vec2(cA.x*2.2,cA.y*0.8)+vDeg.w*31.0; vec2 nC=floor(pC); vec2 fC=fract(pC); float d1=8.0; float d2=8.0;',      // crepe lunghe, quasi verticali
   '      for(int j=-1;j<=1;j++){ for(int i=-1;i<=1;i++){ vec2 g=vec2(float(i),float(j)); float d=length(g+cH2(nC+g)-fC); if(d<d1){ d2=d1; d1=d; } else if(d<d2){ d2=d; } } }',
   '      float lC=(1.0-smoothstep(0.012,0.03,d2-d1))*smoothstep(0.5,0.7,mA.b)*kF; diffuseColor.rgb*=1.0-0.6*lC*min(1.0,(s1-0.3)*2.0); }',
@@ -1678,7 +1681,7 @@ var CASA_SOTTO=['float gPC=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z; float hGC=vLC
   '  if(nS.y<0.5 && dS<0.9){ vec3 wS=vec3(0.8,0.77,0.7);',
   '    #ifdef USE_MAP','    wS=mapTexelToLinear(texture2D(map,vec2(vUv.x,uPiana))).rgb*diffuse;','    #endif',
   '    #ifdef USE_COLOR','    wS*=vColor;','    #endif',
-  '    #ifdef CASA_MATT','    if(uVeste>0.5 && vHi<0.42) wS=vec3(0.62,0.33,0.2)*(0.82+0.36*fract(vHi*17.3))*0.9;','    #endif',      // la cortina di mattoni (vesteMuri) continua sotto
+  '    #ifdef CASA_MATT','    if(uVeste>0.5 && vHi<'+MATT_S+') wS=vec3(0.62,0.33,0.2)*(0.82+0.36*fract(vHi*17.3))*0.9;','    #endif',      // la cortina di mattoni (vesteMuri) continua sotto
   '    float xS=aS+fract(vDeg.w*3.7)*0.42; float cB=(floor(xS/0.42)+0.5)*0.42; float pB=xS-cB; float gB=gPC+kS*(cB-xS); float yB=vLC.y-gB;',      // la campata della bottega e il suolo al suo centro
   '    float bot=step(gB,-0.48)*step(-0.9,gB);',
   '    float porta=bot*step(abs(pB),0.15)*step(-0.02,yB)*step(yB,0.3); float mz=bot*step(abs(pB),0.06)*step(0.37,yB)*step(yB,0.44);',      // la porta della bottega e la finestrella del mezzanino (piattabanda e soglia tolte il 4 dicembre, sera: compilazione)
@@ -2098,7 +2101,7 @@ function passoFinestre(sh){
    - le corti interne, prima lisce, hanno le loro finestre; la fronte della domus la porta a due battenti fra due pilastri (Smith, Domus: antae, limen, valvae).
    Posti e misure delle aperture sono quelli della trama di prima (schema, detto in pagina); quante imposte e quanto intonaco caduto è una scelta nostra: nessuna fonte letta lo dice. Da lontano torna la trama.
    ?facciate=prima spegne tutto. */
-var FACC_FN=['float faOp; float faEm; vec4 faR; float faId; vec2 faP; vec2 faS; float faPx; float faK; bool faCorte;',      // apertura trovata (0 no, 1 finestra, 2 mezzanino, 3 porta), quanto lume passa, rettangolo in punti, numero, posto in punti, metri/10 per punto, pixel in metri/10, dose, parete di corte
+var FACC_FN=['uniform float uEtaC; float faOp; float faEm; vec4 faR; float faId; vec2 faP; vec2 faS; float faPx; float faK; bool faCorte;',      // apertura trovata (0 no, 1 finestra, 2 mezzanino, 3 porta), quanto lume passa, rettangolo in punti, numero, posto in punti, metri/10 per punto, pixel in metri/10, dose, parete di corte
   'float faL(float x,float a,float b){ float f=faPx*0.7; return clamp((x-a)/f+0.5,0.0,1.0)*clamp((b-x)/f+0.5,0.0,1.0); }',      // una fascia da a a b con l'orlo largo un pixel
   'vec3 faMatt(vec2 p,float seme){ float fi=floor(p.y/0.0053); float bip=step(mod(fi,28.0),0.5); float l=mix(0.026,0.058,bip); float x=p.x/l+0.5*mod(fi,2.0)+0.31*cH(vec3(fi,seme,3.0)); float kM=1.0-smoothstep(0.0016,0.0045,faPx);',
   '  float h=cH(vec3(floor(x),fi,seme)); vec2 g=vec2(min(fract(x),1.0-fract(x))*l,min(fract(p.y/0.0053),1.0-fract(p.y/0.0053))*0.0053); float gi=smoothstep(0.0003,0.0010+0.5*faPx,min(g.x,g.y));',
@@ -2120,7 +2123,7 @@ function faccMuro(tipo){ var B=tipo==='ins'?'vec2(256.0,256.0)':tipo==='dom'?'ve
   tipo==='ins'?['      if(faCorte){ faP=vec2(lun,vLC.y)/0.01; float rc=floor(vLC.y/0.3); float cc=floor(lun/0.26); faR=vec4(cc*26.0+8.0,rc*30.0+9.0,10.0,14.0); if(vLC.y>0.34 && all(greaterThan(faP,faR.xy-3.0)) && all(lessThan(faP,faR.xy+faR.zw+3.0))){ faOp=1.0; faId=cc+rc*17.0+200.0; } }',      // la corte: una finestra ogni 2,6 m, un piano ogni 3
     '      else if(!piana){ faP.x=uvFinestre.x*256.0;',
     '        if(faP.y>19.0 && faP.y<145.0){ float r=faP.y<50.0?0.0:floor((faP.y-50.0)/33.0)+1.0; float c=clamp(floor((faP.x+0.3)/25.6),0.0,9.0); float wF=min(11.0,0.108/faS.x); float cF=12.5+c*25.6; float laF=0.0; if(25.6*faS.x>0.34){ laF=faP.x<cF?-1.0:1.0; cF+=laF*6.4; } faR=vec4(cF-0.5*wF,r<0.5?24.0:22.0+r*33.0,wF,r<0.5?14.0:19.0); faOp=1.0; faId=c+10.0*r+(laF<0.0?100.0:0.0); }',
-    '        else if(rP.y>=174.0){ float cxB=(floor(rP.x/42.7)*42.7)+21.5; float gB=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z+(laX?vPiano.z:vPiano.y)*veB*(cxB-rP.x)*faS.x; faSo=step(0.2,vLC.y-(222.0-rP.y)*faS.y-gB); if(faSo>0.5 && faP.y>180.0 && faP.y<224.0){ float c=clamp(floor((faP.x+0.3)/25.6),0.0,9.0); float wF=min(11.0,0.108/faS.x); faR=vec4(12.5+c*25.6-0.5*wF,190.0,wF,20.0); faOp=1.0; faId=c+80.0; } }',      // sul pendio, dove la soglia resterebbe a più di due metri da terra, al posto della bottega un piano di finestre (le botteghe stanno più in basso, si veda CASA_SOTTO)
+    '        else if(rP.y>=174.0){ float cxB=(floor(rP.x/42.7)*42.7)+21.5; float gB=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z+(laX?vPiano.z:vPiano.y)*veB*(cxB-rP.x)*faS.x; faSo=step(0.2,vLC.y-(222.0-rP.y)*faS.y-gB); if(faSo>0.5 && faP.y>180.0 && faP.y<224.0){ float c=clamp(floor((faP.x+0.3)/25.6),0.0,9.0); float wF=min(11.0,0.108/faS.x); faR=vec4(12.5+c*25.6-0.5*wF,188.0,wF,14.0); faOp=1.0; faId=c+80.0; } else if(faSo<0.5 && faP.y>199.0 && faP.y<223.0){ float kb=floor((rP.x+21.35)/42.7); if(kb==1.0+floor(fract(vHi*91.1)*4.0) && abs(rP.x-kb*42.7)<7.0){ faP.x=rP.x; faR=vec4(kb*42.7-6.0,201.0,12.0,21.0); faOp=3.0; faId=500.0+kb; } } }',      // sul pendio, dove la soglia resterebbe a più di due metri da terra, al posto della bottega un piano di finestre (le botteghe stanno più in basso, si veda CASA_SOTTO)
     '        else if(faP.y>155.0 && faP.y<174.0){ faP.x=rP.x; float t=clamp(floor(faP.x/42.7),0.0,5.0); faR=vec4(14.0+t*42.7,159.0,15.0,11.0); faOp=2.0; faId=60.0+t; } }'].join(NLc):
   tipo==='dom'?['      if(!piana){',
     '        if(vUvR.x<0.5 && faP.y>52.0){ if(abs(faP.x-64.0)<14.0){ float wP=min(13.0,0.22/faS.x); faR=vec4(64.0-0.5*wP,68.0,wP,58.0); faOp=3.0; faId=1.0; } else { float m=faP.x<64.0?27.0:101.0; float d=faP.x<m?-6.7:6.7; if(abs(faP.x-m)<17.0){ faR=vec4(m+d-5.4,80.0,10.8,46.0); faOp=4.0; faId=m+d; } } }',      // la porta di casa; ai lati due botteghe da due luci l'una
@@ -2130,14 +2133,14 @@ function faccMuro(tipo){ var B=tipo==='ins'?'vec2(256.0,256.0)':tipo==='dom'?'ve
     '        else if(faP.y>66.0 && faP.y<124.0){ float m=faP.x<45.0?21.0:103.0; if(abs(faP.x-62.0)<13.0){ faR=vec4(56.0,76.0,12.0,48.0); faOp=3.0; faId=9.0; } else { float d=faP.x<m?-5.8:5.8; if(abs(faP.x-m)<15.0){ faR=vec4(m+d-4.9,80.0,9.8,42.0); faOp=4.0; faId=m+d; } } } }'].join(NLc),
   /* il muro intorno: mattoni o intonaco */
   '      float se=floor(vHi*997.0); vec2 pM=vec2(lun,vLC.y); float hB=fract(vHi*7.77); vec3 col=diffuseColor.rgb; vec3 mat=vec3(0.0); float hSu=vLC.y-(vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z); float apF=mix(0.6,1.0,smoothstep(0.0,0.5,vAlto));',
-  '      bool nudo='+(tipo==='ins'?'uVeste>0.5 && vHi<0.42':'false')+';',
+  '      bool nudo='+(tipo==='ins'?'uVeste>0.5 && vHi<'+MATT_S:'false')+';',
   '      float spo=0.84+0.32*cN(vec3(pM*vec2(2.3,0.7),se+3.0)); spo*=mix(0.8,1.0,smoothstep(0.0,0.3,hSu));',      // sporco a colature lunghe, più scuro al piede
-  '      if(nudo) col=faMatt(pM,se)/vec3(0.302,0.186,0.122)*vec3(0.55,0.315,0.205)*(0.82+0.36*fract(vHi*17.3))*1.05*spo*apF;',
+  '      if(nudo) col=faMatt(pM,se)/vec3(0.302,0.186,0.122)*vec3(0.55,0.315,0.205)*(0.82+0.36*fract(vHi*17.3))*1.05*spo*apF*'+TINTA_M+';',
   '      else { vec3 liscio=mapTexelToLinear(texture2D(map,vec2(vUv.x,uPiana))).rgb*diffuse*apF; vec3 tin=vec3(1.0);',
   '        #ifdef USE_COLOR','        tin=vColor;','        #endif',
   '        liscio*=tin; vec3 zo=mix(liscio*vec3(0.40,0.19,0.15),liscio*vec3(0.58,0.55,0.5),step(0.4,fract(vHi*31.3))); float hz=0.13+0.05*fract(vHi*5.1);',
   '        vec3 into=mix(zo,liscio,smoothstep(hz-faPx*0.5,hz+faPx*0.5,hSu)); into*=spo*(0.94+0.12*cN(vec3(pM*60.0,se)));',      // lo zoccolo dipinto in basso (rosso o scuro), l'intonaco sopra
-  '        float qu=0.585+0.17*fract(vHi*13.1)-0.09*(1.0-smoothstep(0.0,0.5,hSu)); float mI=faInt(pM,se); float eI=0.012+2.0*faPx; float cad=smoothstep(qu-eI*0.5,qu+eI*0.5,mI); float qM=qu+0.026+0.03*cN(vec3(pM*5.0,se+23.0)); if(cad>0.0){ vec3 arr=mix(vec3(0.43,0.345,0.245),liscio*0.7,0.4)*(0.8+0.22*cN(vec3(pM*34.0,se+2.0))+0.2*cN(vec3(pM*7.0,se+4.0))); mat=mix(arr,faMatt(pM,se),smoothstep(qM-eI*0.5,qM+eI*0.5,mI)); }',
+  '        float etF=max(uEtaC,0.8*step(0.88,fract(vHi*41.3))); float qu=mix(0.78+0.2*fract(vHi*13.1),0.63+0.19*fract(vHi*13.1),etF)-mix(0.15,0.21,etF)*(1.0-smoothstep(0.0,0.45,hSu+0.12*cN(vec3(pM*1.7,se+31.0))))-0.2*(cN(vec3(pM*0.9,se+37.0))-0.5); float mI=faInt(pM,se); float eI=0.012+2.0*faPx; float cad=smoothstep(qu-eI*0.5,qu+eI*0.5,mI); float qM=qu+0.004+0.07*cN(vec3(pM*6.0,se+23.0)); if(cad>0.0){ vec3 arr=mix(vec3(0.46,0.405,0.325),liscio*0.8,0.45)*(0.8+0.22*cN(vec3(pM*34.0,se+2.0))+0.2*cN(vec3(pM*7.0,se+4.0))); mat=mix(arr,faMatt(pM,se),smoothstep(qM-eI*0.5,qM+eI*0.5,mI)); }',
   '        if(faPx<0.004 && mI-qu>-0.03 && mI-qu<0.06){ vec2 gI=(vec2(faInt(pM+vec2(0.002,0.0),se),faInt(pM+vec2(0.0,0.002),se))-mI)/0.002; float lg=length(gI)+0.03; float di=(mI-qu)/lg; float giu=-gI.y/lg; mat*=1.0-(0.3+0.4*max(giu,0.0))*(1.0-smoothstep(0.0,0.0032,di))*step(0.0,di); into*=1.0+(0.25*max(-giu,0.0)-0.14*max(giu,0.0))*smoothstep(-0.0016,0.0,di)*step(di,0.0); }',      // l'orlo dell'intonaco: spessore e ombra
   '        col=mix(into,mat*spo*1.02*apF,cad); }',
   /* cornici dei piani, davanzali, piattabande */
@@ -2145,10 +2148,12 @@ function faccMuro(tipo){ var B=tipo==='ins'?'vec2(256.0,256.0)':tipo==='dom'?'ve
     '        col=mix(col,nudo?col*1.3:col*1.22+0.02,0.85*faL(dy,-0.006*gr,0.006*gr)); col*=1.0-0.5*faL(dy,-0.026*gr,-0.006*gr)*smoothstep(-0.026*gr,-0.006*gr,dy); }'].join(NLc):'',
   '      if(faOp>0.0){ vec2 e=vec2(faP.x-faR.x,faCorte?faP.y-faR.y:faR.y+faR.w-faP.y)*faS; vec2 WH=faR.zw*faS;',
   '        if(faOp<2.5){ float in1=faL(e.x,-0.014,WH.x+0.014); col=mix(col,vec3(0.6,0.56,0.47)*(0.9+0.2*cN(vec3(pM*40.0,1.0))),in1*faL(e.y,-0.013,0.0)); col*=1.0-0.45*in1*smoothstep(-0.05,-0.013,e.y)*step(e.y,-0.013); }',      // il davanzale e la sua ombra, col dilavamento
-  '        if(nudo || faOp>2.5 || fract(vHi*3.3+faId*0.37)<0.3){ float in2=faL(e.x,-0.02,WH.x+0.02)*faL(e.y,WH.y,WH.y+0.04); float a=(e.x-0.5*WH.x)/(1.0+(e.y-WH.y)*2.2)/0.0062; float jn=smoothstep(0.02,0.18+faPx*60.0,min(fract(a),1.0-fract(a))); vec3 pi=vec3(0.30,0.168,0.11)*(0.8+0.4*cH(vec3(floor(a),faId,se)))*mix(0.7,1.0,mix(1.0,jn,1.0-smoothstep(0.0016,0.0045,faPx))); col=mix(col,pi,in2); }',      // la piattabanda, mattoni messi di taglio a ventaglio
-  '        if(faOp>2.5 && faOp<3.5){ float pil=max(faL(e.x,-0.05,-0.008),faL(e.x,WH.x+0.008,WH.x+0.05))*step(e.y,WH.y+0.04); float sc=0.86+0.2*smoothstep(0.0,0.012,abs(e.x<0.0?e.x+0.029:e.x-WH.x-0.029)); col=mix(col,vec3(0.6,0.56,0.48)*sc,pil); float tr=faL(e.x,-0.062,WH.x+0.062)*faL(e.y,WH.y+0.04,WH.y+0.075); col=mix(col,vec3(0.66,0.62,0.53),tr); col*=1.0-0.45*faL(e.x,-0.062,WH.x+0.062)*faL(e.y,WH.y+0.02,WH.y+0.04); }',      // i due pilastri e l'architrave della porta di casa
+  '        if(nudo || faOp>2.5 || fract(vHi*3.3+faId*0.37)<0.3){ float in2=faL(e.x,-0.02,WH.x+0.02)*faL(e.y,WH.y,WH.y+0.04); float a=(e.x-0.5*WH.x)/(1.0+(e.y-WH.y)*2.2)/0.0062; float jn=smoothstep(0.02,0.18+faPx*60.0,min(fract(a),1.0-fract(a))); vec3 pi=vec3(0.30,0.168,0.11)*(0.8+0.4*cH(vec3(floor(a),faId,se)))*mix(0.7,1.0,mix(1.0,jn,1.0-smoothstep(0.0016,0.0045,faPx))); col=mix(col,pi,in2); if(nudo && faOp<2.5){ float rA=0.5*WH.x+0.03; vec2 dA=vec2(e.x-0.5*WH.x,e.y-WH.y-0.04); float arA=step(0.0,dA.y)*(1.0-smoothstep(0.007,0.007+faPx*3.0,abs(length(dA)-rA))); vec3 cA=fract(vHi*9.3)<0.35?vec3(0.5,0.15,0.09):pi; col=mix(col,cA,arA*step(fract(vHi*5.7+faId*0.13),0.6)); } }',      // la piattabanda, mattoni messi di taglio a ventaglio; sopra, per una finestra su due, l'arco di scarico (rosso minio su una parte delle facciate)
+  '        if(faId>499.0 && e.x>0.0 && e.x<WH.x && e.y>0.0 && e.y<WH.y){ float xs=e.x/WH.x; float ta=smoothstep(0.03,0.14,min(fract(xs*5.0),1.0-fract(xs*5.0))); vec3 lg=vec3(0.19,0.125,0.078)*(0.8+0.4*cH(vec3(floor(xs*5.0),faId,se)))*mix(0.5,1.0,ta); lg*=1.0-0.35*smoothstep(0.85,0.98,e.y/WH.y); col=mix(lg,vec3(0.5,0.46,0.39),step(e.y,0.006)); }',      // la porta della scala sulla strada (25 dicembre 2026): battente di tavole, soglia di pietra; dipinta qui perché sotto il muro di mattoni nudi la finestra «vera» (FACC_AP) non la prende
+  '        if(faOp>2.5 && faOp<3.5 && faId<499.0){ float pil=max(faL(e.x,-0.05,-0.008),faL(e.x,WH.x+0.008,WH.x+0.05))*step(e.y,WH.y+0.04); float sc=0.86+0.2*smoothstep(0.0,0.012,abs(e.x<0.0?e.x+0.029:e.x-WH.x-0.029)); col=mix(col,vec3(0.6,0.56,0.48)*sc,pil); float tr=faL(e.x,-0.062,WH.x+0.062)*faL(e.y,WH.y+0.04,WH.y+0.075); col=mix(col,vec3(0.66,0.62,0.53),tr); col*=1.0-0.45*faL(e.x,-0.062,WH.x+0.062)*faL(e.y,WH.y+0.02,WH.y+0.04); }',      // i due pilastri e l'architrave della porta di casa
   '      }',
-  tipo==='ins'?['      if(!faCorte && !piana && faSo<0.5 && rP.y>172.0 && rP.y<224.0){ float bX=mod(rP.x,42.7)-8.0; vec2 iF=1.0/max(fD,vec2(0.0001)); float bA=clamp((bX+2.0)*iF.x+0.5,0.0,1.0)*clamp((29.0-bX)*iF.x+0.5,0.0,1.0)*clamp((rP.y-175.0)*iF.y+0.5,0.0,1.0)*clamp((181.0-rP.y)*iF.y+0.5,0.0,1.0); col=mix(col,vec3(0.26,0.145,0.095),0.85*bA);',      // la piattabanda di mattoni sulla bottega
+  tipo==='ins'?['      if(nudo && !faCorte && !piana && faP.y>47.0 && faP.y<145.0){ float fb=mod(faP.y-47.0,33.0); float fa=step(fb,2.2); col=mix(col,fract(vHi*13.1)<0.35?vec3(0.5,0.16,0.1):col*1.22,fa*0.8); }',      // la fascia fra i piani, 22 cm: per una facciata su tre dipinta di rosso minio (aggetti rubricati)
+    '      if(!faCorte && !piana && faSo<0.5 && rP.y>172.0 && rP.y<224.0){ float bX=mod(rP.x,42.7)-8.0; vec2 iF=1.0/max(fD,vec2(0.0001)); float bA=clamp((bX+2.0)*iF.x+0.5,0.0,1.0)*clamp((29.0-bX)*iF.x+0.5,0.0,1.0)*clamp((rP.y-175.0)*iF.y+0.5,0.0,1.0)*clamp((181.0-rP.y)*iF.y+0.5,0.0,1.0); col=mix(col,vec3(0.26,0.145,0.095),0.85*bA);',      // la piattabanda di mattoni sulla bottega
     '        float bV=clamp(bX*iF.x+0.5,0.0,1.0)*clamp((27.0-bX)*iF.x+0.5,0.0,1.0)*clamp((rP.y-181.0)*iF.y+0.5,0.0,1.0)*clamp((222.0-rP.y)*iF.y+0.5,0.0,1.0); col=mix(col,diffuseColor.rgb+vec3(0.05,0.033,0.021)*smoothstep(186.0,222.0,rP.y),bV); }'].join(NLc):'',      // 24 dicembre 2026: il vano della bottega resta quello della trama quando le botteghe con la stanza vera, lontane, si spengono (prima il muro lo copriva); in basso un poco di luce che entra dalla porta
   '      diffuseColor.rgb=mix(diffuseColor.rgb,col,faK);',
   '    } } }'].join(NLc); }
@@ -2162,7 +2167,7 @@ var FACC_AP=['if(faOp>0.0 && faK>0.0 && gl_FrontFacing){ vec2 WH=faR.zw*faS; vec
   '    float tx=((d.x>0.0?WH.x:0.0)-o.x)*id.x; float ty=((d.y>0.0?WH.y:0.0)-o.y)*id.y; float tj=sp*id.z; vec3 q; vec3 n; vec3 alb; float buio; float lume=0.0;',
   '    bool viva=vDeg.x<0.0005 || vDeg.w>1.5;',
   '    if(min(tx,ty)<tj){ float t=min(tx,ty); q=o+d*t; n=tx<ty?vec3(-sign(d.x),0.0,0.0):vec3(0.0,-sign(d.y),0.0);',      // la spalla, il davanzale o l'architrave
-  '      alb=tx<ty?((uVeste>0.5&&vHi<0.42)?faMatt(vec2(q.z,q.y),se+5.0):vec3(0.62,0.56,0.46)):(d.y<0.0?vec3(0.5,0.46,0.39):vec3(0.36,0.24,0.16)); buio=mix(0.95,0.5,q.z/sp)*(n.y<0.0?0.5:1.0); lume=0.35*q.z/sp; }',
+  '      alb=tx<ty?((uVeste>0.5&&vHi<'+MATT_S+')?faMatt(vec2(q.z,q.y),se+5.0):vec3(0.62,0.56,0.46)):(d.y<0.0?vec3(0.5,0.46,0.39):vec3(0.36,0.24,0.16)); buio=mix(0.95,0.5,q.z/sp)*(n.y<0.0?0.5:1.0); lume=0.35*q.z/sp; }',
   '    else { q=o+d*tj; vec2 p=q.xy; float x=p.x/WH.x; float y=p.y/WH.y; n=vec3(0.0,0.0,-1.0);',
   '      vec3 leg=mix(vec3(0.098,0.066,0.044),vec3(0.158,0.118,0.084),h3)*(0.75+0.45*cN(vec3(p.x*190.0,p.y*16.0,h1*50.0))); float bor=min(min(p.x,WH.x-p.x),min(p.y,WH.y-p.y));',
   '      float chiuso=0.0; float ax=x;',
@@ -2172,13 +2177,13 @@ var FACC_AP=['if(faOp>0.0 && faK>0.0 && gl_FrontFacing){ vec2 WH=faR.zw*faS; vec
   '      if(!viva) chiuso=0.0;',
   '      float tel=viva?1.0-smoothstep(0.005,0.005+faPx,bor):0.0;',      // il telaio di legno
   '      if(chiuso>0.5 || tel>0.5){ float n1=faOp>3.5?6.0:faOp>2.5?8.0:6.0; float as=x*n1; float gi=smoothstep(0.02,0.09+faPx*8.0,min(fract(as),1.0-fract(as))); alb=leg*(0.82+0.3*cH(vec3(floor(as),faId,se)))*mix(0.45,1.0,gi);',      // tavole
-  '        float mz=smoothstep(0.0012,0.0024+faPx*0.7,abs(p.x-0.5*WH.x)); alb*=mix(0.25,1.0,mz);',      // la fessura fra i due battenti
+  '        float xm=faOp>3.5?0.2*WH.x:0.5*WH.x; float mz=smoothstep(0.0012,0.0024+faPx*0.7,abs(p.x-xm)); alb*=mix(0.25,1.0,mz); if(faOp>3.5 && p.x<xm) alb*=0.8;',      // la fessura fra i due battenti
   '        float tv=faL(p.y,WH.y*0.18,WH.y*0.18+0.009)+faL(p.y,WH.y*0.78,WH.y*0.78+0.009); if(faOp>2.5 && faOp<3.5) tv+=faL(p.y,WH.y*0.48,WH.y*0.48+0.009); alb=mix(alb,leg*1.25,min(tv,1.0)*0.8);',      // le traverse
   '        if(faOp>2.5 && faOp<3.5 && faPx<0.004){ vec2 bo=vec2(fract(as)-0.5,0.0); float yb=min(min(abs(p.y-WH.y*0.18-0.0045),abs(p.y-WH.y*0.48-0.0045)),abs(p.y-WH.y*0.78-0.0045)); float rb=length(vec2(bo.x*WH.x/n1,yb)); alb=mix(alb,vec3(0.36,0.25,0.1),1.0-smoothstep(0.0022,0.0022+faPx,rb)); }',      // le borchie di bronzo
   '        if(tel>0.5) alb=leg*1.15; buio=0.55; }',
   '      else { float D=0.32; float Hc=WH.y+0.05; float x0=-0.12; float x1=WH.x+0.12; float y0=faOp>2.5?0.0:-0.09; vec3 o2=q; tx=((d.x>0.0?x1:x0)-o2.x)*id.x; ty=((d.y>0.0?Hc:y0)-o2.y)*id.y; float tz=D*id.z; float t=min(tx,min(ty,tz)); q=o2+d*t; lume=1.0;',      // la stanza
   '        vec3 par=mix(vec3(0.42,0.34,0.24),vec3(0.4,0.2,0.12),step(0.6,h3)); if(t==ty){ n=vec3(0.0,-sign(d.y),0.0); alb=d.y<0.0?vec3(0.25,0.18,0.12):mix(vec3(0.07,0.042,0.026),vec3(0.2,0.13,0.08),smoothstep(0.24,0.3,abs(fract(q.z*17.0)-0.5))); } else { n=t==tx?vec3(-sign(d.x),0.0,0.0):vec3(0.0,0.0,-1.0); alb=par; }',
-  '        buio=0.05+0.42*exp(-(q.z-sp)*7.0); if(viva && faOp>1.5 && faOp<2.5){ vec2 gr=abs(fract(p/0.028)-0.5)*0.028; float ba=1.0-smoothstep(0.0011,0.0011+faPx,min(0.014-gr.x,0.014-gr.y)); if(ba>0.4){ alb=vec3(0.11,0.075,0.05); buio=0.6; q=vec3(p,sp); n=vec3(0.0,0.0,-1.0); } } } }',      // la grata delle finestrelle
+  '        buio=0.05+0.42*exp(-(q.z-sp)*7.0); if(viva && faOp>1.5 && faOp<2.5){ vec2 gp=vec2(0.0137,0.0208); vec2 gr=abs(fract(p/gp)-0.5)*gp; float ba=1.0-smoothstep(0.0011,0.0011+faPx,min(0.5*gp.x-gr.x,0.5*gp.y-gr.y)); if(ba>0.4){ alb=vec3(0.11,0.075,0.05); buio=0.6; q=vec3(p,sp); n=vec3(0.0,0.0,-1.0); } } } }',      // la grata delle finestrelle
   '    vec3 so=vec3(0.0);',
   '    #if NUM_DIR_LIGHTS > 0',
   '    vec3 sd=directionalLights[0].direction; vec3 s=vec3(dot(sd,T),dot(sd,U),dot(sd,N)); if(s.z>0.03){ vec2 u=q.xy+s.xy*(q.z/s.z); vec2 mo=vec2(0.0025+faPx*0.5); vec2 a=smoothstep(-mo,mo,u)*smoothstep(-mo,mo,WH-u); so=alb*a.x*a.y*max(0.0,dot(n,vec3(s.x,s.y,-s.z))); }',
@@ -2192,7 +2197,7 @@ function degradaCasa(mat,tipo){
   var prima=mat.onBeforeCompile, sua=mat.hasOwnProperty('onBeforeCompile');
   mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r);
     var faQ=FACC && VANI_VERI ? (mat===matMuri?'ins':mat===matDomus?'dom':mat===matBasse?'bas':'') : ''; if(faQ && faQ!=='ins') hashIstanza(sh);      // la facciata calcolata
-    vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
+    vertCasa(sh); sh.uniforms.uDegC=uDegC; sh.uniforms.uEtaC=uEtaC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
     if(mat===matMuri){ dipingiVano(sh); vaniVeri(sh); }
     if(faQ){ if(faQ!=='ins'){ faccLuci(sh); sh.fragmentShader=sh.fragmentShader.replace('#include <alphamap_fragment>',faccMuro(faQ)+NLc+'#include <alphamap_fragment>'); }
       sh.fragmentShader=sh.fragmentShader.replace('#include <alphamap_fragment>',FACC_AP+NLc+'#include <alphamap_fragment>').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>'+NLc+'totalEmissiveRadiance*=faEm;'); }
@@ -2225,7 +2230,7 @@ var CASA_OMBRA=['if(vDeg.x>0.0){ if(vYC>cTaglio()) discard; vec3 nT=normalize(vN
   '    float vL=step(dC,0.035); float vR=step(dC,0.08+0.14*hR); float vA=step(dC,0.16+0.2*hA);',
   '    if(abs(fract(wT/0.045+0.5)-0.5)*0.045>0.008*vL && abs(fract(uT/0.12+0.5)-0.5)*0.12>0.015*vR && abs(fract(wT/0.4+0.5)-0.5)*0.4>0.025*vA) discard; } } }'].join(NLc);
 function ombraCasa(){ var m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});
-  m.onBeforeCompile=function(sh){ vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
+  m.onBeforeCompile=function(sh){ vertCasa(sh); sh.uniforms.uDegC=uDegC; sh.uniforms.uEtaC=uEtaC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD).replace('#include <clipping_planes_fragment>',CASA_OMBRA+NLc+'#include <clipping_planes_fragment>'); };
   return m; }
 /* rovine: l'edera sale dal piede dei muri a lingue (x: quanta, w: il posto), e i muri anneriscono (y); macerie: rovi e erba sui cumuli, dove guardano in su (x) */
@@ -2240,8 +2245,8 @@ var RUDERE_TINTA=RM.pietraPrima?'':'diffuseColor.rgb=mix(dot(diffuseColor.rgb,ve
 /* 24 dicembre 2026, secondo giro: le chiazze (intonaco caduto, cortina caduta) hanno l'orlo spigoloso: due ottave del rumore sono «a creste» (abs(2n-1)), con la stessa media di prima; col rumore liscio sembravano decalcomanie tonde (i giudici separati). Forma: schema */
 var RUDERE_F=[RUDERE_TINTA+'{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y); float fwF=max(fwidth(cA.x),fwidth(vLC.y))+0.00001;',      // la grandezza del pixel fuori da ogni ramo (le derivate dentro un ramo non sono garantite)
   FACC && VANI_VERI ? ['  float kR=1.0-smoothstep('+(RM.telDef||RM.piccolo?'0.006,0.014':'0.014,0.034')+',fwF); float seR=floor(vDeg.w*997.0); faPx=fwF;',
-  '  if(kR>0.0 && vUv.x<1500.0 && nA.y<0.5){ vec3 mtR=vec3(0.0); vec3 itR=vec3(0.0); float dentroR=step(900.0,vUv.x); float mR=faInt(cA+vec2(3.7,0.0),seR); float quR=mix(0.56,0.33,min(1.0,vDeg.y*0.75+vDeg.x*0.4))+0.05*dentroR-0.05*smoothstep(0.25,0.0,vAlto);',      // l'intonaco rimasto: più di metà appena lasciata, poche chiazze dopo due secoli; di più sui muri interni, di meno al piede
-  '    float eR=0.012+2.0*fwF; float inR=1.0-smoothstep(quR-eR*0.5,quR+eR*0.5,mR); if(inR<1.0){ mtR=faMatt(cA,seR)*1.12*(0.8+0.36*cN(vec3(cA*1.1,seR+5.0))); mtR=mix(mtR,dot(mtR,vec3(0.3,0.59,0.11))*vec3(1.13,0.98,0.82),0.3); float orR=mR-quR; mtR=mix(vec3(0.36,0.325,0.262)*(0.72+0.56*fract(mR*61.0)*0.5+0.28*fract(vDeg.w*7.0)),mtR,smoothstep(0.018,0.034,orR+0.02*(fract(mR*23.0)-0.5))); } if(inR>0.0) itR=mix(vec3(0.50,0.45,0.36),vec3(0.40,0.21,0.15),dentroR*step(0.6,fract(vDeg.w*13.7+floor(vUv.x*0.5)*0.37))*step(vAlto,0.22))*(0.72+0.5*cN(vec3(cA*vec2(3.1,1.3),seR+2.0)));',
+  '  if(kR>0.0 && vUv.x<1500.0 && nA.y<0.5){ vec3 mtR=vec3(0.0); vec3 itR=vec3(0.0); float dentroR=step(900.0,vUv.x); float mR=faInt(cA+vec2(3.7,0.0),seR); float quR=mix(0.56,0.25,min(1.0,vDeg.y*0.75+vDeg.x*0.4))+0.05*dentroR-0.17*smoothstep(0.42,0.0,vAlto+0.1*cN(vec3(cA*1.9,seR+31.0)))-0.42*(cN(vec3(cA*0.75,seR+37.0))-0.5);',      // l'intonaco rimasto: più di metà appena lasciata, poche chiazze dopo due secoli; di più sui muri interni, di meno al piede
+  '    float eR=0.012+2.0*fwF; float inR=1.0-smoothstep(quR-eR*0.5,quR+eR*0.5,mR); if(inR<1.0){ mtR=faMatt(cA,seR)*1.02*(0.8+0.36*cN(vec3(cA*1.1,seR+5.0))); mtR=mix(mtR,dot(mtR,vec3(0.3,0.59,0.11))*vec3(1.13,0.98,0.82),0.42); float orR=mR-quR; mtR=mix(vec3(0.36,0.325,0.262)*(0.72+0.56*fract(mR*61.0)*0.5+0.28*fract(vDeg.w*7.0)),mtR,smoothstep(0.018,0.034,orR+0.02*(fract(mR*23.0)-0.5))); } if(inR>0.0) itR=mix(vec3(0.42,0.375,0.305),vec3(0.40,0.21,0.15),dentroR*step(0.6,fract(vDeg.w*13.7+floor(vUv.x*0.5)*0.37))*step(vAlto,0.22))*(0.72+0.5*cN(vec3(cA*vec2(3.1,1.3),seR+2.0)));',
   '    if(fwF<0.004 && mR-quR>0.0 && mR-quR<0.06){ vec2 gR=(vec2(faInt(cA+vec2(3.702,0.0),seR),faInt(cA+vec2(3.7,0.002),seR))-mR)/0.002; float lR=length(gR)+0.03; float dR=(mR-quR)/lR; mtR*=1.0-(0.3+0.4*max(-gR.y/lR,0.0))*(1.0-smoothstep(0.0,0.0035,dR))*step(0.0,dR); }',
   '    vec3 tR=vec3(1.0);','    #ifdef USE_COLOR','    tR=mix(vec3(1.0),vColor/max(0.05,dot(vColor,vec3(0.3,0.59,0.11))),0.18)*(0.78+0.5*dot(vColor,vec3(0.3,0.59,0.11)));','    #endif',
   '    diffuseColor.rgb=mix(diffuseColor.rgb,mix(mtR,itR,inR)*tR,kR); }'].join(NLc) : '  float kR=0.0;',      // 24 dicembre 2026: i mattoni e l'intonaco dei ruderi come quelli delle facciate (FACC_MURO): prima una trama di 256 punti ogni venti metri, con chiazze bianche dai bordi sfocati
@@ -2259,11 +2264,11 @@ var RUDERE_F=[RUDERE_TINTA+'{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec
   '    bcD=floor(toneMappingExposure/8.0)/64.0;',      // solo di giorno: la notte resta come prima
   '    #endif',
   '    if(buco>0.5){ if(fwF<0.02) discard; diffuseColor.rgb=mix(diffuseColor.rgb*0.34,vec3(0.15,0.086,0.052),0.6*min(1.0,uPatC*4.0)*bcD); }',      // giro 4b bis (riserva 705): da lontano il vano ha il fondo bruno dei vani dei monumenti (VANO in js/costruttore.js, 6b5240), non il nero del muro scurito
-  FACC && VANI_VERI ? '    else { float gA=aS>0.5?atan(vLC.y-0.43,pS)*0.157/0.0066:pS/(1.0+(vLC.y-0.4)*2.0)/0.0066; float gG=mix(1.0,smoothstep(0.02,0.18+fwF*60.0,min(fract(gA),1.0-fract(gA))),1.0-smoothstep(0.0016,0.0045,fwF)); vec3 gC=mix(vec3(0.47,0.24,0.15),vec3(0.31,0.172,0.112)*(0.8+0.4*cH(vec3(floor(gA),seR,2.0)))*mix(0.62,1.0,gG),kR); diffuseColor.rgb=mix(diffuseColor.rgb,gC,max(pB,aS)*mix(0.55,0.9,kR)); } }' : '    else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.47,0.24,0.15),max(pB,aS)*0.55); }',      // piattabanda e arco di scarico, mattoni più rossi
+  FACC && VANI_VERI ? '    else { float gA=aS>0.5?atan(vLC.y-0.43,pS)*0.157/0.0066:pS/(1.0+(vLC.y-0.4)*2.0)/0.0066; float gG=mix(1.0,smoothstep(0.02,0.18+fwF*60.0,min(fract(gA),1.0-fract(gA))),1.0-smoothstep(0.0016,0.0045,fwF)); vec3 gC=mix(vec3(0.47,0.24,0.15),vec3(0.31,0.172,0.112)*(0.8+0.4*cH(vec3(floor(gA),seR,2.0)))*mix(0.62,1.0,gG),kR); gC=mix(dot(gC,vec3(0.3,0.59,0.11))*vec3(1.13,0.98,0.82),gC,0.6); diffuseColor.rgb=mix(diffuseColor.rgb,gC,max(pB,aS)*mix(0.5,0.7,kR)); } }' : '    else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.47,0.24,0.15),max(pB,aS)*0.55); }',      // piattabanda e arco di scarico, mattoni più rossi
   /* 22 dicembre 2026, notte: la cortina di mattoni caduta a chiazze, che lascia vedere il nucleo di calcestruzzo con le sue scaglie; le buche dei ponteggi in file; i ricorsi di mattoni grandi ogni
      metro e venti; da vicino i filari. È il modo in cui si consumano i muri di mattoni di Roma e di Ostia nelle fotografie già citate; dove e quanto è schema */
   '  if(vUv.x<1500.0 && nA.y<0.5 && vDeg.x>0.0){ float rq=cN(vec3(cA*2.1+vDeg.w*5.0,vDeg.w*3.0)), rf=cN(vec3(cA*9.0,3.0+vDeg.w));',
-  '    float sm=rq*0.70+0.15+0.36*(0.25-abs(2.0*rf-1.0))+(fwF<0.03?0.16*(cN(vec3(cA*31.0,5.0+vDeg.w))-0.5)+0.09*(cN(vec3(cA*83.0,2.0+vDeg.w))-0.5):0.0); float nud=smoothstep(0.575,0.587+fwF*2.0,sm)*min(1.0,vDeg.x*2.0); float orn=nud*(1.0-smoothstep(0.585,0.65,sm));',
+  '    float sm=rq*0.70+0.13+0.20*(0.25-abs(2.0*rf-1.0))+(fwF<0.03?0.24*(cN(vec3(cA*31.0,5.0+vDeg.w))-0.5)+0.13*(cN(vec3(cA*83.0,2.0+vDeg.w))-0.5):0.0); float nud=smoothstep(0.575,0.587+fwF*2.0,sm)*min(1.0,vDeg.x*2.0); float orn=nud*(1.0-smoothstep(0.585,0.61,sm));',
   '    float gs=1.0-smoothstep(0.01,0.035,fwF); float sc1=gs>0.0?cN(vec3(cA*vec2(38.0,52.0),1.7)):0.5; vec3 nuc=vec3(0.31,0.272,0.222)*(0.68+0.64*mix(0.5,sc1,gs))*(0.85+0.3*rf); nuc=mix(nuc,vec3(0.34,0.19,0.13),smoothstep(0.66,0.8,sc1)*gs*0.6);',
   '    float ric=1.0-smoothstep(0.006,0.006+fwF,abs(mod(cA.y,0.12)-0.06)); ric*=1.0-smoothstep(0.012,0.04,fwF);',
   '    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,0.86,0.76),ric*0.7);',
@@ -2275,20 +2280,20 @@ var RUDERE_F=[RUDERE_TINTA+'{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec
   '    float scg=cN(vec3(vLC.xz*47.0,4.0+vDeg.w)); vec3 cre=diffuseColor.rgb*0.35+vec3(0.215,0.195,0.16)*(0.6+0.8*scg); diffuseColor.rgb=mix(cre,mix(vec3(0.3,0.275,0.15),vec3(0.16,0.19,0.085),scg),smoothstep(0.42,0.66,orlo)*min(vDeg.x*1.3,0.88))*(0.75+0.5*orlo); }',      // la cresta: malta chiara, poi erba (chiara, perché dall'alto si legga il disegno dei muri: una resa)
   '  if(!gl_FrontFacing) diffuseColor.rgb*=0.72;',      // dentro lo spessore e il retro dei muri sottili, più scuri
   '}',
-  'if(vDeg.x>0.0 && vUv.x<1500.0){ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',      // l'edera non sale sulle colonne
+  'float ivF=0.0; if(vDeg.x>0.0 && vUv.x<1500.0){ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',      // l'edera non sale sulle colonne
   '  float nE=cN(vec3(cA*1.3+vDeg.w*7.0,6.0))*0.7+0.3*cN(vec3(cA*5.0,6.5));',
   '  vec2 gA=vec2(cA.x*31.0+cA.y*23.5,cA.y*31.0-cA.x*23.5)+(nE-0.5)*vec2(13.0,-10.0);',      // 19 dicembre 2026, sera (correzione nostra alla patch 03): la grana era cN(cA*39), una griglia diritta di quadretti di 26 cm che da vicino sembrava un'immagine sgranata; ora la griglia è girata, non quadrata e piegata dal rumore largo, con lo stesso numero di campioni
-  '  float grana=cN(vec3(gA,7.4)), hE=vDeg.x*(0.04+1.3*nE*nE+0.3*(grana-0.5))+0.07;',      // 22 dicembre 2026 (l'edera a lingue irregolari dal piede, non più una fascia con l'orlo dritto)
-  '  float iv=(1.0-smoothstep(hE-0.14,hE,vLC.y+0.1*(grana-0.5)))*smoothstep(0.42,0.6,nE+0.2*vDeg.x);',
+  '  float grana=cN(vec3(gA,7.4)); float fgE='+(FACC&&VANI_VERI?'faPx<0.012?cN(vec3(gA*3.3,9.0)):0.5':'0.5')+'; float hE=0.02+0.13*nE; float foro=0.47; if(fract(vDeg.w*11.3)>0.62){ float nX=cN(vec3(cA.x*2.3+vDeg.w*7.0,cA.y*0.3,2.5)); hE=vDeg.x*(1.7*smoothstep(0.42,0.8,nX)+0.1*nE)+0.04; foro=0.27; }',      // 26 dicembre 2026, contro la «tuta mimetica»: l'edera era un velo verde a metà su ogni muro, con buchi arancio tondi; ora è fitta e scura ma solo su una casa su tre, altrove poche erbacce al piede; fgE: le foglie, da vicino      // 22 dicembre 2026 (l'edera a lingue irregolari dal piede, non più una fascia con l'orlo dritto)
+  '  float iv=smoothstep(0.0,0.03,hE-vLC.y+0.16*(grana-0.5)+0.09*(fgE-0.5))*smoothstep(foro,foro+0.08,nE+0.2*(grana-0.5)+0.12*(fgE-0.5));',
   /* Chiazze di intonaco e lingue d'edera interrotte, con gli stessi tre campioni di rumore. */
-  '  float calce=smoothstep(0.57,0.70,nE+0.29*(grana-0.5))*0.32;',
+  '  float calce=smoothstep(0.57,0.70,nE+0.29*(grana-0.5))*0.2; float umE=(1.0-smoothstep(0.0,0.5,vLC.y+0.3*(nE-0.5)))*min(1.0,vDeg.x*1.2);',
   '  vec3 muro=mix(diffuseColor.rgb,vec3(0.42,0.35,0.27),calce)*(0.83+0.32*grana);',
-  '  float foglie=smoothstep(0.16,0.59,grana+0.55*(nE-0.45));',
-  '  diffuseColor.rgb=mix(muro,vec3(0.07,0.088,0.045)*(0.6+0.9*grana),iv*0.7*smoothstep(0.2,0.55,foglie+0.3*grana))*(1.0-0.12*vDeg.y); }',      // verde scuro e spento, a chiazze: fra le foglie si vede la muratura
+  '  muro=mix(muro,dot(muro,vec3(0.3,0.59,0.11))*vec3(0.95,0.93,0.78),0.4*umE)*(1.0-0.18*umE);',      // il piede umido: più grigio e un poco più scuro, non verde
+  '  diffuseColor.rgb=mix(muro,mix(vec3(0.026,0.040,0.016),vec3(0.046,0.060,0.025),nE)*max(0.3,0.66+0.6*(grana-0.5)+1.5*(fgE-0.5)+0.2*nE),iv*0.96)*(1.0-0.12*vDeg.y); ivF=iv; }',      // verde scuro e spento, a chiazze: fra le foglie si vede la muratura
   '#ifdef TONE_MAPPING',      // giro 4b bis (6 dicembre 2026): la pietra vecchia nell'ombra, come PIETRA_V dei monumenti (js/costruttore.js): un pavimento morbido del colore proprio, solo dove c'è la patina (uPatC, zero fino al 400: il 300 identico) e solo di giorno (il numero nascosto nell'esposizione, si veda tonoOmbre in js/base.js)
   '{ float pvP=min(1.0,uPatC*1.6)*floor(toneMappingExposure/8.0)/64.0;',
-  '  if(pvP>0.001){ float pvL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float pvF=0.07*pvP; float pvN=pvL+pvF*exp(-pvL/pvF);',
-  '    diffuseColor.rgb=mix(diffuseColor.rgb*min(3.0,pvN/max(pvL,0.0001)),vec3(pvN)*vec3(1.08,1.0,0.88),smoothstep(0.5,0.0,pvL/pvF)*0.5); } }',
+  '  if(pvP>0.001){ float pvL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float pvF=0.07*pvP; float pvN=pvL+pvF*(1.0-0.75*ivF)*exp(-pvL/pvF);',      // ivF: sotto l'edera il pavimento morbido è un quarto e verde: alzava a bruno il buio fra le foglie (la «tuta mimetica» rimasta)
+  '    diffuseColor.rgb=mix(diffuseColor.rgb*min(3.0,pvN/max(pvL,0.0001)),vec3(pvN)*mix(vec3(1.08,1.0,0.88),vec3(0.78,1.08,0.5),ivF),smoothstep(0.5,0.0,pvL/pvF)*0.5); } }',
   '#endif'].join(NLc);
 var MACERIE_F=['if(vPianta>0.5){ float orP=vPianta-1.0; float fgP=cN(vec3(vLC*vMacS*9.0+vDeg.w*7.0)); float fgQ=cN(vec3(vLC*vMacS*23.0+vDeg.w*3.0)); '+(RM.piccolo?'':'if(orP<0.62*fgP+0.34*fgQ-0.12) discard;')+' float nP=cN(vec3(vLC*2.2+vDeg.w*13.0)); vec3 pc=mix(vec3(0.09,0.15,0.05),vec3(0.2,0.25,0.1),nP);',      // cespugli, rovi, lentisco: verdi scuri e lucidi, a chiazze
   '  pc=mix(pc,vec3(0.27,0.27,0.13),smoothstep(0.72,0.9,cN(vec3(vLC*6.0+1.0)))); diffuseColor.rgb=pc*(0.8+0.4*cN(vec3(vLC*11.0)))*(0.42+0.75*fgQ)*(0.7+0.4*orP); }',
@@ -2317,7 +2322,7 @@ var MACERIE_F=['if(vPianta>0.5){ float orP=vPianta-1.0; float fgP=cN(vec3(vLC*vM
    larghe venti. Ora i pezzi restano di 45 cm e i cespugli larghi al più 5 m, qualunque sia il lotto */
 var MACERIE_VD='attribute float aPianta; attribute vec3 aCentro; varying float vPianta; varying float vMacS;', MACERIE_V='vMacS=1.0;'+NLc+'#ifdef USE_INSTANCING'+NLc+'vMacS=max(1.0,max(length(instanceMatrix[0].xyz),length(instanceMatrix[2].xyz)));'+NLc+'#endif'+NLc+'if(aPianta>0.0) transformed.xz=aCentro.xz+(transformed.xz-aCentro.xz)*min(1.0,1.5/vMacS);'+NLc+'vPianta=aPianta>0.0?(length(position.xz-aCentro.xz)<0.001?2.0:1.0):0.0; if(aPianta>0.0){ float gP=clamp((aDeg.x-aPianta)/0.3,0.0,1.0); transformed=mix(aCentro,transformed,gP); }';      // la pianta cresce dal suo piede: prima della sua soglia è un punto
 function verdeRovina(mat,corpo,nome,vert){ var prima=mat.onBeforeCompile, sua=mat.hasOwnProperty('onBeforeCompile');
-  mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r); vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
+  mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r); vertCasa(sh); sh.uniforms.uDegC=uDegC; sh.uniforms.uEtaC=uEtaC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
     if(vert) sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+vert[0]).replace('#include <project_vertex>',vert[1]+NLc+'#include <project_vertex>');
     sh.uniforms.uPatC=uPatC;      // giro 4b bis: la dose della patina della città (RM.patinaAnno), per la pietra vecchia nell'ombra delle rovine
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+NLc+'uniform float uPatC;'+(vert?NLc+'varying float vPianta; varying float vMacS;':'')+(nome==='muri'?NLc+FACC_FN:'')).replace('#include <alphamap_fragment>',corpo+NLc+'#include <alphamap_fragment>'); };
@@ -2531,20 +2536,21 @@ var texMed=RM.tela(512,512,function(g,W,H){
     var gr=g.createLinearGradient(x0,y0,x0+w*.4,y0+hh); gr.addColorStop(0,'rgba(255,240,205,'+(.28*lum)+')'); gr.addColorStop(.5,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(30,20,12,.3)'); g.fillStyle=gr; g.fillRect(x0,y0,w,hh);
     for(var q=0;q<w*hh/24;q++){ g.fillStyle=qn()<.5?'rgba(40,30,20,.22)':'rgba(240,225,190,.16)'; g.fillRect(x0+qn()*w,y0+qn()*hh,.7+qn()*1.2,.7+qn()*1); } }      // le piccole cavità della pietra
   for(y=128;y<256;y+=h){ h=14+qn()*13; for(x=-qn()*40;x<256;x+=l){ l=20+qn()*46; t=qn();
-      var col=t<.5?'rgb('+(156+qn()*18|0)+','+(142+qn()*16|0)+','+(114+qn()*16|0)+')':t<.78?'rgb('+(136+qn()*14|0)+','+(130+qn()*12|0)+','+(116+qn()*12|0)+')':'rgb('+(180+qn()*14|0)+','+(170+qn()*14|0)+','+(146+qn()*12|0)+')';
+      var col=t<.5?'rgb('+(150+qn()*12|0)+','+(136+qn()*10|0)+','+(112+qn()*10|0)+')':t<.78?'rgb('+(142+qn()*10|0)+','+(132+qn()*8|0)+','+(112+qn()*8|0)+')':'rgb('+(160+qn()*10|0)+','+(148+qn()*10|0)+','+(124+qn()*8|0)+')';      // 25 dicembre 2026: tre tinte di tufo e travertino di riuso vicine fra loro (prima 136-194, tre colori ben distinti)
       sasso(x+1.3,y+1.3,l-2.6,h-2.6,col,1); } }
   for(i=0;i<4;i++){ var mx=10+qn()*180, my=134+qn()*90, mw=30+qn()*24, mh=9+qn()*5;      // pezzi di marmo e di cornice riusati
-    sasso(mx,my,mw,mh,'rgb(200,193,177)',1.1); g.fillStyle='rgba(120,112,98,.55)'; g.fillRect(mx+2,my+mh*.35,mw-4,.9); g.fillRect(mx+2,my+mh*.6,mw-4,.9); g.fillStyle='rgba(255,252,240,.5)'; g.fillRect(mx+2,my+mh*.35+.9,mw-4,.6); }
+    sasso(mx,my,mw,mh,'rgb(182,174,156)',1.1); g.fillStyle='rgba(120,112,98,.55)'; g.fillRect(mx+2,my+mh*.35,mw-4,.9); g.fillRect(mx+2,my+mh*.6,mw-4,.9); g.fillStyle='rgba(255,252,240,.5)'; g.fillRect(mx+2,my+mh*.35+.9,mw-4,.6); }
+  g.fillStyle='#a79a83'; g.fillRect(0,0,256,127);      // la malta chiara fra i mattoni di spoglio (25 dicembre 2026)
   for(k=0;k<64;k++){ y=3+k*1.95; var tuf=(k%13===6);      // i mattoni: lunghezze e tinte diverse, filari che ondeggiano
-    for(x=-qn()*12;x<256;x+=l){ l=7+qn()*8; var yy=y+1.7*Math.sin(x*.045+k*.7), c3=qn();
+    for(x=-qn()*12;x<256;x+=l){ l=5+qn()*4.5; var yy=y+1.7*Math.sin(x*.045+k*.7), c3=qn();
       if(!tuf && c3<.035){ g.fillStyle='rgba(95,80,60,.9)'; g.fillRect(x+.4,yy,l-.8,1.55); continue; }      // un mattone caduto: resta l'argilla
-      g.fillStyle=tuf?'rgb('+(156+qn()*20|0)+','+(138+qn()*16|0)+','+(104+qn()*14|0)+')':(qn()<.12?'rgb(104,74,60)':'rgb('+(148+qn()*36|0)+','+(98+qn()*26|0)+','+(74+qn()*22|0)+')');
-      g.fillRect(x+.5,yy,l-1,1.5); g.fillStyle='rgba(255,230,190,.16)'; g.fillRect(x+.5,yy,l-1,.4); } }
+      g.fillStyle=tuf?'rgb('+(156+qn()*20|0)+','+(138+qn()*16|0)+','+(104+qn()*14|0)+')':(qn()<.1?'rgb(128,100,84)':'rgb('+(172+qn()*24|0)+','+(130+qn()*20|0)+','+(104+qn()*16|0)+')');
+      g.fillRect(x+.55,yy,l-1.1,1.45); g.fillStyle='rgba(255,230,190,.14)'; g.fillRect(x+.55,yy,l-1.1,.4); } }
   var um=g.createLinearGradient(0,206,0,256); um.addColorStop(0,'rgba(36,28,20,0)'); um.addColorStop(1,'rgba(36,28,20,.5)'); g.fillStyle=um; g.fillRect(0,206,256,50);      // l'umido in basso
   var gr2=g.createLinearGradient(0,0,0,40); gr2.addColorStop(0,'rgba(40,30,22,.22)'); gr2.addColorStop(1,'rgba(40,30,22,0)'); g.fillStyle=gr2; g.fillRect(0,0,256,40);      // la sporcizia sotto la gronda
   g.fillStyle='rgba(60,45,35,.14)'; g.fillRect(0,126,256,4);
   g.strokeStyle='rgba(40,30,22,.4)'; g.lineWidth=.7; for(i=0;i<5;i++){ g.beginPath(); x=qn()*256; y=70+qn()*120; g.moveTo(x,y); for(k=0;k<5;k++) g.lineTo(x+=(qn()-.5)*9,y+=4+qn()*7); g.stroke(); }      // le crepe
-  sasso(194,151,54,17,'rgb(224,218,204)',1.2); g.fillStyle='rgba(120,112,98,.5)'; g.fillRect(196,155,50,.8); g.fillRect(196,161,50,.8); g.fillStyle='rgba(255,252,240,.5)'; g.fillRect(196,155.8,50,.5); g.fillStyle='#b99d6c'; g.fillRect(198,135,52,11); g.fillStyle='rgba(60,40,20,.35)'; for(i=0;i<9;i++) g.fillRect(200+i*6,135,.7,11); g.fillStyle='rgba(255,240,200,.3)'; g.fillRect(198,135,52,1);      // il legno chiaro dei telai (WOOD)      // il marmo riusato delle architravi e dei gradini (MARM): la porta e la scala lo cercano qui, u .78-.97, v .345-.41
+  sasso(194,151,54,17,'rgb(224,218,204)',1.2); g.fillStyle='rgba(120,112,98,.5)'; g.fillRect(196,155,50,.8); g.fillRect(196,161,50,.8); g.fillStyle='rgba(255,252,240,.5)'; g.fillRect(196,155.8,50,.5); g.fillStyle='#7c7062'; g.fillRect(198,135,52,11); g.fillStyle='rgba(60,40,20,.35)'; for(i=0;i<9;i++) g.fillRect(200+i*6,135,.7,11); g.fillStyle='rgba(255,240,200,.3)'; g.fillRect(198,135,52,1);      // il legno chiaro dei telai (WOOD)      // il marmo riusato delle architravi e dei gradini (MARM): la porta e la scala lo cercano qui, u .78-.97, v .345-.41
 });
 function scandoleVecchia(g,W,H){ g.fillStyle='#6a5847'; g.fillRect(0,0,W,H);      // scandole di legno, a file sfalsate
   for(var y=0;y<H;y+=6) for(var x=((y/6)%2)*5-10;x<W;x+=10){ var c=rM(); g.fillStyle=c<.4?'#77634f':c<.7?'#5e4e3f':c<.9?'#857560':'#4f4337'; g.fillRect(x+.5,y,9,5.4); }
@@ -2555,20 +2561,20 @@ function brucia(f,w,h){ var c=document.createElement('canvas'); c.width=w; c.hei
    proietta sulla fila sotto, qualche scandola spaccata o più chiara (sostituita). Il tetto di scandole è fonte del 1012, dichiarata; la tinta è a schema. Generatore proprio. */
 var texScandole=RM.tela(128,128,function(g,W,H){ brucia(scandoleVecchia,64,64);
   var sm=71; function qn(){ sm=(sm*1664525+1013904223)>>>0; return sm/4294967296; }
-  g.fillStyle='#2f2b26'; g.fillRect(0,0,W,H);      // sotto, il buio del tetto: si vede dove una scandola manca
-  var PAL=['#8d8a83','#7a7770','#a3a099','#6b6860','#96928a','#85817a','#b0ada5','#74716a'];
+  g.fillStyle='#4f483d'; g.fillRect(0,0,W,H);      // sotto, il buio del tetto: si vede dove una scandola manca
+  var PAL=['#8a8070','#837a6a','#918776','#7c7364','#8e8473','#867c6c','#948a79','#7f7667'];      // 25 dicembre 2026: tinte vicine, legno vecchio grigio-bruno (prima dal #6b6860 al #b0ada5: dall'alto una scacchiera)
   function sh(x,y,w,h,col){ var b1=qn()*1.4, b2=qn()*1.8;      // una scandola: larghezza e piede diversi, venatura, filo chiaro in alto, ombra sul piede
     g.fillStyle=col; g.beginPath(); g.moveTo(x,y); g.lineTo(x+w,y); g.lineTo(x+w-b1,y+h); g.lineTo(x+w*.5,y+h+b2); g.lineTo(x+b1*.5,y+h-.6); g.closePath(); g.fill();
     for(var v=0;v<3;v++){ g.fillStyle='rgba(25,20,14,'+(.08+qn()*.14)+')'; g.fillRect(x+1+qn()*(w-2),y+qn()*3,.6,5+qn()*(h-5)); }
-    g.fillStyle='rgba(255,250,235,.14)'; g.fillRect(x,y,w,1); g.fillStyle='rgba(15,12,8,'+(.28+qn()*.2)+')'; g.fillRect(x+b1*.5,y+h-1.3,w-b1,1.3);
-    if(qn()<.1){ g.fillStyle='rgba(12,9,6,.7)'; g.fillRect(x+w*(.3+qn()*.4),y+1,.9,h); } }      // qualche scandola spaccata
+    g.fillStyle='rgba(255,250,235,.14)'; g.fillRect(x,y,w,1); g.fillStyle='rgba(15,12,8,'+(.16+qn()*.1)+')'; g.fillRect(x+b1*.5,y+h-1.3,w-b1,1.3);
+    if(qn()<.03){ g.fillStyle='rgba(12,9,6,.25)'; g.fillRect(x+w*(.3+qn()*.4),y+1,.7,h); } }      // qualche scandola spaccata
   var y=-6;
   while(y<H){ var hh=10+qn()*5, x=-qn()*24;
     while(x<W){ var w=10+qn()*18, c=qn();
-      if(c>=.05){ var col=c<.12?'#3f3a33':c<.19?'#565149':c>.93?'#a8987a':PAL[(qn()*PAL.length)|0]; sh(x,y,w,hh*1.7,col); if(x+w>W) sh(x-W,y,w,hh*1.7,col); }      // il cinque per cento manca; qualcuna scura, qualcuna nuova e più calda
+      if(c>=.01){ var col=PAL[(qn()*PAL.length)|0]; sh(x,y,w,hh*1.7,col); if(x+w>W) sh(x-W,y,w,hh*1.7,col); }      // il cinque per cento manca; qualcuna scura, qualcuna nuova e più calda
       x+=w; }
     y+=hh; } });
-texScandole.repeat.set(3,2);
+texScandole.repeat.set(7,4);      // scandole di 12-25 cm di larghezza (prima 3 x 2: quadrotti di mezzo metro)
 function terraVecchia(g,W,H){ var x, y, l;      // casa a un piano: argilla sopra uno zoccolo di pietre di spoglio
   g.fillStyle='#b39871'; g.fillRect(0,0,W,H);      // 27 novembre 2026: un poco più chiara (prima #a58a66), argilla seccata al sole: dall'alto si confondeva con la terra
   for(var i=0;i<260;i++){ g.fillStyle='rgba('+(rM()<.5?'120,96,70':'190,170,135')+','+(.08+rM()*.14)+')'; g.fillRect(rM()*W,rM()*88,6+rM()*20,1+rM()*3); }
@@ -2664,7 +2670,7 @@ function frontone(f,K,A,B,E,yp,c,ut,vE,dv){ var L=Math.hypot((B[0]-A[0])*K.X,(B[
   f.g[0].push(A[0],E,A[1],0,vE, B[0],E,B[1],L,vE, c[0],yp,c[1],L/2,vE-dv); }
 /* La casa a due piani (domus solarata). Corpo da -0,5 a xa in x e da -0,5 a 0,5 in z, alto 0,78 alla gronda, il solaio a 0,44, i muri partono da g sotto terra. Con il portico:
    quattro archi sul fronte +z, il muro del piano terra arretrato, il piano di sopra sul filo degli archi; senza, un corpo basso addossato (stalle e magazzini). La scala corre lungo il retro. */
-function geoSolarata(portico){ var f=new Forma(), K=KS, g=1.5/K.Y, E=.78, F=.44, s=.5, oo=.53, xa=portico?s:.2, zf=.34, j, k, vf=function(y){ return vS(y,F,E); }, ut=8;
+function geoSolarata(portico){ var f=new Forma(), K=KS, g=1.5/K.Y, E=.78, F=.44, s=.5, oo=.53, xa=portico?s:.2, zf=.28, j, k, vf=function(y){ return vS(y,F,E); }, ut=8;
   var C0=[-s,s], C3=[xa,s], C1=[xa-.007,-s+.006], C2=[-s+.008,-s-.005];      // gli angoli del retro spostati di qualche centimetro: un muro di spoglio non è a squadra
   var Lf=(xa+s)*K.X, Ls=2*s*K.Z, y1m=3.1, yw=3.9+1.0, hw=1.15;      // lunghezze in metri; i davanzali del piano di sopra stanno un metro sopra il solaio
   // il muro del retro: la porta del piano di sopra sta sopra il pianerottolo, in basso un'apertura piccola
@@ -2675,15 +2681,17 @@ function geoSolarata(portico){ var f=new Forma(), K=KS, g=1.5/K.Y, E=.78, F=.44,
   muroF(f,K,C3,C1,vf,ut,0,E,[ap(K,Ls,g,Ls*.2,.65,F*K.Y-g*K.Y+1.0,1.1,'f',1), ap(K,Ls,g,Ls*.5,.65,F*K.Y-g*K.Y+1.0,1.1,'f',1), ap(K,Ls,g,Ls*.8,.65,F*K.Y-g*K.Y+1.0,1.1,'f',1),].concat(portico?[ap(K,Ls,g,Ls*.35,.5,1.6,.6,'f')]:[]),1);
   if(!portico) muroF(f,K,C0,C3,vf,ut,0,E,[ap(K,Lf,g,Lf*.3,1.1,0,2.1,'p'), ap(K,Lf,g,Lf*.3,.65,F*K.Y-g*K.Y+1.0,1.1,'f',1), ap(K,Lf,g,Lf*.72,.65,F*K.Y-g*K.Y+1.0,1.1,'f',1), ap(K,Lf,g,Lf*.72,.5,1.6,.6,'f')],1);
   else { muroF(f,K,C0,C3,vf,ut,F,E,[ap(K,Lf,F,Lf*.28,.65,1.0,1.1,'f',1), ap(K,Lf,F,Lf*.72,.65,1.0,1.1,'f',1)],1);
-    muroF(f,K,[-s,zf],[s,zf],vf,ut,0,F,[ap(K,Lf,g,Lf*.62,1.1,0,2.1,'p'), ap(K,Lf,g,Lf*.2,.5,1.6,.6,'f')],1);
+    muroF(f,K,[-s,zf],[s,zf],vf,ut,0,F,[ap(K,Lf,g,Lf*.5,.8,0,1.9,'p'), ap(K,Lf,g,Lf*.195,.5,1.5,.6,'f')],1);      // 25 dicembre 2026: la porta sta al centro della luce dell'arco di mezzo e non più alta dell'imposta; l'arco ha la chiave a circa 2,9 m (era 2,1) e i pilastri di 55 cm
     f.q(0,[-s,F,s],[s,F,s],[s,F,zf],[-s,F,zf],1);      // il soffitto del portico
-    var pw=.055, ow=(1-5*pw)/4, ys=.2, r=ow/2, n=LONTANO?2:5;
-    for(j=0;j<5;j++){ var p0=-s+j*(ow+pw); f.qu(0,[p0,0,s],[p0+pw,0,s],[p0+pw,F,s],[p0,F,s],[[0,0],[pw*2,0],[pw*2,.5],[0,.5]]); }      // i pilastri
-    for(j=0;j<4;j++){ var x0=-s+pw+j*(ow+pw), cx=x0+r, P=[];
-      for(k=0;k<=n;k++){ var an=Math.PI-k*Math.PI/n; P.push([cx+r*Math.cos(an),ys+r*Math.sin(an)]); }
+    var pw=.085, ow=(1-4*pw)/3, ys=g+2.2/K.Y, r=ow/2, ry=r*K.X/K.Y, n=LONTANO?2:9;      // 25 dicembre 2026 (Ricerca 18-2, il portico del Foro di Nerva, Peresso 2016): pilastri di circa 70 cm, interasse circa 2,05 m, tre archi (prima quattro, sottili) e la chiave a circa 2,1 m da terra (prima 1,5); l'arco resta un semicerchio, in metri
+    for(j=0;j<4;j++){ var p0=-s+j*(ow+pw); f.qu(0,[p0,0,s],[p0+pw,0,s],[p0+pw,F,s],[p0,F,s],[[0,0],[pw*2,0],[pw*2,.5],[0,.5]]); }      // i pilastri
+    for(j=0;j<3;j++){ var x0=-s+pw+j*(ow+pw), cx=x0+r, P=[];
+      for(k=0;k<=n;k++){ var an=Math.PI-k*Math.PI/n; P.push([cx+r*Math.cos(an),ys+ry*Math.sin(an)]); }
       for(k=0;k<n;k++){ var A=P[k], B=P[k+1];
         f.qu(0,[A[0],A[1],s],[B[0],B[1],s],[B[0],F,s],[A[0],F,s],[[A[0]*2,A[1]/F*.5],[B[0]*2,B[1]/F*.5],[B[0]*2,.5],[A[0]*2,.5]]);      // il pennacchio sopra l'arco
         f.qu(0,[B[0],B[1],s],[A[0],A[1],s],[A[0],A[1],zf],[B[0],B[1],zf],[[0,.1],[.1,.1],[.1,.2],[0,.2]]); }      // l'intradosso, profondo quanto il portico
+      if(!LONTANO) for(k=0;k<n;k++){ var a0=Math.PI-k*Math.PI/n, a1=Math.PI-(k+1)*Math.PI/n, rg=1.24, zg=s+.006, G=function(an,m){ return [cx+r*m*Math.cos(an),ys+ry*m*Math.sin(an),zg]; };      // la ghiera di mattoni di taglio attorno all'arco (26 dicembre 2026)
+        f.qu(0,G(a0,1),G(a1,1),G(a1,rg),G(a0,rg),[[.1+k*.075,.56],[.1+(k+1)*.075,.56],[.1+(k+1)*.075,.64],[.1+k*.075,.64]]); var S0=G(a0,rg), S1=G(a1,rg); f.qu(0,S0,S1,[S1[0],S1[1],s],[S0[0],S0[1],s],[[.1,.1],[.2,.1],[.2,.12],[.1,.12]]); }
       [[x0,1],[x0+ow,-1]].forEach(function(q){ f.qu(0,[q[0],0,zf],[q[0],0,s],[q[0],ys,s],[q[0],ys,zf],[[0,0],[.3,0],[.3,.22],[0,.22]]); }); } }      // gli stipiti
   /* il tetto: due falde, gronda larga (sporge circa 70 cm), sottogronda scuro, bordo, colmo che si inflette al centro, copricolmo */
   var NR=LONTANO?1:4, ox0=-s-.045, ox1=xa+.045, oz=s+.06, Ee=E-.015, xs=[], yr=[], ye=[];
@@ -2767,7 +2775,7 @@ var matBuio=new THREE.MeshStandardMaterial({color:RM.col(0x2a2019),roughness:1,s
 /* Veduta dei secoli tardi (RM.veduta in js/base.js): da lontano le case altomedievali, che ci sono solo dove si abita, prendono un poco più di luce, la paglia e le scandole
    più chiare, così il nucleo si legge come una macchia viva fra i ruderi. Le tinte sono una resa da veduta, non un dato. */
 RM.veduta(matMed,{luce:.5,muro:0xe3d2ad,quanta:.35}); RM.veduta(matTerra,{luce:.45,muro:0xd2c2a4,quanta:.35});
-RM.veduta(matScandole,{luce:.5,muro:0xd6b680,quanta:.45}); RM.veduta(matPaglia,{luce:.55,muro:0xecda9c,quanta:.55});
+RM.veduta(matScandole,{luce:.5,muro:0xd6b680,quanta:.25}); RM.veduta(matPaglia,{luce:.55,muro:0xecda9c,quanta:.55});
 var RV=LIEVE?12:22;      // fin dove la forma piena, in unità (120 m sui telefoni, 220 m al PC)
 var MED=[vicinale(pacco(lontana(function(){ return geoSolarata(true); }),[matMed,matScandole,matBuio],N),geoSolarata(true),RV),vicinale(pacco(lontana(function(){ return geoSolarata(false); }),[matMed,matScandole,matBuio],N),geoSolarata(false),RV),vicinale(pacco(lontana(function(){ return geoTerrinea(false); }),[matTerra,matPaglia,matBuio],N*3),geoTerrinea(false),RV),vicinale(pacco(lontana(function(){ return geoTerrinea(true); }),[matTerra,matPaglia,matBuio],N*3),geoTerrinea(true),RV)];
 var medRec=vicinale(pacco(lontana(geoRecintoF),[matMed],N),geoRecintoF(),RV*.65), medPoz=pacco(geoPozzo,[matMed,matBuio,matBuio],N);
@@ -2775,9 +2783,37 @@ medPoz.maglia.castShadow=false; vicinale(medPoz,geoPozzo.clone(),RV,true); RM.ca
 /* Il nucleo di case attorno al cortile (27 novembre 2026; i posti li prepara il lotto, b.villa). Quante case si accendono in un lotto abitato del tipo nuovo: la gente dell'anno
    (CURVE.popolazione) divisa per i lotti abitati (RM.caseIn) e per NUCLEO_PERSONE, meno le casette già messe; al più quante ne entrano nel lotto. Otto persone per casa
    è una stima prudente nostra (una famiglia con chi ci lavora; più persone a casa danno meno case): nessuna fonte letta la dà. Quante case è quindi uno schema, detto nel piede. */
+/* Le case del nucleo e i muri antichi (26 dicembre 2026; una veduta da terra nell'800: sotto il portico di una casa spuntavano i muri di un rudere). Nei lotti in cui le case stanno dentro i
+   muri di una casa romana (b.medRud) la griglia dei posti non sapeva dove passano i muri. Qui si legge la pianta della rovina dalla sua stessa geometria (i triangoli più alti di un ottavo, visti
+   dall'alto, su una griglia di 72 x 72) e ogni casa che la tocca si scosta di quanto basta, al più quattro metri e mezzo; se non c'è posto la casa a due piani diventa una stanza sola, e la stanza
+   che non entra si toglie. Nessun numero a caso: tutto viene dal posto. RM.villaMuri conta che cosa è successo. */
+RM.villaMuri=(function(){ var G=72, L0=.57, conto={lotti:0,ferme:0,spostate:0,ridotte:0,tolte:0};
+  function pianta(p){ var g=p.maglia.geometry; if(g.impronta) return g.impronta; var A=g.attributes.position, I=g.index, n=I?I.count:A.count, M=new Uint8Array(G*G), k, a, b, q=function(i){ i=I?I.getX(i):i; return [A.getX(i),A.getY(i),A.getZ(i)]; };
+    for(k=0;k<n;k+=3){ var P=q(k), Q=q(k+1), R=q(k+2); if(Math.max(P[1],Q[1],R[1])<.125) continue; var m=Math.max(1,Math.ceil(Math.max(Math.hypot(P[0]-Q[0],P[2]-Q[2]),Math.hypot(P[0]-R[0],P[2]-R[2]),Math.hypot(Q[0]-R[0],Q[2]-R[2]))/.012));
+      for(a=0;a<=m;a++) for(b=0;b<=m-a;b++){ var u=a/m, v=b/m, w=1-u-v, x=(P[0]*w+Q[0]*u+R[0]*v+L0)/(2*L0)*G|0, z=(P[2]*w+Q[2]*u+R[2]*v+L0)/(2*L0)*G|0; if(x>=0&&z>=0&&x<G&&z<G) M[z*G+x]=1; } }
+    return g.impronta=M; }
+  isolati.forEach(function(b){ if(!b.villa || !b.villa.length || !b.medRud){ b.mondoV=null; return; } conto.lotti++;
+    var basso=!b.medRotta, dom=b.tipo===3&&!basso, pR=basso?ruderiV:dom?(b.fm===7?domRovG:domRov):b.fm===6?gusciL:b.fato===0?gusci:ruderi, gD=pR===ruderi||pR===gusci?b.giro%2:0, th=pR===gusciL||dom?0:b.giro*Math.PI/2, ct=Math.cos(th), st=Math.sin(th), sx=gD?b.d:b.w, sz=gD?b.w:b.d, M=pianta(pR), messe=[];
+    function libero(o,lx,lz){ var c=Math.cos(o.r||0), s1=Math.sin(o.r||0), mx=o.w/2+.045, mz=o.d/2+.045, nx=Math.max(2,Math.ceil(mx/.045)), nz=Math.max(2,Math.ceil(mz/.045)), i, j, k;
+      for(k=0;k<messe.length;k++){ var q=messe[k]; if(Math.abs(q.lx-lx)<(q.ex+o.ex+.04) && Math.abs(q.lz-lz)<(q.ez+o.ez+.04)) return false; }
+      for(i=-nx;i<=nx;i++) for(j=-nz;j<=nz;j++){ var x=mx*i/nx, z=mz*j/nz, X=lx+x*c+z*s1, Z=lz-x*s1+z*c, u=(X*ct-Z*st)/sx, v=(X*st+Z*ct)/sz, a=(u+L0)/(2*L0)*G|0, e=(v+L0)/(2*L0)*G|0; if(a>=0&&e>=0&&a<G&&e<G&&M[e*G+a]) return false; }
+      return true; }
+    function ingombro(o){ var c=Math.abs(Math.cos(o.r||0)), s1=Math.abs(Math.sin(o.r||0)); o.ex=(c*o.w+s1*o.d)/2; o.ez=(s1*o.w+c*o.d)/2; return o; }
+    b.medP.case.forEach(function(o){ messe.push(ingombro({lx:o.lx,lz:o.lz,w:o.w,d:o.d,r:o.r||0})); }); if(b.medP.poz) messe.push({lx:b.medP.poz.lx,lz:b.medP.poz.lz,ex:.1,ez:.1});
+    b.villa=b.villa.filter(function(o){ var prova=function(){ var g, k, R0=[0,.09,.18,.27,.36,.45]; ingombro(o); for(g=0;g<R0.length;g++) for(k=0;k<(g?16:1);k++){ var x=o.lx+R0[g]*Math.cos(k*Math.PI/8), z=o.lz+R0[g]*Math.sin(k*Math.PI/8); if(libero(o,x,z)){ conto[g?'spostate':'ferme']++; o.lx=x; o.lz=z; return true; } } return false; };
+      var si=prova(); if(!si&&o.sol){ o.sol=false; o.t=2; o.w=.5; o.d=.42; o.h=.55; conto.ridotte++; si=prova(); } if(!si&&!o.pienaCrollo){ o.w=Math.min(o.w,.42); o.d=Math.min(o.d,.36); si=prova(); }
+      if(!si){ if(o.pienaCrollo) return true; conto.tolte++; return false; } b.mondoV(o,o.w,o.d,o.r); messe.push(o); return true; });
+    b.villa.forEach(function(o,k){ o.k=k; }); b.mondoV=null; });
+  return conto; })();
 var NUCLEO_PERSONE=8, VIL_N=0; isolati.forEach(function(b){ b.vi0=VIL_N; VIL_N+=b.villa.length; });
 var VIL=[vicinale(pacco(lontana(function(){ return geoSolarata(true); }),[matMed,matScandole,matBuio],Math.max(1,VIL_N)),geoSolarata(true),RV),vicinale(pacco(lontana(function(){ return geoSolarata(false); }),[matMed,matScandole,matBuio],Math.max(1,VIL_N)),geoSolarata(false),RV),vicinale(pacco(lontana(function(){ return geoTerrinea(false); }),[matTerra,matPaglia,matBuio],Math.max(1,VIL_N)),geoTerrinea(false),RV),vicinale(pacco(lontana(function(){ return geoTerrinea(true); }),[matTerra,matPaglia,matBuio],Math.max(1,VIL_N)),geoTerrinea(true),RV)];
 var vilRec=pacco(lontana(geoRecintoF),[matMed],Math.max(1,VIL_N)); vilRec.maglia.castShadow=false; vicinale(vilRec,geoRecintoF(),RV*.65); RM.caseNuclei=VIL;      // per le prove
+/* Le macerie dei lotti vicini (26 dicembre 2026): le case di un nucleo possono stare oltre il loro lotto, dove il lotto accanto ha ancora il suo cumulo, e il cumulo entrava sotto i portici.
+   Per ogni lotto, chi sono le case (lotto e numero) che cadono sul suo cumulo: quando almeno una è accesa, il cumulo non c'è (chi abita ha sgombrato). Si calcola una volta sola. */
+(function(){ var CELLA=8, G={}; isolati.forEach(function(b,i){ b.sopraMac=null; var k=Math.floor(b.x/CELLA)+','+Math.floor(b.z/CELLA); (G[k]||(G[k]=[])).push(b); });
+  function metti(lotto,k,o){ var cx=Math.floor(o.x/CELLA), cz=Math.floor(o.z/CELLA), i, j; for(i=-1;i<=1;i++) for(j=-1;j<=1;j++) (G[(cx+i)+','+(cz+j)]||[]).forEach(function(b){ var c=Math.cos(b.ry), s=Math.sin(b.ry), dx=o.x-b.x, dz=o.z-b.z, lx=dx*c-dz*s, lz=dx*s+dz*c, L=1.05+.22*(b.fit||0), m=Math.max(o.w,o.d)*.5;
+      if(Math.abs(lx)<b.w*L/2+m && Math.abs(lz)<b.d*L/2+m) (b.sopraMac||(b.sopraMac=[])).push([lotto,k]); }); }
+  isolati.forEach(function(b){ (b.villa||[]).forEach(function(o,k){ metti(b,k,o); }); if(b.medP) b.medP.case.forEach(function(o){ if(b.medRud) metti(b,-1,o); }); }); })();
 var viviAnno={};      // lotti abitati per anno intero, contati una volta sola
 function quanteVilla(anno){ var y=Math.round(anno); if(y<650) return 0;
   if(viviAnno[y]==null) viviAnno[y]=Math.max(1,RM.caseIn(y,function(){ return true; },TOLTI.length?CASE_BASE.concat(TOLTI):null).abitate);      // con i lotti tolti dalle esclusioni tardive: i nuclei lontani non cambiano (5 dicembre 2026); senza le case a filo delle vie (CASE_BASE, 12 dicembre 2026), per lo stesso motivo
@@ -2956,9 +2992,9 @@ RM.vicoli=(function(){
       /* La mezzeria del tratto per chi ci cammina (4 dicembre 2026; l'utente: «Perchè le persone camminano al di fuori delle strade alle volte?»): un punto per campione, alla quota
          del nastro disegnato (la media dei due orli), con la mezza larghezza, l'anno fino a cui il tratto c'è (fino: 0 sempre; un anno se un monumento lo copre dopo) e se i capi
          arrivano a una via (c0, c1). La legge js/vita.js: i passanti dei vicoli camminano qui. Nessun conto nuovo: sono i campioni già fatti per il nastro. */
-      var lp=new Float32Array(n*4), fino=0;
-      for(i=0;i<n;i++){ var qq=s[i]; lp[i*4]=qq.x+nx*qq.off; lp[i*4+1]=qq.z+nz*qq.off; lp[i*4+2]=(qq.ly+qq.ry)/2; lp[i*4+3]=qq.hw; if(qq.at<-1.5) fino=fino?Math.min(fino,-qq.at):-qq.at; }
-      VL.push({p:lp, n:n, fino:fino, c0:!!P[0].via, c1:!!P[P.length-1].via});
+      var lp=new Float32Array(n*4), ls=new Float32Array(n), fino=0;      // ls (26 dicembre 2026): metà del dislivello fra i due orli, dal lato di (nx,nz): chi cammina di lato non resta sospeso sui vicoli in costa
+      for(i=0;i<n;i++){ var qq=s[i]; lp[i*4]=qq.x+nx*qq.off; lp[i*4+1]=qq.z+nz*qq.off; lp[i*4+2]=(qq.ly+qq.ry)/2; ls[i]=(qq.ly-qq.ry)/2; lp[i*4+3]=qq.hw; if(qq.at<-1.5) fino=fino?Math.min(fino,-qq.at):-qq.at; }
+      VL.push({p:lp, s:ls, nx:nx, nz:nz, n:n, fino:fino, c0:!!P[0].via, c1:!!P[P.length-1].via});
       var tieni=[0], u=0, w;      // si tengono solo i campioni che servono: dove la quota, la larghezza o il centro non sono una retta fra i vicini tenuti
       for(w=2;w<n;w++){ var ok=w-u<=24; for(j=u+1;ok&&j<w;j++){ var A2=s[u], B2=s[w], C2=s[j], pA=A2.x*nz-A2.z*nx, pB=B2.x*nz-B2.z*nx, f=Math.abs(pB-pA)>1e-6?(C2.x*nz-C2.z*nx-pA)/(pB-pA):(j-u)/(w-u);      // la frazione si misura sulla lunghezza, non sul numero dei campioni (quelli della soglia sono fitti)
           var dL=C2.ly-(A2.ly+(B2.ly-A2.ly)*f), dR=C2.ry-(A2.ry+(B2.ry-A2.ry)*f);
@@ -3005,22 +3041,31 @@ function nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX){ var G=RM.magliaStrade.geometry,
    era «a market-place» e luogo di assemblee, e su quell'area davano i templi di Apollo e di Bellona; Forum Boarium: «this large open space», «this narrow level space between the
    hills and the river», proprietà pubblica difesa dai cippi. Nel modello: un piano battuto come i vicoli (stessa maglia, stesso degrado), a celle di 3 m, che si ferma dove ci sono
    case, monumenti, vie, il fiume. Il contorno è uno schema (la fonte dà misure e confini, non la forma esatta): detto nel piede. */
+/* 26 dicembre 2026: i basoli della valle, da circa 21 m dalla facciata del Colosseo in fuori (Schingo p. 70; la sezione della Ricerca 24b); l'anello di travertino largo 17,70 m lo disegna la voce colosseo. Fino al portico dell'Oppio a nord; il resto del contorno è uno schema */
+function piazzaColosseo(){ var c=Math.cos(19.4*Math.PI/180), q=Math.sin(19.4*Math.PI/180), p=[], h=[], k, t, x, y;      // contorno di schema: due mezze ellissi (verso ovest più larga, fino a Meta Sudans, Colosso e via Sacra) senza punte, a nord fermata alla fronte del portico; il buco entra di 70 cm sotto l'anello di travertino
+  function W(x,y){ return [58.07+x*c+y*q, 25.72+x*q-y*c]; }
+  for(k=0;k<96;k++){ t=k/96*Math.PI*2; x=(Math.cos(t)<0?17.5:13.6)*Math.cos(t); y=12.2*Math.sin(t); y=Math.min(y,10.1+Math.max(0,-x-7.2)*.6); p.push(W(x,y)); }
+  for(k=0;k<=64;k++){ t=k/64*Math.PI*2; h.push(W(11.1*Math.cos(t),9.5*Math.sin(t))); }
+  return p.concat([p[0]],h,[p[0]]); }
 var PIAZZE=piazzeFonti(); function piazzeFonti(){ return [      // 12 dicembre 2026, notte: la tabella sta in una funzione perché le case a filo delle vie (più sopra, FRONTI_VIE) la leggono prima di qui
   {nome:'Area davanti ad Apollo e Bellona e attorno al teatro di Marcello', at:-.6, senzaVicoli:true, sopra:23, salta:{ottaviapropileo:1}, p:[[-55.6,1.45],[-55.6,-.5],[-47.2,-6.2],[-42.55,-6.2],[-42.55,3.05],[-46.4,3.05],[-46.4,6],[-56.2,7.3],[-57.3,6.5]]},      // 20 dicembre 2026 (giro fra Marcello e Balbo; fascicolo src/testi/dossier/fori-e-riva-tevere.md, 14.2 e 14.8): lastre di travertino come il circo Flaminio. Vitti 2010, p. 562 e fig. 10 (guardata): lastre rettangolari di 1,20-1,40 x 0,60-0,70 m fra i templi di Apollo e di Bellona, presso l'angolo sud-est di Apollo e lungo il teatro di Marcello, di cui seguono il profilo. Che questa piazza e quella del circo si toccassero è ipotesi (scheda del teatro); quanto andasse a nord, 40 m davanti ai templi, è scelta nostra: prima era un vicolo di selce che arrivava a 75 m e finiva in un triangolo contro il portico d'Ottavia.      // 13 dicembre 2026 (riserva 1139): il lato est segue il piede del colle del modello, un cerchio di 145 m attorno al tempio di Giove (la zona col suo raccordo); prima il lastricato saliva sul fianco come una rampa
   {nome:'Foro Olitorio', at:-.6, salta:{olitorio:1}, p:[[-46.5,3],[-41.3,3],[-41.3,4.4],[-41.03,4.52],[-38.73,14.13],[-38.9,15.8],[-39.75,17.7],[-42.3,17.8],[-46.4,12.2]]},      // 17 dicembre 2026 (Foro Olitorio in piano, fascicolo src/testi/dossier/fori-e-riva-tevere.md): il lato est è il piede del muro di sostegno (MURO_OL in js/monumenti.js), 3 cm prima; prima arrivava a x -35,5 e saliva sul fianco del Campidoglio fino a 15 m; lunga circa 140 m e larga 40-45 fra Marcello e il muro, come la misura piccola di Platner e Ashby. 5 dicembre 2026: a lastre di travertino (Platner e Ashby, Forum Holitorium: «considerable fragments of its pavement of travertine have been found»); at -0,6 lo dice allo shader delle strade (js/base.js)
-  {nome:'Foro Boario', at:-.92, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]},
+  {nome:'Foro Boario', at:-.92, salta:{ercolevincitore:1,portuno:1}, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]},
   {nome:'Area Palatina', at:-.92, salta:{tiberiana:1,palatino:1}, p:[[8.72,32.49],[14.45,28.01],[17.97,31.42],[16.03,33.43],[13.62,31.1],[10.73,34.09]]},      // dicembre 2026, giro «Palatino quater» (src/testi/dossier/palatino.md, sezione 8): Platner e Ashby, Area Palatina, «between the domus Flavia and the domus Tiberiana, at the top of the street leading up … the clivus Palatinus»; fra il criptoportico della Tiberiana, il piano del palazzo e il portico della Domus Flavia; contorno e lastricato sono schema (detto nel piede). salta: le scatole di Tiberiana e del gruppo del colle la coprirebbero tutta (il contorno resta fuori dai loro solidi)
   {nome:'Campo Lateranense', dal:318, at:-.92, p:[[165.8,55.4],[179.5,52.8],[180.3,56.8],[166.6,59.4]]},      // 7 dicembre 2026, giro «Basiliche ter»: contorno dalla ICHNOGRAPHIA di Rasponi (1656, n432), lo spazio fra la fronte nord del palazzo («Porticus Palatii», «Ambulatio») e l'acquedotto, riportato sulla scena (media delle due registrazioni, scarto 10-15 m); prima era un rettangolo di schema 5 unità più a est      // 7 dicembre 2026, giro «Basiliche bis»: Liber Pontificalis, vita di Stefano III (Duchesne I, p. 473), «iuxta transendam campi Lateranensis»; Duchesne, nota 25: una barriera «qui limitait la place devant le palais de Latran, principalement du côté du nord». Una piazza battuta a nord del palazzo (at -0,92, come il Foro Boario: non sparisce dove attorno le case sono lasciate, e dopo il 560 si rovina a chiazze come le altre piazze); contorno e anno d'inizio (318, la basilica in uso) sono schema; la barriera non è disegnata; davanti all'ingresso della basilica, a est, nessuna fonte letta dice che cosa ci fosse: resta il prato      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
+  {nome:'Piazza del tempio di Adriano', sopra:42, salta:{tempioadriano:1}, at:-.6, cella:.6, senzaVicoli:true, p:[[-38.7,-87.2],[-57.6,-88.0],[-57.6,-74.8],[-38.7,-74.4]]},      // 26 dicembre 2026. LTUR III, Hadrianus, divus, templum: al centro di una grande piazza, accesso da est, dalla via Lata, muro di recinto di peperino; portico non documentato. Platner e Ashby p. 250: tratti del pavimento di travertino. Misura della piazza: SCHEMA (dalla via Lata a dietro il tempio, 13 unità di larghezza)
   {nome:'Battuto a nord-ovest del circo Flaminio', at:-.92, senzaVicoli:true, salta:{calderari:1}, p:[[-79.724,-12],[-81.028,-9.545],[-82.968,-4.098],[-83.648,-4.459],[-81.734,-9.92],[-80.431,-12.375]]},      // 20 dicembre 2026, terzo giro (riserva 1531): una fascia di terra battuta larga 7 m dietro il ciglio di travertino (calderari in js/monumenti.js); ci arrivano due vicoli e la via 23; nessuna fonte dice che cosa ci fosse: schema, detto in pagina
-  {nome:'Circo Flaminio', at:-.6, cella:.6, senzaVicoli:true, sopra:23, salta:{ottaviapropileo:1,calderari:1,porticofilippo:1}, p:RM.PIAZZA_FLAMINIO}]; }      // terzo giro (20 dicembre 2026): il lastricato passa sotto l'edificio dei Calderari e ne è il pavimento, e arriva al piede del podio di Filippo      // 20 dicembre 2026 (giro fra Marcello e Balbo): la piazza arriva fino alle colonne dei portici (t 0; prima si fermava a 12 m, dove le fonti mettono la cunetta: Pasqui 1910, p. 243, platea di travertino fra la fila delle colonne e una cunetta a 11 m); verso il fiume resta com'era; la via 23 ora corre in quella fascia e sopra la piazza è travertino (sopra: la piazza non si ferma al suo nastro come alle altre vie, vi entra di 50 cm); contorno in js/base.js, RM.PIAZZA_FLAMINIO.      // 18 dicembre 2026 (piazza del circo Flaminio, fascicolo src/testi/dossier/fori-e-riva-tevere.md, sezioni 13.3 e 13.7, contorno A): lastricato di travertino come il Foro Olitorio (Notizie degli Scavi 1888, 1906, 1910: platea di travertino vista da piazza delle Scuole a piazza Cenci); 280 x 83 m, dalla via lungo i portici (12 m dalla fronte del portico d'Ottavia) ai gradini del tempio dei Castori; la larghezza è una scelta nostra dentro la forchetta letta (60-100 m), il capo nord-ovest non è letto (schema); a sud-est la piazza si ferma a propileo e teatro di Marcello (le loro scatole la tagliano); la via 23 vi passa sopra come la 47 sul Foro Olitorio; cella 0,6 (griglia di 6 m invece di 3): con 3 m la piazza costava 5.264 triangoli, il doppio del tetto della consegna; la trama delle lastre segue il mondo e non la griglia, e il suolo disegnato qui ha un vertice ogni 45 m: cambia solo l'orlo, tagliato ogni 6 m; senzaVicoli: i vicoli fra le case vicine si fermano all'orlo (prima uno attraversava il lastricato verso il teatro di Marcello, coplanare con la piazza)
+  {nome:'Circo Flaminio', at:-.6, cella:.6, senzaVicoli:true, sopra:23, salta:{ottaviapropileo:1,calderari:1,porticofilippo:1}, p:RM.PIAZZA_FLAMINIO},
+  {nome:'Lastricato della valle del Colosseo', at:-.8, cella:.6, senzaVicoli:true, salta:{colosseo:1,colosseocima:1,porticooppio:1}, p:piazzaColosseo()}]; }      // terzo giro (20 dicembre 2026): il lastricato passa sotto l'edificio dei Calderari e ne è il pavimento, e arriva al piede del podio di Filippo      // 20 dicembre 2026 (giro fra Marcello e Balbo): la piazza arriva fino alle colonne dei portici (t 0; prima si fermava a 12 m, dove le fonti mettono la cunetta: Pasqui 1910, p. 243, platea di travertino fra la fila delle colonne e una cunetta a 11 m); verso il fiume resta com'era; la via 23 ora corre in quella fascia e sopra la piazza è travertino (sopra: la piazza non si ferma al suo nastro come alle altre vie, vi entra di 50 cm); contorno in js/base.js, RM.PIAZZA_FLAMINIO.      // 18 dicembre 2026 (piazza del circo Flaminio, fascicolo src/testi/dossier/fori-e-riva-tevere.md, sezioni 13.3 e 13.7, contorno A): lastricato di travertino come il Foro Olitorio (Notizie degli Scavi 1888, 1906, 1910: platea di travertino vista da piazza delle Scuole a piazza Cenci); 280 x 83 m, dalla via lungo i portici (12 m dalla fronte del portico d'Ottavia) ai gradini del tempio dei Castori; la larghezza è una scelta nostra dentro la forchetta letta (60-100 m), il capo nord-ovest non è letto (schema); a sud-est la piazza si ferma a propileo e teatro di Marcello (le loro scatole la tagliano); la via 23 vi passa sopra come la 47 sul Foro Olitorio; cella 0,6 (griglia di 6 m invece di 3): con 3 m la piazza costava 5.264 triangoli, il doppio del tetto della consegna; la trama delle lastre segue il mondo e non la griglia, e il suolo disegnato qui ha un vertice ogni 45 m: cambia solo l'orlo, tagliato ogni 6 m; senzaVicoli: i vicoli fra le case vicine si fermano all'orlo (prima uno attraversava il lastricato verso il teatro di Marcello, coplanare con la piazza)
 RM.piazze=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
   var C=.3, ALZA=RM.VIE_BASSE?.015:.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
   var ROTONDI={ercolevincitore:1};      // 5 dicembre 2026: per il tempio rotondo l'ingombro è il cerchio, non il quadrato che lo contiene (la piazza arriva al piede dei gradini)
   var OB=RM.MONUMENTI.filter(function(o){ return o.g && o.g.geometry; }).map(function(o){ var g=o.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var b=g.boundingBox; o.g.updateMatrixWorld(true);
-    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {id:o.id, b:b, I:I, tondo:!!ROTONDI[o.id], cx:(b.min.x+b.max.x)/2, cz:(b.min.z+b.max.z)/2, r:Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2}; });
+    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(), W=o.g.matrixWorld.elements, dritto=Math.abs(W[1])+Math.abs(W[4])+Math.abs(W[6])+Math.abs(W[9])<1e-9, mx=(b.min.x+b.max.x)/2, mz=(b.min.z+b.max.z)/2;      // 27 dicembre 2026 (costruzione svelta): un cerchio nel mondo attorno alla pianta (wx, wz, wr): fuori di lì il punto non può essere nel monumento e non si fa il conto; risultato identico
+    return {id:o.id, b:b, I:I, wx:W[0]*mx+W[8]*mz+W[12], wz:W[2]*mx+W[10]*mz+W[14], wr:dritto?Math.pow(Math.hypot(b.max.x-b.min.x,b.max.z-b.min.z)/2*Math.max(Math.hypot(W[0],W[2]),Math.hypot(W[8],W[10]))+.2,2):1e18, tondo:!!ROTONDI[o.id], cx:(b.min.x+b.max.x)/2, cz:(b.min.z+b.max.z)/2, r:Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2}; });
   var v3=new THREE.Vector3();
-  function dentroMon(x,z,salta){ for(var i=0;i<OB.length;i++){ var q=OB[i]; if(salta&&salta[q.id]) continue; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I);
+  function dentroMon(x,z,salta){ for(var i=0;i<OB.length;i++){ var q=OB[i]; if((x-q.wx)*(x-q.wx)+(z-q.wz)*(z-q.wz)>q.wr) continue; if(salta&&salta[q.id]) continue; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I);
       if(q.tondo){ if(Math.hypot(v3.x-q.cx,v3.z-q.cz)<q.r+.02) return true; continue; }
       if(q.id==='marcello' && v3.z>0 && Math.hypot(v3.x,v3.z)>6.45) continue;      // 20 dicembre 2026: del teatro conta il semicerchio della facciata (raggio 6,624, centro nell'origine della voce), non il rettangolo: il lastricato segue la curva della cavea
       if(v3.x>q.b.min.x-.03 && v3.x<q.b.max.x+.03 && v3.z>q.b.min.z-.03 && v3.z<q.b.max.z+.03) return true; } return false; }      // margine 30 cm (prima 1 m): la piazza arriva al piede, il monumento la copre
@@ -3336,7 +3381,16 @@ function grumo(B,x,y,z,rx,ry,rz,lati,seme,col,opz){      // una massa di due ane
   opz=opz||{}; var s=opz.sotto==null?1:opz.sotto, o={irr:opz.irr,t0:opz.t0,t1:opz.t1,argento:opz.argento,su:ry,giu:ry*s};
   return massa(B,x,y,z,[[ry*.5,rx*.87,rz*.87],[-ry*s*.45,rx*.9,rz*.9]],lati,seme,col,o);
 }
-function fusto(B,a,b,r0,r1,lati){ var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]), L=d.length(), g=new THREE.CylinderGeometry(r1,r0,L,lati||5,1,true);
+/* il fusto da vicino (27 dicembre 2026: era un cono liscio): piede allargato con le radici, costole disuguali che girano, un poco storto, corteccia più scura nei solchi. Solo il fusto che parte da terra, al dettaglio più alto. Forma: schema. Da 36 a 72 triangoli: gli alberi sono migliaia, e con 70-154 pesavano mezzo milione di triangoli in ogni anno */
+function fustoVero(B,a,b,r0,r1,lieve){ var N=lieve?6:9, H=lieve?3:4, i, k, P=[], C=[], q, s=a[0]*31+b[0]*17+r0*900, V=[], col=[], L=b[1]-a[1];
+  for(k=0;k<=H;k++){ var t=(lieve?[0,.1,.45,1.22]:[0,.07,.28,.7,1.22])[k], cx=a[0]+(b[0]-a[0])*t+.35*r0*Math.sin(t*5.1+s)*t*(1-t)*4*.5, cz=a[2]+(b[2]-a[2])*t+.35*r0*Math.cos(t*4.3+s*1.7)*t*(1-t)*4*.5, r=k<H?r0+(r1-r0)*t:r1*.3, pie=Math.pow(1-Math.min(1,t/.3),2.2); P.push([]); C.push([]);
+    for(i=0;i<N;i++){ var an=i/N*6.2832+t*.7, co=.5*Math.sin(an*3+s)+.32*Math.sin(an*5+s*2.3+t*2)+.3*Math.sin(an*2-s), rr=r*(1+.13*co)+r0*pie*(.34+.42*Math.max(0,co)); P[k].push([cx+Math.cos(an)*rr,a[1]-(k?0:.02)+L*t,cz+Math.sin(an)*rr]); C[k].push(Math.max(.52,Math.min(1.35,.92+.42*co-.18*pie+.12*Math.sin(i*7.7+k*3.1)))); } }
+  function met(k,i){ var p=P[k][i%N]; V.push(p[0],p[1],p[2]); var z=C[k][i%N]; col.push(CORTECCIA.r*z,CORTECCIA.g*z*(1+.05*(1-z)),CORTECCIA.b*z); }
+  for(k=0;k<H;k++) for(i=0;i<N;i++){ met(k,i); met(k+1,i); met(k+1,i+1); met(k,i); met(k+1,i+1); met(k,i+1); }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(V,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); var no=[], M={}; g.computeVertexNormals(); var n=g.attributes.normal; for(q=0;q<V.length/3;q++){ var ch=Math.round(V[q*3]*1e5)+'_'+Math.round(V[q*3+1]*1e5)+'_'+Math.round(V[q*3+2]*1e5), m=M[ch]||(M[ch]=[0,0,0]); m[0]+=n.getX(q); m[1]+=n.getY(q); m[2]+=n.getZ(q); }
+  for(q=0;q<V.length/3;q++){ m=M[Math.round(V[q*3]*1e5)+'_'+Math.round(V[q*3+1]*1e5)+'_'+Math.round(V[q*3+2]*1e5)]; var l=Math.hypot(m[0],m[1],m[2])||1; n.setXYZ(q,m[0]/l,m[1]/l,m[2]/l); }
+  return B.geo(g,CORTECCIA); }
+function fusto(B,a,b,r0,r1,lati){ if((lati>=6||CIUFFI&&lati>=5)&&a[1]===0&&b[1]>.15) return fustoVero(B,a,b,r0,r1,lati<6); if(CIUFFI&&a[1]>.15){ var lF=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]); a=[a[0]-(b[0]-a[0])/lF*r0*.3,a[1]-r0*2.2,a[2]-(b[2]-a[2])/lF*r0*.3]; r0*=1.12; } var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]), L=d.length(), g=new THREE.CylinderGeometry(r1,r0,L,lati||5,1,true);
   g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()))); g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2); return B.geo(g,CORTECCIA); }
 var SPECIE=['cipresso','pino','ulivo','leccio','pioppo','fico','olmo'];      // fico e olmo (26 novembre 2026): gli alberi che crescono da soli sulle rovine nella flora del Colosseo di Deakin (1855), confronto dichiarato
 /* il materiale segue il dettaglio: al dettaglio 0 le masse a facce col materiale di prima, dal 1 in su i ciuffi con quello delle foglie */
@@ -3344,8 +3398,8 @@ function matChiome(det){ return det>0&&RM.foglie?RM.foglie.mat:matAlbero; }
 function alberoGeo(sp,det){
   if(!(det>0&&RM.foglie)) return alberoGeo0(sp,det);
   CIUFFI=RM.foglie.nuovo(); sp2=sp===2?'rado':''; var g=alberoGeo0(sp,det), A=CIUFFI, i; CIUFFI=null; if(g.index) g=g.toNonIndexed();
-  var p=g.attributes.position, n=g.attributes.normal;      // qui restano solo fusti e rami
-  for(i=0;i<p.count;i++){ A.P.push(p.getX(i),p.getY(i),p.getZ(i)); A.N.push(n.getX(i),n.getY(i),n.getZ(i)); A.C.push(CORTECCIA.r,CORTECCIA.g,CORTECCIA.b); A.U.push(.006,.006); A.K.push(p.getX(i),p.getY(i),p.getZ(i)); A.A.push(0,0); }
+  var p=g.attributes.position, n=g.attributes.normal, cF=g.attributes.color;      // qui restano solo fusti e rami
+  for(i=0;i<p.count;i++){ A.P.push(p.getX(i),p.getY(i),p.getZ(i)); A.N.push(n.getX(i),n.getY(i),n.getZ(i)); if(cF) A.C.push(cF.getX(i),cF.getY(i),cF.getZ(i)); else A.C.push(CORTECCIA.r,CORTECCIA.g,CORTECCIA.b); A.U.push(.006,.006); A.K.push(p.getX(i),p.getY(i),p.getZ(i)); A.A.push(0,0); }
   g.dispose(); return RM.foglie.geom(A); }
 function alberoGeo0(sp,det){
   var B=new RM.Costruttore(), V=VERDI[sp], L=det>1?11:8;
@@ -3360,7 +3414,7 @@ function alberoGeo0(sp,det){
      sei cuscini piatti sotto e i rami a candelabro; il leccio una cupola fitta di cinque masse; pioppo e olmo masse che salgono; il fico più fusti da terra e masse basse; l'ulivo
      un tronco corto che si divide basso in tre bracci e quattro masse rade, grigio argento sopra. */
   var gr=[1,1,1.05,1.12,1.1,1.12,1.18][sp];      // le masse un po' più grandi delle distanze fra i centri: si toccano e si sovrappongono, il contorno resta mosso ma la chioma è una (separate del tutto sembravano grappoli di palle)
-  var M=function(q,lati,opz){ grumo(B,q[0],q[1],q[2],q[3]*gr,q[4]*gr,q[5]*gr,lati,sp*7.3+q[0]*13+q[2]*29,V,opz); }, F=function(a,b,r0,r1,l){ fusto(B,a,b,r0,r1,l); };
+  var M=function(q,lati,opz){ grumo(B,q[0],q[1],q[2],q[3]*gr,q[4]*gr,q[5]*gr,lati,sp*7.3+q[0]*13+q[2]*29,V,opz); }, F=function(a,b,r0,r1,l){ fusto(B,a,b,r0*.66,r1*.74,det>1?l+2:l); };      // 26 dicembre 2026: i fusti erano grossi 1,3-2 m di diametro, da vicino sembravano torri: ora 0,6-1,2
   var O=function(t0,t1,s,arg,irr){ return {t0:t0,t1:t1,sotto:s,argento:arg,irr:irr}; };
   if(sp===0){      // cipresso: anelli dall'alto in basso [dy, rx, rz, spostamento x, z]
     if(det===0) massa(B,0,1,0,[[.55,.11,.1,.02,0],[-.2,.2,.19,0,.01],[-.9,.12,.12]],5,1.3,V,{su:1.3,giu:.98,t0:0,t1:1});      // 30 triangoli
@@ -3390,7 +3444,7 @@ function alberoGeo0(sp,det){
     return B.geometria(); }
   if(sp===5){      // fico: più fusti da terra, masse basse e larghe
     if(det===0){ F([0,0,0],[.05,.34,.02],.036,.024,4); [[.18,.5,.06,.28,.16,.26],[-.17,.48,-.08,.28,.15,.26],[.02,.55,.18,.26,.15,.24]].forEach(function(q){ M(q,5,O(0,1)); }); return B.geometria(); }
-    F([0,0,0],[.12,.34,.04],.032,.022,5); F([0,0,0],[-.1,.3,-.07],.028,.019,5); F([.02,0,.02],[0,.36,.14],.026,.018,5);      // fusti a cinque lati (a quattro, da vicino, erano assi)
+    var lF5=det>1?3:5; F([0,0,0],[.12,.34,.04],.032,.022,lF5); F([0,0,0],[-.1,.3,-.07],.028,.019,lF5); F([.02,0,.02],[0,.36,.14],.026,.018,lF5);      // fusti a cinque lati (a quattro, da vicino, erano assi); al dettaglio 2 il fusto leggero di fustoVero: i fichi sono più di mille e hanno tre fusti ciascuno (27 dicembre 2026)
     [[.2,.5,.06,.26,.15,.24],[-.18,.48,-.1,.26,.14,.24],[.02,.52,.22,.24,.14,.22],[0,.6,-.02,.26,.15,.25]].forEach(function(q,i){ M(q,i===3?5:6,O(0,1)); });      // 30 + 92 = 122 triangoli
     return B.geometria(); }
   if(det===0){ F([0,0,0],[.07,.55,.02],.044,.032,4); [[0,1.12,.02,.34,.32,.32],[.28,.92,.1,.24,.22,.24],[-.22,.98,-.1,.24,.24,.22]].forEach(function(q){ M(q,5,O(0,1)); }); return B.geometria(); }
@@ -3489,6 +3543,8 @@ for(var iF=0;iF<FW.length;iF++) FW[iF]=NaN;
 function contesto(anno){ var fr=D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,anno));
   return {anno:anno, soglia:1-fr, bassa:1-.42*RM.sfuma(470,720,anno), qVil:quanteVilla(anno)}; }      // bassa: le case a più piani lasciano il posto a case basse, a uno o due piani; qVil: quante case per lotto abitato, in quest'anno (si veda NUCLEO_PERSONE)
 /* i numeri di una casa in un anno (in S) e la sua firma (in FC) */
+function sgombrato(b,ctx){ var S0=b.sopraMac, i, o; if(!S0||ctx.anno<640) return 0;      // 1 se sul cumulo del lotto b sta almeno una casa accesa in quest'anno (sopraMac)
+  for(i=0;i<S0.length;i++){ o=S0[i][0]; if(ctx.anno>=o.medDa && RM.sfuma(-.02,.02,rango(o,ctx.anno)-ctx.soglia)>.01 && (S0[i][1]<0 || S0[i][1]<ctx.qVil-o.medP.case.length)) return 1; } return 0; }
 function statoCasa(b,ctx){ var anno=ctx.anno;
   var a=RM.sfuma(-.02,.02,rango(b,anno)-ctx.soglia);             // 1 abitato, 0 abbandonato
   var arso=0, da0=b.lasciato+b.sfasa*12;
@@ -3504,7 +3560,7 @@ function statoCasa(b,ctx){ var anno=ctx.anno;
   S.a=a; S.arso=arso; S.da0=da0; S.dm=dm; S.eta=eta; S.med=med; S.rip=rip; S.qV=qV;
   FC[0]=a; FC[1]=arso; FC[2]=dm; FC[3]=Math.min(eta,ETAX); FC[4]=med; FC[5]=rip; FC[6]=qV; FC[7]=a>.01?ctx.bassa:-1;      // oltre i 451 anni ogni sfumatura dell'età è finita (la più lunga, altezzaRovina, a 450)
   FC[8]=b.cava&&anno>b.cava?RM.sfuma(b.cava,b.cava+120,anno):0;
-  FC[9]=(anno>=b.medDa?1:0)+(b.ortoDal&&anno>=b.ortoDal?2:0)+(b.fuoco!=null&&anno>b.fuoco-.4?4:0)+(anno>=775&&b.villa.length?8:0)+(b.bal&&anno>=368?16:0)+(b.pienaCrollo&&anno>=b.pienaCrollo+.25?32:0)+(b.pienaVil&&anno>=b.pienaVil+.25?64:0);      // 32 e 64: i crolli delle piene (14 dicembre 2026, CROLLI_PIENA). 16: i balconi tolti dal 368 (5 dicembre 2026: senza questo segno una casa abitata prima e dopo il 368 teneva il balcone dell'anno scritto per primo)
+  FC[9]=(anno>=b.medDa?1:0)+(b.ortoDal&&anno>=b.ortoDal?2:0)+(b.fuoco!=null&&anno>b.fuoco-.4?4:0)+(anno>=775&&b.villa.length?8:0)+(b.bal&&anno>=368?16:0)+(b.pienaCrollo&&anno>=b.pienaCrollo+.25?32:0)+(b.pienaVil&&anno>=b.pienaVil+.25?64:0)+(sgombrato(b,ctx)?128:0);      // 32 e 64: i crolli delle piene (14 dicembre 2026, CROLLI_PIENA). 16: i balconi tolti dal 368 (5 dicembre 2026: senza questo segno una casa abitata prima e dopo il 368 teneva il balcone dell'anno scritto per primo)
   FC[10]=b.medRotta?Math.min(Math.max(0,anno-da0),ETAX):0; }
 function firmaUguale(i){ var o=i*FIRMA; for(var k=0;k<FIRMA;k++) if(FW[o+k]!==FC[k]) return false; return true; }
 function firmaScritta(i){ var o=i*FIRMA; for(var k=0;k<FIRMA;k++) FW[o+k]=FC[k]; }
@@ -3554,7 +3610,8 @@ function scriviCasa(i,ctx){
       d.rotation.set(0,b.ry,0); d.scale.set(kC&&yC>.72?b.w:0,1,b.d); d.updateMatrix(); CORTI[0].setMatrixAt(b.ci,d.scale.x?d.matrix:ZERO); d.scale.set(kC&&yC>1.03?b.w:0,1,b.d); d.updateMatrix(); CORTI[1].setMatrixAt(b.ci,d.scale.x?d.matrix:ZERO);
       CORTI[0].setColorAt(b.ci,c.copy(bianco).multiplyScalar(.75+.35*b.sfasa)); CORTI[1].setColorAt(b.ci,c); }
     /* rovina: dopo lo stadio 2 (o subito, se è bruciata); appena lasciata ha il colore dell'intonaco, poi resta il mattone */
-    var eR=eta, vR=v, bassoM=med>0&&b.medRud&&!b.medRotta;      // la casa altomedievale dentro i muri rimasti: di una rovina vecchia (eR dall'abbandono) o della casa romana ridotta a muri bassi
+    var eR=eta, vR=v, bassoM=med>0&&b.medRud&&!b.medRotta, sgombro=sgombrato(b,ctx);      // chi abita dentro i muri antichi ha sgombrato le macerie (26 dicembre 2026: il cumulo del lotto entrava nelle case)
+         // la casa altomedievale dentro i muri rimasti: di una rovina vecchia (eR dall'abbandono) o della casa romana ridotta a muri bassi
     if(med>0 && b.medRud){ vR=Math.max(v,med*a); eR=b.medRotta?Math.max(0,anno-da0):80; }
     var medLasc=!b.nasce && med<.01 && anno>=b.medDa && da0>=b.medDa && !b.medRud;      // 27 novembre 2026: lasciata quando era già una casa altomedievale, bassa e d'argilla: resta un rudere basso, non quello di un'insula
     hm=inPiedi?0:bassoM?vR*(.4+.18*b.tono):medLasc?vR*(.15+(.2+.08*b.tono)*(1-.4*RM.sfuma(0,80,eta))):vR*altezzaMuri(b,pienaC?Math.max(eR,95):eR,anno); if(q>0) hm=Math.min(hm,hm*(1-q)+q*(.27+.05*b.tono));      // attorno a un orto i monconi si abbassano a muretti (1-2 m fuori terra)
@@ -3573,7 +3630,7 @@ function scriviCasa(i,ctx){
     tettiRotti.setColorAt(i,c.copy(bianco).lerp(COPPI_ROTTI,RM.sfuma(0,25,eta)).multiplyScalar(.8+.25*b.tono));
     /* macerie: crescono mentre i muri scendono e restano (nessuno le porta via, se non per farci un orto), coperte via via da rovi ed erba */
     var macerie=macerieV[b.mv], lM=Math.min(b.lib,b.tipo===3?.95:1.05+.22*b.fit), hM=(b.tipo===3?.42:.5)*(1+.45*b.fit);      // nei quartieri fitti i cumuli escono nei vicoli e sono più alti; la domus fa un cumulo largo e basso
-    m=v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); var gM=b.mv===1&&b.giro%2; d.position.y=b.yMac; d.scale.set(m>.02?(gM?b.d:b.w)*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin))*(dom?.6:1),m>.02?(gM?b.w:b.d)*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);      // 3 dicembre 2026: col giro dispari i lati si scambiano (la fila resta dentro il lotto); nella domus il cumulo è più basso, perché si leggano le stanze
+    m=sgombro?0:v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); var gM=b.mv===1&&b.giro%2; d.position.y=b.yMac; d.scale.set(m>.02?(gM?b.d:b.w)*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin))*(dom?.6:1),m>.02?(gM?b.w:b.d)*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);      // 3 dicembre 2026: col giro dispari i lati si scambiano (la fila resta dentro il lotto); nella domus il cumulo è più basso, perché si leggano le stanze
     macerie.setColorAt(i,c.copy(MACERIA).lerp(MACERIA_VECCHIA,RM.sfuma(30,150,eta)).multiplyScalar(.8+.35*b.tono));
     macerie.setDegAt(i,v*RM.sfuma(15,170,eta),0,1,b.sfasa);
     /* rovi, lentisco, sambuco nano, valeriana: dentro i muri dopo il tetto, fuori contro i muri presto */
@@ -3622,7 +3679,7 @@ function PACCHI(){ return vivi.concat(ROVINE,CORTI,[tettiRotti,macchiaD,macchiaF
 function fineAnno(anno){      // ciò che non dipende dalle singole case: uniformi della manutenzione, lumi della notte, erba
   uLegno.value=1-.42*RM.sfuma(470,720,anno);      // il piano di legno delle insulae (legnoMuri) legge l'altezza della casa senza l'abbassamento dei secoli tardi
   if(RM.statoVie){ RM.statoVie.anno.value=.3*RM.sfuma(450,800,anno); RM.statoVie.esterno.value=.55*RM.sfuma(430,780,anno); if(RM.statoVie.annoC) RM.statoVie.annoC.value=anno; }      // la manutenzione che cala per tutti; fuori, dove non ci sono case, le vie consolari
-  uSerrata.value.set(anno<600?1:0,RM.sfuma(.15,.55,RM.notte));
+  uSerrata.value.set(anno<450?1:anno<600?1.5:0,RM.sfuma(.15,.55,RM.notte));
   matMuri.emissiveIntensity=matBasse.emissiveIntensity=RM.notte*2.2; luci.material.opacity=RM.notte; luci.visible=RM.notte>.02;
   if(RM.erba) RM.erba.value=.6*(1-D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,anno-30)));   // l'erba arriva una trentina d'anni dopo; dal 26 novembre 2026 meno piena: fra le rovine il suolo è terra e calcinacci (gli isolati), non un prato
 }

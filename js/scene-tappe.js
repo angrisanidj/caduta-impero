@@ -1001,7 +1001,7 @@ var assedio472=pigra('assedio472',471.6,473,function(){
       var s=(rnd()-.4)*15, w=(rnd()-.5)*(Math.abs(s)>7.4?6:1.1), x=c2.x+ax[0]*s+lat[0]*w, z=c2.z+ax[1]*s+lat[1]*w, sul=Math.abs(s)<=7.4;
       if(!sul && RM.distFiume(x,z)<6.2) continue;
       var dife=s>.3, ry=Math.atan2(ax[0],ax[1])+(dife?Math.PI:0);      // dalla parte del mausoleo gli uomini di Ricimero, rivolti alla città; dall'altra quelli di Antemio (colori di comodo)
-      uomo(B,x,z,sul?.66:H(x,z),dife?C.tunica:C.grigio,dife?C.rosso:C.grigio,ry);
+      uomo(B,x,z,sul?(RM.hPonteElio&&RM.hPonteElio(x,z)!=null?RM.hPonteElio(x,z)+.01:.66):H(x,z),dife?C.tunica:C.grigio,dife?C.rosso:C.grigio,ry);
     }
     });
   })();
@@ -1451,7 +1451,7 @@ var teatro493=(function(){
   var VT=mira(X0-1,Z0+2,[C0[0]-15,H(X0,Z0)+11,C0[1]+17]);
   var MT=RM.muraTeodorico||[[-118,-38]], mx=0, mz=0; MT.forEach(function(q){ mx+=q[0]/MT.length; mz+=q[1]/MT.length; });
   var vl=Math.hypot(mx,mz)||1, vx=-mx/vl, vz=-mz/vl, VM=mira(mx,mz,[mx+vx*6-vz*2,H(mx,mz)+3.5,mz+vz*6+vx*2]);      // dalla città, a 60 m: il muro col ponteggio dentro, dietro la campagna (1 dicembre 2026: il tratto ora è quello dei bolli di Teodorico presso porta Asinaria, js/mura.js; prima stava sul Tevere e la camera guardava da sopra il fiume)
-  var VK=mira(57,26,[67,H(57,26)+10.5,41]);
+  var VK=mira(58.07,25.72,[68.07,H(58.07,25.72)+10.5,40.72]);
   var o=sequenza({fine:15, attesa:1.8, disegna:function(){}, visibile:function(){ return g.visible; },
     righe:[[0,'1 · Il teatro di Pompeo si restaura'],[5,'2 · Si riparano le mura: qui, presso porta Asinaria, stanno i mattoni col suo nome (Richmond)'],[10,'3 · Al Colosseo, la caccia agli orsi']],
     azioni:[[5,function(){ var v=inquadra(VM); RM.volaA(v.t,v.c,2.2); }],[10,function(){ var v=inquadra(VK); RM.volaA(v.t,v.c,2.4); }]]});
@@ -1524,11 +1524,11 @@ ANIMA[455]=function(){ avvia(pronta(palazzo455).seq); };
    ad Martyres, quae de tegulis aereis erat, discooperuit et in regia urbe cum alia diversa quas deposuerat direxit». Qui: uomini sulla cupola del Pantheon che tolgono le tegole,
    le tegole a terra davanti al portico e i carri verso il Tevere, dove le aspetta una barca (la strada e la barca sono uno schema: la fonte dice solo che le mandò a Costantinopoli). */
 var costante663=pigraV('costante663',662.6,664,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
-  var B=new RM.Costruttore(), cx=-70, cz=-68, y0=H(cx,cz), i, a, r, x, z;
+  var B=new RM.Costruttore(), cx=-70.02, cz=-67.55, pan=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='pantheon'; })[0], y0=pan&&pan.g?pan.g.position.y:H(cx,cz), i, a, r, x, z;
   vicine(B,'663',[cx,cz-3],function(){
-  for(i=0;i<40;i++){ a=rnd()*6.283; r=.7+rnd()*1.45; x=cx+Math.cos(a)*r; z=cz+Math.sin(a)*r; fatica(B,x,z,y0+3.6+2.24*.44*Math.sqrt(1-r*r/(2.24*2.24))-.03,C.tunica,a,true,false); }
-  for(i=0;i<12;i++){ a=rnd()*6.283; x=cx+Math.cos(a)*2.55; z=cz+Math.sin(a)*2.55; fatica(B,x,z,y0+3.12+(2.74-2.55)*.6,C.tunica,a,true,false); }
-  for(i=0;i<16;i++){ x=cx+(rnd()-.5)*4; z=cz-5.4-rnd()*2.2; B.scatola(.24,.05+rnd()*.1,.3,x,H(x,z),z,P.bronzo,rnd()); }      // davanti al portico, che guarda a nord
+  for(i=0;i<40;i++){ a=rnd()*6.283; r=.7+rnd()*1.45; x=cx+Math.cos(a)*r; z=cz+Math.sin(a)*r; fatica(B,x,z,y0+RM.panTetto(r)-.01,C.tunica,a,true,false); }      // 24 dicembre 2026: sulla copertura vera (RM.panTetto in js/monumenti.js)
+  for(i=0;i<12;i++){ a=rnd()*6.283; x=cx+Math.cos(a)*2.55; z=cz+Math.sin(a)*2.55; fatica(B,x,z,y0+RM.panTetto(2.55),C.tunica,a,true,false); }
+  for(i=0;i<16;i++){ x=cx+(rnd()-.5)*4; z=cz-5.8-rnd()*1.8; B.scatola(.24,.05+rnd()*.1,.3,x,H(x,z),z,P.bronzo,rnd()); }      // davanti al portico, che guarda a nord
   var F=vicinoAlFiume(cx,cz-6), A=[cx,cz-7], v=[F.x-A[0],F.z-A[1]], L=Math.hypot(v[0],v[1]), d=[v[0]/L,v[1]/L], rv=Math.atan2(d[0],d[1]);
   for(i=0;i<9;i++){ var s=1+i*(L-9)/9; x=A[0]+d[0]*s; z=A[1]+d[1]*s; if(RM.distFiume(x,z)<6.3) continue; carro(B,x,z,H(x,z),rv,P.bronzo); fatica(B,x-d[1]*.2,z+d[0]*.2,H(x,z),C.tunica,rv,false,false); }
   var bx=F.x-d[0]*4.6, bz=F.z-d[1]*4.6; B.dentro(bx,-.55,bz,rv+Math.PI/2,function(B){ chiatta(B,2.2,.5,{carico:function(B,y){ B.scatola(.3,.06,.34,0,y,-.32,P.bronzo).scatola(.26,.08,.3,0,y,.06,P.bronzo); }}); });      // 14 dicembre 2026: la chiatta da fiume (chiatta()) con le tegole di bronzo
@@ -2130,7 +2130,10 @@ var interno800=(function(){
   /* il taglio: piani sul materiale di San Pietro e delle tegole (renderer.localClippingEnabled); a k=0 il piano orizzontale sta lontano e non taglia nulla */
   if(RM.renderer) RM.renderer.localClippingEnabled=true;
   var pA=new THREE.Plane(new THREE.Vector3(0,-1,0),1e5), pB=new THREE.Plane(new THREE.Vector3(1,0,0),-(X0+5.66)), mats=[pie.mat].concat(teg?[teg.material]:[]);
-  mats.forEach(function(m){ m.clippingPlanes=[pA,pB]; m.clipIntersection=true; m.clipShadows=false; m.needsUpdate=true; });
+  /* 27 dicembre 2026: i piani si mettono solo quando la scena parte: vogliono una versione loro del programma dei monumenti, che sui computer si prepara a pagina ferma (RM.rara in js/base.js), sui telefoni dietro il velo della scena (chiedi, più sotto); prima la si aspettava per entrare a Roma */
+  var tagliato=false; function piani(ms){ ms.forEach(function(m){ m.clippingPlanes=[pA,pB]; m.clipIntersection=true; m.clipShadows=false; m.needsUpdate=true; }); }
+  function taglia(prepara){ if(!tagliato){ tagliato=true; piani(mats); if(prepara && RM.prepara) RM.prepara([pie.g].concat(teg?[teg]:[]),null,true); } }
+  if(RM.rara) RM.rara(function(){ var m=RM.matRovina(1); piani([m]); return m; });
   var ombraPie=pie.g.castShadow, ombraTeg=teg?teg.castShadow:false, kT=0, acceso=false, giroPrima=false;
   function taglio(k){
     k=Math.max(0,Math.min(1,k)); if(k===kT) return; kT=k;
@@ -2201,7 +2204,7 @@ var interno800=(function(){
   }
   var minPrima=16;
   function mostra(on){
-    if(on===acceso) return; acceso=on; g.visible=on; corona.visible=on; mobili.forEach(function(m){ m.visible=on; }); effetti.forEach(function(m){ m.visible=on; });
+    if(on===acceso) return; acceso=on; if(on) taglia(); g.visible=on; corona.visible=on; mobili.forEach(function(m){ m.visible=on; }); effetti.forEach(function(m){ m.visible=on; });
     folla.forEach(function(F){ MAGLIE.forEach(function(t){ F[t].visible=on; }); }); piediFolla.visible=false; firmaPop=''; if(on) popolo(0);
     var et=document.querySelector('.etichette3d'); if(et) et.style.display=on?'none':'';      // dentro la basilica i nomi dei monumenti lontani (visti attraverso il taglio) non servono e coprirebbero la scena
     if(on){ giroPrima=!!RM.senzaGiro; RM.senzaGiro=true; if(RM.controlli){ RM.controlli.autoRotate=false; minPrima=RM.controlli.minDistance; RM.controlli.minDistance=.4; } }      // da vicino il dondolio lento della città (js/base.js) sposterebbe l'inquadratura: fermo finché si sta dentro
@@ -2359,14 +2362,14 @@ var interno800=(function(){
      decimo di secondo e più quando il tetto si apre e a ogni cosa nuova. */
   var compilato=false;
   function compila(){
-    if(compilato || acceso || !RM.renderer || !RM.renderer.compile) return; compilato=true;
+    if(compilato || acceso || !RM.renderer || !RM.renderer.compile) return; compilato=true; taglia();
     var L=[g,finestre,corona].concat(mobili,effetti), prima=L.map(function(m){ return m.visible; }), pf=[];
     var conTaglio=[pie.g].concat(teg?[teg]:[]);      // 27 novembre 2026, notte: anche San Pietro e le tegole col taglio (i piani che aprono il tetto): il loro programma con i due piani nasceva all'entrata nella basilica, un fermo di un secondo sul banco; ora nasce qui, al primo passo (provato e scartato: il taglio dentro lo shader dei monumenti, che rendeva quattro volte più lenta la compilazione di tutti i loro programmi su Direct3D)
     folla.forEach(function(F){ MAGLIE.forEach(function(t){ pf.push([F[t],F[t].visible]); F[t].visible=true; }); });
     L.forEach(function(m){ m.visible=true; });
     try{ if(RM.prepara) RM.prepara(conTaglio.concat(L,pf.map(function(q){ return q[0]; })),true); else RM.renderer.compile(RM.scene,RM.camera); }catch(e){}      // 27 novembre 2026, notte: renderer.compile preparava i programmi di tutta la scena con chiavi diverse da quelle del disegno (sul banco 1,2 secondi di compilazioni che poi non servivano, e quelle vere arrivavano lo stesso dentro la scena): ora si disegnano davvero, una volta, solo queste cose (RM.prepara in js/base.js)
     L.forEach(function(m,i){ m.visible=prima[i]; }); pf.forEach(function(q){ q[0].visible=q[1]; }); }
-  return {figli:RM.scene.children.slice(FIGLI800_0), mostra:mostra, taglio:taglio, posa:posa, VE:VE, regia:regia, compila:compila, pos:pos, Y:Y, X0:X0, Z0:Z0, chiave:chiave, ritratti:{carlo:rC, papa:rP, figlio:rF}, corona:corona, attivo:function(){ return acceso; }, k:function(){ return kT; }};
+  return {figli:RM.scene.children.slice(FIGLI800_0), mostra:mostra, taglio:taglio, posa:posa, VE:VE, regia:regia, compila:compila, taglia:taglia, daTagliare:function(){ return !tagliato; }, pos:pos, Y:Y, X0:X0, Z0:Z0, chiave:chiave, ritratti:{carlo:rC, papa:rP, figlio:rF}, corona:corona, attivo:function(){ return acceso; }, k:function(){ return kT; }};
 })();
 var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV); l'interno di San Pietro (interno800) resta costruito all'apertura
   var B=new RM.Costruttore(), i, x, z, e=Math.PI/2, Z=-108.1, franco=RM.col(0x3e5f7a), zA=V800.zAsse, CO=V800.CORSIA;      // e: rivolti a est, verso chi arriva
@@ -2435,7 +2438,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
     gm.userData.passo=at; return at; }
   if(!MENO){ cav.concat([capi,re]).forEach(function(m){ cammina(m,true); }); band.concat([aPiedi]).forEach(function(m){ cammina(m,false); }); }
   function passo(gm,k,s,v,cav){ var at=gm.userData.passo; if(!at) return; at.setXY(k,s/(cav?.16:.14)*6.2832,Math.min(1,v/.12)); }      // fase dalla strada fatta (un passo intero: 1,6 m il cavallo, 1,4 m l'uomo); ampiezza dalla velocità
-  function y(p){ var d=RM.distFiume(p.x,p.z); return d<7.5?.66:Math.max(p.y,.66-(d-7.5)*.33,sulSagrato(p.x,p.z)); }      // sul piano di ponte Elio (0,65, js/mura.js), poi giù per la rampa; in fondo sopra il sagrato
+  function y(p){ var d=RM.distFiume(p.x,p.z), hp=RM.hPonteElio?RM.hPonteElio(p.x,p.z):null; return hp!=null?Math.max(hp+.01,p.y):d<7.5?.66:Math.max(p.y,.66-(d-7.5)*.33,sulSagrato(p.x,p.z)); }      // sul piano di ponte Elio (0,65, js/mura.js), poi giù per la rampa; in fondo sopra il sagrato
   var VEL=.17, SA=53.2, SB=99.2, TA=7, TB=13.5, TC=6.2, ARR=FINE+2.6;      // al passo (1,7 m/s); ponte Elio (s 47,9-62,9) e la metà del portico; i tre momenti; Carlo in cima ai gradini
   function sTempo(t,rit){      // dove sta, lungo la strada, chi è rit secondi dietro la testa (alla fermata la coda si ferma dopo): s e velocità
     if(t<TA) return {s:SA+VEL*Math.max(0,t), v:t<0?0:VEL};
@@ -2511,7 +2514,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
 carlo800.T2=24+3; carlo800.FINE=24+2.6;      // FINE+3 e FINE+2,6 di sopra (FINE=24): servono prima della scena (le ombre e le viste ferme dell'800); la scena li riscrive uguali
 /* la vista dell'arrivo, all'apertura (la regia la vuole prima della scena): inquadra(0) di sopra, con gli stessi conti (la prova p1b la confronta con quella della scena) */
 var VISTA800=(function(){ var via=spezzata(V800.L), LUN=via(0).lung, SAG=quotaSu('pietro',-244,-108), p=via(Math.max(0,53.2-.7)/LUN,0), d=RM.distFiume(p.x,p.z);
-  var sul=(p.x>-248 && p.x<-242.6 && Math.abs(p.z+108)<3.6)?SAG:-1e9, y0=(d<7.5?.66:Math.max(p.y,.66-(d-7.5)*.33,sul))+.06, f=RM.fattoreVista(), o=[5.0,2.1,1.3];
+  var sul=(p.x>-248 && p.x<-242.6 && Math.abs(p.z+108)<3.6)?SAG:-1e9, hp=RM.hPonteElio?RM.hPonteElio(p.x,p.z):null, y0=(hp!=null?Math.max(hp+.01,p.y):d<7.5?.66:Math.max(p.y,.66-(d-7.5)*.33,sul))+.06, f=RM.fattoreVista(), o=[5.0,2.1,1.3];
   return {t:[p.x,p.z], c:[p.x+o[0]*f,y0+o[1]*f,p.z+o[2]*f]}; })();
 /* Con meno animazioni (24 novembre 2026, poi 25 per il secondo tempo): tre viste ferme, l'arrivo, dopo otto secondi la corona in primo piano, dopo sedici la navata */
 /* Le ombre dell'800 (25 novembre 2026; l'utente, sull'iPhone: «evitando che l'ombra faccia effetto flash»). Mentre la scena gira il riquadro della mappa delle ombre
@@ -3497,7 +3500,7 @@ VISTE.sacco455=VISTA455;
 VISTE.teodorico493=teatro493.vista;
 VISTE.prigionieri593=mira(VISTA593.g[0],VISTA593.g[1],VISTA593.c);
 VISTE.tombe476=aTerra(51.1,37.2,2.4,1.6,3.3);
-VISTE.pantheon609=vicino(-70,-72.5,5.6,6.2,-11.4);
+VISTE.pantheon609=vicino(-70.45,-72.03,5.6,6.2,-11.4);
 VISTE.leonina852=mira(-236,-117,[-224,RM.h(-233,-121)+6.2,-134.5]);      // da fuori, a nord-est: il cammino delle mura con la processione, porta San Pellegrino, San Pietro dietro
 VISTE.colosseo852=S852&&S852.vista||VISTE.leonina852;      // 852: prima il Colosseo (con meno animazioni direttamente San Pietro)
 /* Le viste date come [x, z, distanza] o come id di un monumento prima usavano RM.vola, che tiene la direzione da cui si guarda: la stessa tappa si vedeva da un lato o dall'altro
@@ -3612,15 +3615,17 @@ function chiudiScena(cambio){
 function chiedi(){
   var t=tappaOra; if(!t || costruendo || chiesta===t || !sceneDi(t).length) return;
   var L=PIGRE.filter(function(s){ return !s.auto && inAnno(s,t.anno) && !s.fatta; }), t0=performance.now();
-  costruendo=t; segna(); if(L.length) mostraVelo(true);
+  var T8=t.anno===800 && !!interno800 && interno800.daTagliare();      // San Pietro col taglio: il suo programma nasce qui, dietro il velo
+  costruendo=t; segna(); if(L.length || T8) mostraVelo(true);
   function giro(){
     if(tappaOra!==t){ costruendo=null; mostraVelo(false); L.forEach(function(s){ if(!s.fatta) lascia(s); }); segna(); return; }      // cambiata tappa a metà: si lascia tutto
     for(var i=0;i<L.length;i++) if(!L[i].fatta){ passo(L[i],30); requestAnimationFrame(giro); return; }
+    if(T8) interno800.taglia(true);
     if(t.anno===800 && interno800 && interno800.liberato && RM.prepara){ RM.prepara(interno800.figli,null,true); interno800.liberato=false; }      // l'interno di San Pietro, lasciato dalla scheda grafica alla chiusura di prima: torna su dietro il velo
     L.forEach(function(q){ if(q.figli){ if(RM.prepara) RM.prepara(q.figli,null,true); return; } [q.g,q.g2].forEach(function(g){ if(g && RM.prepara) RM.prepara([g],null,true); }); });      // pigraV: tutte le sue parti in un disegno di prova solo      // i programmi, prima di togliere il velo
     ultimaAttesa=Math.round(performance.now()-t0); costruendo=null; chiesta=t; modScena(RM_pagina.annoOra()); mostraVelo(false); segna();
     fermaTutte(); regia(t,'subito'); }      // anche a tutto schermo la vista va sulla scena chiesta (14 dicembre 2026, riserva 1335: prima restava dov'era e la scena non si vedeva)
-  if(L.length) requestAnimationFrame(function(){ requestAnimationFrame(giro); }); else giro();      // due fotogrammi: il velo si vede prima del lavoro
+  if(L.length || T8) requestAnimationFrame(function(){ requestAnimationFrame(giro); }); else giro();      // due fotogrammi: il velo si vede prima del lavoro
 }
 function mostraVelo(si){ var r=document.querySelector('.riquadro.roma'); if(!r) return;
   if(!veloEl){ veloEl=document.createElement('div'); veloEl.className='velo-scena'; veloEl.setAttribute('role','status'); veloEl.textContent='Preparo la scena…'; r.appendChild(veloEl); }

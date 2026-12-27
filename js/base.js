@@ -549,7 +549,7 @@ RM.ombraFissa=function(o){
    Solo sui dispositivi al tocco (TOCCO_Q). RM.ombreSempre=true rimette la regola di prima (per le prove nella stessa pagina). */
 var ombraMoto=-1e9, ombraVista={x:1e9,z:1e9,d:0};
 RM.frame.push(function(){
-  if(!sole.castShadow || ombreVia || ombraFissa) return;
+  if(!sole.castShadow || ombraFissa) return;
   var dist=camera.position.distanceTo(controlli.target), lato=Math.max(70,Math.min(420,dist*1.25)), x=lato>=420?10:controlli.target.x, z=lato>=420?0:controlli.target.z, ora=performance.now();
   if(Math.abs(x-ombraVista.x)+Math.abs(z-ombraVista.z)>dist*4e-4 || Math.abs(dist-ombraVista.d)>dist*4e-4) ombraMoto=ora;      // si muove ciò da cui dipende il riquadro: il punto guardato e la distanza (non la sola rotazione; non il dito giù e fermo: «premuto» può restare acceso, per esempio dopo il pointerdown finto di ?guarda)
   ombraVista.x=x; ombraVista.z=z; ombraVista.d=dist;
@@ -639,25 +639,41 @@ var VESTE_SUOLO_V=['{ vec2 pS=(vXZ-uBoxV.xy)*uBoxV.zw; vec2 dS=vec2(1.3/136.0,1.
   '    float aL=0.4*svS.a+0.15*(texture2D(tStatoV,pS+vec2(dS.x,0.0)).a+texture2D(tStatoV,pS-vec2(dS.x,0.0)).a+texture2D(tStatoV,pS+vec2(0.0,dS.y)).a+texture2D(tStatoV,pS-vec2(0.0,dS.y)).a);',
   '    citN=smoothstep(0.2,0.5,aL+jS)*smoothstep(0.12,0.35,svS.a+jS)*(1.0-smoothstep(0.3,0.8,svS.r))*smoothstep(0.0,0.25,vUrb.x)*(1.0-hoV)*(1.0-uTardo); }',      // 3 dicembre 2026, notte (giro delle periferie, src/design/audit-periferie.md): il battuto solo dove c'è costruito, cioè entro circa 50-70 m da una casa; prima arrivava a 150 m e copriva i vuoti delle periferie
   '  citV=max(smoothstep(mix(0.32,0.18,uTardo),mix(0.85,0.7,uTardo),svS.a+jS)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x,citN)*(1.0-0.8*uTardo);',      // stessa sera: anche attorno alle case sparse fuori porta l'alone si stringe; a uTardo 1 (dal 760) la soglia è quella di prima, e l'800 non cambia
-  '  vec3 btS=mix(vec3(0.172,0.154,0.128),vec3(0.128,0.118,0.104),1.0-uTardo)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',      // fino al 560 un poco più scuro e meno giallo (polvere e battuto calpestato); dal 760 il colore di prima
-  '  diffuseColor.rgb=mix(diffuseColor.rgb,btS,citV*0.88); }'].join(String.fromCharCode(10));
+  '  vec3 btS=mix(vec3(0.172,0.154,0.128),vec3(0.186,0.170,0.146),1.0-uTardo)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',      // fino al 560 un poco più scuro e meno giallo (polvere e battuto calpestato); dal 760 il colore di prima
+  '  diffuseColor.rgb=mix(diffuseColor.rgb,btS,citV*0.88);',
+  /* I FONDI FRA LE CASE (26 dicembre 2026): nel giro delle vedute del 300 il terreno fra i caseggiati e attorno ai monumenti era un piano bruno senza niente. Fino a circa il 650 si divide in aree di 15-40 m, ognuna
+     col suo fondo (battuto, cocciopesto, ghiaia, selce), con l'orlo mosso. SCHEMA: Tacito, Ann. XV 38 e 43, parla di vicoli storti e di cortili aperti (areae), nessuna fonte letta ne dà il disegno. Provati e tolti i
+     muretti fra un'area e l'altra: dall'alto facevano un tappeto a riquadri. */
+  '  if(uVeste>0.5 && uTardo<0.5){ float lk=smoothstep(0.55,0.95,vUrb.x)*(1.0-hoV)*(1.0-smoothstep(0.0,0.5,uTardo))*0.72; float pxL=length(vec2(length(dFdx(vXZ)),length(dFdy(vXZ))));',
+  '    if(lk>0.01){ vec2 wL=vXZ+vec2(7.0*sin(vXZ.y*0.033+1.3),7.0*sin(vXZ.x*0.029+2.1))+3.4*(mcA.rg-0.5)+1.1*(mcB.gb-0.5);',
+  '    vec2 fL=vec2(dot(wL,vec2(0.91,0.41))/4.1,dot(wL,vec2(-0.41,0.91))/3.0); fL.x+=0.37*floor(fL.y); vec2 iL=floor(fL); vec2 qL=fL-iL; float tL=hashC(iL,5.0);',
+  '    vec3 cL=vec3(1.0); if(tL<0.28) cL=vec3(0.84,0.83,0.84); else if(tL<0.46) cL=vec3(1.24,1.06,0.95); else if(tL<0.68) cL=vec3(1.3,1.26,1.18); else if(tL<0.84) cL=vec3(0.74,0.755,0.78);',
+  '    float bL=min(min(qL.x,1.0-qL.x)*4.1,min(qL.y,1.0-qL.y)*3.0); diffuseColor.rgb*=mix(vec3(1.0),cL*(0.9+0.2*mcB.g),lk*smoothstep(0.0,0.42+pxL,bL)); } }',
+  '  }'].join(String.fromCharCode(10));
 var VESTE_SUOLO_C=['  if(uVeste>0.5){ int ic=int(icF+0.5); vec3 rc=vec3(1.0); for(int k=0;k<9;k++){ if(k==ic) rc=uCampi[k]; }',      // 16 dicembre 2026: icF è il numero del campo con le tinte cambiate entro 12 km, lo stesso di campoSuolo
   '    diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(1.0),rc,0.75)*(0.92+0.16*mcB.g),camp*(1.0-vat)*(1.0-fadeC)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.18*camp);',      // un poco meno saturi: con la curva della passata finale la scacchiera dei campi da lontano gridava. Al Vaticano nessuna tinta per campo; da lontano la media
   '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.12,0.15,0.065),camp*siepe*0.4); }'].join(String.fromCharCode(10));      // siepi più chiare e più deboli (16 dicembre 2026)
 var VESTE_SUOLO_B=['if(uVeste>0.5){',
-  '  float ve=clamp((diffuseColor.g-diffuseColor.r*0.9)*10.0+0.6*hoV,0.0,1.0);',
+  /* 27 dicembre 2026: il Foro e la valle negli anni tardi erano una distesa di sabbia. L'erba cresce nei recinti abbandonati fino a farci pascolare il bestiame (vita di Adriano I, c. XLVII; Procopio VI 3, 10-11: src/testi/vita-roma-fonti.md):
+     dal 560 al 760 il suolo di città lontano dalle case prende erba bassa, a chiazze verdi e secche, e fra l'una e l'altra resta la terra. Quanta e dove è schema */
+  '  vec3 mcC=vec3(0.5); if(uTardo>0.01) mcC=texture2D(tMacchie,vXZ/3.3+0.23).rgb;',      // zolle e ciuffi da due a otto metri: da mezza altezza il suolo era sfumato come sabbia
+  '  float erT=uTardo*vUrb.x*(1.0-0.75*citV)*smoothstep(0.26,0.52,0.45*mcA.r+0.35*mcB.g+0.2*mcB.b+0.3*(mcC.g-0.5))*0.86; diffuseColor.rgb*=1.0+uTardo*vUrb.x*(0.5*(mcC.r-0.5)+0.55*(mcC.g-0.5)+0.5*(mcC.b-0.5)); diffuseColor.rgb*=1.0-0.16*uTardo*vUrb.x; if(erT>0.0) diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.108,0.120,0.062),vec3(0.182,0.165,0.108),smoothstep(0.38,0.68,0.6*mcB.r+0.4*mcA.b))*(0.78+0.44*mcA.g),erT);',
+  '  float ve=max(erT,clamp((diffuseColor.g-diffuseColor.r*0.9)*10.0+0.6*hoV,0.0,1.0));',
   '  float sc=smoothstep(0.55,0.8,mcB.r); float se=smoothstep(0.6,0.85,mcB.g*0.7+mcA.b*0.3);',
   '  vec3 cv=diffuseColor.rgb*(0.9+0.2*mcA.r)*(1.0-0.2*sc)*mix(vec3(1.0),vec3(1.2,1.07,0.7),0.55*se*(1.0-sc));',
   '  diffuseColor.rgb=mix(diffuseColor.rgb,cv,ve);',
   LUCE2?['  { float chi=smoothstep(0.52,0.78,mcA.b*0.55+mcA.r*0.45); float scu=smoothstep(0.5,0.78,mcA.g*0.6+mcB.r*0.4); float rg=smoothstep(0.55,0.8,mcB.g*0.5+mcA.g*0.5);',      // giro della luce (22 dicembre 2026): macchie larghe (20-100 m) di polvere chiara, terra scura e terra rossiccia, dove il suolo non è verde; sostituiscono i puntini uguali da lontano
-  '    vec3 tv=mix(vec3(1.0),vec3(1.3,1.22,1.05),chi*0.95); tv=mix(tv,vec3(0.66,0.62,0.56),scu*0.8*(1.0-chi)); tv*=mix(1.0,1.3,smoothstep(0.08,0.3,citV)*(1.0-smoothstep(0.45,0.8,citV))*(1.0-uTardo)); tv=mix(tv,tv*vec3(1.08,0.98,0.88),rg*0.5*(1.0-chi)); tv*=0.9+0.2*mcA.g; tv=mix(tv,vec3(dot(tv,vec3(0.3,0.59,0.11))),0.3*uTardo);',
+  '    vec3 tv=mix(vec3(1.0),vec3(1.3,1.22,1.05),chi*(0.95-0.6*uTardo)); tv=mix(tv,vec3(0.66,0.62,0.56),scu*0.8*(1.0-chi)); tv*=mix(1.0,1.3,smoothstep(0.08,0.3,citV)*(1.0-smoothstep(0.45,0.8,citV))*(1.0-uTardo)); tv=mix(tv,tv*vec3(1.08,0.98,0.88),rg*0.5*(1.0-chi)); tv*=0.9+0.2*mcA.g; tv=mix(tv,vec3(dot(tv,vec3(0.3,0.59,0.11))),0.3*uTardo);',
   '    diffuseColor.rgb*=mix(vec3(1.0),tv,(1.0-ve)*(1.0-0.55*citV)); }'].join(String.fromCharCode(10)):'',
   '  vec2 dxV=dFdx(vXZ); vec2 dyV=dFdy(vXZ); float fwV=sqrt(abs(dxV.x*dyV.y-dxV.y*dyV.x))*1.4;',
   '  if(fwV<0.9){ float kE=1.0-smoothstep('+(LUCE2?'0.007,0.035':'0.35,0.9')+',fwV);',      // la camera non scende sotto i 160 m dal punto guardato: un pixel copre 10-30 cm, e dell'erba si leggono i cespi (da mezzo metro a tre), non i fili
   '    vec3 de=vec3(1.0); vec3 dt=vec3(1.0);',
   '    if(ve>0.02){ de=pow(texture2D(tErba,mat2(0.8,-0.6,0.6,0.8)*vXZ/7.5+0.37).rgb,vec3(2.2))/uMediaE; de=mix(de,vec3(1.0),0.85*(1.0-smoothstep(0.008,0.03,fwV))); float wP=1.0-smoothstep(0.22,0.4,fwV); if(wP>0.0) de*=mix(vec3(1.0),pow(texture2D(tErba,vXZ/2.4).rgb,vec3(2.2))/uMediaE,wP); }',      // il prodotto delle due scale (non la media, che spegneva il contrasto): cespi piccoli dentro chiazze più grandi; la piccola solo dove si legge
   '    if(ve<0.98) dt=pow(texture2D(tTerra,vXZ/2.1+0.11).rgb,vec3(2.2))/uMediaT;',
-  '    diffuseColor.rgb*=mix(vec3(1.0),clamp(mix(dt,de,ve),0.35,1.8),kE*0.85); } }'].join(String.fromCharCode(10));
+  '    diffuseColor.rgb*=mix(vec3(1.0),clamp(mix(dt,de,ve),0.35,1.8),kE*0.85); }',
+  /* 27 dicembre 2026: terra ed erba secca degli anni tardi erano troppo gialle: misurate croma 38 (Lab) accanto alla basilica Giulia; nelle fotografie dal drone della valle del Colosseo (settembre 2021, Wikimedia Commons)
+     terra ed erba secca stanno fra 8 e 25. Dal 560 al 760 la croma scende di quasi metà in città e di un quarto in campagna; dove il suolo è verde meno */
+  '  float luT=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11)); diffuseColor.rgb=mix(diffuseColor.rgb,luT*vec3(1.05,1.0,0.86),uTardo*mix(0.3,0.56,vUrb.x)*(1.0-0.3*ve)); }'].join(String.fromCharCode(10));
 /* Trame della veste del PC (solo con RM.VESTE), disegnate una volta su tela e ripetute senza giunte:
    - erba: vista dall'alto, cespi più scuri, fili chiari e secchi, terra fra i cespi (piastrelle di 24 e 75 m: si leggono i cespi da mezzo metro a tre, da lontano la media);
    - terra: terra battuta con sassi, ghiaia e qualche solco (piastrella di 21 m);
@@ -692,8 +708,8 @@ function trameVeste(){
     for(k=0;k<14000*f;k++){ x=r()*W; y=r()*H; rr=(.5+r()*1.1)*Math.max(.75,f); c=r(); g.fillStyle=c<.5?'rgba(170,158,138,'+(.3+.5*r()).toFixed(2)+')':c<.9?'rgba(74,63,50,'+(.3+.4*r()).toFixed(2)+')':'rgba(150,92,64,.55)'; g.fillRect(x,y,rr,rr); }      // ghiaia e granelli, qualche scheggia di laterizio
     for(k=0;k<900;k++){ x=r()*W; y=r()*H; rr=(1.1+1.9*r()*r())*Math.max(.7,f); c=r()<.6?'#a89c88':'#6f6353'; var a1=r()*3, sch=.6+.35*r(); giro(g,W,H,x,y,rr+2,function(X,Y){ g.fillStyle='rgba(48,40,31,.55)'; g.beginPath(); g.ellipse(X+rr*.35,Y+rr*.35,rr,rr*sch,a1,0,6.3); g.fill(); g.fillStyle=c; g.beginPath(); g.ellipse(X,Y,rr,rr*sch,a1,0,6.3); g.fill(); }); }      // i sassi più grossi, radi
     var rz=RM.casuale(2212), u=W/1024, j, a2, d2, tz;      // zolle, mucchietti di ghiaia e sterpi secchi di 10-40 cm (22 dicembre 2026, mattina): la grana che si vede da 50-200 m, dove la ghiaia fine si fonde e la terra restava una nebbia; gruppi di pezzetti, mai ovali; un seme a sé
-    for(k=0;k<1900;k++){ x=rz()*W; y=rz()*H; rr=(5+13*rz()*rz())*u; tz=rz(); c=tz<.46?'66,55,41':tz<.8?'178,165,138':tz<.93?'104,98,58':'140,88,62';
-      for(j=0;j<15;j++){ a2=rz()*6.283; d2=rr*Math.sqrt(rz()); var sx=(1.5+3.5*rz())*u, sy=(1.5+3*rz())*u; g.fillStyle='rgba('+c+','+(0.42*(.5+.5*rz())).toFixed(2)+')'; g.fillRect((x+Math.cos(a2)*d2+W)%W,(y+Math.sin(a2)*d2*.8+H)%H,sx,sy); } }
+    for(k=0;k<1900;k++){ x=rz()*W; y=rz()*H; rr=(7+24*rz()*rz())*u; tz=rz(); c=tz<.5?'88,75,57':tz<.94?'160,146,120':tz<.98?'116,107,76':'128,94,74';
+      for(j=0;j<15;j++){ a2=rz()*6.283; d2=rr*Math.sqrt(rz()); var sx=(1+2.2*rz())*u, sy=(1+2*rz())*u; g.fillStyle='rgba('+c+','+(0.36*(.4+.6*rz())).toFixed(2)+')'; g.fillRect((x+Math.cos(a2)*d2+W)%W,(y+Math.sin(a2)*d2*.8+H)%H,sx,sy); } }
     /* fine zolle */
     for(k=0;k<6;k++){ y=r()*H; if(k<3) for(x=0;x<W;x+=2){ var yy=y+Math.sin(x/W*12.566+k)*3*q; g.fillStyle='rgba(70,58,44,.045)'; g.fillRect(x,(yy+H)%H,2,1.6*q); g.fillRect(x,(yy+.4*q+H)%H,2,.8*q); } }      // solchi di ruote
   });
@@ -830,7 +846,10 @@ function posaSuolo(){
         'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.27,0.25,0.15)*(0.8+0.4*pe),smoothstep(0.025,0.2,vPend)*0.8);',
         /* le scarpate ripide (4 dicembre 2026, giro dei difetti; riserve 493, 516, 517): oltre i 35-40 gradi il pendio non è più il color paglia chiaro del colle ma terra scura
            e ciuffi d'erba a chiazze, più scuri dove è più ripido; nessun muro di sostegno (nessuna fonte letta lo dà). Vale per ogni pendio così ripido, ripiani e colli */
-        TV?'float ripS=smoothstep(0.14,0.42,vPend); if(ripS>0.0){ vec3 scS=mix(vec3(0.105,0.083,0.058),vec3(0.078,0.096,0.042),smoothstep(0.4,0.62,mcB.g*0.6+mcA.r*0.4)); diffuseColor.rgb=mix(diffuseColor.rgb,scS*(0.72+0.56*mcB.r)*(0.9+0.2*mcA.b),ripS*0.85); }'
+        TV?['float ripS=smoothstep(0.14,0.42,vPend); if(ripS>0.0){ mat3 vmR=mat3(viewMatrix); vec3 nW=abs(normalize(vNormal)*vmR); vec3 pW=cameraPosition-vViewPosition*vmR; float wR=smoothstep(0.35,0.65,nW.x/(nW.x+nW.z+0.0001)); vec2 aR=vec2(pW.x,pW.y); vec2 bR=vec2(pW.z,pW.y);',      // 26 dicembre 2026: la trama si legge sulla parete (due proiezioni di fianco mescolate): letta dall'alto si stirava in strisce verdi e gialle lungo tutta la rupe
+          '  vec3 gR=mix(texture2D(tMacchie,aR/3.1).rgb,texture2D(tMacchie,bR/3.1).rgb,wR); vec3 dR=mix(texture2D(tMacchie,aR/0.74+0.4).rgb,texture2D(tMacchie,bR/0.74+0.4).rgb,wR); vec3 sR=mix(texture2D(tMacchie,vec2(aR.x/6.3,aR.y/1.2)).rgb,texture2D(tMacchie,vec2(bR.x/6.3,bR.y/1.2)).rgb,wR);',
+          '  vec3 scS=mix(vec3(0.074,0.058,0.040),vec3(0.125,0.102,0.074),smoothstep(0.45,0.66,sR.b*0.6+dR.g*0.25+gR.g*0.15)*smoothstep(0.2,0.5,vPend)); float erS=smoothstep(0.44,0.6,gR.b*0.45+dR.g*0.35+dR.b*0.2+0.35*(0.42-vPend)); scS=mix(scS,vec3(0.040,0.052,0.021)*(0.6+0.9*dR.b),erS*0.9);',      // terra, banchi di tufo a strati e cespi dove è meno ripido: colori e disegno sono schema
+          '  diffuseColor.rgb=mix(diffuseColor.rgb,scS*(0.62+0.76*dR.r),ripS*0.92); }'].join(A)
           :'float ripS=smoothstep(0.14,0.42,vPend); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.105,0.083,0.058),vec3(0.078,0.096,0.042),smoothstep(0.35,0.65,pe))*(0.8+0.4*pe),ripS*0.85);',
         /* da vicino il terreno prende una grana più fine (ciuffi, sassi), che sfuma quando ci si allontana e non sfarfalla */
         /* 24 novembre 2026: la grana più fine (g2, passo di 5 cm) si spegne prima dell'altra e il contrasto è più basso: da vicino era una puntinatura dura */
@@ -842,7 +861,8 @@ function posaSuolo(){
         'float lont=smoothstep(480.0,820.0,length(vXZ));',
         'vec3 carta=vec3(0.83,0.74,0.56)*(0.95+0.05*sin(vXZ.x*0.09)*sin(vXZ.y*0.09));',
         'float tratto=1.0-0.3*smoothstep(0.9,1.0,sin((vXZ.x+vXZ.y)*0.4))*smoothstep(0.25,0.8,lont);',
-        'diffuseColor.rgb=mix(diffuseColor.rgb,carta*tratto,lont);'].join(A));
+        'diffuseColor.rgb=mix(diffuseColor.rgb,carta*tratto,lont);'].join(A))
+      .replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+A+'reflectedLight.directSpecular*=1.0-0.9*uTardo;');      // 27 dicembre 2026: terra ed erba non riflettono il sole radente
   };
   var suolo=new THREE.Mesh(geo,matSuolo);
   suolo.receiveShadow=true; suolo.userData.gruppo='suolo'; scene.add(suolo); RM.suolo=suolo;
@@ -1071,7 +1091,9 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '    bt=mix(bt,batt,smoothstep(0.62,0.9,dd)*0.5); col=mix(col,bt,batA); }'+(SP?'':' strR=(1.0-batA)*(1.0-cop)*(1.0-manca)*(1.0-0.85*smoothstep(0.62,0.9,dd))*(1.0-crep); strG*=mix(strR,1.0,crep*(1.0-batA)); strP*=strR;'),      // il rilievo solo dove la pietra si vede: non sul battuto, sulla terra e nei buchi      // dove la via è più consumata il battuto si scurisce verso la terra dei sentieri
       '  col=mix(col,vec3(0.172,0.146,0.076)*(0.85+0.3*gra),orlo*(1.0-lontS)*(1.0-vic)*(1.0-smoothstep(0.03,0.42,mrgV)));',      // il sentiero prende il tono dell'erba prima di finire: niente orlo netto (22 dicembre 2026)
       '  col=mix(col,vec3(0.52,0.46,0.37)*(0.9+0.2*mM.r),lontS*0.6*(1.0-fuori)*(1.0-vic)*max(ten,1.0-smoothstep(0.3,0.7,dd)));',      // la polvere chiara delle vie ancora battute, vista da lontano (non sui vicoli: dall'alto dell'800 disegnavano una griglia chiara)
+      '  col=mix(col,dot(col,vec3(0.3,0.59,0.11))*vec3(0.95,0.90,0.77),0.5*uTardoS); col*=1.0-0.3*uTardoS*smoothstep(0.1,0.3,dot(col,vec3(0.3,0.59,0.11)));',      // 27 dicembre 2026: come il suolo attorno, meno gialla e un poco più scura negli anni tardi
       '  diffuseColor.rgb=col; } } }'].join(A));
+  sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+A+'reflectedLight.directSpecular*=1.0-0.85*uTardoS;');      // 27 dicembre 2026: polvere e terra sulla via lasciata, niente riflesso radente
   if(!SP) sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>'+A+'if(strK>0.0){ vec3 sR1=cross(strSy,normal); vec3 sR2=cross(normal,strSx); float sDt=dot(strSx,sR1)*faceDirection; vec3 sG=sign(sDt)*(strG.x*sR1+strG.y*sR2); sG*=min(1.0,0.32*abs(sDt)/max(length(sG),1e-12)); normal=normalize(normalize(abs(sDt)*normal-sG)+(viewMatrix*vec4(strT.x,0.0,strT.y,0.0)).xyz*strR); }')
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>'+A+'roughnessFactor=mix(roughnessFactor,0.82,strP*uVeste);'); };      // la normale piegata dall'altezza (come FOGLIE_N) e il lucido sui piani e nei solchi
 
@@ -1258,8 +1280,8 @@ function pileFiume(anno){
   if(!PILE){ PILE=[]; PONTI_F=[]; var c=RM.curvaFiume;
     RM.ponti.forEach(function(p){
       var xs=null, r=.42, dal=-1e9, fino=1e9;
-      if(p.id==='pontesublicio'){ xs=[]; for(var x=-p.mezzo+.5;x<p.mezzo;x+=1.1) if(Math.abs(x)<5.2) xs.push(x); r=.16; fino=500; }
-      else if(p.pile){ xs=p.pile.map(function(q){ return q[0]; }); r=Math.max(.12,p.pile[0][1]*1.2); }      // Fabricio e Cestio (27 novembre 2026): le pile vere dei due ponti dell'isola, da js/mura.js (il Cestio ha sempre la forma di Graziano, come il ponte disegnato)
+      if(p.id==='pontesublicio' && !p.pile){ xs=[]; for(var x=-p.mezzo+.5;x<p.mezzo;x+=1.1) if(Math.abs(x)<5.2) xs.push(x); r=.16; fino=500; }
+      else if(p.pile){ xs=p.pile.map(function(q){ return q[0]; }); r=Math.max(.12,p.pile[0][1]*1.2); if(p.dal!=null) dal=p.dal; if(p.fino!=null) fino=p.fino; }      // Fabricio e Cestio (27 novembre 2026): le pile vere dei due ponti dell'isola, da js/mura.js (il Cestio ha sempre la forma di Graziano, come il ponte disegnato)
       else if(p.id!=='pontefabricio' && p.id!=='pontecestio'){ xs=[-4.4,-1.5,1.5,4.4]; if(p.id==='ponteprobo') dal=280; }
       if(!xs) return;
       var m=1e9, tm=0, i, q; for(i=0;i<=1200;i++){ q=c.getPoint(i/1200); var dd=(q.x-p.x)*(q.x-p.x)+(q.z-p.z)*(q.z-p.z); if(dd<m){ m=dd; tm=i/1200; } }
@@ -1717,7 +1739,8 @@ RM.viaBassa=(function(){ var c=Math.cos(.5), s=Math.sin(.5); return function(x,z
    (il lastricato di PIAZZE in js/citta.js, che lo legge da qui; a est arriva sotto i monumenti) il suo nastro scende alla quota del lastricato (5 cm di scena sul suolo) e prende
    aTenuta -0,6: lastre di travertino come attorno, senza marciapiedi né selce. Chi cammina sulla via trova la quota giusta da RM.quotaStrada, che legge la maglia. */
 RM.PIAZZA_FLAMINIO=[[-81.151,-9.61],[-79.426,-12.861],[-62.42,-3.82],[-60.5,-3.9],[-55.6,.3],[-55.55,1.5],[-56.2,8],[-57.9,8.8],[-83.13,-4.06]];
-var SOPRA_PIAZZA={23:[[-79.2,-12.74],[-62.42,-3.82],[-60.5,-3.9],[-52,0],[-52,11.4],[-83.13,-4.06]]};
+var SOPRA_PIAZZA={23:[[-79.2,-12.74],[-62.42,-3.82],[-60.5,-3.9],[-52,0],[-52,11.4],[-83.13,-4.06]],
+  42:[[-38.75,-87.2],[-57.6,-88],[-57.6,-74.8],[-38.75,-74.4]]};      // 26 dicembre 2026: il tratto dalla via Lata al tempio di Adriano finisce all'orlo della piazza
 function sopraPiazza(x,z,iv){ return SOPRA_PIAZZA[iv]?dPoli(SOPRA_PIAZZA[iv],x,z):-1; }      // quanto si è dentro la piazza (negativo fuori, o per una via che non vi passa)
 function stradeIncroci(fitta,tenuta,materiale){
   var S=RM.STRADE, W=TOPO.stradeLarghe, NS=S.length, hq=RM.hSuolo||RM.h, i, j, k, t0=performance.now();
@@ -2028,7 +2051,7 @@ var ESPO=1.07, PIEDE_ORA=-1, PEN=1, RIMB=RM.col(0x9e8b6f);
 var EMI_TARDO=RM.col(0xddcdb8);      // 21 dicembre 2026 (giro della pietra): negli anni tardi il cielo che riempie le ombre è meno azzurro; col travertino e il marmo non più crema le rovine in ombra venivano violacee, nelle fotografie il travertino in ombra è bruno. Non in «bassa», di notte né nell'interno dell'800
 function suoloEmi(){ emi.color.copy(G.emiSu); if(G===G2 && !RM.pietraPrima) emi.color.lerp(EMI_TARDO,.45*(RM.tardo||0)*PEN); emi.color.lerp(N.emiSu,RM.notte||0); emi.groundColor.copy(G.emiGiu); if(G===G2 && !RM.tonoPrima) emi.groundColor.lerp(RIMB,PEN); emi.groundColor.lerp(N.emiGiu,RM.notte||0); }
 function soleColore(){ var n=RM.notte||0, v=RM.velo*(1-n), td=(RM.tardo||0)*(1-n), al=(RM.albaScena||0)*(1-n), w=G===G2&&!RM.pietraPrima?1-PEN:0, i0=G.iSole+(ISOLE_VECCHIO-G.iSole)*w;      // w: quanto si torna al sole di prima (l'interno dell'800)
-  sole.color.copy(G.sole).lerp(SOLE_VECCHIO,w).lerp(SOLE_TARDO,.35*td*(1-w)).lerp(SOLE_ALBA,.35*td*w).lerp(SOLE_ALBA,.6*al).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(i0+(N.iSole-i0)*n)*(1-.62*v)*(1+.15*td); }
+  sole.color.copy(G.sole).lerp(SOLE_VECCHIO,w).lerp(SOLE_TARDO,.35*td*(1-w)).lerp(SOLE_ALBA,.35*td*w).lerp(SOLE_ALBA,.6*al).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(i0+(N.iSole-i0)*n)*(1-.62*v)*(1+.08*td); }      // 27 dicembre 2026: da 1,15 a 1,08 (le piazze lasciate al sole si bruciavano)
 function tonoOmbre(daLuce){ var p=1, l8=RM.prova800&&RM.prova800.lumi; if(l8) p=Math.max(0,Math.min(1,(l8.uPen.value-.3)/.7));
   if(p!==PEN){ PEN=p; if(!daLuce){ suoloEmi(); soleColore(); } }
   var q=RM.tonoPrima?0:(1-(RM.notte||0))*p, k=Math.round(q*64); if(k===PIEDE_ORA && renderer.toneMappingExposure===ESPO+8*k) return; PIEDE_ORA=k; renderer.toneMappingExposure=ESPO+8*k; }
@@ -2042,7 +2065,7 @@ RM.applicaLuce=function(n){
   cielo.material.uniforms.alto.value.copy(G.alto).lerp(N.alto,n).lerp(VELO.alto,v*.85); cielo.material.uniforms.basso.value.copy(G.basso).lerp(N.basso,n).lerp(VELO.basso,v*.85);
   scene.fog.color.copy(cielo.material.uniforms.basso.value);
   var al=(RM.albaScena||0)*(1-n);      // la luce degli anni tardi (td, in soleColore; si veda RM.tardo): zero fino al 550 e di notte; al: la luce d'alba di una scena (RM.albaScena, js/scene-tappe.js, 846), zero fuori dalla scena
-  suoloEmi(); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v);
+  suoloEmi(); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v)*(1+(G===G2?.16:0)*(RM.tardo||0)*(1-n)*PEN);      // 27 dicembre 2026: negli anni tardi le facce in ombra erano a L 30 (mattone, tufo), nelle fotografie dei Fori stanno fra 38 e 48
   if(al>0){ cielo.material.uniforms.basso.value.lerp(ALBA_CIELO,.55*al); scene.fog.color.copy(cielo.material.uniforms.basso.value); }      // 21 dicembre 2026: l'orizzonte rosato dell'alba (solo colori, nessun programma nuovo)
   soleColore();
   if(FIUME_VAR) RM.notteFiume.value=n; else RM.matFiume.color.copy(fiumeG).lerp(fiumeN,n);      // le varianti in prova scuriscono l'acqua nello shader
@@ -2060,11 +2083,13 @@ RM.applicaLuce(0);
    Serve WebGL2; altrimenti si disegna direttamente, con l'antialias della tela. */
 /* nella passata dei contorni, con la veste: l'occlusione (quattro letture che coprono la scacchiera 2x2 della mezza risoluzione) e la foschia della distanza (non sul cielo) */
 var VESTE_POST_C=['  if(uVeste>0.5){',
-  '    if(uAO>0.0){ vec2 ua=vUv*aoK; float ao=0.25*(texture2D(tAO,min(ua+px,uLimA)).r+texture2D(tAO,min(ua-px,uLimA)).r+texture2D(tAO,min(ua+vec2(px.x,-px.y),uLimA)).r+texture2D(tAO,min(ua+vec2(-px.x,px.y),uLimA)).r);',      // aoK: la mezza risoluzione è arrotondata per eccesso, così ogni suo pixel copre esattamente due pixel della tela (25 novembre 2026); con la scala adattiva aoK porta anche la parte usata e uLimA ferma le letture dentro (a scala 1 vale 2: nessun limite)
-  '      float aoK=uAO*(1.0-0.5*notte)*(1.0-0.35*smoothstep(250.0,700.0,p))*'+(RM.luce2?'(0.25+0.75*smoothstep(3.0,12.0,p))':'1.0')+'; c*=mix(vec3(1.0),vec3(1.0)-(1.0-ao)*vec3(0.82,1.0,1.22),aoK); }',      // da lontano più leggera: dalla vista d'insieme scuriva i vicoli fino a sporcare la città
-  RM.luce2?'    { float lq=dot(c,vec3(0.3,0.59,0.11)); float wS=(1.0-smoothstep(0.1,0.45,lq))*(1.0-notte); c*=vec3(1.0+0.06*wS,1.0+0.02*wS,1.0-0.03*wS); }':'',      // le ombre calde (22 dicembre 2026): nelle ombre il rimbalzo del suolo e delle facciate al sole non è azzurro; solo toni scuri, di giorno
+  '    if(uAO>0.0){ ivec2 iA=ivec2(gl_FragCoord.xy)/2, mA=min(textureSize(tAO,0)-1,ivec2(uLimA*vec2(textureSize(tAO,0)))); float lA=log2(1.0+p)*21.98, tA=31.7*(0.004*p+3.0*(min(abs(pa-p),abs(pb-p))+min(abs(pc-p),abs(pd-p))))/(1.0+p); float sA=0.0, wA=0.0;',      // 26 dicembre 2026: nove letture pesate 1-2-1 (le quattro rotazioni della scacchiera pesano uguale) e contate solo se stanno sulla stessa superficie: la profondità sta in verde e blu, in logaritmo (21,98 = 255/11,6). Prima quattro medie senza confronto: l'ombra di un portico colava sulle colonne e sulla cornice davanti. uLimA ferma le letture nella parte usata (scala adattiva)
+  '      for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec3 vA=texelFetch(tAO,clamp(iA+ivec2(i,j),ivec2(0),mA),0).rgb; float w=float((2-abs(i))*(2-abs(j)))*(1.002-smoothstep(tA,2.5*tA,abs(vA.g*255.0+vA.b-lA))); sA+=w*vA.r; wA+=w; } float ao=sA/wA;',
+  '      float aoK=uAO*(1.0-0.5*notte)*(1.0-0.35*smoothstep(250.0,700.0,p))*'+(RM.luce2?'(0.25+0.75*smoothstep(3.0,12.0,p))':'1.0')+'; aoK*=1.0-0.45*(1.0-notte)*smoothstep(0.42,0.85,dot(c,vec3(0.3,0.59,0.11))); c*=mix(vec3(1.0),vec3(1.0)-(1.0-ao)*vec3(0.88,1.0,1.12),aoK); }',      // da lontano più leggera: dalla vista d'insieme scuriva i vicoli fino a sporcare la città
+  RM.luce2?'    { float lq=dot(c,vec3(0.3,0.59,0.11)); float wS=(1.0-smoothstep(0.1,0.45,lq))*(1.0-notte); c*=vec3(1.0+0.06*wS,1.0+0.02*wS,1.0-0.03*wS); float wQ=(1.0-smoothstep(0.2,0.6,lq))*(1.0-notte)*smoothstep(0.12,0.34,(c.r-c.g)/max(c.r,0.02)); c=mix(c,vec3(dot(c,vec3(0.3,0.59,0.11)))*vec3(1.05,0.99,0.93),0.62*wQ)*(1.0+0.1*wQ); }':'',      // le ombre calde (22 dicembre 2026): nelle ombre il rimbalzo del suolo e delle facciate al sole non è azzurro; solo toni scuri, di giorno
   '    float hz=(1.0-exp(-max(0.0,p-60.0)*0.0006))*0.38*uHazeK*step(p,3000.0);',      // uHazeK (27 novembre 2026): negli anni tardi la foschia si alleggerisce, perché le moli in rovina si stacchino dalla veduta larga; fino al 550 vale 1
   '    c=mix(c,uHaze,hz); contorno*=1.0-min(1.0,hz*1.5); }'].join(String.fromCharCode(10));
+var NITIDO=/[?&]nitido=no/.test(location.search)?'0.0':'1.1';      // ?nitido=no: senza la nitidezza della passata finale (per le prove)
 var post=null, ALTA=1;      // ALTA: quante volte i pixel dello schermo ha la tela degli effetti (1; 1,25 o 1,5 con l'«alta qualità», più sotto)
 /* Per i colonnati che da lontano diventano una fascia (js/costruttore.js): dov'è l'occhio e quanti pixel fa un'unità a distanza 1. Si aggiornano a ogni disegno,
    anche per l'ombra, che così sceglie colonne o fascia come le vede la camera e non come le vede il sole (24 novembre 2026) */
@@ -2121,7 +2146,7 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
     '  for(int j=0;j<2;j++){ float tm=0.5*(tl+th); vec3 S=P+R*tm; vec2 uv=vec2(uPr.x*S.x/(-S.z)-uPr.z,uPr.y*S.y/(-S.z)-uPr.w)*0.5+0.5; if(-S.z-profL(uv)>0.0) th=tm; else tl=tm; }',
     '  vec3 S=P+R*th; vec2 uv=vec2(uPr.x*S.x/(-S.z)-uPr.z,uPr.y*S.y/(-S.z)-uPr.w)*0.5+0.5;',
     '  vec4 h=textureLod(tCol,min(uv*uS,uLim),0.0); if(h.a<0.95) return c;',      // mai l'acqua stessa
-    '  float bordo=min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y)); float fade=smoothstep(0.0,0.07,bordo)*(1.0-smoothstep(uRM.x,uRM.y,th/(d*0.6+6.0)));',
+    '  float bordo=min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y)); float fade=smoothstep(0.0,0.07,bordo)*(1.0-smoothstep(uRM.x,uRM.y,th/(d*0.6+6.0)))*(1.0-smoothstep(0.55,0.98,th/(max(0.1,pw*3.0)*pow(gr,uRPassi-1.0))));',      // 25 dicembre 2026: dove il raggio arriva al limite dei suoi passi il riflesso sfuma, non si taglia di netto (il bordo orizzontale sotto i ponti)
     '  vec3 r=mix(vec3(dot(h.rgb,vec3(0.3,0.4,0.3))),h.rgb,0.72)*vec3(0.56,0.65,0.63);',      // acqua torbida: il riflesso più scuro e meno saturo del vero
     '  return mix(c,r,min(1.0,k*uRL.w)*fade); }','#endif'].join(NL);
   var matC=new THREE.ShaderMaterial({ depthTest:false, depthWrite:false, toneMapped:false,
@@ -2174,13 +2199,16 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
            cambiava da una riga all'altra. Le normali, prese dalle differenze fra pixel vicini, saltavano su quelle righe: righe orizzontali ferme sullo schermo. */
         '  ivec2 tx=min(ivec2(gl_FragCoord.xy)*2,ivec2(uMaxT)); vec2 u0=(vec2(tx)+0.5)*px;',      // uMaxT: l'ultimo pixel della parte disegnata (a scala 1 quello della tela)
         '  float d=lin(texelFetch(tProf,tx,0).x); if(d>3000.0){ gl_FragColor=vec4(1.0); return; }',
-        '  vec3 P=posV(u0,d); vec3 N=normalize(cross(dFdx(P),dFdy(P)));',
+        /* 26 dicembre 2026: la normale dal vicino più prossimo in profondità, per lato (quattro letture). Con dFdx e dFdy, sugli spigoli, prendeva punti di due cose diverse: su lesene, cornici e statue lontane l'occlusione
+           faceva macchie brune a chiazze che sembravano sporco del marmo */
+        '  vec3 P=posV(u0,d); ivec2 mT=ivec2(uMaxT); float dl=lin(texelFetch(tProf,max(tx-ivec2(2,0),ivec2(0)),0).x), dr=lin(texelFetch(tProf,min(tx+ivec2(2,0),mT),0).x), dg=lin(texelFetch(tProf,max(tx-ivec2(0,2),ivec2(0)),0).x), ds=lin(texelFetch(tProf,min(tx+ivec2(0,2),mT),0).x);',
+        '  vec2 ox=vec2(2.0*px.x,0.0), oy=vec2(0.0,2.0*px.y); vec3 Dx=abs(dl-d)<abs(dr-d)?P-posV(u0-ox,dl):posV(u0+ox,dr)-P; vec3 Dy=abs(dg-d)<abs(ds-d)?P-posV(u0-oy,dg):posV(u0+oy,ds)-P; vec3 N=normalize(cross(Dx,Dy));',
         '  float R=0.07+0.09*smoothstep(3.0,25.0,d)+d*0.0042+0.5*smoothstep(10.0,40.0,d); float rpx=min(R*uPxS/d,70.0);',                                    // raggio nel mondo e sullo schermo (pixel della tela piena)
         '  vec2 sc=mod(floor(gl_FragCoord.xy),2.0); float a0=(sc.x*2.0+sc.y)*0.3927; float ca=cos(a0); float sa=sin(a0); mat2 ro=mat2(ca,sa,-sa,ca);',
         '  float s=0.0; float R2=R*R;',
         '  for(int i=0;i<12;i++){ if(float(i)>=uNAO) break; float t=(float(i)+0.6)/uNAO; float a=float(i)*2.39996; vec2 o=ro*vec2(cos(a),sin(a))*sqrt(t)*rpx*px; vec2 uv=(floor((u0+o)/px)+0.5)*px;',      // quante prove: RM.QUALITA.aoN; ogni prova cade al centro di un pixel della tela, mai su un confine
         '    vec3 v=posV(uv,prof(uv))-P; float vv=dot(v,v); s+=max(0.0,dot(v,N)*inversesqrt(vv+1e-6)-0.08)*(1.0-smoothstep(R2,R2*4.0,vv)); }',
-        '  float ao=clamp(1.0-s*1.68/uNAO,0.0,1.0); gl_FragColor=vec4(ao,ao,ao,1.0);',
+        '  float ao=clamp(1.0-s*1.68/uNAO,0.0,1.0); float tA=log2(1.0+d)*21.98; gl_FragColor=vec4(ao,floor(tA)/255.0,fract(tA),1.0);',
         '}'].join(NL) });
   }
   /* FXAA nella forma breve di Timothy Lottes (nove letture): cerca la direzione del bordo dai quattro angoli e media lungo quella */
@@ -2196,11 +2224,11 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
       'float lum(vec3 c){ return dot(c,vec3(0.299,0.587,0.114)); }',
       'void main(){',
       '  dV=vUv*uS-vUv;',
-      '  vec3 c;',
-      '  if(scala>1.01){ vec2 o=px*scala*0.25;',                                                     // tela più grande dello schermo («alta qualità»): ogni pixel è la media di quattro letture bilineari, al posto dell'FXAA
+      '  vec3 c, nA, nB, nC, nD;',
+      '  if(scala>1.01){ vec2 o=px*scala*0.25, u=px*scala; nA=texture2D(tCol,vUv+vec2(u.x,0.0)).rgb; nB=texture2D(tCol,vUv-vec2(u.x,0.0)).rgb; nC=texture2D(tCol,vUv+vec2(0.0,u.y)).rgb; nD=texture2D(tCol,vUv-vec2(0.0,u.y)).rgb;',                                                     // tela più grande dello schermo («alta qualità»): ogni pixel è la media di quattro letture bilineari, al posto dell'FXAA
       '    c=0.25*(texture2D(tCol,vUv-o).rgb+texture2D(tCol,vUv+vec2(o.x,-o.y)).rgb+texture2D(tCol,vUv+vec2(-o.x,o.y)).rgb+texture2D(tCol,vUv+o).rgb); } else {',
       '  vec3 cM=texture2D(tCol,vUv).rgb;',
-      '  float lNO=lum(texture2D(tCol,vUv+vec2(-px.x,-px.y)).rgb), lNE=lum(texture2D(tCol,vUv+vec2(px.x,-px.y)).rgb), lSO=lum(texture2D(tCol,vUv+vec2(-px.x,px.y)).rgb), lSE=lum(texture2D(tCol,vUv+px).rgb), lM=lum(cM);',
+      '  nA=texture2D(tCol,vUv+vec2(-px.x,-px.y)).rgb; nB=texture2D(tCol,vUv+vec2(px.x,-px.y)).rgb; nC=texture2D(tCol,vUv+vec2(-px.x,px.y)).rgb; nD=texture2D(tCol,vUv+px).rgb; float lNO=lum(nA), lNE=lum(nB), lSO=lum(nC), lSE=lum(nD), lM=lum(cM);',
       '  float l0=min(lM,min(min(lNO,lNE),min(lSO,lSE))), l1=max(lM,max(max(lNO,lNE),max(lSO,lSE)));',
       '  vec2 dir=vec2(-((lNO+lNE)-(lSO+lSE)),(lNO+lSO)-(lNE+lSE));',
       '  float riduci=max((lNO+lNE+lSO+lSE)*0.03125,0.0078125);',
@@ -2210,6 +2238,9 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
       '  float lB=lum(cB);',
       '  c=(lB<l0||lB>l1)?cA:cB; }',
       '  '+FUOCO,
+      /* 26 dicembre 2026: nitidezza adattiva (il principio è quello del «contrast adaptive sharpening»: meno dove il contrasto è già forte o vicino al bianco e al nero). La media di quattro letture e l'FXAA ammorbidiscono tutto di
+         circa un pixel, e capitelli, tegole e giunti sembravano sfocati. Il risultato resta fra il minimo e il massimo dei vicini, con poco margine: niente aloni sui profili */
+      '  { vec3 mnN=min(c,min(min(nA,nB),min(nC,nD))), mxN=max(c,max(max(nA,nB),max(nC,nD))); float hN=max(lum(mxN),0.001), kN='+NITIDO+'*(1.0-fuoco)*sqrt(clamp(min(lum(mnN),1.0-min(1.0,lum(mxN)))/hN,0.0,1.0)); c=clamp(c+kN*(c-0.25*(nA+nB+nC+nD)),mnN-0.02,mxN+0.02); }',
       '  if(fuoco>0.02){ vec2 r=px*fuoco*2.1*dens*scala;',                                                // la sfocatura ha la stessa larghezza sullo schermo a ogni risoluzione
       '    c=(c*2.0+texture2D(tCol,vUv+vec2(r.x,0.0)).rgb+texture2D(tCol,vUv-vec2(r.x,0.0)).rgb+texture2D(tCol,vUv+vec2(0.0,r.y)).rgb+texture2D(tCol,vUv-vec2(0.0,r.y)).rgb',
       '      +texture2D(tCol,vUv+r*0.7).rgb+texture2D(tCol,vUv-r*0.7).rgb+texture2D(tCol,vUv+vec2(r.x,-r.y)*0.7).rgb+texture2D(tCol,vUv+vec2(-r.x,r.y)*0.7).rgb)/10.0; }',
@@ -2280,17 +2311,13 @@ if(window.ResizeObserver) new ResizeObserver(misura).observe(contenitore);
    - dopo sei medie di fila a pieno ritmo si prova a risalire di un gradino di risoluzione; se non regge si torna giù e non si riprova più; in tutto si risale al massimo tre volte.
    I fotogrammi in cui l'anno sta cambiando non contano: lì si ricostruisce mezza città. ?qualita=fissa lo spegne (per le prove). RM.livello = gradino corrente, 0 = tutto. */
 RM.livello=0;
-/* Le ombre spente (26 dicembre 2026): prima si metteva sole.castShadow=false, e per three una luce senza ombra vuole programmi diversi: al primo fotogramma se ne rifacevano una quarantina tutti insieme,
-   e la città restava ferma mezzo minuto (misurato: 26,9 e 33,6 s), proprio sui computer più lenti. Ora la luce resta com'è: la mappa delle ombre non si rifà più e lo scarto della profondità (bias) porta
-   tutta la scena oltre il fondo della mappa, dove lo shader di three risponde «al sole» senza leggerla. Nessun programma nuovo. */
-var ombreVia=false, biasOmbre=0;
 var PR0=renderer.getPixelRatio(), prReg=PR0, PR_MIN=PR0>1?1:.8, GRADINI=[];
 (function(){ var q=PR0; while(q>PR_MIN+.01){ q=Math.round(q*.82*100)/100; if(q-PR_MIN<.2) q=PR_MIN; GRADINI.push(q); } GRADINI.push('ombre','leggero'); })();
 function metti(n){                                   // porta la scena al gradino n
   var pr=PR0, ombre=true, leggero=false, k, g;
   for(k=0;k<n;k++){ g=GRADINI[k]; if(typeof g==='number') pr=g; else if(g==='ombre') ombre=false; else leggero=true; }
   if(Math.abs(prReg-pr)>.001){ prReg=pr; misura(); }
-  if(ombreVia===ombre){ ombreVia=!ombre; if(ombreVia){ biasOmbre=sole.shadow.bias; sole.shadow.bias=10; sole.shadow.autoUpdate=false; } else { sole.shadow.bias=biasOmbre; sole.shadow.autoUpdate=true; renderer.shadowMap.needsUpdate=true; } }
+  if(sole.castShadow!==ombre){ sole.castShadow=ombre; renderer.shadowMap.needsUpdate=true; }
   RM.leggero=leggero;
   RM.livello=n;
 }
@@ -2569,7 +2596,7 @@ RM.qualita={ nomi:NOMI_Q, scala:SCALA.map(function(g){ return NOMI_Q[g]; }), gra
 applicaQ();
 /* le file dei moduli caricati dopo (js/scene-tappe.js) si completano e si riapplicano a pagina pronta */
 document.addEventListener('DOMContentLoaded',function(){ applicaQ(); });
-RM.regolatore={ gradini:GRADINI, regola:regola, stato:function(){ return {livello:RM.livello, pr:renderer.getPixelRatio(), ombre:sole.castShadow&&!ombreVia, leggero:!!RM.leggero, fermo:fermo, noSalita:noSalita, ris:ALTA, qualita:nomeQ()}; },
+RM.regolatore={ gradini:GRADINI, regola:regola, stato:function(){ return {livello:RM.livello, pr:renderer.getPixelRatio(), ombre:sole.castShadow, leggero:!!RM.leggero, fermo:fermo, noSalita:noSalita, ris:ALTA, qualita:nomeQ()}; },
   alta:{ stato:function(){ return {gradino:nomeQ(), ris:ALTA, adatta:altaAdatta, ritorni:alta.ritorni, spenta:alta.spenta, motivo:alta.motivo, partenza:NOMI_Q[SCALA[alta.partenza]], misura:avvio.fatta, blocco:Math.max(0,Math.round(alta.blocco-performance.now()))}; }, passo:passoAlta,
     azzera:function(){ altaAdatta=!qScelta; avvio.fatta=true; avvio.carico=0; alta.partenza=P_DEF; mettiAlta(P_DEF,'azzera'); riparti(); alta.calmo=true; } } };      // per le prove
 /* ---- La scala adattiva (28 novembre 2026, quinto giro della fluidità sul telefono; l'utente dall'iPhone: «Inizialmente andava a 60 FPS anche in qualità massima ora invece
@@ -2734,7 +2761,8 @@ RM.riquadri=(function(){
           if(c.swF!==c.fatta || !c.swM.equals(o.matrix)){ c.swF=c.fatta; c.swM=(c.swM||new THREE.Matrix4()).copy(o.matrix); c.sw=[];      // le sfere delle copie nel mondo, rifatte solo quando cambiano le copie o la maglia (28 novembre 2026: prima a ogni fotogramma in cui la camera si muoveva, un migliaio di matrici per fotogramma)
             for(k=0;k<c.copie.length;k++){ q=c.copie[k]; if(!q || !q.count){ c.sw[k]=null; continue; } q.matrix.copy(o.matrix); q.updateMatrixWorld(); c.sw[k]=new THREE.Sphere().copy(q.geometry.boundingSphere).applyMatrix4(q.matrixWorld); } }
           var tot=0, dentro=0, nd=0; for(k=0;k<c.copie.length;k++){ if(!c.sw[k]) continue; tot+=c.tri[k]; if(fr.intersectsSphere(c.sw[k])){ dentro+=c.tri[k]; nd++; } }
-        usa=tot>0 && dentro<tot*SOGLIA && (nd-1)*DISEGNO<tot-dentro; c.quota=tot?dentro/tot:0; } }      // conviene solo se i triangoli risparmiati pagano i disegni in più
+        var vero=o.count*(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3; usa=tot===0 || dentro<vero*SOGLIA && (nd-1)*DISEGNO<vero-dentro; c.quota=vero?dentro/vero:0; } }      // 26 dicembre 2026: il conto si fa su ciò che la maglia intera disegna davvero, comprese le istanze spente (scala zero): prima, con tutte le istanze spente (gli spezzoni degli acquedotti nel 300), si disegnava l'originale intero, 191.000 triangoli a vuoto
+           // conviene solo se i triangoli risparmiati pagano i disegni in più
       else c.scelta=null;      // non scelta adesso: alla prossima volta si rifà il conto
       c.usa=usa;
       for(k=0;k<c.copie.length;k++){ q=c.copie[k]; if(!q) continue; q.visible=usa && q.count>0;
@@ -2858,13 +2886,15 @@ if(renderer.capabilities.isWebGL2) (function(){
     for(k in u){ v=u[k].value; if(typeof v==='number') uc[k].value=v; else uc[k].value.copy(v); if(pu) pu.setValue(gl,k,uc[k].value); }
     if(m.color){ c.color.copy(m.color); if(pu) pu.setValue(gl,'diffuse',c.color); } }
   /* Prima la profondità dei monumenti grandi sullo schermo (22 dicembre 2026, notte; RM.primaProfondita in js/costruttore.js, dove stanno le misure). Al primo disegno a colori della scena, prima di
-     ogni altro, i monumenti la cui sfera è larga almeno PRIMA_R volte la distanza scrivono la sola profondità, dal più vicino; poi tutto si disegna come sempre. Solo sul PC. ?prima=no lo spegne
-     (anche RM.fluido.prima=false a pagina aperta). */
-  RM.fluido.prima=!/[?&]prima=no/.test(location.search) && !RM.piccolo && !RM.telDef && !TOCCO_Q;
-  var PRIMA_R=.2, primaOra=false, primaCand=[], primaGiro=0, primaPronta=false, primaS=new THREE.Sphere(), primaM=new THREE.Matrix4(), primaF=new THREE.Frustum(), primaPos=new THREE.Vector3(), primaScelti=[], primaVecchio=scene.onBeforeRender;
-  scene.onBeforeRender=function(r,s,camera){ if(primaVecchio) primaVecchio.apply(this,arguments); primaOra=RM.fluido.prima && camera===RM.camera && !!RM.primaProfondita; };
+     ogni altro, i monumenti la cui sfera è larga almeno PRIMA_R volte la distanza scrivono la sola profondità, dal più vicino; poi tutto si disegna come sempre. ?prima=no lo spegne
+     (anche RM.fluido.prima=false a pagina aperta).
+     27 dicembre 2026: anche sui dispositivi al tocco e con la soglia da 0,2 a 0,05 (millisecondi della scheda grafica, minimo di tre giri, soglia 0,2 e 0,05: PC Foro 800 30,6 e 24,2, città 800 31,5 e 27,4,
+     Suburra 300 18,8 e 18,7; telefono emulato, spenta e 0,05: 35,8 e 20,1, 28,0 e 18,4, 11,7 e 11,2). Su un telefono vero non è provato: ?prima=no torna a prima. */
+  RM.fluido.prima=!/[?&]prima=no/.test(location.search);
+  var PRIMA_R=+((location.search.match(/[?&]primar=([.\d]+)/)||[0,.05])[1]), PRIMA_UG=!/[?&]uguale=no/.test(location.search), primaFatta=0, primaOra=false, primaCand=[], primaGiro=0, primaPronta=false, primaS=new THREE.Sphere(), primaM=new THREE.Matrix4(), primaF=new THREE.Frustum(), primaPos=new THREE.Vector3(), primaScelti=[], primaVecchio=scene.onBeforeRender;
+  scene.onBeforeRender=function(r,s,camera){ if(primaVecchio) primaVecchio.apply(this,arguments); primaFatta=0; primaOra=RM.fluido.prima && camera===RM.camera && !!RM.primaProfondita; };
   function inVista(o){ for(;o;o=o.parent) if(!o.visible) return false; return true; }
-  function primaDisegna(camera,sc){ var i, k, o, g, d; RM.fluido.primaN=0;
+  function primaDisegna(camera,sc){ var i, k, o, g, d; RM.fluido.primaN=0; primaFatta=primaGiro+1;
     if((primaGiro++)%180===0){ primaCand.length=0; scene.traverse(function(q){ if(q.isMesh && !q.isInstancedMesh && q.material && q.material.userData && q.material.userData.rovina && !q.material.isMeshDepthMaterial) primaCand.push(q); }); }
     primaF.setFromProjectionMatrix(primaM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)); primaPos.setFromMatrixPosition(camera.matrixWorld); primaScelti.length=0;
     for(i=0;i<primaCand.length;i++){ o=primaCand[i]; g=o.geometry; if(!g || !g.attributes.position || !inVista(o)) continue; if(!g.boundingSphere) g.computeBoundingSphere();
@@ -2872,9 +2902,9 @@ if(renderer.capabilities.isWebGL2) (function(){
       o.__pd=Math.max(0,d-primaS.radius); primaScelti.push(o); }
     if(!primaScelti.length && primaPronta) return;
     primaScelti.sort(function(a,b){ return a.__pd-b.__pd; }); if(preparando) primaScelti.length=Math.min(1,primaScelti.length);
-    var pm=RM.primaProfondita(); ultimo=null;
+    var pm=RM.primaProfondita(); ultimo=null; pm.polygonOffset=!PRIMA_UG;
     for(k=0;k<primaScelti.length;k++){ o=primaScelti[k]; o.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld); o.normalMatrix.getNormalMatrix(o.modelViewMatrix);
-      copia(o.material,pm); ultimo=null; ORIG.call(renderer,camera,sc,o.geometry,pm,o,null); ultimo=pm; primaPronta=true; }
+      copia(o.material,pm); ultimo=null; ORIG.call(renderer,camera,sc,o.geometry,pm,o,null); ultimo=pm; primaPronta=true; o.__pg=primaFatta; }
     RM.fluido.primaN=primaScelti.length; ultimo=null; }
   renderer.renderBufferDirect=function(camera,sc,geometry,material,object,group){
     if(primaOra && sc===scene && camera===RM.camera){ primaOra=false; primaDisegna(camera,sc); object.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,object.matrixWorld); object.normalMatrix.getNormalMatrix(object.modelViewMatrix); }
@@ -2883,7 +2913,8 @@ if(renderer.capabilities.isWebGL2) (function(){
       group=group.ombraCasa;
     }
     if(object.isInstancedMesh!==true && material && material.userData && material.userData.rovina){ var cm=comune(material);
-      if(cm){ copia(material,cm); ultimo=null; ORIG.call(this,camera,sc,geometry,cm,object,group); ultimo=cm; return; } }
+      if(cm){ copia(material,cm); ultimo=null; var ug=PRIMA_UG && primaFatta && object.__pg===primaFatta && camera===RM.camera && sc===scene; cm.depthWrite=!ug; cm.polygonOffset=ug; cm.polygonOffsetUnits=ug?-4:0;      // 26 dicembre 2026: dove la profondità c'è già, il colore si calcola una volta sola per punto; quattro passi di margine, perché su altre schede grafiche i due calcoli possono differire dell'ultima cifra
+        ORIG.call(this,camera,sc,geometry,cm,object,group); cm.depthWrite=true; cm.polygonOffset=false; cm.polygonOffsetUnits=0; ultimo=cm; return; } }
     ultimo=null;
     if(object.isInstancedMesh===true && RM.fluido.istanze && material && !material.isShaderMaterial && geometry && !geometry.isInstancedBufferGeometry){
       var prof=material.isMeshDepthMaterial||material.isMeshDistanceMaterial, col=object.instanceColor!==null;
@@ -2954,12 +2985,19 @@ function giroQuieto(scad){ quietoInCorso=false; if(RM.preparaAlVelo || !quieti.l
     quietoInCorso=true; if(quietiChiesti<quieti.length && libero>0) ozio(giroQuieto); else setTimeout(function(){ ozio(giroQuieto); },80); return; }
   if(pigro && !pigro.dati.programmiMs){ pigro.dati.programmiMs=Math.round(performance.now()); pigro.dati.programmi=p0; }
   while(quieti.length && (n===0 || scad.timeRemaining()>6)){ var e=quieti.shift(); n++; if(!e.m.parent) continue;
-    if(pigro){ quietiChiesti=Math.max(0,quietiChiesti-1); pigro.inizio(); RM.prepara([e.m]); if(pigro.manca && (e.giri=(e.giri||0)+1)<60) quieti.push(e); if((renderer.info.programs||[]).length!==p0 || pigro.manca) break; continue; }
+    if(pigro){ quietiChiesti=Math.max(0,quietiChiesti-1); pigro.inizio(); RM.prepara([e.m]); if(pigro.manca && (e.giri=(e.giri||0)+1)<60) quieti.push(e); else if(e.poi) e.poi(); if((renderer.info.programs||[]).length!==p0 || pigro.manca) break; continue; }
     RM.prepara([e.m],false,e.ombre && RM.fuoriVista);      // i programmi delle ombre solo se la città non si vede: la mappa disegnata con una maglia sola non deve comparire
     if((renderer.info.programs||[]).length!==p0) break; }      // ne è nato uno: si cede il passo
   if(!quieti.length && quietoOmbre){ quietoOmbre=false; RM.chiediOmbra(); }
   if(quieti.length){ quietoInCorso=true; if(pigro && pigro.manca) setTimeout(function(){ ozio(giroQuieto); },60); else ozio(giroQuieto); }
   else if(pigro && !pigro.dati.tuttoMs) pigro.dati.tuttoMs=Math.round(performance.now()); }
+/* 27 dicembre 2026: le versioni rare. Il programma dei monumenti è uno solo e lungo; il Testaccio, che ha una trama, e San Pietro, che la scena dell'800 taglia con due piani, ne vogliono ciascuno una versione
+   loro: chieste dietro il velo facevano aspettare da sole da dodici a ventisette secondi. RM.rara(prova,poi): prova() dà un materiale che chiede quella versione; si prepara a pagina ferma, poi si chiama poi().
+   Restituisce false dove i programmi non si preparano così (telefoni, Safari): lì chi chiama mette subito la sua versione, come prima. */
+RM.rara=function(prova,poi){ if(!pigro) return false;
+  var g=new THREE.BoxGeometry(.01,.01,.01), n=g.attributes.position.count, o; g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3));
+  o=new THREE.Mesh(g,prova()); o.receiveShadow=true; o.visible=false; o.position.y=-900; scene.add(o); quietiVisti.set(o.material,{}); quietiVisti.get(o.material)[chiaveMat(o)]=1;
+  quieti.push({m:o, ombre:false, poi:function(){ scene.remove(o); g.dispose(); if(poi) poi(); }}); return true; };
 /* 28 novembre 2026, sera: su Safari per iPhone (al tocco e senza requestIdleCallback) la preparazione di tutti i programmi NON parte più: nel confronto fra le versioni fatto
    dall'utente, la pagina di oggi «com'è in rete» faceva 11 fotogrammi al secondo con fermi oltre il secondo per decine di secondi dopo il caricamento (89 programmi
    contro 54, la scena disegnata una volta e mezza per fotogramma), peggio che con tutti i pixel e senza preparazione (20). ?prepara=1 la riaccende lì. */
@@ -3200,29 +3238,37 @@ RM.vertici=(function(){
       idx[i]=nu; cache[p]=++nu; if(nu>troppi) return -1; }
     return nu; }
   /* I dettagli minuti segnati da B.fine (js/costruttore.js) passano in coda, a gruppi interi di tre vertici: g.userData.grosso è quanti ne restano davanti */
-  function inCoda(g){ var F=g.attributes.fine, f=F.array, n=F.count, i, k, j, nome, a, z, d, s, nG=0; g.deleteAttribute('fine');
-    if(g.index || (g.userData&&g.userData.codaFissa)) return; for(i=0;i<n;i+=3) if(!f[i]) nG+=3; if(nG===n || nG===0) return;
+  function inCoda(g){ var F=g.attributes.fine, f=F.array, n=F.count, i, k, l, nome, a, z, d, s, N=[0,0,0,0,0]; g.deleteAttribute('fine');
+    if(g.index || (g.userData&&g.userData.codaFissa)) return; for(i=0;i<n;i+=3) N[f[i]|0]+=3; if(N[0]===n || N[0]===0) return;
     for(nome in g.attributes){ a=g.attributes[nome]; if(a.count!==n || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) return; }
-    for(nome in g.attributes){ a=g.attributes[nome]; z=a.itemSize*3; s=a.array; d=new s.constructor(s.length); j=0; k=nG/3*z;
-      var i1, o, e, m, fi;      // a blocchi: i triangoli di seguito con lo stesso segno si copiano insieme (26 dicembre 2026, costruzione svelta)
-      for(i=0;i<n;i=i1){ fi=!!f[i]; for(i1=i+3;i1<n && !!f[i1]===fi;i1+=3); o=i*a.itemSize; e=i1*a.itemSize; if(e>s.length) e=s.length; m=fi?k:j;
-        if(e-o>48) d.set(s.subarray(o,e),m); else while(o<e) d[m++]=s[o++]; if(fi) k+=(i1-i)*a.itemSize; else j+=(i1-i)*a.itemSize; }
-      a.array=d; a.needsUpdate=true; }
-    g.userData.grosso=nG; dati.fini=(dati.fini||0)+n-nG; }
+    var i1, o, e, m, L0=N[4], C=[L0,L0+N[0],L0+N[0]+N[1],L0+N[0]+N[1]+N[2],0];      // in testa le forme da lontano (grado 4, B.lontano)
+    for(nome in g.attributes){ a=g.attributes[nome]; z=a.itemSize*3; s=a.array; d=new s.constructor(s.length); l=C.map(function(c){ return c/3*z; });
+      for(i=0;i<n;i=i1){ k=f[i]|0; for(i1=i+3;i1<n && (f[i1]|0)===k;i1+=3); o=i*a.itemSize; e=Math.min(i1*a.itemSize,s.length); m=l[k]; if(e-o>48) d.set(s.subarray(o,e),m); else while(o<e) d[m++]=s[o++]; l[k]+=(i1-i)*a.itemSize; } a.array=d; a.needsUpdate=true; }      // a blocchi: i triangoli di seguito dello stesso grado si copiano insieme (26 dicembre 2026, costruzione svelta)
+    g.userData.grosso=N[0]+L0; g.userData.lontani=L0; g.userData.gradi=[C[1],C[2],C[3],Infinity]; dati.fini=(dati.fini||0)+n-N[0]; }      // gradi: quanti vertici si disegnano al grado 0 (solo il grosso), 1 (con i pezzi fini), 2 (con i medi), 3 (tutto)
   function applica(){
     var t0=performance.now(), esclusi=new Set(), scelti=new Set(), i, g;
     scene.traverse(function(o){ if(!o.geometry) return;
       var viva=!o.isMesh || o.isSkinnedMesh || (o.userData && o.userData.copiaDi) || (o.geometry.userData && o.geometry.userData.viva) || o.geometry.isInstancedBufferGeometry;
       if(!viva){ for(var q=o;q;q=q.parent) if(q.userData && q.userData.gruppo==='vita'){ viva=true; break; } }
       if(viva) esclusi.add(o.geometry); else scelti.add(o.geometry); });
-    for(i=0;i<reg.length;i++){ g=WR?reg[i].deref():reg[i]; if(g && !g.userData.morta && !esclusi.has(g)) scelti.add(g); }
+    for(i=0;i<reg.length;i++){ g=WR?reg[i].deref():reg[i]; if(g && !g.userData.morta && !esclusi.has(g) && !scelti.has(g)) attesa.add(g); }      // 27 dicembre 2026: le geometrie fuori scena (le varianti degli altri anni) si riordinano dopo l'apertura, o quando servono (dati.pronta)
     reg.length=0;
     esclusi.forEach(function(x){ if(x.attributes && x.attributes.fine) x.deleteAttribute('fine'); });
     scelti.forEach(function(x){ if(!esclusi.has(x) && x.attributes.fine) inCoda(x); });
     scelti.forEach(function(x){ if(esclusi.has(x)) return; dati.esaminate++; if(!indicizza(x)) dati.saltate++; });
     cacheV=idxV=null; scarto.length=0; dati.fatto=true; dati.ms=+(performance.now()-t0).toFixed(1); }
-  if(!NO) document.addEventListener('DOMContentLoaded',function(){ try{ applica(); }catch(e){ console.warn('Vertici riusati: interrotto',e); } });
-  function morta(){ this.userData.morta=true; }      // chi chiama dispose() ha finito con quella geometria (di solito ne ha fatta una nuova al suo posto): non si indicizza una geometria già scartata
+  if(!NO) document.addEventListener('DOMContentLoaded',function(){ try{ applica(); }catch(e){ console.warn('Vertici riusati: interrotto',e); }
+    RM.moduli.push(inScena); RM.frame.push(smaltisci); });
+  function inScena(){ if(attesa.size) scene.traverse(function(o){ if(o.geometry && attesa.has(o.geometry)) una(o.geometry); }); }
+  function smaltisci(){ if(!attesa.size) return; inScena(); if(!RM.disegnata || daVelo(performance.now())<3000) return; var t0=performance.now(); while(attesa.size && performance.now()-t0<4) una(attesa.values().next().value); if(!attesa.size){ cacheV=idxV=null; scarto.length=0; } }
+  /* 27 dicembre 2026: ciò che all'apertura non è in scena aspetta qui; una geometria per fotogramma a pagina aperta, e subito se un cambio d'anno la mette in scena (dati.pronta, dal modulo in coda qui sotto) */
+  var attesa=new Set();
+  function una(g){ attesa.delete(g); if(g.userData.morta) return; if(g.attributes.fine) inCoda(g); dati.esaminate++; if(!indicizza(g)) dati.saltate++; }
+  dati.attesa=attesa;
+  dati.pronta=function(g){ if(g && attesa.has(g)) una(g); return g; };
+  dati.tardi=function(g){ if(!NO && dati.fatto) una(g); return g; };      // una variante nata a pagina aperta
+  dati.svuota=function(){ attesa.forEach(una); cacheV=idxV=null; scarto.length=0; };      // per le prove
+  function morta(){ this.userData.morta=true; attesa.delete(this); }      // chi chiama dispose() ha finito con quella geometria (di solito ne ha fatta una nuova al suo posto): non si indicizza una geometria già scartata
   dati.registra=function(g){ if(NO || dati.fatto) return; g.addEventListener('dispose',morta); reg.push(WR?new WeakRef(g):g); };      // le geometrie del costruttore, anche quelle che non stanno in scena (varianti degli anni)
   return dati; })();
 RM.preparaAlVelo=preparaAllAvvio;
@@ -3479,7 +3525,6 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
   controlli.update();
   if(RM.dopoControlli) RM.dopoControlli();      // 5 dicembre 2026: la camera del visitatore non entra nel terreno, nell'acqua, nelle case e nei muri (js/camera.js)
   if(ombraChiesta && (ombraSporca || (ora-ombraFatta>(TOCCO_Q?200:66) && !(TOCCO_Q && ora-ultimoAnno<150)))){ renderer.shadowMap.needsUpdate=true; ombraChiesta=false; ombraSporca=false; ombraFatta=ora; }      // 28 novembre 2026: sui dispositivi al tocco nel viaggio fra due tappe la mappa delle ombre aspetta l'arrivo (ogni rifacimento è un secondo disegno di tutta la città). Prima (27 novembre 2026, notte) nel viaggio la mappa delle ombre si rifaceva cinque volte al secondo, non quindici: sul banco da telefono ogni rifacimento costava da 5 a 24 millesimi di scheda grafica; all'arrivo si rifà sempre una volta dopo l'ultimo cambio, come prima
-  if(ombreVia && sole.shadow.bias!==10){ biasOmbre=sole.shadow.bias; sole.shadow.bias=10; }      // chi rifà il riquadro delle ombre (scene, interni) ne riscrive lo scarto
   if(rifai){ rifai=false; misura(); }      // un cambio di densità chiesto dopo il fotogramma di prima: la tela della pagina si rifà qui, prima di disegnare, e non resta vuota sullo schermo
   if(post && post.attivo){
     if(Math.abs(post.tela.width-renderer.domElement.width*ALTA)>renderer.domElement.width*ALTA*.02) misura();      // chi ha disegnato fuori dal ciclo (i fotogrammi delle infografiche) ha rimesso la tela a 1
