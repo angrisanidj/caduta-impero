@@ -2786,3 +2786,19 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - ROVINE DEL FORO nell'800: Basilica Giulia, Emilia, Saturno e piazza di Traiano; suolo con erba bassa, terra e lastre che si leggono; tronchi degli alberi. Voto dei giudici 6,14: le forme dei pilastri e dei crolli sono ancora da rifare.
 - L'ingresso in Roma dal PC: aperture alternate del 27 dicembre, rete e nuova: PC 1280 x 800 40-44 e 45-46 secondi; telefono emulato 40-48 e 43-49 (qui senza il freno della scheda di un telefono vero). La scena di Carlo Magno, la prima volta, resta qualche secondo dietro il velo «Preparo la scena…» (6 s sul telefono emulato): il taglio di San Pietro si prepara lì. Da guardare su un telefono vero: che i monumenti non abbiano buchi o tremolii (la profondità ora si scrive prima anche lì; `?prima=no` torna a com'era)
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 330 · 27 dicembre 2026 · Difetti, scena di Carlo Magno, cinta leonina, città dell'800
+- CARLO MAGNO, dal telefono: aprire Roma nell'800 e toccare «Guarda la scena». Il velo «Preparo la scena…» deve durare meno di un secondo (prima circa 6). Se il tocco arriva nei primi secondi dopo l'apertura può durare ancora un poco.
+- CINTA LEONINA nelle infografiche «Le mura di Roma» (quadro 13) e «San Pietro» (quadro 10): muro pieno di mattoni con torri quadre, senza arcate.
+- TAVOLE NOTTURNE del «Sacco del 410» e di «Roma si svuota»: la città è quella rifatta.
+- BASILICA GIULIA nell'800, dalla via e da sopra: arcate intere per lunghi tratti, il crollo in mezzo, terra e macerie al piede dei pilastri.
+- GIARDINO DELLA DOMUS TIBERIANA nel 235: peschiera ferma (non trema), siepi che si fermano all'orlo, nessun albero dentro la fontana.
+- PORTICO DELL'OPPIO accanto alle Terme di Tito nel 235: si appoggia al muro, non lo attraversa.
+- SERAPEO: due gradini bassi davanti alla scala, verso il colle. TEATRO DI POMPEO: l'angolo sud-est del portico poggia su un basamento.
+- LATERANO nell'800 e nell'852: la via si ferma davanti alla sala degli undici letti.
+- ALBERI della città nell'800, da vicino e da lontano: devono essere come prima, tronchi compresi (cambia solo il modo di disegnarli).
+- CITTÀ DELL'800 a confronto con quella del 300: da terra nel Foro dev'essere più svelta di ieri; dall'alto quasi come ieri, e resta più pesante del 300. Dire se si sente.
+- CAMMINANDO e girando in fretta nel Foro dell'800 e del 300: nessun monumento deve comparire di colpo o mancare. Se succede, riprovare con `?coperti=no` in fondo all'indirizzo di `roma.html` e dirmi se sparisce.
+- DALL'ALTO, allontanandosi e avvicinandosi: le colonne dei templi e gli archi del Colosseo non devono scattare. Se succede, riprovare con `?remoti=no`.
+- META SUDANS accanto al Colosseo: ora poggia sul lastricato (prima stava in aria). PORTICO DI BALBO e recinto dell'ISEO: i pilastri arrivano a terra.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

@@ -266,7 +266,8 @@ return function(B,Y0,f){
       if(PC) (function(y0,h,fr){ B.dentro(mx,y0,mz,ry,function(B){ muroForato(B,L,h,.35,fr,TL,0);
         filari(B,-L/2,L/2,0,h-(ll<ord-1?.1:0),sl*.178,TL,fr.map(function(w){ return [w[0],w[1]+.1,-1,w[2]+.05]; }));
         mur.forEach(function(w){ var a=w[1]/2, ys=w[2]-a, k2; B.scatola(w[1]+.01,ys,.03,w[0],0,sl*.115,TMU); for(k2=1;k2<=3;k2++){ var tt=(k2-.5)/3, ww=2*a*Math.sqrt(Math.max(.01,1-tt*tt))+.02; B.scatola(ww,a/3+.004,.03,w[0],ys+a*(k2-1)/3,sl*.115,TMU); } });
-        if(ll<ord-1){ B.scatola(L+.1,.07,.52,0,h-.035,.12*sl,TV); B.scatola(L,.06,.012,0,h-.1,.18*sl,OMB); }
+        if(ll<ord-1){ var iu0=0, iu1=na, sot=function(q){ var u=-L/2+L/na*(q+.5); return gS(A[0]+ux*(u+L/2)+n[0]*.4,A[1]+uz*(u+L/2)+n[1]*.4)>y0+h-.02; }; while(iu0<na&&sot(iu0)) iu0++; while(iu1>iu0&&sot(iu1-1)) iu1--;      // 27 dicembre 2026: la fascia fra i due piani solo dove il muro è fuori terra; al capo est finiva 4 m dentro il colle
+          if(iu1>iu0){ var lv=L*(iu1-iu0)/na, cv=-L/2+L*(iu0+iu1)/2/na; B.scatola(lv+.1,.07,.52,cv,h-.035,.12*sl,TV); B.scatola(lv,.06,.012,cv,h-.1,.18*sl,OMB); } }
         B.fine(function(B){ var zf=sl*.182;
           fr.forEach(function(w){ if(!w[3]){ var k2, N=8, a=w[1]/2, ys=w[2]-a; for(k2=0;k2<N;k2++){ var t0=PI*(1-k2/N), t1=PI*(1-(k2+1)/N), b=a+.06, P0=[w[0]+a*Math.cos(t0),ys+a*Math.sin(t0),zf], P1=[w[0]+a*Math.cos(t1),ys+a*Math.sin(t1),zf], Q1=[w[0]+b*Math.cos(t1),ys+b*Math.sin(t1),zf], Q0=[w[0]+b*Math.cos(t0),ys+b*Math.sin(t0),zf]; if(sl>0) B.quad(P0,P1,Q1,Q0,TG); else B.quad(P1,P0,Q0,Q1,TG); } } });
           var m; for(m=0;m<na;m++){ var uc=-L/2+L/na*(m+.5); if(semePal(uc*7.3,h*3.1)<.3) B.scatola(.03,.2+.25*semePal(uc,h),.012,uc+.06,h-.16-.2*semePal(uc,h),sl*.18,COLATA); } }); }); })(y0,h,fr);
@@ -312,15 +313,25 @@ return function(B,Y0,f){
 
   /* ---- in cima: i viali, i giardini, la corte con l'esedra ---- */
   var yC=TT+.02, K0=KX0+DX, K1=KX1+DX, Z0=KZ0+DZ, Z1=KZ1+DZ, ZE=5.8;
+  /* 27 dicembre 2026: le siepi si fermano prima dell'orlo della peschiera (prima la attraversavano) */
+  function aggira(L,s){ var z=(s[2]+s[3])/2, q=(z-4.6)/.84; if(Math.abs(q)>=1 || s[1]-s[0]<s[3]-s[2]){ L.push(s); return L; } var h=.51*Math.sqrt(1-q*q), a=5.45-h, b=5.45+h;
+    if(s[1]<=a||s[0]>=b) L.push(s); else { if(a-s[0]>.06) L.push([s[0],a,s[2],s[3]]); if(s[1]-b>.06) L.push([b,s[1],s[2],s[3]]); } return L; }
   if(!selv&&!rov){
     [[-4.14,K0-.04,-.3,.3],[K1+.04,6.45,-.3,.3],[-4.6,-4.14,-4.9,1.4],[6.3,6.75,-4.9,4.9],[1.28,1.88,-9.4,Z0-.42],[1.28,1.88,Z1+.04,ZE]].forEach(function(r){ B.scatola(r[1]-r[0],.01,r[3]-r[2],(r[0]+r[1])/2,yC,(r[2]+r[3])/2,P.terra); });
     [[-4.14,-.5,-4.44,-2.3],[3.55,6.1,-4.44,-2.3],[-3.0,-.5,2.3,4.44],[3.55,6.1,2.3,4.44]].forEach(function(g,gi){
-      [[g[0],g[1],g[2],g[2]+.05],[g[0],g[1],g[3]-.05,g[3]],[g[0],g[0]+.05,g[2]+.05,g[3]-.05],[g[1]-.05,g[1],g[2]+.05,g[3]-.05]].forEach(function(s){ B.scatola(s[1]-s[0],.06,s[3]-s[2],(s[0]+s[1])/2,yC,(s[2]+s[3])/2,P.chioma); }); });
+      [[g[0],g[1],g[2],g[2]+.05],[g[0],g[1],g[3]-.05,g[3]],[g[0],g[0]+.05,g[2]+.05,g[3]-.05],[g[1]-.05,g[1],g[2]+.05,g[3]-.05]].reduce(aggira,[]).forEach(function(s){ B.scatola(s[1]-s[0],.06,s[3]-s[2],(s[0]+s[1])/2,yC,(s[2]+s[3])/2,P.chioma); }); });
     [[-5.5,-4.9],[5.0,5.6]].forEach(function(t){ [[K0+.1,1.2],[1.96,K1-.1]].forEach(function(u){ var ltA=B.lt; B.lt=3; B.scatola(u[1]-u[0]-.1,.04,t[1]-t[0]-.1,(u[0]+u[1])/2,yC,(t[0]+t[1])/2,PRATO); B.lt=ltA;
       [[u[0],u[1],t[0],t[0]+.05],[u[0],u[1],t[1]-.05,t[1]],[u[0],u[0]+.05,t[0]+.05,t[1]-.05],[u[1]-.05,u[1],t[0]+.05,t[1]-.05]].forEach(function(s){ B.scatola(s[1]-s[0],.07,s[3]-s[2],(s[0]+s[1])/2,yC,(s[2]+s[3])/2,P.chioma); }); }); });
   }
   /* le aiuole dei quattro giardini e il prato mosso (schema); dal 750 il verde cresce a chiazze, dall'800 anche cespugli e mucchi di macerie sul piano */
-  function chiazza(x,z,a,b,col,dy){ var lt0=B.lt, k, P0=[]; B.lt=3; for(k=0;k<9;k++){ var g=k*PI*2/9, r=.5+.34*semePal(x*3+k,z*5); P0.push([x+a*r*Math.cos(g),z+b*r*Math.sin(g)]); }      // chiazza storta, non un riquadro
+  /* 27 dicembre 2026: due chiazze (o una chiazza e un vialetto) che si toccano stavano a volte alla stessa quota e sfarfallavano: ognuna prende il primo livello libero, 4,5 cm uno dall'altro, sopra la terra dei vialetti */
+  var POSATE=[[KX0+1.41,KZ0+2.68,.55,.7,.02]];      // il pavimento dell'edificio di Giovanni VII, 2 cm sopra il piano della corte
+  if(rov) [[-.6,-1.1],[.7,.3],[-.4,1.3],[.6,-1.4]].forEach(function(q){ POSATE.push([q[0],q[1],.3,.26,.02]); });
+  var MONC=[[-3.6,-1.2,0],[-3.0,3.4,1],[4.9,-1.0,0],[4.2,3.2,1],[1.5,-4.6,1],[1.5,4.4,0]];
+  if(rov) MONC.forEach(function(q,m){ var l=(.8+.7*semePal(m,9))/2; POSATE.push([q[0],q[1],q[2]?l:.07,q[2]?.07:l,.02]); });      // la cima bassa dei monconi di muro (2 cm sul modello, 20 veri): nessuna chiazza d'erba alla stessa quota      // e i mucchi di macerie
+  function livello(x,z,a,b){ var base=(selv||rov)?.0045:.0205, k=0, y, occupato=function(q){ return Math.abs(q[4]-y)<.004 && Math.abs(q[0]-x)<.9*(q[2]+a) && Math.abs(q[1]-z)<.9*(q[3]+b); }; do { y=base+.0045*k++; } while(k<14 && POSATE.some(occupato)); POSATE.push([x,z,a,b,y]); return y; }
+  function chiazza(x,z,a,b,col){ if(Math.hypot((x-5.45)/(.44+.84*a),(z-4.6)/(.77+.84*b))<1) return;      // 27 dicembre 2026: niente erba sopra la peschiera (stava a un centimetro dall'acqua e tremolava)
+    var lt0=B.lt, k, P0=[], dy=livello(x,z,a,b); B.lt=3; for(k=0;k<9;k++){ var g=k*PI*2/9, r=.5+.34*semePal(x*3+k,z*5); P0.push([x+a*r*Math.cos(g),z+b*r*Math.sin(g)]); }      // chiazza storta, non un riquadro
     for(k=0;k<9;k++){ var u=P0[k], v=P0[(k+1)%9]; B.tri([x,yC+dy,z],[v[0],yC+dy,v[1]],[u[0],yC+dy,u[1]],col); } B.lt=lt0; }
   /* sta sul piano (col suo ingombro m)? niente erba, sassi o rocchi oltre il bordo */
   function sulPiano(x,z,m){ return [[0,0],[-m,0],[m,0],[0,-m],[0,m]].every(function(d){ var px=x+d[0], pz=z+d[1], i, j, c=false; for(i=0,j=deck.length-1;i<deck.length;j=i++){ var a=deck[i], b=deck[j]; if((a[1]>pz)!==(b[1]>pz)&&px<(b[0]-a[0])*(pz-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; }); }
@@ -328,17 +339,18 @@ return function(B,Y0,f){
     [[-4.14,-.5,-4.44,-2.3],[3.55,6.1,-4.44,-2.3],[-3.0,-.5,2.3,4.44],[3.55,6.1,2.3,4.44]].forEach(function(g,gi){
       var w=g[1]-g[0], d=g[3]-g[2], cx=(g[0]+g[1])/2, cz=(g[2]+g[3])/2;
       B.scatola(w-.1,.012,.12,cx,yC,cz,P.terra).scatola(.12,.012,d-.1,cx,yC+.004,cz,P.terra);
-      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q,qi){ var x=cx+q[0]*(w/4+.02), z=cz+q[1]*(d/4+.02), a=w/2-.24, b=d/2-.24; chiazza(x,z,a,b,RM.col(0x66763f),.006+((gi+qi*2)%4)*.0045);
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q,qi){ var x=cx+q[0]*(w/4+.02), z=cz+q[1]*(d/4+.02), a=w/2-.24, b=d/2-.24; if(gi===3 && qi===3) return;      // qui sta la peschiera
+        chiazza(x,z,a,b,RM.col(0x66763f));
         [[x,z-b/2,a,.045],[x,z+b/2,a,.045],[x-a/2,z,.045,b],[x+a/2,z,.045,b]].forEach(function(s){ B.scatola(s[2],.055,s[3],s[0],yC,s[1],P.chioma); }); });
       B.cilindro(.14,.0745,cx,yC-.0045,cz,P.marmo,.14,12).cilindro(.1,.02,cx,yC+.06,cz,P.acqua,.1,12); });
   }
   (function(){ var n=selv||rov?110:40; for(i=0;i<n;i++){ var x=-4.3+10.6*semePal(i,11.3), z=-6.2+11.4*semePal(i,4.7); if((x>K0-.45&&x<K1+.45&&z>Z0-.7&&z<Z1+.45)||!sulPiano(x,z,.55)) continue; if(!selv&&!rov&&((x>-4.9&&x<0&&z>-4.9&&z<-1.9)||(x>3.1&&x<6.5&&z>-4.9&&z<-1.9)||(x>-3.5&&x<0&&z>1.9&&z<4.9)||(x>3.1&&x<6.5&&z>1.9&&z<4.9))) continue;
-      var q=semePal(i,2.9); chiazza(x,z,.35+.75*q,.3+.6*semePal(i,8.1),(selv||rov)?(q<.3?RM.col(0x9a8a68):q<.65?RM.col(0x78794c):RM.col(0x66713f)):(q<.5?RM.col(0x848a58):RM.col(0x6c7646)),(.0045+((i*5)%13)*.0032)); } })();
+      var q=semePal(i,2.9); chiazza(x,z,.35+.75*q,.3+.6*semePal(i,8.1),(selv||rov)?(q<.3?RM.col(0x9a8a68):q<.65?RM.col(0x78794c):RM.col(0x66713f)):(q<.5?RM.col(0x848a58):RM.col(0x6c7646))); } })();
   if(selv||rov){ for(i=0;i<(rov?150:60);i++){ var x=-4.3+10.6*semePal(i,21.7), z=-6.2+11.4*semePal(i,14.9); if((x>K0-.2&&x<K1+.2&&z>Z0-.6&&z<Z1+.2)||!sulPiano(x,z,.14)) continue; var r=.04+.1*semePal(i,6.3)*semePal(i,7.9);
       B.geo(new THREE.SphereGeometry(r,5,3).scale(1.35,.75,1.1).translate(x,yC+r*.3,z),i%2?P.chioma:P.chioma2); } }
   if(rov){ [[-3.4,-5.3],[-4.0,1.0],[-2.2,5.3],[4.4,5.0],[5.9,1.4],[5.7,-3.4],[3.8,-7.0],[-.9,-5.6],[1.7,3.6]].forEach(function(q,m){ if(sulPiano(q[0],q[1],.5)) macerieBasse(B,q[0],q[1],.32+.2*semePal(m,3),.22,.05+.04*semePal(m,5),yC+.0045,m*19+3,12,MATT); });
     /* monconi di muri e di pilastri rimasti in piedi sul piano (schema) */
-    [[-3.6,-1.2,0],[-3.0,3.4,1],[4.9,-1.0,0],[4.2,3.2,1],[1.5,-4.6,1],[1.5,4.4,0]].forEach(function(q,m){ var lun=.8+.7*semePal(m,9), a=q[2]?[q[0]-lun/2,q[1]]:[q[0],q[1]-lun/2], b=q[2]?[q[0]+lun/2,q[1]]:[q[0],q[1]+lun/2]; muroRotto(B,a[0],a[1],b[0],b[1],.14,yC,.3+.22*semePal(m,2),.25,MATT,false); }); }
+    MONC.forEach(function(q,m){ var lun=.8+.7*semePal(m,9), a=q[2]?[q[0]-lun/2,q[1]]:[q[0],q[1]-lun/2], b=q[2]?[q[0]+lun/2,q[1]]:[q[0],q[1]+lun/2]; muroRotto(B,a[0],a[1],b[0],b[1],.14,yC,.3+.22*semePal(m,2),.25,MATT,false); }); }
   [[K0,-6.6,Z0],[K1,-6.6,Z0],[K0,Z1,ZE],[K1,Z1,ZE]].forEach(function(m){ var L=m[2]-m[1];      // i due muri sottili fra le fasce (Krause), fuori dalla corte
     B.scatola(.07,rov?.14:.3,L,m[0],yC,(m[1]+m[2])/2,TIN); if(!rov) B.scatola(.11,.025,L,m[0],yC+.3,(m[1]+m[2])/2,TV); });
   B.dentro(DX,0,DZ,0,function(B){ corte(B); });

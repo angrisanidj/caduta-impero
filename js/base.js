@@ -846,11 +846,11 @@ function posaSuolo(){
         'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.27,0.25,0.15)*(0.8+0.4*pe),smoothstep(0.025,0.2,vPend)*0.8);',
         /* le scarpate ripide (4 dicembre 2026, giro dei difetti; riserve 493, 516, 517): oltre i 35-40 gradi il pendio non è più il color paglia chiaro del colle ma terra scura
            e ciuffi d'erba a chiazze, più scuri dove è più ripido; nessun muro di sostegno (nessuna fonte letta lo dà). Vale per ogni pendio così ripido, ripiani e colli */
-        TV?['float ripS=smoothstep(0.14,0.42,vPend); if(ripS>0.0){ mat3 vmR=mat3(viewMatrix); vec3 nW=abs(normalize(vNormal)*vmR); vec3 pW=cameraPosition-vViewPosition*vmR; float wR=smoothstep(0.35,0.65,nW.x/(nW.x+nW.z+0.0001)); vec2 aR=vec2(pW.x,pW.y); vec2 bR=vec2(pW.z,pW.y);',      // 26 dicembre 2026: la trama si legge sulla parete (due proiezioni di fianco mescolate): letta dall'alto si stirava in strisce verdi e gialle lungo tutta la rupe
+        TV?['float ripS=smoothstep(0.10,0.36,vPend); if(ripS>0.0){ mat3 vmR=mat3(viewMatrix); vec3 nW=abs(normalize(vNormal)*vmR); vec3 pW=cameraPosition-vViewPosition*vmR; float wR=smoothstep(0.35,0.65,nW.x/(nW.x+nW.z+0.0001)); vec2 aR=vec2(pW.x,pW.y); vec2 bR=vec2(pW.z,pW.y);',      // 26 dicembre 2026: la trama si legge sulla parete (due proiezioni di fianco mescolate): letta dall'alto si stirava in strisce verdi e gialle lungo tutta la rupe
           '  vec3 gR=mix(texture2D(tMacchie,aR/3.1).rgb,texture2D(tMacchie,bR/3.1).rgb,wR); vec3 dR=mix(texture2D(tMacchie,aR/0.74+0.4).rgb,texture2D(tMacchie,bR/0.74+0.4).rgb,wR); vec3 sR=mix(texture2D(tMacchie,vec2(aR.x/6.3,aR.y/1.2)).rgb,texture2D(tMacchie,vec2(bR.x/6.3,bR.y/1.2)).rgb,wR);',
           '  vec3 scS=mix(vec3(0.074,0.058,0.040),vec3(0.125,0.102,0.074),smoothstep(0.45,0.66,sR.b*0.6+dR.g*0.25+gR.g*0.15)*smoothstep(0.2,0.5,vPend)); float erS=smoothstep(0.44,0.6,gR.b*0.45+dR.g*0.35+dR.b*0.2+0.35*(0.42-vPend)); scS=mix(scS,vec3(0.040,0.052,0.021)*(0.6+0.9*dR.b),erS*0.9);',      // terra, banchi di tufo a strati e cespi dove è meno ripido: colori e disegno sono schema
           '  diffuseColor.rgb=mix(diffuseColor.rgb,scS*(0.62+0.76*dR.r),ripS*0.92); }'].join(A)
-          :'float ripS=smoothstep(0.14,0.42,vPend); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.105,0.083,0.058),vec3(0.078,0.096,0.042),smoothstep(0.35,0.65,pe))*(0.8+0.4*pe),ripS*0.85);',
+          :'float ripS=smoothstep(0.10,0.36,vPend); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.105,0.083,0.058),vec3(0.078,0.096,0.042),smoothstep(0.35,0.65,pe))*(0.8+0.4*pe),ripS*0.85);',
         /* da vicino il terreno prende una grana più fine (ciuffi, sassi), che sfuma quando ci si allontana e non sfarfalla */
         /* 24 novembre 2026: la grana più fine (g2, passo di 5 cm) si spegne prima dell'altra e il contrasto è più basso: da vicino era una puntinatura dura */
         'float fwS=max(fwidth(vXZ.x),fwidth(vXZ.y)); float vic=1.0-smoothstep(0.03,0.14,fwS); float vic2=1.0-smoothstep(0.015,0.06,fwS);',
@@ -1971,8 +1971,23 @@ function stradeIncroci(fitta,tenuta,materiale){
   RM.campoStrade=function(x,z,tranne){ var L=G[cella(x,z)]||VUOTO, e=1e9, c=1e9, q, r; for(q=0;q<L.length;q+=2){ if(L[q]===tranne || V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); e=Math.min(e,r[0]-r[1]); c=Math.min(c,r[0]-(r[1]-MARG_V)); } return {e:e, c:c}; };
   RM.incroci={conti:conti, ms:Math.round(performance.now()-t0)};
   return meshes; }
+/* VIE CHIUSE DA UN EDIFICIO (27 dicembre 2026, riserva 1904). In VIE le vie non hanno un anno di fine: la via del Laterano (13) passava per il pavimento della sala degli undici letti di Leone III,
+   costruita dopo il 799. Dall'anno «dal» il lastricato dentro il rettangolo (centro, giro, mezza larghezza e mezza lunghezza) non si disegna più: la via si ferma ai muri e riprende di là. Il tracciato
+   resta quello di prima: per dove passasse la via dopo il 799 le fonti lette non lo dicono. */
+RM.vieChiuse=[{mon:'aulaleone', dal:800, x:166.52, z:66.4, ry:.16, hx:.95, hz:2.85}];
+RM.vieChiuse.forEach(function(q){ var co=Math.cos(q.ry), si=Math.sin(q.ry);
+  q.loc=function(x,z){ var dx=x-q.x, dz=z-q.z; return [dx*co-dz*si,dx*si+dz*co]; };
+  q.dentro=function(x,z){ var l=q.loc(x,z); return Math.abs(l[0])<q.hx && Math.abs(l[1])<q.hz; };
+  /* le quote (0-1) del segmento a-b dove si entra e si esce dal rettangolo */
+  q.tagli=function(a,b){ var A=q.loc(a[0],a[1]), B=q.loc(b[0],b[1]), u0=0, u1=1, i, H=[q.hx,q.hz]; for(i=0;i<2;i++){ var d=B[i]-A[i]; if(Math.abs(d)<1e-9){ if(Math.abs(A[i])>=H[i]) return []; continue; } var s=(-H[i]-A[i])/d, e=(H[i]-A[i])/d; if(s>e){ var m=s; s=e; e=m; } u0=Math.max(u0,s); u1=Math.min(u1,e); }
+    return u0<u1?[u0,u1].filter(function(u){ return u>.02&&u<.98; }):[]; }; });
+RM.moduli.push(function(anno){ var M=RM.magliaStrade; if(!M || !M.geometry.index) return; var g=M.geometry, I=g.index.array, cambiato=false;
+  RM.vieChiuse.forEach(function(q){ var chiusa=anno>=q.dal, t;
+    if(q.geo!==g){ q.geo=g; q.ora=false; q.tri=[]; var P=g.attributes.position, nv=RM.nVertStrade||0; for(t=0;t<I.length;t+=3){ var a=I[t], b=I[t+1], c=I[t+2]; if(a>=nv||b>=nv||c>=nv||a===b||b===c||a===c) continue; if(q.dentro((P.getX(a)+P.getX(b)+P.getX(c))/3,(P.getZ(a)+P.getZ(b)+P.getZ(c))/3)) q.tri.push([t,b,c]); } }
+    if(chiusa===q.ora) return; q.ora=chiusa; cambiato=true; q.tri.forEach(function(u){ I[u[0]+1]=chiusa?I[u[0]]:u[1]; I[u[0]+2]=chiusa?I[u[0]]:u[2]; }); });
+  if(cambiato){ g.index.needsUpdate=true; if(RM.quotaStrada) RM.quotaStrada.G=null; } });
 /* la quota del lastricato delle vie (non dei vicoli) in un punto, o null: i triangoli della maglia delle strade in una griglia di 10 m, fatta alla prima domanda */
-RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=RM.quotaStrada;
+RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=RM.quotaStrada, vc; for(vc=0;vc<RM.vieChiuse.length;vc++) if(RM.vieChiuse[vc].ora && RM.vieChiuse[vc].dentro(x,z)) return null;
   if(!Q.G){ Q.G={}; var g=M.geometry, P=g.attributes.position, I=g.index.array, nv=RM.nVertStrade||P.count, t;
     for(t=0;t<I.length;t+=3){ var a=I[t], b=I[t+1], c=I[t+2]; if(a>=nv||b>=nv||c>=nv || a===b||b===c||a===c) continue;
       var x0=Math.floor(Math.min(P.getX(a),P.getX(b),P.getX(c))), x1=Math.floor(Math.max(P.getX(a),P.getX(b),P.getX(c))), z0=Math.floor(Math.min(P.getZ(a),P.getZ(b),P.getZ(c))), z1=Math.floor(Math.max(P.getZ(a),P.getZ(b),P.getZ(c))), cx, cz;
@@ -2006,7 +2021,7 @@ RM.posa=function(){
   posaSuolo(); rivaMilvio(); ripianiVie(RIPIANI.concat(RM.ripianiMon||[],[RIP_COLLE]));      // 17 dicembre 2026: in fondo il colle del Campidoglio (RIP_COLLE)      // RM.ripianiMon (9 dicembre 2026, riserva 863): i piani sotto i monumenti, da js/monumenti.js
   /* Le strade si disegnano sul loro tracciato (24 novembre 2026). La curva che le liscia, dove un tratto corto confina con uno lungo, sbordava dalla linea dei dati fino a 38 m e faceva
      cappi: ma porte, case e passanti si calcolano sulla linea, e così la strada passava accanto all'arco di Gallieno invece che sotto. Con un punto ogni 30 m lo scarto resta sotto i 3. */
-  function fitta(l){ var o=[l[0]], k, a, b, n, j; for(k=0;k<l.length-1;k++){ a=l[k]; b=l[k+1]; n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); for(j=1;j<=n;j++) o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); } return o; }
+  function fitta(l){ var o=[l[0]], k, a, b, n, j; for(k=0;k<l.length-1;k++){ a=l[k]; b=l[k+1]; n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); var U=[]; for(j=1;j<=n;j++) U.push(j/n); RM.vieChiuse.forEach(function(q){ q.tagli(a,b).forEach(function(u){ if(U.every(function(w){ return Math.abs(w-u)*Math.hypot(b[0]-a[0],b[1]-a[1])>.1; })) U.push(u); }); }); U.sort(function(p,q){ return p-q; }).forEach(function(u){ o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]); }); } return o; }
   /* Le vie ancora battute verso l'800 (aTenuta, si veda lo shader delle strade): quelle che i percorsi da porta a porta dell'Itinerario di Einsiedeln seguono nel modello
      (src/testi/vita-roma-fonti.md, «Strade e rovine»: porta di San Pietro, Flaminia «per porticum usque columna Antonini», Numentana e Salaria, Tiburtina fino alla Suburra,
      Prenestina, Aurelia, Appia, «uia Lateranense», «uico longo», «uico patricii», «in uia latina intus in ciuitate»), più il Percorso del pellegrino (ITINERARIO di js/dati.js)
@@ -2773,9 +2788,57 @@ RM.riquadri=(function(){
   scene.onAfterRender=function(){ for(var i=0;i<salvati.length;i++) salvati[i].visible=true; salvati.length=0; if(vecchioDopo) vecchioDopo.apply(this,arguments); };
   /* lascia(o): la maglia o esce dalla città (una scena delle tappe lasciata andare, js/scene-tappe.js): via le sue copie, come quando si rifanno più grandi (11 dicembre 2026, notte) */
   function lascia(o){ togliDalleFile(o); for(var i=cand.length-1;i>=0;i--){ if(cand[i].o!==o) continue; cand[i].copie.forEach(function(q){ if(!q) return; scene.remove(q); var gv=q.geometry, nome; gv.index=null; for(nome in gv.attributes) if(!gv.attributes[nome].isInstancedBufferAttribute) delete gv.attributes[nome]; gv.dispose(); q.dispose(); }); cand.splice(i,1); } visti.delete(o); }
-  return { lascia:lascia, stato:function(){ return {maglie:cand.length, copie:conta.copie, usate:conta.usate, spento:SPENTO}; }, spegni:function(si){ SPENTO=!!si; if(si) cand.forEach(function(c){ c.copie.forEach(function(q){ if(q) q.visible=false; }); }); },
+  return { lascia:lascia, copie:function(o){ for(var i=0;i<cand.length;i++) if(cand[i].o===o) return cand[i].copie; return []; }, stato:function(){ return {maglie:cand.length, copie:conta.copie, usate:conta.usate, spento:SPENTO}; }, spegni:function(si){ SPENTO=!!si; if(si) cand.forEach(function(c){ c.copie.forEach(function(q){ if(q) q.visible=false; }); }); },
     /* spegni(true): per le prove prima e dopo nella stessa pagina */
     maglie:function(){ return cand.map(function(c){ return {gruppo:c.o.userData.gruppo, istanze:c.o.count, fermo:c.fermo, usa:!!c.usa, quota:c.quota, vis:c.o.visible, copie:c.copie.filter(function(q){ return q&&q.count; }).length}; }); } };
+})();
+/* ---------- la selva: il verde a istanze a tre livelli (27 dicembre 2026; l'utente: «la città Romana va molto più fluida di quella dell'800») ----------
+   Nell'800 più di un terzo dei triangoli era verde: migliaia di alberi disegnati interi anche a un chilometro. Lo shader delle foglie (RM.foglie in js/monumenti.js) da lontano tiene già solo una parte
+   dei ciuffi, più larghi, ma i vertici degli altri si calcolavano lo stesso. Qui ogni pianta va, secondo la distanza, in una di tre maglie: tutti i ciuffi, quelli che restano a mezza distanza, quelli che
+   restano da lontano. La regola è la stessa dello shader (fract di lfC sotto lfQ), dunque i ciuffi disegnati sono gli stessi. Le piante
+   fuori dall'inquadratura non si disegnano. L'ombra la fa sempre la maglia intera (o le sue copie per zona), che si vede solo mentre si disegna la mappa delle ombre. Solo sui computer: sui dispositivi al
+   tocco il costo segue i disegni, e qui ce n'è qualcuno in più. RM.fluido.selva=false lo spegne a pagina aperta (per le prove). */
+RM.selva=(function(){
+  var L=[], ombra=[], pm=new THREE.Matrix4(), fr=new THREE.Frustum(), LIV=[1,.66,.31], fatto=false, giro=0;
+  function smorza(x){ x=Math.max(0,Math.min(1,(x-.004)/.012)); return .3+.7*x*x*(3-2*x); }
+  /* la geometria di un livello: i triangoli del fusto e i ciuffi con la sorte sotto q, coi vertici uguali scritti una volta sola */
+  function livello(g,q){ var a=g.attributes, K=a.lfC.array, A=a.lfA.array, I=g.index, n=I?I.count:a.position.count, nomi=['position','normal','color','uv','lfC','lfA'], fuori={}, idx=[], visti={}, m=0, i, k, s;
+    nomi.forEach(function(s){ fuori[s]=[]; });
+    for(i=0;i<n;i+=3){ var v0=I?I.getX(i):i; if(A[v0*2]*A[v0*2]+A[v0*2+1]*A[v0*2+1]>=.0001){ var f=K[v0*3]*127.1+K[v0*3+1]*311.7+K[v0*3+2]*74.7; f-=Math.floor(f); if(f>q+.004&&f<.9995) continue; }
+      for(var kk=i;kk<i+3;kk++){ k=I?I.getX(kk):kk; var ch=''; nomi.forEach(function(s){ var w=a[s].itemSize, v=a[s].array, j; for(j=0;j<w;j++) ch+=v[k*w+j]+','; });
+        if(visti[ch]===undefined){ visti[ch]=m++; nomi.forEach(function(s){ var w=a[s].itemSize, v=a[s].array, j; for(j=0;j<w;j++) fuori[s].push(v[k*w+j]); }); } idx.push(visti[ch]); } }
+    var o=new THREE.BufferGeometry(); nomi.forEach(function(s){ o.setAttribute(s,new THREE.Float32BufferAttribute(fuori[s],a[s].itemSize)); }); o.setIndex(idx); return o; }
+  function forma(e){ var g=e.m.geometry, a=g.attributes, i; if(e.liv) e.liv.forEach(function(d){ d.geometry.dispose(); }); e.geo=g; e.versione=-1; if(!a.lfC){ e.nulla=true; if(e.liv) e.liv.forEach(function(d){ d.visible=false; }); return; } e.nulla=false;
+    var P=a.position.array, K=a.lfC.array, A=a.lfA.array, am=0, r=0, y0=1e9, y1=-1e9; for(i=0;i<a.position.count;i++){ var l=Math.hypot(A[i*2],A[i*2+1]); am=Math.max(am,l); y0=Math.min(y0,P[i*3+1]); y1=Math.max(y1,P[i*3+1]); }
+    e.cy=(y0+y1)/2; for(i=0;i<a.position.count;i++) r=Math.max(r,Math.hypot(K[i*3],K[i*3+1]-e.cy,K[i*3+2])+1.83*Math.hypot(A[i*2],A[i*2+1])); e.r=r; e.am=am;
+    var geo=LIV.map(function(q){ return livello(g,q); });
+    if(!e.liv) e.liv=geo.map(function(q){ var d=new THREE.InstancedMesh(q,e.m.material,e.m.instanceMatrix.count); d.instanceMatrix.setUsage(THREE.DynamicDrawUsage); d.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(e.m.instanceMatrix.count*3).fill(1),3); d.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      d.castShadow=false; d.receiveShadow=true; d.frustumCulled=false; d.matrixAutoUpdate=false; d.renderOrder=e.m.renderOrder; d.visible=false; d.count=0; d.userData={gruppo:e.m.userData.gruppo,copiaDi:e.m}; scene.add(d); return d; });
+    else e.liv.forEach(function(d,k){ d.geometry=geo[k]; }); }
+  /* le istanze vive: centro, raggio e misura, rilette solo quando la maglia cambia */
+  function leggi(e){ var M=e.m.instanceMatrix.array, n=e.m.count, i, j=0; if(!e.X||e.X.length<n*5) e.X=new Float32Array(Math.max(1,n)*5), e.I=new Int32Array(Math.max(1,n));
+    for(i=0;i<n;i++){ var k=i*16, sx=Math.hypot(M[k],M[k+1],M[k+2]), sy=Math.hypot(M[k+4],M[k+5],M[k+6]), sz=Math.hypot(M[k+8],M[k+9],M[k+10]), s=Math.max(sx,sy,sz); if(s<1e-5) continue;
+      e.X[j*5]=M[k+4]*e.cy+M[k+12]; e.X[j*5+1]=M[k+5]*e.cy+M[k+13]; e.X[j*5+2]=M[k+6]*e.cy+M[k+14]; e.X[j*5+3]=e.r*s; e.X[j*5+4]=sy; e.I[j++]=i; }
+    e.n=j; e.versione=e.m.instanceMatrix.version; e.quante=n; e.tinte=e.m.instanceColor?e.m.instanceColor.version:0; }
+  function dividi(e,camera){ var X=e.X, M=e.m.instanceMatrix.array, C=e.m.instanceColor?e.m.instanceColor.array:null, p=fr.planes, V=camera.matrixWorldInverse.elements, p11=camera.projectionMatrix.elements[5], c=[0,0,0], i, q, k, t;
+    for(i=0;i<e.n;i++){ var x=X[i*5], y=X[i*5+1], z=X[i*5+2], r=X[i*5+3], dentro=true, dz=-(V[2]*x+V[6]*y+V[10]*z+V[14]), g=r+MARG+Math.max(0,dz)*.035; for(q=0;q<6;q++){ var w=p[q]; if(w.normal.x*x+w.normal.y*y+w.normal.z*z+w.constant<-g){ dentro=false; break; } } if(!dentro) continue;
+      var zv=dz*.95-r-MARG, lf=zv>.01?smorza(e.am*X[i*5+4]*p11/zv):1; k=lf>LIV[1]?0:lf>LIV[2]?1:2;
+      var d=e.liv[k], D=d.instanceMatrix.array, j=c[k]++, s=e.I[i]*16; for(t=0;t<16;t++) D[j*16+t]=M[s+t]; if(C){ D=d.instanceColor.array; s=e.I[i]*3; D[j*3]=C[s]; D[j*3+1]=C[s+1]; D[j*3+2]=C[s+2]; } }
+    for(k=0;k<3;k++){ var o=e.liv[k]; o.count=c[k]; if(!c[k]) continue; o.instanceMatrix.updateRange.offset=0; o.instanceMatrix.updateRange.count=c[k]*16; o.instanceMatrix.needsUpdate=true; o.instanceColor.updateRange.offset=0; o.instanceColor.updateRange.count=c[k]*3; o.instanceColor.needsUpdate=true; } }
+  var MARG=1.2, posP=new THREE.Vector3(1e9,0,0), quP=new THREE.Quaternion(), proP=0, posC=new THREE.Vector3(), quC=new THREE.Quaternion(), scC=new THREE.Vector3(), scatto=0;      // le liste si rifanno quando la camera si è spostata di 12 m o girata di due gradi; il margine copre la differenza
+  function avvia(){ fatto=true; var prima=scene.onBeforeRender, dopo=scene.onAfterRender, SM=renderer.shadowMap, om=SM.render, tornano=[];
+    scene.onBeforeRender=function(r,s,camera){ if(prima) prima.apply(this,arguments); ombra.length=0; tornano.length=0; var spenta=preparando||RM.fluido.selva===false||!camera.isPerspectiveCamera, i;
+      if(!spenta){ camera.matrixWorld.decompose(posC,quC,scC); if(posC.distanceTo(posP)>MARG*.95||Math.abs(quC.dot(quP))<.99985||proP!==camera.projectionMatrix.elements[5]*1000+camera.projectionMatrix.elements[0]){ posP.copy(posC); quP.copy(quC); proP=camera.projectionMatrix.elements[5]*1000+camera.projectionMatrix.elements[0]; scatto++; pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); } }
+      for(i=0;i<L.length;i++){ var e=L[i], m=e.m, cp=RM.riquadri.copie(m), usate=cp.filter(function(q){ return q&&q.visible; }), vive=!spenta&&m.count>0&&(m.visible||usate.length>0);
+        if(vive&&e.geo!==m.geometry) forma(e); if(!e.liv) continue; if(!vive||e.nulla){ e.liv.forEach(function(d){ d.visible=false; }); continue; }
+        var nuove=e.versione!==m.instanceMatrix.version||e.quante!==m.count||(m.instanceColor&&e.tinte!==m.instanceColor.version); if(nuove) leggi(e); if(nuove||e.scatto!==scatto){ e.scatto=scatto; dividi(e,camera); }
+        if(m.visible){ ombra.push(m); tornano.push(m); m.visible=false; } usate.forEach(function(q){ ombra.push(q); q.visible=false; });
+        e.liv.forEach(function(d){ d.material=m.material; d.visible=d.count>0; }); } };
+    SM.render=function(){ if(!ombra.length||(!SM.needsUpdate&&!SM.autoUpdate)) return om.apply(this,arguments); var i; for(i=0;i<ombra.length;i++) ombra[i].visible=true; try{ return om.apply(this,arguments); } finally{ for(i=0;i<ombra.length;i++) ombra[i].visible=false; } };
+    scene.onAfterRender=function(){ for(var i=0;i<tornano.length;i++) tornano[i].visible=true; tornano.length=0; ombra.length=0; if(dopo) dopo.apply(this,arguments); }; }
+  /* m: la maglia a istanze col materiale delle foglie */
+  function aggiungi(m){ if(TOCCO_Q||!m) return; if(!fatto) avvia(); L.push({m:m,geo:null}); }
+  return {aggiungi:aggiungi, stato:function(){ return L.map(function(e){ return {n:e.quante,livelli:e.liv?e.liv.map(function(d){ return [d.count,d.geometry.index.count/3]; }):null}; }); }};
 })();
 /* ---------- disegni vuoti e matrici ferme (28 novembre 2026, notte; l'utente: «rendere più fluido tutto dal cell mantenendo tutto quello che abbiamo fatto») ----------
    Sul banco da telefono un fotogramma faceva da 17 a 45 disegni che non disegnano nulla: maglie a istanze con zero istanze (i pacchi delle case di un tipo che in
@@ -2892,13 +2955,44 @@ if(renderer.capabilities.isWebGL2) (function(){
      Suburra 300 18,8 e 18,7; telefono emulato, spenta e 0,05: 35,8 e 20,1, 28,0 e 18,4, 11,7 e 11,2). Su un telefono vero non è provato: ?prima=no torna a prima. */
   RM.fluido.prima=!/[?&]prima=no/.test(location.search);
   var PRIMA_R=+((location.search.match(/[?&]primar=([.\d]+)/)||[0,.05])[1]), PRIMA_UG=!/[?&]uguale=no/.test(location.search), primaFatta=0, primaOra=false, primaCand=[], primaGiro=0, primaPronta=false, primaS=new THREE.Sphere(), primaM=new THREE.Matrix4(), primaF=new THREE.Frustum(), primaPos=new THREE.Vector3(), primaScelti=[], primaVecchio=scene.onBeforeRender;
-  scene.onBeforeRender=function(r,s,camera){ if(primaVecchio) primaVecchio.apply(this,arguments); primaFatta=0; primaOra=RM.fluido.prima && camera===RM.camera && !!RM.primaProfondita; };
+  scene.onBeforeRender=function(r,s,camera){ if(primaVecchio) primaVecchio.apply(this,arguments); primaFatta=0; primaOra=RM.fluido.prima && camera===RM.camera && !!RM.primaProfondita; copOra=false; if(camera===RM.camera) copInizio(camera); };
+  /* MONUMENTI COPERTI (27 dicembre 2026). Nel Foro dell'800 circa un terzo del tempo della scheda grafica andava in monumenti che non si vedono, perché stanno dietro un colle o un altro edificio (lo stadio di Domiziano,
+     il teatro di Pompeo, il Pantheon…): vertici disegnati due volte per nessun punto. A fine disegno si chiede alla scheda se della scatola di ogni monumento (larga un poco di più) passa almeno un punto davanti alla
+     profondità già scritta (ANY_SAMPLES_PASSED_CONSERVATIVE, WebGL 2); la risposta arriva uno o due fotogrammi dopo, senza fermare nulla. Chi risulta coperto non si disegna, né nella prima passata né a colori, e si
+     richiede a ogni fotogramma; chi si vede si richiede ogni otto. L'immagine è la stessa: la scatola spunta prima del monumento. Quando la camera salta (più di 6 m o di 3 gradi in un fotogramma) si disegna tutto. Le ombre
+     non cambiano: ne fanno parte anche i coperti. Un programma nuovo, minimo. ?coperti=no lo spegne (RM.fluido.coperti a pagina aperta); RM.fluido.copertiN: quanti */
+  RM.fluido.coperti=!/[?&]coperti=no/.test(location.search); RM.fluido.copertiN=0;
+  var copGl2=typeof WebGL2RenderingContext!=='undefined' && gl instanceof WebGL2RenderingContext, copOra=false, copGiro=0, copEra=0, copM=null, copSeme=null, copFatti=0, copProva=null, copEsiti=0, copMale=0, copVel=0, copAlta=0, copPos=new THREE.Vector3(1e9,0,0), copDir=new THREE.Vector3(), copP=new THREE.Vector3(), copD=new THREE.Vector3(), copV=new THREE.Vector3(), copInv=new THREE.Matrix4(), copLiberi=[];
+  /* la geometria della scatola sale sulla scheda solo se la disegna three (projectObject): una copia minuscola sta nella scena per i primi tre disegni; prima di allora non si chiede nulla (senza, ogni risposta è «zero punti» e spariscono tutti) */
+  function copNasce(){ copM=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.ShaderMaterial({vertexShader:'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',fragmentShader:'void main(){ gl_FragColor=vec4(0.0); }',colorWrite:false,depthWrite:false,side:THREE.DoubleSide})); copM.matrixAutoUpdate=false;
+    copSeme=new THREE.Mesh(copM.geometry,copM.material); copSeme.frustumCulled=false; copSeme.castShadow=copSeme.receiveShadow=false; copSeme.scale.setScalar(1e-4); copSeme.position.set(0,-50,0); copSeme.updateMatrix(); copSeme.updateMatrixWorld(true); copSeme.onAfterRender=function(){ if(++copFatti===3) copSeme.visible=false; }; scene.add(copSeme); }
+  function copInizio(camera){ if(!copM && RM.fluido.coperti && copGl2 && !preparando) copNasce(); var e=camera.matrixWorld.elements; copP.setFromMatrixPosition(camera.matrixWorld); copD.set(-e[8],-e[9],-e[10]);
+    /* la risposta della scheda arriva qualche fotogramma dopo: chi si muove scopre intanto ciò che era nascosto. Da terra (sotto i 15 m) oltre 1,2 m a fotogramma non si nasconde nulla; dall'alto conta quanto ci si sposta rispetto all'altezza. Sotto quelle velocità la scatola si allarga con la corsa */
+    copVel=copP.distanceTo(copPos); copAlta=Math.max(0,copP.y-RM.hRapida(copP.x,copP.z)); var salto=copVel>(copAlta<1.5?.12:.06*copAlta) || copD.dot(copDir)<.9986; copPos.copy(copP); copDir.copy(copD); copOra=RM.fluido.coperti && copGl2 && RM.fluido.prima && !preparando && copFatti>=3;
+    if(salto || !copOra){ copEra++; for(var i=0;i<primaCand.length;i++) primaCand[i].__cop=false; } }
+  /* prova di fiducia, tre volte all'inizio e poi ogni 600 fotogrammi: un cubetto a un palmo dall'occhio deve per forza risultare visibile. Se la scheda risponde «zero punti» lo scarto si spegne da sé e si disegna tutto come prima */
+  function copFiducia(camera){ if(copProva){ if(!gl.getQueryParameter(copProva,gl.QUERY_RESULT_AVAILABLE)) return; if(gl.getQueryParameter(copProva,gl.QUERY_RESULT)) copEsiti++; else if(++copMale>1){ RM.fluido.coperti=false; RM.fluido.copertiSpento='risposte non credibili'; } gl.deleteQuery(copProva); copProva=null; }
+    if(copEsiti>=3 && copGiro%600) return; var z=camera.near*4; copV.copy(copPos).addScaledVector(copDir,z); copM.matrixWorld.makeScale(z*.2,z*.2,z*.2).setPosition(copV); copScatola(camera,copProva=gl.createQuery()); }
+  function copScatola(camera,q){ copM.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,copM.matrixWorld); copM.normalMatrix.getNormalMatrix(copM.modelViewMatrix); gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,q); ORIG.call(renderer,camera,null,copM.geometry,copM.material,copM,null); gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE); }
+  function copChiedi(camera){ var i, o, g, b, q, n=0, d, m=.3; copGiro++; copFiducia(camera); if(copEsiti<3) return;
+    for(i=0;i<primaCand.length;i++){ o=primaCand[i]; q=o.__cq;
+      if(q && gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE)){ if(o.__ce===copEra) o.__cop=!gl.getQueryParameter(q,gl.QUERY_RESULT); copLiberi.push(q); o.__cq=q=null; }
+      else if(q && copGiro-o.__cg>12) o.__cop=false;      // risposta che non arriva: si disegna
+      g=o.geometry; if(!g || !g.attributes.position || !inVista(o)){ o.__cop=false; continue; }
+      if(!g.boundingSphere) g.computeBoundingSphere(); primaS.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if(!primaF.intersectsSphere(primaS)){ o.__cop=false; continue; }
+      if(o.__cop) n++; if(q || !(o.__cop || (copGiro+o.id)%8===0)) continue;
+      d=primaS.center.distanceTo(copPos); m=copAlta<1.5?.3+8*copVel:.3+.015*d+4*copVel*Math.max(0,d/copAlta-1); if(m>6){ o.__cop=false; continue; }
+      if(!g.boundingBox) g.computeBoundingBox(); b=g.boundingBox; d=b.distanceToPoint(copV.copy(copPos).applyMatrix4(copInv.copy(o.matrixWorld).invert())); if(d<.9+m){ o.__cop=false; continue; }      // la camera è dentro la scatola, o quasi
+      copM.matrix.makeScale(b.max.x-b.min.x+2*m,b.max.y-b.min.y+2*m,b.max.z-b.min.z+2*m).setPosition((b.max.x+b.min.x)/2,(b.max.y+b.min.y)/2,(b.max.z+b.min.z)/2); copM.matrixWorld.multiplyMatrices(o.matrixWorld,copM.matrix);
+      q=copLiberi.pop()||gl.createQuery(); copScatola(camera,q); o.__cq=q; o.__ce=copEra; o.__cg=copGiro; }
+    RM.fluido.copertiN=n; ultimo=null; }
+  var copDopo=scene.onAfterRender; scene.onAfterRender=function(r,s,camera){ if(copDopo) copDopo.apply(this,arguments); if(copOra && camera===RM.camera){ copOra=false; copChiedi(camera); } };
   function inVista(o){ for(;o;o=o.parent) if(!o.visible) return false; return true; }
   function primaDisegna(camera,sc){ var i, k, o, g, d; RM.fluido.primaN=0; primaFatta=primaGiro+1;
     if((primaGiro++)%180===0){ primaCand.length=0; scene.traverse(function(q){ if(q.isMesh && !q.isInstancedMesh && q.material && q.material.userData && q.material.userData.rovina && !q.material.isMeshDepthMaterial) primaCand.push(q); }); }
     primaF.setFromProjectionMatrix(primaM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)); primaPos.setFromMatrixPosition(camera.matrixWorld); primaScelti.length=0;
     for(i=0;i<primaCand.length;i++){ o=primaCand[i]; g=o.geometry; if(!g || !g.attributes.position || !inVista(o)) continue; if(!g.boundingSphere) g.computeBoundingSphere();
-      primaS.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); d=primaS.center.distanceTo(primaPos); if(primaS.radius<PRIMA_R*d || !primaF.intersectsSphere(primaS) || !comune(o.material)) continue;
+      primaS.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); d=primaS.center.distanceTo(primaPos); if(primaS.radius<PRIMA_R*d || !primaF.intersectsSphere(primaS) || !comune(o.material) || (copOra && o.__cop)) continue;
       o.__pd=Math.max(0,d-primaS.radius); primaScelti.push(o); }
     if(!primaScelti.length && primaPronta) return;
     primaScelti.sort(function(a,b){ return a.__pd-b.__pd; }); if(preparando) primaScelti.length=Math.min(1,primaScelti.length);
@@ -2912,6 +3006,7 @@ if(renderer.capabilities.isWebGL2) (function(){
       if(!group.ombraCasa) return;
       group=group.ombraCasa;
     }
+    if(copOra && object.__cop && camera===RM.camera && sc===scene && material.userData && material.userData.rovina) return;      // coperto: si veda MONUMENTI COPERTI
     if(object.isInstancedMesh!==true && material && material.userData && material.userData.rovina){ var cm=comune(material);
       if(cm){ copia(material,cm); ultimo=null; var ug=PRIMA_UG && primaFatta && object.__pg===primaFatta && camera===RM.camera && sc===scene; cm.depthWrite=!ug; cm.polygonOffset=ug; cm.polygonOffsetUnits=ug?-4:0;      // 26 dicembre 2026: dove la profondità c'è già, il colore si calcola una volta sola per punto; quattro passi di margine, perché su altre schede grafiche i due calcoli possono differire dell'ultima cifra
         ORIG.call(this,camera,sc,geometry,cm,object,group); cm.depthWrite=true; cm.polygonOffset=false; cm.polygonOffsetUnits=0; ultimo=cm; return; } }
@@ -2998,6 +3093,21 @@ RM.rara=function(prova,poi){ if(!pigro) return false;
   var g=new THREE.BoxGeometry(.01,.01,.01), n=g.attributes.position.count, o; g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3));
   o=new THREE.Mesh(g,prova()); o.receiveShadow=true; o.visible=false; o.position.y=-900; scene.add(o); quietiVisti.set(o.material,{}); quietiVisti.get(o.material)[chiaveMat(o)]=1;
   quieti.push({m:o, ombre:false, poi:function(){ scene.remove(o); g.dispose(); if(poi) poi(); }}); return true; };
+/* 27 dicembre 2026 (l'utente, sui sei secondi di «Preparo la scena…» nell'800 da telefono: «Non si può ridurre?»). Dove l'ingresso svelto non c'è, un programma che servirà fra poco si manda alla scheda
+   grafica e non lo si aspetta: RM.anticipa(oggetti,poi) lo chiede, guarda ogni tanto se è pronto e allora chiama poi(lascia): chi l'ha chiesto chiama lascia() quando le sue cose lo adoperano (fino ad allora il programma è tenuto vivo). Restituisce false dove non si può (libreria senza inserti, estensione assente, Safari
+   per iPhone, dove i programmi fuori dal velo sono spenti apposta: lì ?anticipa=1 lo accende per prova): chi chiama aspetta dietro il velo, come prima. */
+RM.anticipa=function(oggetti,poi){
+  if(pigro || !THREE.rmLotti || /[?&]anticipa=0/.test(location.search) || !(preparaAllAvvio || /[?&]anticipa=1/.test(location.search))) return false;
+  var gl=renderer.getContext(), ext=null; try{ ext=gl.getExtension('KHR_parallel_shader_compile'); }catch(e){} if(!ext) return false;
+  var voli=[], L={chiavi:new Map(),errore:null,inviato:function(p,verifica){ voli.push({p:p,verifica:verifica}); }}, rt=renderer.getRenderTarget(), t0=performance.now();
+  function lascia(){ L.chiavi.forEach(function(rilascia){ rilascia(); }); L.chiavi.clear(); }
+  renderer.rmLotto=L; try{ RM.prepara(oggetti); }catch(e){ L.errore=e; } finally{ renderer.rmLotto=null; renderer.setRenderTarget(rt); }
+  if(L.errore){ console.warn('Programma in anticipo',L.errore); voli.forEach(function(s){ s.verifica(); }); lascia(); return false; }
+  gl.flush();
+  (function guarda(){
+    if(!gl.isContextLost() && performance.now()-t0<90000 && voli.some(function(s){ return !gl.getProgramParameter(s.p,ext.COMPLETION_STATUS_KHR); })){ setTimeout(guarda,150); return; }
+    voli.forEach(function(s){ s.verifica(); }); RM.anticipa.ms=Math.round(performance.now()-t0); RM.anticipa.n=voli.length; poi(lascia); })();
+  return true; };
 /* 28 novembre 2026, sera: su Safari per iPhone (al tocco e senza requestIdleCallback) la preparazione di tutti i programmi NON parte più: nel confronto fra le versioni fatto
    dall'utente, la pagina di oggi «com'è in rete» faceva 11 fotogrammi al secondo con fermi oltre il secondo per decine di secondi dopo il caricamento (89 programmi
    contro 54, la scena disegnata una volta e mezza per fotogramma), peggio che con tutti i pixel e senza preparazione (20). ?prepara=1 la riaccende lì. */
@@ -3238,13 +3348,13 @@ RM.vertici=(function(){
       idx[i]=nu; cache[p]=++nu; if(nu>troppi) return -1; }
     return nu; }
   /* I dettagli minuti segnati da B.fine (js/costruttore.js) passano in coda, a gruppi interi di tre vertici: g.userData.grosso è quanti ne restano davanti */
-  function inCoda(g){ var F=g.attributes.fine, f=F.array, n=F.count, i, k, l, nome, a, z, d, s, N=[0,0,0,0,0]; g.deleteAttribute('fine');
+  function inCoda(g){ var F=g.attributes.fine, f=F.array, n=F.count, i, k, l, nome, a, z, d, s, N=[0,0,0,0,0,0,0,0]; g.deleteAttribute('fine');
     if(g.index || (g.userData&&g.userData.codaFissa)) return; for(i=0;i<n;i+=3) N[f[i]|0]+=3; if(N[0]===n || N[0]===0) return;
     for(nome in g.attributes){ a=g.attributes[nome]; if(a.count!==n || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) return; }
-    var i1, o, e, m, L0=N[4], C=[L0,L0+N[0],L0+N[0]+N[1],L0+N[0]+N[1]+N[2],0];      // in testa le forme da lontano (grado 4, B.lontano)
+    var i1, o, e, m, R0=N[5], L0=N[4], F0=R0+L0+N[0], V0=F0+N[6], C=[R0+L0,V0,V0+N[1],V0+N[1]+N[2],R0,0,F0,n-N[7]];      // l'ordine: i remoti (grado 5, B.segnaRemoto), le forme da lontano (4, B.lontano), il grosso (0), ciò che i remoti sostituiscono (6), i fini (1), i medi (2), i finissimi (3), quelli da non disegnare mai (7)
     for(nome in g.attributes){ a=g.attributes[nome]; z=a.itemSize*3; s=a.array; d=new s.constructor(s.length); l=C.map(function(c){ return c/3*z; });
       for(i=0;i<n;i=i1){ k=f[i]|0; for(i1=i+3;i1<n && (f[i1]|0)===k;i1+=3); o=i*a.itemSize; e=Math.min(i1*a.itemSize,s.length); m=l[k]; if(e-o>48) d.set(s.subarray(o,e),m); else while(o<e) d[m++]=s[o++]; l[k]+=(i1-i)*a.itemSize; } a.array=d; a.needsUpdate=true; }      // a blocchi: i triangoli di seguito dello stesso grado si copiano insieme (26 dicembre 2026, costruzione svelta)
-    g.userData.grosso=N[0]+L0; g.userData.lontani=L0; g.userData.gradi=[C[1],C[2],C[3],Infinity]; dati.fini=(dati.fini||0)+n-N[0]; }      // gradi: quanti vertici si disegnano al grado 0 (solo il grosso), 1 (con i pezzi fini), 2 (con i medi), 3 (tutto)
+    g.userData.grosso=V0; g.userData.lontani=L0; g.userData.remoti=R0; g.userData.fondo=F0; g.userData.gradi=[V0,V0+N[1],V0+N[1]+N[2],N[7]?n-N[7]:Infinity]; dati.fini=(dati.fini||0)+n-N[0]; }      // gradi: quanti vertici si disegnano al grado 0 (solo il grosso), 1 (con i pezzi fini), 2 (con i medi), 3 (tutto)
   function applica(){
     var t0=performance.now(), esclusi=new Set(), scelti=new Set(), i, g;
     scene.traverse(function(o){ if(!o.geometry) return;

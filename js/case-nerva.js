@@ -81,11 +81,12 @@ function piccola(B){ var W=.83, D=1.14, hh;
 /* la strada: l'Argileto in obliquo dal Foro Romano al tempio di Minerva, di ciottoli di marmo e laterizio coi solchi dei carri */
 function strada(B){ var n=RM.piccolo?220:RM.telDef?450:1100, k, L=11.6, Wd=.52;
   B.dentro(0,Y0,.175,-.2176,function(B){
-    B.scatola(L,.010,Wd,0,-.002,0,CIOTT);
-    [-.07,.07].forEach(function(z,q){ var N=RM.piccolo?40:120, bordo=CIOTT.clone().lerp(SOLCO,.45), j; bordo.tipo=2; [[.0088,.0100,bordo],[.0046,.0114,SOLCO]].forEach(function(st){ var P=function(j,s){ var w=st[0]*(1+.18*Math.sin(j*.9+q*2.1)+.1*Math.sin(j*2.3+q)), m=z+.005*Math.sin(j*.21+q*2)+.002*Math.sin(j*.57+q); return [-L/2+L*j/N,st[1],m+s*w]; }; for(j=0;j<N;j++) B.quad(P(j,1),P(j+1,1),P(j+1,-1),P(j,-1),st[2]); }); });      // i due solchi dei carri, larghi circa 12 cm, a 1,4 m uno dall'altro: un orlo più chiaro e il fondo (26 dicembre 2026: prima due tinte alternate tratto per tratto, che da terra sembravano schegge)
+    B.scatola(L,.012,Wd,0,-.007,0,CIOTT);      // 27 dicembre 2026: strada, orlo e fondo dei solchi a 4 cm uno dall'altro (stavano a 2 cm e a uno e mezzo, e da lontano sfarfallavano)
+   
+    [-.07,.07].forEach(function(z,q){ var N=RM.piccolo?40:120, bordo=CIOTT.clone().lerp(SOLCO,.45), j; bordo.tipo=2; [[.0088,.0092,bordo],[.0046,.0134,SOLCO]].forEach(function(st){ var P=function(j,s){ var w=st[0]*(1+.18*Math.sin(j*.9+q*2.1)+.1*Math.sin(j*2.3+q)), m=z+.005*Math.sin(j*.21+q*2)+.002*Math.sin(j*.57+q); return [-L/2+L*j/N,st[1],m+s*w]; }; for(j=0;j<N;j++) B.quad(P(j,1),P(j+1,1),P(j+1,-1),P(j,-1),st[2]); }); });      // i due solchi dei carri, larghi circa 12 cm, a 1,4 m uno dall'altro: un orlo più chiaro e il fondo (26 dicembre 2026: prima due tinte alternate tratto per tratto, che da terra sembravano schegge)
     var sassi=function(B,k0,k1){ for(k=k0;k<k1;k++){ var x=(h2(k,1)<.7?-4.5+4.5*h2(k,7):(h2(k,7)-.5)*(L-.04)), z=(h2(k,2)-.5)*(Wd-.03), a=h2(k,3)*PI, s=.0025+.0035*h2(k,4), c=h2(k,5)<.1?MARMO_P:h2(k,5)<.16?LATER_P:h2(k,5)<.6?CIOTT2:SOLCO;      // sette decimi dei ciottoli stanno fra le due case, il resto lungo tutta la strada; pochi pezzi di marmo e di laterizio
       if(Math.abs(Math.abs(z)-.07)<.012) continue;
-      var q=.0096+.0006*h2(k,6), V=[], j; for(j=0;j<5;j++){ var an=-a-j*1.2566+.7*(h2(k,51+j)-.5), rg=s*(.7+.6*h2(k,61+j)); V.push([x+rg*1.25*Math.cos(an),q,z+rg*Math.sin(an)]); }      // un ciottolo: cinque lati disuguali (prima un rettangolo)
+      var q=.0092+.0006*h2(k,6), V=[], j; for(j=0;j<5;j++){ var an=-a-j*1.2566+.7*(h2(k,51+j)-.5), rg=s*(.7+.6*h2(k,61+j)); V.push([x+rg*1.25*Math.cos(an),q,z+rg*Math.sin(an)]); }      // un ciottolo: cinque lati disuguali (prima un rettangolo)
       B.quad(V[0],V[1],V[2],V[3],c); B.tri(V[0],V[3],V[4],c); } }; sassi(B,0,n); if(!RM.piccolo&&!RM.telDef) B.finissimo(function(B){ sassi(B,n,n+4200); }); }); }      // 26 dicembre 2026: da vicino la strada è fitta di ciottoli e scaglie (al PC), da lontano ne restano un quarto
 
 RM.caseNerva=function(B){ strada(B); grande(B); piccola(B); };

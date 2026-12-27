@@ -6026,7 +6026,7 @@ var CINTA={
   titolo:'Le mura di Roma',      // SCHEDE.mura
   invito:'Guarda i 13 quadri',      // CINTA.quadri
   sotto:'Come cambiano le difese di Roma dal 235 all’852',      // TAPPE 235, 271, 852
-  fonte:'Per le mura e le porte, Platner e Ashby, Richmond (1930) e Todd (1978). Per la guerra gotica, Procopio. Per i papi, il Liber Pontificalis. Per le mura leonine, anche Lanciani. Il giro delle mura serviane segue la linea generale di Platner e Ashby e, strada per strada, la voce «Mura serviane» di Wikipedia. I tratti scomparsi, soprattutto lungo il Tevere, sono ricostruiti. Edifici, figure e particolari architettonici sono schematici. Sulle carte i monumenti sono segni messi al posto vero; le casette sono messe a caso. La data dell’849 per le due torri sul Tevere è una scelta del modello. La posizione esatta delle postierle e quella della torre nordoccidentale sono ipotetiche. Carta © OpenStreetMap contributors (ODbL). Rilievo SRTM (NASA).',      // SCHEDE.mura, portaappia, leonine, CERTEZZA.mura, SCHEDE.torrileone, RM_TOPO
+  fonte:'Per le mura e le porte, Platner e Ashby, Richmond (1930) e Todd (1978). Per la guerra gotica, Procopio. Per i papi, il Liber Pontificalis. Per le mura leonine, anche Lanciani e Gibson e Ward-Perkins (1983): le arcate del Passetto verso il Borgo sono un rialzo del XII secolo e qui non ci sono. Il giro delle mura serviane segue la linea generale di Platner e Ashby e, strada per strada, la voce «Mura serviane» di Wikipedia. I tratti scomparsi, soprattutto lungo il Tevere, sono ricostruiti. Edifici, figure e particolari architettonici sono schematici. Sulle carte i monumenti sono segni messi al posto vero; le casette sono messe a caso. La data dell’849 per le due torri sul Tevere è una scelta del modello. La posizione esatta delle postierle e quella della torre nordoccidentale sono ipotetiche. Carta © OpenStreetMap contributors (ODbL). Rilievo SRTM (NASA).',      // SCHEDE.mura, portaappia, leonine, CERTEZZA.mura, SCHEDE.torrileone, RM_TOPO
   quadri:[
     ['235','Le vecchie difese','Da secoli Roma non ha più una cinta in uso. Le mura serviane, ricostruite nel IV secolo a.C., erano lunghe circa 11 chilometri. Il tratteggio segue il percorso ipotizzato dagli studiosi; i segni pieni indicano i resti ancora visibili o ritrovati.','Lungo il Tevere il percorso è discusso. Che i resti fossero in vista nel 235 è un’ipotesi.',14],      // SCHEDE.mura, MONUMENTI.servianetermini, servianeaventino, CERTEZZA.portaviminale
     ['271','Un muro attorno a Roma','Aureliano avvia la costruzione di una nuova cinta lunga circa diciannove chilometri. Per rivestire il calcestruzzo si riutilizzano anche mattoni vecchi.','Non conosciamo l’ordine dei lavori: il giro che si disegna sulla carta è uno schema.',8],      // TAPPE 271, SCHEDE.mura 271
@@ -6122,7 +6122,7 @@ function cittaLeonina(u){
     return g;
   }
   function cortina(p,q,certa){
-    var g=gruppo(p), H=6;      /* alta il doppio del vero rispetto al foglio, perché si veda: il muro leonino è alto circa 11 m (js/monumenti.js, LEO) */
+    var g=gruppo(p), H=6;      /* alta il doppio del vero rispetto al foglio, perché si veda: il muro leonino è alto 7-8 m coi merli (Gibson e Ward-Perkins 1983) */
     for(var i=0;i<q.length-1;i++){
       var a=q[i],b=q[i+1],d='M'+r1(a[0])+' '+r1(a[1])+'L'+r1(b[0])+' '+r1(b[1])+'V'+r1(b[1]-H)+'L'+r1(a[0])+' '+r1(a[1]-H)+'Z';
       pezzo(g,d,certa?'#cba974':'#e7d3ac');pezzo(g,d,'#3a2417'+['12','22','0c'][i%3]);
@@ -6135,7 +6135,8 @@ function cittaLeonina(u){
   function torre(p,v){var g=gruppo(p,'translate('+r1(v[0])+','+r1(v[1])+') scale(.42)'),d='M-7 1A7 2.6 0 0 0 7 1V-20H-7Z';
     pezzo(g,d,'#cba974');pezzo(g,d,tondo);el('ellipse',{cx:0,cy:-20,rx:7.6,ry:2.9,fill:'#ead3a4',stroke:'#7d5526','stroke-width':.9},g);
     var c=linea(g,'M-7.6 -20.5a7.6 2.9 0 0 0 15.2 0','#a67c42',3);c.setAttribute('stroke-dasharray','2.6 2');c.setAttribute('stroke-linecap','butt');}
-  function arcate(g,da,fino){for(var x=da[0]+6;x<fino[0]-8;x+=4.4)pezzo(g,'M'+r1(x-1.3)+' '+r1(da[1]+(fino[1]-da[1])*(x-da[0])/(fino[0]-da[0]))+'v-2.1a1.3 1.3 0 0 1 2.6 0v2.1Z','#6b4a2c');}      // SCHEDE.leonine: la galleria bassa si apriva verso l'interno con arcate (Lanciani)
+  /* 26 dicembre 2026: le arcate verso il Borgo sono un rialzo del XII secolo (Gibson e Ward-Perkins 1983), quindi nell'852 non ci sono; al loro posto le torri rettangolari, una ogni 140 metri circa, col tetto a padiglione (ricostruzione loro) */
+  function torriQuadre(g,q,passo){ var i, s=0, dopo=passo*.55; for(i=0;i<q.length-1;i++){ var a=q[i], b=q[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]); while(dopo<=s+L){ var v=(dopo-s)/L, x=r1(a[0]+(b[0]-a[0])*v), y=a[1]+(b[1]-a[1])*v, w=2.3; pezzo(g,'M'+r1(x-w)+' '+r1(y+.5)+'V'+r1(y-8.4)+'H'+r1(x+w)+'V'+r1(y+.5)+'Z','#cba974'); pezzo(g,'M'+r1(x+w*.3)+' '+r1(y+.5)+'V'+r1(y-8.4)+'H'+r1(x+w)+'V'+r1(y+.5)+'Z','#3a241726'); linea(g,'M'+r1(x-w)+' '+r1(y+.5)+'V'+r1(y-8.4)+'H'+r1(x+w)+'V'+r1(y+.5)+'Z','#7d5526',.7); linea(g,'M'+r1(x-w-.6)+' '+r1(y-8.4)+'L'+x+' '+r1(y-10.9)+'L'+r1(x+w+.6)+' '+r1(y-8.4)+'Z','#7d5526',.7,'#b8684b'); dopo+=passo; } s+=L; } }
   /* il Borgo del IX secolo: le comunità dei pellegrini, il portico che va a San Pietro e le poche case, ai posti che hanno nella città in 3D (js/monumenti.js: scholae, scholae2, episcopiapietro, porticopietro; js/citta.js: i quattro isolati fra il castello e la basilica). Esistenza, nomi e date dalle fonti (SCHEDE.scholae, scholae2); forma e numero delle case sono uno schema. Ingranditi di 1,8 volte come la basilica */
   function borgo(p,xy){
     var g=gruppo(p), k=Math.hypot(xy([1,0])[0]-xy([0,0])[0],xy([1,0])[1]-xy([0,0])[1]), Z=1.8*k, C=[], bd='#6b4a34', i, a, b2, n;
@@ -6153,7 +6154,7 @@ function cittaLeonina(u){
     var o={nord:gruppo(p),borgo:borgo(p,xy),forte:gruppo(p),chiesa:gruppo(p)}, c=xy([-157,-118]), b=xy([-259,-108]), q=xy([-258.5,-97.2]), ro, k=Math.hypot(xy([1,0])[0]-xy([0,0])[0],xy([1,0])[1]-xy([0,0])[1]);      // SCHEDE.adriano, SCHEDE.pietro; k: unità del foglio per unità del modello (10 m)
     /* Il giro delle mura, il fiume e i posti sono in scala, sulle coordinate del modello; la basilica e il castello sono in scala fra loro ma ingranditi di 1,8 volte, perché si riconoscano, e il foglio lo dice (24 dicembre 2026): il mausoleo ha 84 m di lato alla base e 64 m di tamburo, l'antica San Pietro con l'atrio è lunga circa 190 m (js/monumenti.js) */
     var capo=xy([-161.4,-120]), nord=[capo].concat(leone.slice(0,8).map(xy));      // il muro nord (il Passetto) arriva alla base del mausoleo
-    arcate(cortina(o.nord,nord,true),xy(leone[1]),capo);
+    torriQuadre(cortina(o.nord,nord,true),nord,14*k);
     ponte(o.forte,c[0],c[1],k);castello(gruppo(o.forte,'translate('+c+') scale('+r1(.36*k*100)/100+')'));
     basilicaViva(gruppo(o.chiesa,'translate('+b+') scale('+r1(.49*k*100)/100+')'));
     ro=gruppo(o.chiesa,'translate('+r1(q[0])+','+r1(q[1]+1.2)+') scale('+r1(.4*k*100)/100+')');      // la rotonda di Sant'Andrea e l'obelisco, accanto alla basilica: SCHEDE.andreapietro, obeliscovaticano
@@ -6162,7 +6163,7 @@ function cittaLeonina(u){
     o.torri=gruppo(p);torre(o.torri,xy([-300,-119]));torre(o.torri,xy([-313,-100.5]));      // SCHEDE.leonine: le due torri tonde che restano
     return o;
   }
-  return {veduta:veduta,borgo:borgo,castello:castello,ponte:ponte,basilica:basilicaViva,cortina:cortina,torre:torre,arcate:arcate};
+  return {veduta:veduta,borgo:borgo,castello:castello,ponte:ponte,basilica:basilicaViva,cortina:cortina,torre:torre};
 }
 function muraCosa(par,cella,x,y,alt){ var r=cella>7, sh=r?158:128, ay=r?138:99, k=alt/sh, im=el('image',{x:r1(x-80*k),y:r1(y-ay*k),width:r1(160*k),height:r1(sh*k),'class':'ig-figurina'},par);
   conTavola('oggetti',function(q){ var c=nuovaTela(); c.width=160; c.height=sh; c.getContext('2d').drawImage(q.im,(cella%8)*160,r?128:0,160,sh,0,0,160,sh); href(im,c.toDataURL('image/png')); }); return im; }
@@ -7499,7 +7500,7 @@ function disegnaLuogo(svg,S,W,H){
     ['La fontana al centro dell’atrio','Ricostruzione schematica.'],      // SCHEDE.pietro 761, 780
     ['L’incoronazione davanti alla tomba di Pietro','Vesti, gesti e ambiente sono uno schema.'],      // TAPPE 800
     ['Il saccheggio dell’agosto 846','Rotte e percorsi schematici. Pianta indicativa.'],      // EVENTI.saraceni846
-    ['27 giugno 852 · La benedizione delle nuove mura','Edifici ingranditi. Le torri quadrate non sono rappresentate.'],      // SCHEDE.leonine 852
+    ['27 giugno 852 · La benedizione delle nuove mura','Edifici ingranditi. Forma e posto delle torri quadrate sono indicativi.'],      // SCHEDE.leonine 852
     ['Lo stesso luogo, una nuova basilica','Stessa scala, approssimata. Fasi del cantiere schematiche.'],      // CERTEZZA.pietro
     ['Dal circo di Nerone a piazza San Pietro','Foto di Karelj. Pianta di Grikkorio, da Etienne (Li), adattata.']      // Wikimedia Commons
   ];

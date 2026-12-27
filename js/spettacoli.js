@@ -148,7 +148,7 @@ function pompeo(B,rov){
   if(R) scenaRotta(B); else scena(B);
   /* il tempio di Venere Vincitrice in cima alla gradinata (posto discusso: Canina, Packer e Madeleine lo fanno sporgere dietro) */
   var zt=6.66;
-  B.scatola(2.5,YT,2.3,0,0,zt,PEP);
+  B.scatola(2.5,YT-.006,2.3,0,0,zt,PEP);
   B.scatola(2.58,.08,2.38,0,YT-.09,zt,TC);
   if(!R){ B.dentro(0,YT,zt,PI,function(B){ B.tempio(2,2,1.2,0,0,0,{fronte:6,podio:.15,senzaScala:true}); });
   } else {
@@ -158,7 +158,7 @@ function pompeo(B,rov){
   }
   var ri=PRI-.07;
   function hCavea(x,z){ var q=Math.hypot(x,z), j; if(q<RO) return .1; if(q>=PRI) return YT; j=Math.floor((q-RO)/(PRI-RO)*NS); return .25+dy*(j+1); }
-  B.dentro(0,0,0,PI,function(B){ B.gradinata(.74,YT+.15,1.22-zt,-2.5,R?TUFO:M,.05,.1); });      // girata di 180 gradi: prima i gradini guardavano dentro la gradinata e non si vedevano (collaudo, scale.sospese); la scala del tempio: una rampa dritta dall'orchestra al podio, sopra le file della gradinata (schema)
+  B.dentro(0,.006,0,PI,function(B){ B.gradinata(.74,YT+.15,1.22-zt,-2.5,R?TUFO:M,.05,.1); });      // girata di 180 gradi: prima i gradini guardavano dentro la gradinata e non si vedevano (collaudo, scale.sospese); la scala del tempio: una rampa dritta dall'orchestra al podio, sopra le file della gradinata (schema)
   /* il portico in cima alle gradinate (schema) */
   if(!R){ summaCavea(B,{r:PR,summa:{y:YT,trab:.14,rc:.048,tempio:1.42,colore:M}},RM.ellisse(PRI,PRI,48,0,PI),PRI,3.4,PEP);
     for(k=0;k<n;k++){ var h0=pol(PRI-.06,k*da), h1=pol(PRI-.06,(k+1)*da), j0=pol(PR-.14,k*da), j1=pol(PR-.14,(k+1)*da); if(Math.abs(h0[0])<1.42||Math.abs(h1[0])<1.42) continue;
@@ -252,7 +252,7 @@ function stadio(B,L,W,ar,rov){
     if(c0) B.quad([p[0],y0,p[1]],[P0[0],y0,P0[1]],[P0[0],y1,P0[1]],[p[0],y1,p[1]],col); if(c1) B.quad([Q0[0],y0,Q0[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],[Q0[0],y1,Q0[1]],col); }
   var amb=pr(.5), na=amb.length;
   /* lo zoccolo, che scende dove il suolo è più basso */
-  for(k=0;k<nf;k++) fa(k,-.25,.04,.05,T,false,false);
+  for(k=0;k<nf;k++) fa(k,-.17,.04,.05,T,false,false);
   for(k=0;k<nf;k++){
     var p0=fit[k], p1=fit[(k+1)%nf], h=LV[k], len=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);
     var OR=[[0,SH1,.17,.47],[SH1,SH2,.15,.4]];
@@ -273,7 +273,7 @@ function stadio(B,L,W,ar,rov){
       if(lv(k-1)<3) B.quad([p0[0],SH2,p0[1]],[p0[0],SHT,p0[1]],[q0[0],SHT,q0[1]],[q0[0],SH2,q0[1]],T);
       if(lv(k+1)<3) B.quad([p1[0],SH2,p1[1]],[p1[0],SHT,p1[1]],[q1[0],SHT,q1[1]],[q1[0],SH2,q1[1]],T);
     } else if(R){      // la cima rotta: monconi di pilastro diversi, che poggiano sull'ultimo ordine in piedi
-      var g=G(k,93); if(g>.45){ var yb=h>=2?SH2:SH1, hs=.05+.34*(g-.45)*1.6, c=[p0[0]-NS[k][0]*.12,p0[1]-NS[k][1]*.12]; B.scatola(.1+.08*G(k,95),hs,.18,c[0],yb-.006,c[1],T,Math.atan2(NS[k][0],NS[k][1])); }
+      var g=G(k,93); if(g>.45){ var yb=h>=2?SH2:SH1, hs=.05+.34*(g-.45)*1.6, c=[p0[0]-NS[k][0]*.12,p0[1]-NS[k][1]*.12]; if(Math.abs(yb-.006+hs-1.56)<.008) hs+=.014; B.scatola(.1+.08*G(k,95),hs,.18,c[0],yb-.006,c[1],T,Math.atan2(NS[k][0],NS[k][1])); }
     }
   }
   /* le semicolonne sui pilastri: ioniche sotto, corinzie sopra */
@@ -357,9 +357,10 @@ function serapeo(B,rov,suolo){
   var XF=[], ZL=[]; for(i=0;i<12;i++) XF.push(-HW+.12+(2*HW-.24)*i/11); for(j=0;j<15;j++) ZL.push(-HD+.15+(HD-.75+HD-.15)*j/14);
   var zF=ZL[14], zB=ZL[0];
   /* il basamento scende fin dove il suolo è più basso, con la sua cornice */
-  var basso=0; [[-HW,-HD],[HW,-HD],[-HW,HD],[HW,HD],[0,-HD],[-HW,0],[HW,0],[0,HD]].forEach(function(p){ basso=Math.min(basso,suolo(p[0],p[1])); });
+  var basso=0; [[-HW,-HD],[HW,-HD],[-HW,HD],[HW,HD],[0,-HD],[-HW,0],[HW,0],[0,HD],[-HW,HF],[HW,HF]].forEach(function(p){ basso=Math.min(basso,suolo(p[0],p[1])); });
   if(basso<-.02){ zoccoloSuSuolo(B,suolo); muraglia(B,suolo,basso); }      // la cima sta 7 cm sotto la fascia di marmo, se no le due facce si contendono i pixel
-  B.scatola(2*HW+.5,.07,2*HD+.5,0,-.069,0,TC);
+  B.scatola(2*HW+.5,.07,HD+5.37,0,-.069,(5.12-HD-.25)/2,TC).scatola(.2,.07,HF-5.02,-HW-.15,-.069,(HF+5.22)/2,TC).scatola(.2,.07,HF-5.02,HW+.15,-.069,(HF+5.22)/2,TC).scatola(2*HW+.5,.07,.15,0,-.069,HF+.025,TC);      // sotto i due gradini solo l'orlo: intera, la lastra stava a filo del suolo
+  B.scatola(2*HW+.2,.025,.24,0,-.006,5.14,TC).scatola(2*HW+.2,.057,HF-5.2,0,-.02,(HF+5.2)/2,TC);      // due gradini bassi verso il colle, che lì sta 30 cm più in alto del ripiano (prima la terra lo copriva)
   /* il podio e la scalinata sulla fronte */
   sxz(B,-HW,HW,0,HP-.03,-HD,HD-.55,T); sxz(B,-HW-.05,HW+.05,HP-.06,.06,-HD-.05,HD-.55,TC);
   B.gradinata(HW-.5,HP,HD-.55,HD,T);
@@ -397,17 +398,19 @@ function serapeo(B,rov,suolo){
   scaleOvest(B,suolo,R);
 }
 /* il basamento sotto il piano, coi fianchi che si fermano 5 cm sotto il suolo di ogni tratto (26 dicembre 2026: era un parallelepipedo fino al punto piu' basso, e a monte finiva 40 m sotto terra) */
+/* 27 dicembre 2026: davanti alla scala, che guarda il colle, il pendio era un fosso di 13 m e la scala finiva nel vuoto. Ora il ripiano artificiale arriva fino al colle (Golvin: fronte verso il colle, piano artificiale sul pendio); quanto sporga è schema: 21 m, dove il colle è alla stessa quota */
+var HF=6.45;
 function zoccoloSuSuolo(B,suolo){
-  var X=HW+.15, Z=HD+.15, T0=-.07, C=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]], i, k;
+  var X=HW+.15, Z=HD+.15, T0=-.07, C=[[-X,-Z],[X,-Z],[X,HF],[-X,HF]], i, k;
   for(k=0;k<4;k++){ var a=C[k], b=C[(k+1)%4], n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.5);
     for(i=0;i<n;i++){ var x0=a[0]+(b[0]-a[0])*i/n, z0=a[1]+(b[1]-a[1])*i/n, x1=a[0]+(b[0]-a[0])*(i+1)/n, z1=a[1]+(b[1]-a[1])*(i+1)/n;
       var y0=Math.min(T0-.02,suolo(x0,z0)-.05), y1=Math.min(T0-.02,suolo(x1,z1)-.05);
       B.quad([x0,T0,z0],[x1,T0,z1],[x1,y1,z1],[x0,y0,z0],P.mattone); } }
-  B.quad([-X,T0,-Z],[-X,T0,Z],[X,T0,Z],[X,T0,-Z],P.mattone);
+  B.quad([-X,-.035,-Z],[-X,-.035,5.62],[X,-.035,5.62],[X,-.035,-Z],P.mattone);      // la cima, chiusa dentro lo spessore della fascia di marmo (prima stava a filo del suolo)
 }
 /* il muraglione che regge il tempio sul pendio: contrafforti, due cornici e arcate cieche (schema: dalle fonti solo che il piano è artificiale e le scale coperte a volta) */
 function muraglia(B,suolo,basso){
-  var tl=tel(), lati=[[0,-HD-.15,1,0,2*HW+.3,0,-1],[-HW-.15,0,0,1,2*HD+.3,-1,0],[HW+.15,0,0,1,2*HD+.3,1,0],[0,HD+.15,1,0,2*HW+.3,0,1]];
+  var tl=tel(), lati=[[0,-HD-.15,1,0,2*HW+.3,0,-1],[-HW-.15,(HF-HD-.15)/2,0,1,HF+HD+.15,-1,0],[HW+.15,(HF-HD-.15)/2,0,1,HF+HD+.15,1,0],[0,HF,1,0,2*HW+.3,0,1]];
   lati.forEach(function(q){ var n=Math.round(q[4]/1.0), i, ry=Math.atan2(q[5],q[6]);
     for(i=0;i<=n;i++){ var t=-q[4]/2+q[4]*i/n, x=q[0]+q[2]*t+q[5]*.06, z=q[1]+q[3]*t+q[6]*.06, g=suolo(x,z); if(g>-.3) continue;
       B.scatola(.2,-g-.0345-(B.nc=((B.nc|0)+1)%3)*.0045,.14,x,g-.02,z,P.mattone,ry).scatola(.24,.06,.18,x,-.13-(B.nc|0)*.0045,z,TC,ry); }

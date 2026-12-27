@@ -66,8 +66,9 @@ function saturno(B,rov,o){
     var xo=.855, th=.12, zr=-.45;      // zr: dove nella rovina il muro della cella smette di essere intero
     if(!R){ B.scatola(2*xo,hc,th,0,hp,zw-th/2,M).scatola(2*xo,hc,th,0,hp,zb+th/2,M); [-1,1].forEach(function(s){ B.scatola(th,hc,zw-zb-2*th+.004,s*(xo-th/2),hp,(zw+zb)/2,M); });      // 26 dicembre 2026: in uso i muri sono rivestiti di marmo come il podio (il rivestimento del podio è nelle fonti, quello della cella è un'ipotesi); dal 700 si vede il travertino
       if(!tel) B.fine(function(B){ var zm=(zw+zb)/2, Lz=zw-zb; B.anello(2*xo+.05,.07,Lz+.05,0,hp,zm,M).anello(2*xo+.026,.03,Lz+.026,0,hp+.07,zm,M).anello(2*xo+.03,.05,Lz+.03,0,hp+hc-.09,zm,M).anello(2*xo+.05,.03,Lz+.05,0,hp+hc-.04,zm,M); [-1,1].forEach(function(s){ [zw-.06,zb+.06].forEach(function(z){ B.scatola(.13,hc-.17,.13,s*(xo-.055),hp+.08,z,M); }); }); }); }
-    else { B.scatola(2*xo,hc,th,0,hp,zw-th/2,M); tmMuroRotto(B,-xo,zb+th/2,xo,zb+th/2,hc*.85,th,M,hp,2,.6); [-1,1].forEach(function(s,k){ B.scatola(th,hc,zw-th-zr,s*(xo-th/2),hp,(zw-th+zr)/2,M); tmMuroRotto(B,s*(xo-th/2),zr,s*(xo-th/2),zb+th,hc*.9,th,M,hp,5+k*3,.6); }); }
-    B.vano(0,hp,zw+.003,1,0,.46,.86,true);
+    else { [-1,1].forEach(function(s){ B.scatola(xo-.23,hc,th,s*(xo+.23)/2,hp,zw-th/2,M); }); B.scatola(.46,hc-.86,th,0,hp+.86,zw-th/2,M);      // 27 dicembre 2026: nella rovina la porta è un vano aperto nel muro; i battenti (di bronzo o di legno: ipotesi) non ci sono più
+      tmMuroRotto(B,-xo,zb+th/2,xo,zb+th/2,hc*.85,th,M,hp,2,.6); [-1,1].forEach(function(s,k){ B.scatola(th,hc,zw-th-zr,s*(xo-th/2),hp,(zw-th+zr)/2,M); tmMuroRotto(B,s*(xo-th/2),zr,s*(xo-th/2),zb+th,hc*.9,th,M,hp,5+k*3,.6); }); }
+    if(!R) B.vano(0,hp,zw+.003,1,0,.46,.86,true);
     if(!tel) B.fine(function(B){ B.scatola(.05,.9,.04,-.26,hp,zw+.03,M).scatola(.05,.9,.04,.26,hp,zw+.03,M).scatola(.58,.05,.05,0,hp+.9,zw+.022,M); });
     /* trabeazione: fregio-architrave alto in un pezzo, cornice con mensole; ai lati e dietro nell'intero tutta, nella rovina a pezzi */
     var to={c:M,ext:.07,t:.13,nf:1,ha:ha,hf:0,hc:.05,po:.1,hs:.032,mens:true,den:.083};
@@ -114,10 +115,10 @@ function vespasiano(B,rov,o){
     col.forEach(function(q){ colCorinzia(B,q[0],q[1],hp,hc,r,M,hb); });
     /* la cella: muri rivestiti di marmo; nella rovina in piedi con la cima rotta, tetto caduto, interno annerito */
     if(!R){ B.scatola(2*xo,hc,th,0,hp,zw-th/2,M).scatola(2*xo,hc,th,0,hp,zb+th/2,M); [-1,1].forEach(function(s){ B.scatola(th,hc,zw-zb-2*th+.004,s*(xo-th/2),hp,(zw+zb)/2,M); }); }
-    else { B.scatola(2*xo,hc,th,0,hp,zw-th/2,M); tmMuroRotto(B,-xo,zb+th/2,xo,zb+th/2,hc*.85,th,M,hp,4,.6); [-1,1].forEach(function(s,k){ B.scatola(th,hc,zw-th-zr,s*(xo-th/2),hp,(zw-th+zr)/2,M); tmMuroRotto(B,s*(xo-th/2),zr,s*(xo-th/2),zb+th,hc*.9,th,M,hp,8+k*3,.6); });
+    else { [-1,1].forEach(function(s){ B.scatola(xo-.25,hc,th,s*(xo+.25)/2,hp,zw-th/2,M); }); B.scatola(.5,hc-.95,th,0,hp+.95,zw-th/2,M);      // la porta senza battenti, come a Saturno (27 dicembre 2026)
+      tmMuroRotto(B,-xo,zb+th/2,xo,zb+th/2,hc*.85,th,M,hp,4,.6); [-1,1].forEach(function(s,k){ B.scatola(th,hc,zw-th-zr,s*(xo-th/2),hp,(zw-th+zr)/2,M); tmMuroRotto(B,s*(xo-th/2),zr,s*(xo-th/2),zb+th,hc*.9,th,M,hp,8+k*3,.6); });
       var CB=RM.col(0x2a2622); [-1,1].forEach(function(s){ B.scatola(.006,hc*.62,zw-zb-2*th-.06,s*(xo-th-.004),hp,(zw+zb)/2,CB); }); B.scatola(2*xo-2*th-.04,hc*.62,.006,0,hp,zb+th+.004,CB); }
     if(!R){ B.vano(0,hp,zw+.003,1,0,.5,.95,true); if(!tel) B.fine(function(B){ B.scatola(.06,.97,.05,-.28,hp,zw+.03,M).scatola(.06,.97,.05,.28,hp,zw+.03,M).scatola(.66,.06,.06,0,hp+.95,zw+.022,M); }); }
-    else { B.vano(0,hp,zw+.003,1,0,.5,.95,true); }
     /* trabeazione: tre fasce, fregio, cornice con dentelli; iscrizioni; fregio dei fianchi con bucrani e strumenti */
     var to={c:M,ext:.08,t:t,nf:3,ha:ha,hf:hf,hc:.05,po:.1,hs:.03,den:.05};
     tmTrab(B,-.89,zf,.89,zf,0,1,y1,to); [-1,1].forEach(function(s){ tmTrab(B,s*.89,zf,s*.89,R?zr:zb,s,0,y1,tmLat(to,false)); });
@@ -143,11 +144,12 @@ function vespasiano(B,rov,o){
    sima; muro della cella di peperino (foderato di marmo: Platner e Ashby), che finisce con un pilastro d'anta all'altezza dell'ultima colonna conservata, l'undicesima da est; scala a est. Il fianco nord è quello di piazza di Pietra:
    da OpenStreetMap (way 130920782) il filo esterno va da (-46,97; -82,40) a (-51,06; -82,03), cioè undici colonne in 41 m: interasse 3,95 m. SCHEMA: interasse della fronte, posto del muro d'ingresso della cella, frontone
    senza figure, pendenza del tetto, porta. Il fronte guarda +z */
-function adriano(B){
+function adriano(B0){ B0.dentro(0,.08,0,0,function(B){ adriano0(B); }); return B0; }      // 27 dicembre 2026: il pavimento attorno al podio stava fino a 5 cm sopra e 60 cm sotto il suolo, che qui scende verso sud: ora sta sopra dappertutto, su una platea che arriva a terra
+function adriano0(B){
   var tel=tel0(), hp=.4, r=.072, hc=1.5, ix=.374, iz=.395, X=3.5*ix, Zf=2.37, Zb=Zf-12*iz, PE=RM.col(0x948c7f), e=.1, y1=hp+hc, i, l0, hb=.072, ha=.158, t=.15;
   B.ordine='corinzio';
   /* platea e podio: il corpo di peperino e, sotto ogni colonna, il pilastro di travertino che sporge un dito */
-  B.scatola(2*X+.62,.03,Zf-Zb+.62,0,-.012,(Zf+Zb)/2,M);
+  B.scatola(2*X+.62,.4,Zf-Zb+1.17,0,-.382,(Zf+Zb)/2+.275,M);
   B.scatola(2*(X+e),hp-.035,Zf-Zb+2*e,0,0,(Zf+Zb)/2,PE);
   B.scatola(2*(X+e)+.03,.045,Zf-Zb+2*e+.03,0,hp-.045,(Zf+Zb)/2,T).scatola(2*(X+e)+.045,.05,Zf-Zb+2*e+.045,0,.012,(Zf+Zb)/2,T);
   if(!tel) B.fine(function(B){ for(var k=0;k<13;k++) B.scatola(2*(X+e)+.012,hp-.1,.2,0,.06,Zf-k*iz,T); for(k=0;k<8;k++) B.scatola(.2,hp-.1,.012,-X+k*ix,.06,Zb-e-.004,T); });
@@ -215,8 +217,8 @@ function cumulo(B,cx,cz,rx,rz,h,seed,c,c2,nb,pz,g,piano){ g=g||function(){ retur
 function concordiaRovina(B,rov,o){ var C=CONC, hp=C.hp, tel=tel0(), NU=RM.col(0xa89c8a), CE=RM.col(0x9a9588), ROS=RM.col(0xb59b92), sp=.14, zm=(C.zf+C.zb)/2, i, r=.073;
   B.dentro(0,0,C.zc,PI/2,function(B){
     /* il nucleo del podio, scalzato: più basso del tempio intero, con qualche lastra di marmo rimasta ai piedi */
-    B.scatola(2*C.xc+.1,hp-.06,C.zf-C.zb+.06,0,0,zm+.02,NU).scatola(2*C.xp+.2,hp-.07,1.34,0,0,.96,NU).scatola(1.7,hp-.02,.6,0,0,1.8,NU);
-    tmMuroRotto(B,-C.xc-.06,C.zb-.02,C.xc+.06,C.zb-.02,.3,.05,M,0,3,.1); B.scatola(C.xc+1.05,.05,.1,(1.0-C.xc-.05)/2,hp-.064,C.zb-.02,CE); /* un resto di filare sull'orlo posteriore: lì il pendio arriva alla cima del nucleo */ tmMuroRotto(B,-C.xc-.06,C.zb,-C.xc-.06,C.zf,.28,.05,M,0,6,.1); tmMuroRotto(B,C.xc+.06,C.zb,C.xc+.06,C.zf-.4,.22,.05,M,0,9,.1);
+    B.scatola(2*C.xc+.1,hp-.054,C.zf-C.zb+.06,0,0,zm+.02,NU).scatola(2*C.xp+.2,hp-.07,1.34,0,0,.96,NU).scatola(1.7,hp-.02,.6,0,0,1.8,NU);
+    tmMuroRotto(B,-C.xc-.06,C.zb-.02,C.xc+.06,C.zb-.02,.3,.05,M,-.012,3,.25); B.scatola(C.xc+1.05,.077,.1,(1.0-C.xc-.05)/2,hp-.064,C.zb-.02,CE); /* un resto di filare sull'orlo posteriore: lì il pendio arriva alla cima del nucleo */ tmMuroRotto(B,-C.xc-.06,C.zb,-C.xc-.06,C.zf,.28,.05,M,0,6,.1); tmMuroRotto(B,C.xc+.06,C.zb,C.xc+.06,C.zf-.4,.22,.05,M,-.012,9,.1);
     tmMuroRotto(B,-C.xp-.1,.3,-C.xp-.1,1.6,.25,.05,M,0,12,.1);
     /* la soglia di marmo rosato, lunga 7 m, e la sua base */
     B.scatola(.7,.03,.2,0,hp-.075,C.zf-.04,ROS).scatola(.76,.03,.26,0,hp-.105,C.zf-.04,M);

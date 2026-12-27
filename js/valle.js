@@ -55,16 +55,19 @@ function disegnaTratto(B,T,est,sue,F){
     var k, pil=S;
     /* il pavimento (a spina di pesce a ovest; qui la tinta chiara) e, dal 410, il rialzo di 70 cm */
     var yP=F+.015+(f>=2?.07:0);
-    B.lt=.48; B.scatola(T.L-.02,.015+(f>=2?.07:0),.62,T.L/2,F-.0,-.29,PAV); B.lt=l0;
+    B.lt=.48; B.scatola(T.L-.02,.026+(f>=2?.059:0),.62,T.L/2,F-.0,-.29,PAV); B.lt=l0;
     /* il muro di fondo, dietro i pilastri */
     var yF=avanti?F+.6:F+1.5;
-    if(!rov){ B.scatola(T.L,yF-F+.3,.09,T.L/2,F-.3,-.62,MATT2); if(!avanti) B.scatola(T.L+.02,.03,.12,T.L/2,yF,-.62,TR); }
-    else { tmMuroRotto(B,0,-.62,T.L,-.62,.82,.09,MATT2,F-.3,est?5:9,.55); }
-    if(!est){ if(!rov) B.scatola(.25,1.8,.76,0,F-.3,-.24,LAT); else tmMuroRotto(B,0,-.6,0,.12,.8,.25,LAT,F-.3,3,.6); }      // il muro di chiusura a ovest, di 2,50 m
+    /* 27 dicembre 2026: a est, fino a 34 m dall'attacco, il fondo del portico è la terrazza delle Terme di Tito: lì il muro di mattoni non si disegna (prima attraversava l'angolo della terrazza) */
+    var fondo=est?[[3.42,T.L]]:[[0,T.L]];
+    fondo.forEach(function(q,j){ var L=q[1]-q[0], m=(q[0]+q[1])/2;
+      if(!rov){ B.scatola(L,yF-F+.08,.09,m,F-.08,-.62,MATT2); if(!avanti) B.scatola(L+.02,.03,.12,m,yF,-.62,TR); }
+      else tmMuroRotto(B,q[0],-.62,q[1],-.62,.82,.09,MATT2,F-.08,(est?5:9)+j*4,.55); });
+    if(!est){ if(!rov) B.scatola(.25,1.58,.76,0,F-.08,-.24,LAT); else tmMuroRotto(B,0,-.6,0,.12,.8,.25,LAT,F-.08,3,.6); }      // il muro di chiusura a ovest, di 2,50 m
     /* rovina: quanto resta in piedi, a gruppi di tre pilastri (un gruppo intero caduto, uno a mezza altezza, uno ancora alto con l'arco): così la fila non sembra una merlatura (26 dicembre 2026; schema) */
     function resta(j){ var q=RM.grana(Math.floor((j+(est?1:0))/3)*11+(est?5:2),27), r=RM.grana(j*7+(est?3:1),11); return q<.36?.05+.13*r:q<.68?.2+.34*r:.8+.17*r; }
     /* i pilastri */
-    pil.forEach(function(s,j){
+    pil.forEach(function(s,j){ if(est && j===1) return;      // qui sta il contrafforte d'angolo della terrazza di Tito: gli archi poggiano su quello
       var gg=g(s,0), alto=rov?F+.1+resta(j):null;
       var yC=rov?alto:(avanti?F+.68:F+.78);
       pilastro(B,s,0,gg,F,yC,rov?0:(avanti?F+.42:F+.54),.18,.24,!rov||alto>F+.7);

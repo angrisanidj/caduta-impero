@@ -115,8 +115,15 @@ C.prototype.gradinata=function(xs,hp,zB,zF,colore,capo,y0,nGf){ y0=Math.max(0,Ma
 C.prototype.scatola=function(w,h,d,x,y,z,colore,ry){
   var g=new THREE.BoxGeometry(w,h,d); if(ry) g.rotateY(ry); g.translate(x||0,(y||0)+h/2,z||0); return this.geo(g,colore||P.travertino);
 };
+/* IL GRADO REMOTO (27 dicembre 2026, velocità): oltre circa 600 m (RM.GRADO_REMOTO, js/monumenti.js) una colonna di un metro e mezzo è larga meno di tre punti, e i suoi 36-300 triangoli costavano più di tutto il resto:
+   lì si disegna un prisma a cinque lati, largo in media quanto il fusto vero, con lo stesso colore e lo stesso numero di fila (nelle rovine mancano le stesse colonne). Più vicino non cambia nulla. Solo nei monumenti
+   (B.gradiLontani, acceso in js/monumenti.js), dove RM.dettagliVicini sceglie il grado; mai dentro un altro grado (inGrado) */
+C.prototype.haRemoti=function(){ return !!(this.gradiLontani && !this.inGrado && RM.vertici && !RM.telDef && !RM.piccolo); };
+C.prototype.segnaRemoto=function(a,fn){ var b=this.tip.length; if(b<=a) return this; (this.vicini||(this.vicini=[])).push(a,b); this.inGrado=(this.inGrado||0)+1; fn(this); this.inGrado--; if(this.tip.length>b) (this.remoti||(this.remoti=[])).push(b,this.tip.length); return this; };
 C.prototype.cilindro=function(r,h,x,y,z,colore,r2,lati,aperto){      // aperto (21 dicembre 2026): senza i due tappi, per un pezzo chiuso sopra e sotto da altri (il capitello delle colonne grandi)
-  var g=new THREE.CylinderGeometry(r2==null?r:r2,r,h,lati||28,1,!!aperto); g.translate(x||0,(y||0)+h/2,z||0); return this.geo(g,colore||P.travertino);
+  var g=new THREE.CylinderGeometry(r2==null?r:r2,r,h,lati||28,1,!!aperto); g.translate(x||0,(y||0)+h/2,z||0);
+  if((lati||28)<8 || Math.max(r,r2||0)>.08 || !this.haRemoti()) return this.geo(g,colore||P.travertino);
+  var a=this.tip.length; this.geo(g,colore||P.travertino); return this.segnaRemoto(a,function(B){ B.geo(new THREE.CylinderGeometry((r2==null?r:r2)*1.05,r*1.05,h,5,1,!!aperto).translate(x||0,(y||0)+h/2,z||0),colore||P.travertino); });
 };
 C.prototype.cupola=function(r,x,y,z,colore,schiaccia,oculo){
   var t0=oculo?oculo:0, g=new THREE.SphereGeometry(r,28,10,0,Math.PI*2,t0,Math.PI/2-t0); g.scale(1,schiaccia||.7,1); g.translate(x||0,y||0,z||0); return this.geo(g,colore||P.travertino);
@@ -232,6 +239,7 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // l
   for(i=0;i<quante;i++){
     if(fuF) cf=fuF(i); if(this.senzaCapi && quante>2 && (i===0||i===quante-1)) continue;      // B.senzaCapi (21 dicembre 2026): la prima e l'ultima colonna le ha già un'altra fila (i fianchi dei templi in B.tempio)
     var t=quante>1?i/(quante-1):.5, x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
+    var remo=this.haRemoti(), aV=this.tip.length; if(remo) this.inGrado=(this.inGrado||0)+1;
     if(piena){      /* le colonne grandi (templi, pronai) hanno una base a due tori sul plinto e un capitello che si allarga sotto l'abaco: prima erano un fusto fra due dadi (23 novembre 2026) */
       if(id0) this.fc=id0+i+1;
       if(RM.telDef || r<.055) this.cilindro(r,h-ha-hb,x,yy+hb,z,cf,r*.86,12); else { var hf=h-ha-hb; this.geo(new THREE.LatheGeometry([[r,0],[r*.965,hf*.5],[r*.86,hf]].map(function(q){ return new THREE.Vector2(q[0],q[1]); }),12).translate(x,yy+hb,z),cf); }      // 22 dicembre 2026, notte: il fusto appena gonfio (entasi, misura di schema); solo le colonne da 1,1 m di diametro in su, dove si vede: su tutte costava 300.000 triangoli e più di un millisecondo
@@ -242,6 +250,7 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // l
     } else { if(id0) this.fc=id0+i+1; var np0=this.pos.length/3, m13=this.pila[this.pila.length-1].elements; this.geo(new THREE.LatheGeometry(prof,lati).translate(x,yy,z),cf);
       if(cf!==c && r>=.03 && !pic) for(var ib=np0;ib<this.pos.length/3;ib+=3){ var ym=((this.pos[ib*3+1]+this.pos[ib*3+4]+this.pos[ib*3+7])/3-m13[13])/m13[5]-yy; if(ym<hb||ym>h-ha) for(var iv=ib;iv<ib+3;iv++){ this.col[iv*3]=c.r; this.col[iv*3+1]=c.g; this.col[iv*3+2]=c.b; } }      // 26 dicembre 2026: base e capitello restano della loro pietra (marmo bianco) quando il fusto è colorato
       if(capMed) (ION?capitelloIonico:capitelloCorinzio)(this,x,z,r,yy+h-ha,ha,ang,c); }
+    if(remo){ this.inGrado--; this.segnaRemoto(aV,function(B){ var ks=lati===6&&!piena?1.02:1.055, hs=cf===c?h:h-ha; B.geo(new THREE.CylinderGeometry(r*.88*ks,r*ks,hs,5,1,true).rotateY(ang).translate(x,yy+hs/2,z),cf); if(cf!==c) B.geo(new THREE.CylinderGeometry(r*1.3,r*.9,ha,5,1,true).rotateY(ang).translate(x,yy+h-ha/2,z),c); }); }
     if(id0 && i%2===0 && !pic){ this.fc=-(id0+i+1);      // il rocchio caduto: un pezzo di fusto lungo poco più di un quinto della colonna, steso accanto al suo posto
       this.geo(new THREE.CylinderGeometry(r*.92,r*.92,h*.22,5,1,true).rotateZ(Math.PI/2).rotateY(ang).translate(x+uxR*ia*.42-uzR*r*1.6,yy+r*.92,z+uzR*ia*.42+uxR*r*1.6),cf); }
     this.fc=fcPrima;
@@ -353,19 +362,20 @@ C.prototype.fornici=function(prof,y,h,quota,passo,chiusa,quadra){
 };
 /* I dettagli minuti (22 dicembre 2026, giro dei voti): i triangoli aggiunti dentro B.fine(fn) finiscono in coda alla geometria (RM.vertici in js/base.js) e il monumento li disegna solo quando
    valgono almeno un pixel (RM.dettagliVicini in js/monumenti.js): stessa maglia, nessun disegno in più. Fuori dal PC non servono: lì quei pezzi non si costruiscono. */
-C.prototype.fine=function(fn){ var a=this.tip.length; fn(this); this.segnaFini(a); return this; };
+C.prototype.fine=function(fn){ var a=this.tip.length; this.inGrado=(this.inGrado||0)+1; fn(this); this.inGrado--; this.segnaFini(a); return this; };
 /* 26 dicembre 2026 (velocità): il grado di mezzo, per ciò che è largo uno o due palmi (foglie dei capitelli scolpiti, pieghe delle statue): RM.GRADI dice da che distanza si disegna ogni grado */
-C.prototype.medioFine=function(fn){ var a=this.tip.length; fn(this); if(this.tip.length>a){ this.segnaFini(a); (this.medi||(this.medi=[])).push(a,this.tip.length); } return this; };
+C.prototype.medioFine=function(fn){ var a=this.tip.length; this.inGrado=(this.inGrado||0)+1; fn(this); this.inGrado--; if(this.tip.length>a){ this.segnaFini(a); (this.medi||(this.medi=[])).push(a,this.tip.length); } return this; };
 /* 26 dicembre 2026, notte: la forma che si vede SOLO da lontano (js/rovine.js): sta in testa alla geometria e sparisce quando si accendono i pezzi medi (RM.dettagliVicini) */
-C.prototype.lontano=function(fn){ var a=this.tip.length; fn(this); if(this.tip.length>a) (this.lontani||(this.lontani=[])).push(a,this.tip.length); return this; };
+C.prototype.lontano=function(fn){ var a=this.tip.length; this.inGrado=(this.inGrado||0)+1; fn(this); this.inGrado--; if(this.tip.length>a) (this.lontani||(this.lontani=[])).push(a,this.tip.length); return this; };
 C.prototype.segnaFini=function(a){ if(this.tip.length>a) (this.fini||(this.fini=[])).push(a,this.tip.length); return this; };
 /* 26 dicembre 2026: il secondo grado, per ciò che è largo un palmo (le scanalature delle colonne): oltre un centinaio di metri vale meno di due pixel e le colonne si riempivano di chiazze a spina di pesce */
-C.prototype.finissimo=function(fn){ var a=this.tip.length; fn(this); if(this.tip.length>a){ this.segnaFini(a); (this.finissimi||(this.finissimi=[])).push(a,this.tip.length); } return this; };
+C.prototype.finissimo=function(fn){ var a=this.tip.length; this.inGrado=(this.inGrado||0)+1; fn(this); this.inGrado--; if(this.tip.length>a){ this.segnaFini(a); (this.finissimi||(this.finissimi=[])).push(a,this.tip.length); } return this; };
 C.prototype.geometria=function(){
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(f32(this.pos),3)); g.setAttribute('normal',new THREE.BufferAttribute(f32(this.nor),3)); g.setAttribute('color',new THREE.BufferAttribute(f32(this.col),3)); g.setAttribute('tipo',new THREE.BufferAttribute(f32(this.tip),1));
   if(this.conFascia||this.conScale||this.conStatue) g.setAttribute('fila',new THREE.BufferAttribute(f32(this.fil),1));      // solo dove ci sono fasce o scale: altrove l'attributo manca e vale zero
-  if(this.fini&&RM.vertici&&!RM.telDef&&!RM.piccolo){ var fa=new Float32Array(this.tip.length); for(var fi=0;fi<this.fini.length;fi+=2) fa.fill(1,this.fini[fi],this.fini[fi+1]); if(this.medi) for(fi=0;fi<this.medi.length;fi+=2) fa.fill(2,this.medi[fi],this.medi[fi+1]); if(this.finissimi) for(fi=0;fi<this.finissimi.length;fi+=2) fa.fill(3,this.finissimi[fi],this.finissimi[fi+1]); if(this.lontani) for(fi=0;fi<this.lontani.length;fi+=2) fa.fill(4,this.lontani[fi],this.lontani[fi+1]); g.setAttribute('fine',new THREE.Float32BufferAttribute(fa,1)); }      // segno provvisorio: RM.vertici lo toglie
+  if((this.fini||this.remoti)&&RM.vertici&&!RM.telDef&&!RM.piccolo){ var fa=new Float32Array(this.tip.length), fi; if(this.vicini) for(fi=0;fi<this.vicini.length;fi+=2) fa.fill(6,this.vicini[fi],this.vicini[fi+1]); if(this.fini) for(fi=0;fi<this.fini.length;fi+=2) fa.fill(1,this.fini[fi],this.fini[fi+1]); if(this.medi) for(fi=0;fi<this.medi.length;fi+=2) fa.fill(2,this.medi[fi],this.medi[fi+1]); if(this.finissimi) for(fi=0;fi<this.finissimi.length;fi+=2) fa.fill(3,this.finissimi[fi],this.finissimi[fi+1]); if(this.lontani) for(fi=0;fi<this.lontani.length;fi+=2) fa.fill(4,this.lontani[fi],this.lontani[fi+1]); if(this.remoti) for(fi=0;fi<this.remoti.length;fi+=2) fa.fill(fa[this.remoti[fi]]===0?5:7,this.remoti[fi],this.remoti[fi+1]);      // 7: il remoto di un pezzo che chi chiama ha poi segnato come fine (B.segnaFini) non si disegna mai
+    g.setAttribute('fine',new THREE.Float32BufferAttribute(fa,1)); }      // segno provvisorio: RM.vertici lo toglie
   if(RM.vertici) RM.vertici.registra(g);      // i vertici doppi si tolgono a costruzione finita (js/base.js, RM.vertici)
   return g;
 };
@@ -1242,9 +1252,10 @@ function VANO_FONDO(rov){ return [
   '  float zx=(dx>0.0?inW-px:px)/max(0.0001,abs(dx))*dz, zy=dy<0.0?py/max(0.0001,-dy)*dz:9.0; float sp=min(0.07,0.35*inW), pr=max(0.3,1.6*inW);',      // zx: dove si incontra lo stipite; zy: dove il pavimento; sp: spessore del muro; pr: fondo
   '  vec3 inA=vec3(0.021,0.0185,0.0165)*(1.25-0.7*inT);',
   '  if(zy<pr) inA+=vec3(0.115,0.098,0.076)*exp(-6.0*zy)*(1.0-smoothstep(0.75*pr,pr,zy)); else inA+=vec3(0.018,0.0155,0.0125)*exp(-1.5*pr);',
+  /* 27 dicembre 2026: il cielo entra meno di prima e di più dal basso: il vano era di un bruno uniforme, come una porta di fango */
   /* 26 dicembre 2026 (i giudici: «porte nere come adesivi»): dove il tetto non c'è più il cielo entra: il pavimento di terra e il muro di fondo prendono luce, e sulla soglia c'è un mucchio di terra e pietre. Che cosa ci fosse dentro è schema */
   rov?'  { float inL=smoothstep(0.2,0.7,max(uTetto*1.4,uRovina*1.6)); float mu=0.018+0.05*rmN(vec3(vLoc.xz*13.0,5.0))+0.012*rmN(vec3(vLoc.xz*51.0,7.0)); vec3 teR=vec3(0.235,0.196,0.142)*(0.75+0.5*rmN(vLoc*37.0));':'',
-  rov?'    vec3 foR=zy<pr?vec3(0.25,0.212,0.155)*(0.6+0.55*smoothstep(0.0,0.5*pr,zy)):vec3(0.158,0.137,0.112)*(0.4+0.6*clamp((py+dy/dz*pr)/inH,0.0,1.0))*(0.62+0.76*rmN(vec3((px+dx/dz*pr)*8.0,(py+dy/dz*pr)*15.0,2.0)))*(0.74+0.52*rmN(vec3((px+dx/dz*pr)*37.0,(py+dy/dz*pr)*71.0,4.0))); inA=mix(inA,foR,inL*0.85); if(py<mu*inL*min(1.0,inH*2.0)) inA=teR*(0.7+0.5*py/mu); }':'',
+  rov?'    vec3 foR=zy<pr?vec3(0.25,0.212,0.155)*(0.6+0.55*smoothstep(0.0,0.5*pr,zy)):vec3(0.158,0.137,0.112)*(0.4+0.6*clamp((py+dy/dz*pr)/inH,0.0,1.0))*(0.62+0.76*rmN(vec3((px+dx/dz*pr)*8.0,(py+dy/dz*pr)*15.0,2.0)))*(0.74+0.52*rmN(vec3((px+dx/dz*pr)*37.0,(py+dy/dz*pr)*71.0,4.0))); inA=mix(inA,foR*(1.0-0.6*inT),inL*0.66); if(py<mu*inL*min(1.0,inH*2.0)) inA=teR*(0.7+0.5*py/mu); }':'',
   '  float zj=zy<zx?zy:zx; if(zx<sp && zx<=zy) inA=mix(vec3(0.17,0.148,0.12),vec3(0.07,0.06,0.049),zx/sp)*(0.7+0.3*vaK);',
   '  diffuseColor.rgb=mix(inA,diffuseColor.rgb,loA); } }'].join(String.fromCharCode(10))].join(String.fromCharCode(10)); }
 var VANO=RM.col(/[?&]vani=prima/.test(location.search)?0x6b5240:0x3a322b), VANO_T=['vec3 vaD=vColor-vec3('+P.ombra.r.toFixed(5)+','+P.ombra.g.toFixed(5)+','+P.ombra.b.toFixed(5)+');',

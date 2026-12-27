@@ -261,6 +261,10 @@ function arcata(B,xa,xb,z,yi,w,d,u0,u1,su,col,r){ arcata0(MUTO,xa,xb,z,yi,w,d,u0
   function ghiera(B){ var K=tl?14:40, k, q; for(q=-1;q<=1;q+=2) for(k=Math.round(u0*K);k<Math.round(u1*K);k++){ var h0=RV().h2(k*3+q,s); if(h0<.13) continue; var t0=Math.PI*(k+.06)/K, t1=Math.PI*(k+.94)/K, h=.040+.022*RV().h2(k+q*50,s+2), ex=z+q*(d/2+.0045+.003*h0), P=function(t,rr){ return [c-(R+rr)*Math.cos(t), yi+(R*.92+rr)*Math.sin(t), ex]; }, cl=h0<.45?MT2:h0<.75?MT3:MT;      // la ghiera: mattoni a raggio, qualcuno manca, lunghi ognuno a modo suo
       if(q>0) B.quad(P(t1,0),P(t0,0),P(t0,h),P(t1,h),cl); else B.quad(P(t0,0),P(t1,0),P(t1,h),P(t0,h),cl); } }
   if(tl) ghiera(B); else B.medioFine(ghiera); }
+/* 27 dicembre 2026: il muro sopra un pilastro, fra un arco e l'altro (prima ogni arco reggeva solo il suo pezzo e fra due archi restava una fessura fino all'imposta). capo: 0 fra due archi interi, -1 o 1 dove
+   da quella parte l'arco è caduto e il muro scende rotto verso il vuoto */
+function rinfianco(B,x,z,yi,w,d,su,col,capo){ var s=semeDi(x,z,w+.5), a=x-w/2, k=.42+.3*RV().h2(s,5);
+  RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+.05,h-(h-yi)*k*q*q); },{seme:s, col:col, passo:.03, perdita:.34, sotto:function(){ return yi; }, chiusi:[capo<0,capo>0]}); }
 /* un pezzo caduto: un solido inclinato come è finito */
 function pezzo(B,w,h,d,x,y,z,col,rx,ry,rz){ var g=new THREE.BoxGeometry(w,h,d); g.rotateX(rx); g.rotateZ(rz); g.rotateY(ry); g.translate(x,y,z); B.geo(g,col); }
 /* un mucchio di macerie (25 dicembre 2026, seconda mano): come i cumuli già approvati dei monumenti crollati (js/monumenti.js): un dosso basso e storto di terra, a maglia fitta e liscia (mai più di 75 cm,
@@ -410,7 +414,7 @@ function trabIonica(B,L,y){ B.scatola(L,.05,T,L/2,y,-T/2,MA); B.scatola(L,.05,T-
   if(RM.telDef||RM.piccolo) return; B.fine(function(B){ var i, n=Math.floor(L/.036); for(i=0;i<n;i++) B.scatola(.02,.016,.018,.02+i*.036,y+.078,.004,MA); B.scatola(L,.006,.01,L/2,y+.05,-.002,OMB); }); }
 function giulia(B,rov){
   var tel=RM.piccolo, NN=arco(), i, x, z, r=RM.casuale(416), lt0=B.lt, pas=GPAS, aw=pas-.13, ah=.72, XM=(GXW+GXE)/2;
-  var nonsta=rov?7:GNB;                                                                                                                 // bacini di facciata in piedi: nella rovina le sette campate a ovest
+  var nonsta=rov?11:GNB;                                                                                                                 // bacini di facciata in piedi: nella rovina le undici campate a ovest (27 dicembre 2026; prima sette). Le fonti non dicono quando caddero; le vedute del Cinquecento mostrano rovine ancora alte sette secoli dopo, e il fascicolo (rovine-vere.md, S5 e S6) conclude che nell'800 i crolli erano pochi: quanto resta è schema
   prisma(B,[[GXW,ZS],[GXE,ZS],[GXE,ZN],[GXW,ZN]],0,G0,MA);                                                                             // il pavimento
   /* i gradini verso la via Sacra: sette nella metà est, uno solo a ovest (Platner e Ashby) */
   for(i=0;i<7;i++){ var h=(7-i)*.0170; if(h>G0) h=G0; prisma(B,[[2.4,ZN-.03*i],[GXE-.01,ZN-.03*i],[GXE-.01,ZN-.03*(i+1)],[2.4,ZN-.03*(i+1)]].map(function(p){ return [p[0],p[1]]; }).reverse(),0,h,MA); }
@@ -507,19 +511,15 @@ function giuliaRovina(B,nb,xe){ var TR=MR1, TR2=MR2;      // 26 dicembre 2026: c
       if(r()<.45) mucchio(B,xx+(r()-.5)*.2,zz+(r()<.5?-1:1)*(.1+.08*r()),Yt-.004,.12+.14*r(),.1+.1*r(),.05+.09*r(),(j%2)?NUC:MT2,r,0); }
     return xs; }
   var X0=CX0+.1, DX=(CX1-CX0-.2)/14;
-  var A0=fila(CZ0,15,X0,DX,[1,2,3,3,1,0,2,1,1,3,3,0,1,2,0],.13,.13,MT);
-  var A1=fila(CZ1,15,X0,DX,[2,0,1,2,3,3,1,0,2,0,1,2,3,1,1],.13,.13,MT);
+  var A0=fila(CZ0,15,X0,DX,[3,3,3,3,3,2,1,0,1,3,3,3,3,3,3],.13,.13,MT);
+  var A1=fila(CZ1,15,X0,DX,[2,1,3,3,3,3,3,3,0,1,3,3,3,2,3],.13,.13,MT);
   var muroSu=function(y){ var c=cresta(r,10,y-.07,y+.12); return function(x){ return c(x+5); }; };
-  arcata(B,A0[2],A0[3],CZ0,G0+IMP+.018,.13,.11,0,1,muroSu(G0+1.2),MT,r);                          // il primo arco intero
-  arcata(B,A1[4],A1[5],CZ1,G0+IMP+.018,.13,.11,0,1,muroSu(G0+1.22),MT,r);                         // il secondo
-  arcata(B,A0[9],A0[10],CZ0,G0+IMP+.018,.13,.11,0,.36,muroSu(G0+1.12),MT,r);                      // gli attacchi
-  arcata(B,A0[10],A0[11],CZ0,G0+IMP+.018,.13,.11,0,.22,muroSu(G0+1.05),MT,r);
-  arcata(B,A1[11],A1[12],CZ1,G0+IMP+.018,.13,.11,.72,1,muroSu(G0+1.1),MT,r);
-  /* gli attacchi degli archi vicini, ai due capi dei due archi interi (26 dicembre 2026; numeri a caso loro, il filo di r resta quello) */
-  var r2=RM.casuale(701), sA=function(x){ return G0+1.02; };
-  arcata(B,A0[3],A0[4],CZ0,G0+IMP+.018,.13,.11,0,.2,sA,MT,r2); arcata(B,A0[1],A0[2],CZ0,G0+IMP+.018,.13,.11,.84,1,sA,MT,r2); arcata(B,A1[5],A1[6],CZ1,G0+IMP+.018,.13,.11,0,.26,sA,MT,r2); arcata(B,A1[3],A1[4],CZ1,G0+IMP+.018,.13,.11,.8,1,sA,MT,r2);
+  /* 27 dicembre 2026 (i giudici: «scatole in fila»): non più pilastri sparsi, ma due tratti di arcate per fila, col muro sopra rotto in alto, e in mezzo il crollo, coi monconi e i cumuli proprio lì sotto */
+  var r2=RM.casuale(701), AI=G0+IMP+.018, arcate=function(A,z,da,a,y){ var su=muroSu(y), k; for(k=da;k<a;k++) arcata(B,A[k],A[k+1],z,AI,.13,.11,0,1,su,MT,r); for(k=da;k<=a;k++){ rinfianco(B,A[k],z,AI,.13,.11,su,MT,k===da?-1:k===a?1:0); mucchio(B,A[k]+.03*(r2()-.5),z+.03*(r2()-.5),Yt-.004,.13+.07*r2(),.12+.05*r2(),.035+.045*r2(),k%2?NUC:TERRA,r2,k%3===1?1:0); } }, sA=function(x){ return G0+1.02; };
+  arcate(A0,CZ0,0,4,G0+1.62); arcate(A0,CZ0,9,14,G0+1.24); arcate(A1,CZ1,2,7,G0+1.36); arcate(A1,CZ1,10,12,G0+1.2);
+  arcata(B,A0[4],A0[5],CZ0,AI,.13,.11,0,.3,sA,MT,r2); arcata(B,A0[8],A0[9],CZ0,AI,.13,.11,.74,1,sA,MT,r2); arcata(B,A1[1],A1[2],CZ1,AI,.13,.11,.8,1,sA,MT,r2); arcata(B,A1[7],A1[8],CZ1,AI,.13,.11,0,.3,sA,MT,r2); arcata(B,A1[9],A1[10],CZ1,AI,.13,.11,.76,1,sA,MT,r2); arcata(B,A1[12],A1[13],CZ1,AI,.13,.11,0,.24,sA,MT,r2);
   /* la seconda fila davanti (z=GZ1) e la fronte, a est delle campate in piedi */
-  var nf=GNB-nb, qf=[0,1,2,0,3,3,0,1,2,1,0], qg=[2,1,0,1,2,0,3,1,0,2,1];
+  var nf=GNB-nb, qf=[2,0,1,3,3,0], qg=[3,3,1,0,3,3];      // a est il crollo sta fra le campate in piedi e l'angolo
   var F=[], Gq=[];
   for(k=0;k<nf;k++){ x=GXA+(nb+1+k)*GPAS; var t=qf[k%qf.length], hk; F.push(x);      // la fronte: blocchi di travertino, qualche nucleo di mattoni
     if(t===0){ blocchi(B,x,ZN,G0,.15,.14,.05+.06*r(),TR,r); }
@@ -527,29 +527,32 @@ function giuliaRovina(B,nb,xe){ var TR=MR1, TR2=MR2;      // 26 dicembre 2026: c
     else { hk=t===1?.14+.14*r():.34+.22*r(); blocchi(B,x,ZN,G0,.15,.14,hk,TR,r); }
     if(t>0) ordineRotto(B,x,ZN,t===3?IMP:hk,r2);
     if(r()<.7) mucchio(B,x+GPAS*(.3+.4*r()),ZN+.3+.22*r(),Yt-.004,.16+.18*r(),.1+.12*r(),.05+.1*r(),(k%3)?NUC:TR2,r,k%4===1?1:k%4===3?2:0); }
-  arcata(B,F[4],F[5],ZN,G0+IMP+.035,.15,.12,0,1,muroSu(G0+1.06),MT,r);                             // sulla fronte resta un arco del nucleo di mattoni, senza il marmo
+  var sF=muroSu(G0+1.06), sF2=muroSu(G0+1.1); arcata(B,F[3],F[4],ZN,G0+IMP+.035,.15,.12,0,1,sF,MT,r); arcata(B,F[4],F[5],ZN,G0+IMP+.035,.15,.12,0,1,sF2,MT,r); [[3,sF,-1],[4,sF,0],[5,sF2,1]].forEach(function(q){ rinfianco(B,F[q[0]],ZN,G0+IMP+.035,.15,.12,q[1],MT,q[2]); }); arcata(B,F[2],F[3],ZN,G0+IMP+.035,.15,.12,.74,1,sA,MT,r2);      // sulla fronte, verso l'angolo est, restano due archi del nucleo di mattoni, senza il marmo
   for(k=0;k<nf;k++){ x=GXA+(nb+1+k)*GPAS; var u=qg[k%qg.length];
-    moncone(B,x,GZ1,G0,.13,.12,u===0?.06+.05*r():u===1?.16+.2*r():u===2?.42+.22*r():.74,(u===0)?TR2:MT,r);
+    Gq.push(x); moncone(B,x,GZ1,G0,.13,.12,u===0?.06+.05*r():u===1?.16+.2*r():u===2?.42+.22*r():IMP,(u===0)?TR2:MT,r);
+    if(u===3){ B.scatola(.164,.026,.154,x,G0+IMP-.01,GZ1,TR2,0); moncone(B,x,GZ1,G0+IMP+.014,.128,.118,.06+.16*r(),MT,r); }
     if(r()<.55) mucchio(B,x+(r()-.5)*.3,GZ1+(r()<.5?-.2:.22),Yt-.004,.14+.16*r(),.1+.12*r(),.05+.09*r(),(k%2)?NUC:MT2,r,k%5===2?1:0); }
+  arcata(B,Gq[0],Gq[1],GZ1,AI,.13,.11,0,1,muroSu(G0+1.12),MT,r2); arcata(B,Gq[4],Gq[5],GZ1,AI,.13,.11,0,1,muroSu(G0+1.16),MT,r2); arcata(B,Gq[1],Gq[2],GZ1,AI,.13,.11,0,.26,sA,MT,r2);
   /* le campate rimaste in piedi, al capo di est: il muro alto rotto sul taglio, e a terra ciò che è caduto */
   for(i=0;i<9;i++){ x=xe+.05+1.1*r(); z=ZN+.28+r()*.7; mucchio(B,x,z,Yt-.004,.14+.2*r(),.1+.14*r(),.06+.12*r(),(i%2)?NUC:MA2.clone().multiplyScalar(.75),r,i%3===0?2:i%3===1?1:0); }
   /* la testata di ovest resta (chiesa); quella di est: campate intere, attacchi e monconi */
   B.recinto=function(px,pz){ return recG(GXE-pz,px); };
   B.dentro(GXE,0,0,-PI/2,function(B){      // qui x locale corre verso sud, z verso ovest (dentro)
     var z0=ZN+.04, p2=(ZS-ZN-.08)/8, zz=[], j; for(j=0;j<=8;j++) zz.push(z0+p2*j);
-    var tipo=[3,3,3,1,0,2,3,3,1];
+    var tipo=[3,3,3,3,1,3,3,3,3];
     zz.forEach(function(q,j){ var t=tipo[j]; if(t===3){ blocchi(B,q,0,G0,.14,.14,.82,TR,r); B.scatola(.18,.03,.16,q,G0+.815,0,TR2,(r()-.5)*.06); }
       else { hk=t===0?.07:t===1?.22+.14*r():.5+.15*r(); blocchi(B,q,0,G0,.14,.14,hk,TR,r); }
       if(t>0) ordineRotto(B,q,0,t===3?.8:hk,r2); });
     arcata(B,zz[0],zz[1],0,G0+.855,.14,.12,0,1,muroSu(G0+1.32),TR,r); arcata(B,zz[1],zz[2],0,G0+.855,.14,.12,0,1,muroSu(G0+1.26),TR,r);
-    arcata(B,zz[2],zz[3],0,G0+.855,.14,.12,0,.3,muroSu(G0+1.2),TR,r); arcata(B,zz[6],zz[7],0,G0+.855,.14,.12,0,1,muroSu(G0+1.24),TR,r); arcata(B,zz[5],zz[6],0,G0+.855,.14,.12,.66,1,muroSu(G0+1.16),TR,r);
+    arcata(B,zz[2],zz[3],0,G0+.855,.14,.12,0,1,muroSu(G0+1.2),TR,r); arcata(B,zz[3],zz[4],0,G0+.855,.14,.12,0,.28,muroSu(G0+1.2),TR,r2); arcata(B,zz[4],zz[5],0,G0+.855,.14,.12,.74,1,muroSu(G0+1.2),TR,r2); arcata(B,zz[7],zz[8],0,G0+.855,.14,.12,0,1,muroSu(G0+1.18),TR,r2); arcata(B,zz[6],zz[7],0,G0+.855,.14,.12,0,1,muroSu(G0+1.24),TR,r); arcata(B,zz[5],zz[6],0,G0+.855,.14,.12,0,1,muroSu(G0+1.16),TR,r);
+    [[0,1.3,-1],[1,1.27,0],[2,1.22,0],[3,1.2,1],[5,1.17,-1],[6,1.2,0],[7,1.2,0],[8,1.18,1]].forEach(function(q){ rinfianco(B,zz[q[0]],0,G0+.855,.14,.12,function(){ return G0+q[1]; },TR,q[2]); });
     for(j=0;j<8;j++) if(r()<.7) mucchio(B,zz[j]+p2*.5,.3+.25*r(),Yt-.004,.14+.16*r(),.1+.1*r(),.05+.1*r(),(j%2)?NUC:TR2,r,j%3===1?2:0); }); B.recinto=recG;
   /* il muro di fondo (parete sud, di tufo), continuo e rotto, con tre tratti alti dove reggono gli spicchi delle volte del corridoio */
-  var SP=[-2.6,.5,3.4], cs=cresta(r,GXE-GXW,.22,.66);
+  var SP=[-2.6,.5,3.4], cs=cresta(r,GXE-GXW,.46,1.0);
   muro(B,GXW+.25,ZS-.06,GXE-.25,ZS-.06,.13,G0,function(s){ var xx=GXW+.25+s, h=cs(s), j; for(j=0;j<SP.length;j++){ var d=Math.abs(xx-SP[j]-.3); if(d<.62) h=Math.max(h,1.16-Math.max(0,d-.4)*1.8); } return h; },TU,r);
   SP.forEach(function(sx,j){ spicchio(B,sx,sx+.55+.08*j,ZS-.12,G0+.62,.5,[1.1,.85,1.25][j],r); mucchio(B,sx+.3,ZS-.45,Yt-.004,.34,.2,.14,NUC,r,j===1?2:0); });
   /* le due pareti della navata non ci sono più: restano i pilastri; ai piedi le macerie */
-  for(i=0;i<(tel?14:30);i++){ x=CX0+(CX1-CX0)*r(); z=(i%3===0)?(CZ0+CZ1)/2+(r()-.5)*1.2:(i%3===1)?CZ0-.22-.3*r():CZ1+.22+.5*r(); mucchio(B,x,z,Yt-.004,.14+.24*r(),.1+.18*r(),.05+.11*r(),(i%4)?NUC:TR2,r,i%5===0?1:i%7===0?2:0); }
+  for(i=0;i<(tel?14:30);i++){ x=i%5<3?X0+DX*(4.6+3.8*r()):CX0+(CX1-CX0)*r(); z=(i%3===0)?(CZ0+CZ1)/2+(r()-.5)*1.2:(i%3===1)?CZ0-.22-.3*r():CZ1+.22+.5*r(); mucchio(B,x,z,Yt-.004,.14+.24*r(),.1+.18*r(),.05+.11*r(),(i%4)?NUC:TR2,r,i%5===0?1:i%7===0?2:0); }
   /* la chiesa di Santa Maria nel corridoio ovest, col tetto suo (Platner e Ashby: nel VII-VIII secolo; pianta e altezza: SCHEMA) */
   var cx0=GXW+.14, cx1=CX0-.12, cz0=ZN+.9, cz1=ZS-.9;
   prisma(B,[[cx0,cz1],[cx1,cz1],[cx1,cz0],[cx0,cz0]],G0,G0+.5,TU);

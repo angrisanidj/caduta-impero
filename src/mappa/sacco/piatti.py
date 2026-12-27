@@ -43,6 +43,8 @@ for a in sys.argv[3:]:
             ys=[q[0] for q in c0]; xs2=[q[1] for q in c0]; hh=max(ys)-min(ys)+1; ww=max(xs2)-min(xs2)+1; n2=len(c0)
             if 7<=n2<=1100 and hh>=ww*1.15 and hh<62 and n2>.5*hh*ww:
                 for a,b in c0: buone[a,b]=True
+        FM=os.path.join(os.path.dirname(os.path.abspath(__file__)),'finestre-'+n+'.png')      # 27 dicembre 2026: con le transenne le finestre non sono più scure e dalla tinta non si riconoscono: valgono quelle della tavola approvata (stessa camera, stesso edificio)
+        if os.path.exists(FM) and Image.open(FM).size==(W,H): buone=np.asarray(Image.open(FM).convert('L'))>127
         k=buone; k=np.asarray(Image.fromarray((k*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(.8)),np.float32)[...,None]/255
         al=np.asarray(Image.fromarray((k[...,0]*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(W/110)),np.float32)[...,None]/255; al2=np.asarray(Image.fromarray((k[...,0]*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(W/34)),np.float32)[...,None]/255
         o=o*(1-k)+np.array([255,206,122.])*k; o=o+al*np.array([190,128,52.])*.9+al2*np.array([190,128,60.])*1.1

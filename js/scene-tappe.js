@@ -2132,8 +2132,17 @@ var interno800=(function(){
   var pA=new THREE.Plane(new THREE.Vector3(0,-1,0),1e5), pB=new THREE.Plane(new THREE.Vector3(1,0,0),-(X0+5.66)), mats=[pie.mat].concat(teg?[teg.material]:[]);
   /* 27 dicembre 2026: i piani si mettono solo quando la scena parte: vogliono una versione loro del programma dei monumenti, che sui computer si prepara a pagina ferma (RM.rara in js/base.js), sui telefoni dietro il velo della scena (chiedi, più sotto); prima la si aspettava per entrare a Roma */
   var tagliato=false; function piani(ms){ ms.forEach(function(m){ m.clippingPlanes=[pA,pB]; m.clipIntersection=true; m.clipShadows=false; m.needsUpdate=true; }); }
-  function taglia(prepara){ if(!tagliato){ tagliato=true; piani(mats); if(prepara && RM.prepara) RM.prepara([pie.g].concat(teg?[teg]:[]),null,true); } }
+  function taglia(prepara){ if(!tagliato){ tagliato=true; piani(mats); if(prepara && RM.prepara) RM.prepara([pie.g].concat(teg?[teg]:[]),null,true); if(tenuto){ setTimeout(tenuto,4000); tenuto=null; } } }
   if(RM.rara) RM.rara(function(){ var m=RM.matRovina(1); piani([m]); return m; });
+  /* 27 dicembre 2026: sui telefoni la scena parte subito e il programma col taglio si prepara intanto (RM.anticipa in js/base.js): il tetto si apre quasi mezzo minuto dopo (T2). I piani si mettono per la sola
+     richiesta e si tolgono; quando il programma è pronto arriva taglia(). Se il tetto si apre prima, mostra() lo chiede e lo aspetta */
+  var inArrivo=false, tenuto=null;      // tenuto: il programma è pronto e aspetta il momento buono, cioè Carlo fermo in cima ai gradini (arrivato, chiamata da disegna): montarlo costa sul banco mezzo secondo
+  function arrivato(){ if(tenuto) taglia(true); }
+  function anticipa(){ if(tagliato || inArrivo || tenuto) return true; if(!RM.anticipa) return false;
+    mats.forEach(function(m){ m.clippingPlanes=[pA,pB]; m.clipIntersection=true; m.clipShadows=false; });
+    inArrivo=RM.anticipa([pie.g].concat(teg?[teg]:[]),function(lascia){ inArrivo=false; tenuto=lascia; });
+    if(!tagliato) mats.forEach(function(m){ m.clippingPlanes=null; m.clipIntersection=false; m.clipShadows=false; });
+    return inArrivo; }
   var ombraPie=pie.g.castShadow, ombraTeg=teg?teg.castShadow:false, kT=0, acceso=false, giroPrima=false;
   function taglio(k){
     k=Math.max(0,Math.min(1,k)); if(k===kT) return; kT=k;
@@ -2362,14 +2371,14 @@ var interno800=(function(){
      decimo di secondo e più quando il tetto si apre e a ogni cosa nuova. */
   var compilato=false;
   function compila(){
-    if(compilato || acceso || !RM.renderer || !RM.renderer.compile) return; compilato=true; taglia();
+    if(compilato || acceso || !RM.renderer || !RM.renderer.compile) return; compilato=true; if(!inArrivo && !tenuto) taglia();
     var L=[g,finestre,corona].concat(mobili,effetti), prima=L.map(function(m){ return m.visible; }), pf=[];
-    var conTaglio=[pie.g].concat(teg?[teg]:[]);      // 27 novembre 2026, notte: anche San Pietro e le tegole col taglio (i piani che aprono il tetto): il loro programma con i due piani nasceva all'entrata nella basilica, un fermo di un secondo sul banco; ora nasce qui, al primo passo (provato e scartato: il taglio dentro lo shader dei monumenti, che rendeva quattro volte più lenta la compilazione di tutti i loro programmi su Direct3D)
+    var conTaglio=(inArrivo||tenuto)?[]:[pie.g].concat(teg?[teg]:[]);      // 27 novembre 2026, notte: anche San Pietro e le tegole col taglio (i piani che aprono il tetto): il loro programma con i due piani nasceva all'entrata nella basilica, un fermo di un secondo sul banco; ora nasce qui, al primo passo (provato e scartato: il taglio dentro lo shader dei monumenti, che rendeva quattro volte più lenta la compilazione di tutti i loro programmi su Direct3D)
     folla.forEach(function(F){ MAGLIE.forEach(function(t){ pf.push([F[t],F[t].visible]); F[t].visible=true; }); });
     L.forEach(function(m){ m.visible=true; });
     try{ if(RM.prepara) RM.prepara(conTaglio.concat(L,pf.map(function(q){ return q[0]; })),true); else RM.renderer.compile(RM.scene,RM.camera); }catch(e){}      // 27 novembre 2026, notte: renderer.compile preparava i programmi di tutta la scena con chiavi diverse da quelle del disegno (sul banco 1,2 secondi di compilazioni che poi non servivano, e quelle vere arrivavano lo stesso dentro la scena): ora si disegnano davvero, una volta, solo queste cose (RM.prepara in js/base.js)
     L.forEach(function(m,i){ m.visible=prima[i]; }); pf.forEach(function(q){ q[0].visible=q[1]; }); }
-  return {figli:RM.scene.children.slice(FIGLI800_0), mostra:mostra, taglio:taglio, posa:posa, VE:VE, regia:regia, compila:compila, taglia:taglia, daTagliare:function(){ return !tagliato; }, pos:pos, Y:Y, X0:X0, Z0:Z0, chiave:chiave, ritratti:{carlo:rC, papa:rP, figlio:rF}, corona:corona, attivo:function(){ return acceso; }, k:function(){ return kT; }};
+  return {figli:RM.scene.children.slice(FIGLI800_0), mostra:mostra, taglio:taglio, posa:posa, VE:VE, regia:regia, compila:compila, taglia:taglia, anticipa:anticipa, arrivato:arrivato, daTagliare:function(){ return !tagliato; }, pos:pos, Y:Y, X0:X0, Z0:Z0, chiave:chiave, ritratti:{carlo:rC, papa:rP, figlio:rF}, corona:corona, attivo:function(){ return acceso; }, k:function(){ return kT; }};
 })();
 var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV); l'interno di San Pietro (interno800) resta costruito all'apertura
   var B=new RM.Costruttore(), i, x, z, e=Math.PI/2, Z=-108.1, franco=RM.col(0x3e5f7a), zA=V800.zAsse, CO=V800.CORSIA;      // e: rivolti a est, verso chi arriva
@@ -2478,6 +2487,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
     arrivo(Math.min(t,ARR));
     tutte.forEach(function(m){ m.visible=prima; });
     if(!I) return;
+    if(t>=ARR+.5) I.arrivato();
     var u=t-T2; I.mostra(!!dentro); I.taglio(dentro?RM.sfuma(2.4,5.4,u)*(1-RM.sfuma(31.2,33.6,u)):0);
     if(dentro) I.posa(u);
   }
@@ -3615,7 +3625,7 @@ function chiudiScena(cambio){
 function chiedi(){
   var t=tappaOra; if(!t || costruendo || chiesta===t || !sceneDi(t).length) return;
   var L=PIGRE.filter(function(s){ return !s.auto && inAnno(s,t.anno) && !s.fatta; }), t0=performance.now();
-  var T8=t.anno===800 && !!interno800 && interno800.daTagliare();      // San Pietro col taglio: il suo programma nasce qui, dietro il velo
+  var T8=t.anno===800 && !!interno800 && interno800.daTagliare() && !interno800.anticipa();      // San Pietro col taglio: il suo programma parte adesso, e la scena non lo aspetta; dove non si può nasce qui, dietro il velo
   costruendo=t; segna(); if(L.length || T8) mostraVelo(true);
   function giro(){
     if(tappaOra!==t){ costruendo=null; mostraVelo(false); L.forEach(function(s){ if(!s.fatta) lascia(s); }); segna(); return; }      // cambiata tappa a metà: si lascia tutto

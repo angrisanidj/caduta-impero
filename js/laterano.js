@@ -67,7 +67,7 @@ var COLX=[-1.49,-.894,-.298,.298,.894,1.49];
 function giove(B,f,o){ f=f||0; var T0=tel(), y0=HPOD, y1=HPOD+HC, i, k;
   B.ordine='corinzio';
   /* la platea di tufo col lastricato di travertino e il cordolo sui bordi */
-  B.scatola(2*HX,YP+.3,ZF-ZB,0,-.3,0,TUFO); B.scatola(2*HX+.04,.02,ZF-ZB+.04,0,YP-.012,0,T);
+  B.scatola(2*HX,YP+.04,ZF-ZB,0,-.04,0,TUFO); B.scatola(2*HX+.04,.02,ZF-ZB+.04,0,YP-.012,0,T);
   /* il podio: zoccolo a due riseghe, corpo, cornice che sporge; davanti la scala fra due avancorpi */
   var zm=(ZB+ZPOD)/2, Ld=ZPOD-ZB;
   B.scatola(2*PX,HPOD-YP,Ld,0,YP,zm,T);
@@ -77,7 +77,7 @@ function giove(B,f,o){ f=f||0; var T0=tel(), y0=HPOD, y1=HPOD+HC, i, k;
   if(f<5) B.gradinata(1.35,HPOD-.006,ZPOD-.02,ZSC,T,null,YP,24);
   else { var ng=12, kg, ig, hg=(HPOD-YP-.03)/ng, pg=(ZSC-ZPOD)/ng;      // in rovina: il nucleo a gradoni irregolari e i gradini di travertino rimasti a tratti, più ai lati che in mezzo (SCHEMA)
     for(kg=0;kg<ng;kg++) for(ig=0;ig<8;ig++){ var xg=-1.35+2.7*(ig+.5)/8, gr=RM.grana(kg*8+ig,71), alto=hg*(ng-kg)-hg*.9*RM.grana(ig*13+kg,72); if(alto>.004) B.scatola(2.7/8+.003,alto,pg+.004,xg,YP-.006,ZPOD+pg*(kg+.5),TUFO);
-      if(gr>.18+.5*(1-Math.abs(xg)/1.35)) B.scatola(2.7/8-.006,hg*.98,pg+.012,xg,YP+hg*(ng-kg)-hg*.9,ZPOD+pg*(kg+.5)+.004,T); } }
+      if(gr>.18+.5*(1-Math.abs(xg)/1.35)) B.scatola(2.7/8-.006,hg*.98,pg+.012,xg,YP+hg*(ng-kg)-hg*.9,ZPOD+pg*(kg+.5)+.009,T); } }
   [-1,1].forEach(function(s){ var x=s*(1.35+PX)/2, w=PX-1.35; B.scatola(w,HPOD-YP-.004,ZSC-ZPOD,x,YP,(ZPOD+ZSC)/2,T); B.scatola(w+.05,.0645,ZSC-ZPOD+.025,x,YP-.0065,(ZPOD+ZSC)/2+.012,M); B.scatola(w+.05,.05,ZSC-ZPOD+.025,x,HPOD-.062,(ZPOD+ZSC)/2+.012,M);
     if(f<3) B.fine(function(B){ statuaVeste(B,x,HPOD-.004,(ZPOD+ZSC)/2+.1,1.7,BR,0,{corona:true}); }); else { B.scatola(.14,.08,.14,x,HPOD-.004,(ZPOD+ZSC)/2+.1,M); } });      // una statua su ogni avancorpo: SCHEMA
   /* le colonne: sei in fronte, due dietro ogni angolo */
@@ -211,7 +211,7 @@ function triclinio(B){ var H0=.65, H1=1.75, hw=.56, hl=1.27;
   B.mostra=null; return B; }
 function aula(B){ var H0=.65, H1=1.7, hw=.63, hl=2.5;
   B.mostra={s:.035,c:RM.col(0xbd9f7e),q:M}; B.sv=0;
-  B.dentro(-1.7,0,1.4,.16,function(B){
+  B.dentro(-1.48,0,1.4,.16,function(B){      // 27 dicembre 2026: 2,2 m più a est, perché le conche del lato ovest entravano nella via; il posto è noto con un errore di qualche metro
     sala(B,hw,hl,H1,.36);
     var zz=[-2,-1,0,1,2];
     [-1,1].forEach(function(s){ zz.forEach(function(z){ abside(B,s*hw,z,s,0,.3,1.38,H0); });

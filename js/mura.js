@@ -1187,7 +1187,12 @@ var acque=(function(){
     for(var t=0;t<I.length;t+=3){ var cx=(P2.getX(I[t])+P2.getX(I[t+1])+P2.getX(I[t+2]))/3, cz=(P2.getZ(I[t])+P2.getZ(I[t+1])+P2.getZ(I[t+2]))/3;
       for(var k=0;k<tratti.length;k++){ var q=tratti[k], rx=cx-q.a.x, rz=cz-q.a.z, s=rx*q.ux+rz*q.uz, l=Math.abs(rx*q.uz-rz*q.ux);
         if(s>.15 && s<q.L-.15 && l<q.w && dentro(q,I[t]) && dentro(q,I[t+1]) && dentro(q,I[t+2])){ I[t+1]=I[t]; I[t+2]=I[t]; tolti++; break; } } }
-    if(tolti){ g.index.needsUpdate=true; } RM.stradeSottoPonti=tolti; })();
+    if(tolti){ g.index.needsUpdate=true; } RM.stradeSottoPonti=tolti;
+    /* 27 dicembre 2026: alle due testate del ponte di Probo un orlo della via saliva di colpo di 23-27 cm in poco più di un metro (collaudo, strade.gradini): entro 11 m dal piede ogni sezione prende la media fra sé e le due vicine */
+    RM.ponti.filter(function(p){ return p.id==='ponteprobo'; }).forEach(function(p){ p.piedi.forEach(function(f){ var S=[], s, ns=RM.nVertStrade>>1; for(s=0;s<ns;s++) if(Math.hypot((P2.getX(2*s)+P2.getX(2*s+1))/2-f.x,(P2.getZ(2*s)+P2.getZ(2*s+1))/2-f.z)<1.1) S.push(s);
+      [0,1].forEach(function(l){ var Y=S.map(function(q){ return P2.getY(2*q+l); }); S.forEach(function(q,i){ var y=Y[i], n=1; if(S[i-1]===q-1){ y+=Y[i-1]; n++; } if(S[i+1]===q+1){ y+=Y[i+1]; n++; } P2.setY(2*q+l,y/n); }); }); }); });
+    (function(){ var s, ns=RM.nVertStrade>>1; for(s=0;s<ns;s++){ var xa=P2.getX(2*s), za=P2.getZ(2*s), xb=P2.getX(2*s+1), zb=P2.getZ(2*s+1), w=Math.hypot(xa-xb,za-zb), d=P2.getY(2*s)-P2.getY(2*s+1); if(w<.2||Math.hypot((xa+xb)/2+182.4,(za+zb)/2+100.4)>1.6||Math.abs(d)<=.14*w) continue; if(d<0) P2.setY(2*s,P2.getY(2*s+1)-.14*w); else P2.setY(2*s+1,P2.getY(2*s)-.14*w); } })();      // la via a sud di Castel Sant'Angelo pendeva di traverso del 16%: l'orlo basso sale di 20 cm al più
+    P2.needsUpdate=true; })();
   RM.moduli.push(function(anno){ storie.forEach(function(s){
     var su=anno>=s.dal&&!(s.fino&&anno>=s.fino), r=(s.rotto&&anno>=s.rotto)||(s.taglio&&anno>=s.taglio[0]&&anno<s.taglio[1]), pi=s.pile&&anno>=s.pile;      // taglio: un varco solo in quegli anni (ponte Milvio nel 312)
     s.intero.visible=su&&!r&&!pi; if(s.mezzo) s.mezzo.visible=su&&r; if(s.resti) s.resti.visible=pi; });
