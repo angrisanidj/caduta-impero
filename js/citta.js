@@ -3463,7 +3463,7 @@ function liberoAlbero(x,z){ if(RM.distStrade(x,z)<1.25) return false; var I=RM.h
 RM.HORTI.forEach(function(h,kh){ var rnd=RM.casuale(semePosto(Math.round(h[0]*10),Math.round(h[1]*10),Math.round(h[2]*10),71)), k;
   var st=((D.MONUMENTI||{})[HORTI_ID[kh]]||[]).filter(function(q){ return q[1]!=='uso'; })[0], r2=RM.casuale(semePosto(Math.round(h[0]*10),Math.round(h[1]*10),kh,97));
   var mie=(RM.hortiPiante||[]).filter(function(q){ return q.k===kh; });
-  if(mie.length) mie.forEach(function(q){ var al={x:q.x,z:q.z,s:q.s*(.88+.24*rnd()),r:rnd()*6.283,b:-4,sp:q.sp,cresce:q.cresce!=null?q.cresce:st?st[0]:9999}; if(q.dal!=null){ al.b=-3; al.dal=q.dal; } if(q.y!=null) al.yf=q.y;      // q.y (Palatino quater B, dicembre 2026): la quota del piano su cui sta l'albero, per i giardini sopra un monumento (la cima della Domus Tiberiana)      // q.cresce (giro B bis): l'anno dell'abbandono, se il giardino non è uno degli otto di RM.HORTI (gli horti di Domizia, lasciati nel 275)      // q.dal (6 dicembre 2026, giro B bis): un albero che nasce da solo dopo l'abbandono, messo da chi disegna il giardino (fico o olmo, come il bosco selvatico)
+  if(mie.length) mie.forEach(function(q){ var al={x:q.x,z:q.z,s:q.s*(.88+.24*rnd()),r:rnd()*6.283,b:-4,sp:q.sp,cresce:q.cresce!=null?q.cresce:st?st[0]:9999}; if(q.dal!=null){ al.b=-3; al.dal=q.dal; } if(q.muore!=null){ al.muore=q.muore; al.resta=q.resta; } if(q.y!=null) al.yf=q.y;      // q.y (Palatino quater B, dicembre 2026): la quota del piano su cui sta l'albero, per i giardini sopra un monumento (la cima della Domus Tiberiana)      // q.cresce (giro B bis): l'anno dell'abbandono, se il giardino non è uno degli otto di RM.HORTI (gli horti di Domizia, lasciati nel 275)      // q.dal (6 dicembre 2026, giro B bis): un albero che nasce da solo dopo l'abbandono, messo da chi disegna il giardino (fico o olmo, come il bosco selvatico)
     if(liberoAlbero(al.x,al.z)) alberi[q.sp===0?0:1].push(al); });
   else for(k=0;k<h[2]*h[2]/9;k++){ var a=rnd()*6.283, r=Math.sqrt(rnd())*h[2], sp=rnd()<.4?0:1, al={x:h[0]+r*Math.cos(a),z:h[1]+r*Math.sin(a),s:.8+rnd()*.7,r:rnd()*6.283,b:-1}; if(liberoAlbero(al.x,al.z)) alberi[sp].push(al); }
   if(st) for(k=0;k<h[2]*h[2]/2.2;k++){ var a2=r2()*6.283, rr=Math.sqrt(r2())*h[2]*.92, sel={x:h[0]+rr*Math.cos(a2),z:h[1]+rr*Math.sin(a2),s:.75+r2()*.6,r:r2()*6.283,b:-3,dal:st[0]+5+40*r2()}; if(liberoAlbero(sel.x,sel.z)) alberi[1].push(sel); } });
@@ -3665,12 +3665,13 @@ function radura(al){ if(al.fR==null){ al.fR=1; RADURE.forEach(function(r){ var d
 function scriviAlberi(anno,k){
   var lista=alberi[k], mosso=false;
   lista.forEach(function(al,j){
-    var qa=al.b===-3?RM.sfuma(al.dal,al.dal+70,anno):al.b===-4?1+.5*RM.sfuma(al.cresce,al.cresce+250,anno):al.b<0?1:isolati[al.b].alb;      // gli alberi selvatici degli horti crescono in settant'anni dall'abbandono; quelli piantati, lasciati a sé, continuano a crescere
+    var qa=al.b===-3?RM.sfuma(al.dal,al.dal+70,anno):al.b===-4?(anno>=al.muore?0:1+.5*RM.sfuma(al.cresce,al.cresce+250,anno)):al.b<0?1:isolati[al.b].alb;      // gli alberi selvatici degli horti crescono in settant'anni dall'abbandono; quelli piantati, lasciati a sé, continuano a crescere
     var bL=al.ys!=null?isolati[al.b]:null, yy=bL&&bL.lasciato!=null&&anno>=bL.lasciato?Math.min(al.y,al.ys):al.y;      // 4 dicembre 2026: nella domus lasciata sul suolo disegnato (prima restava sospeso sul piano del giardino, fino a 3,6 m nell'800)
-    if(qa===al.q0 && yy===al.yq) return;
+    var vr=al.resta!=null?1-(1-al.resta)*RM.sfuma(al.cresce+100,al.cresce+500,anno):1;      // i cipressi vecchi degli horti di Domizia: la cima persa a poco a poco (js/monumenti.js, hortidomitiae)
+    if(qa===al.q0 && yy===al.yq && vr===al.vq) return;
     if(al.ix==null){ var g1=RM.grana(Math.floor(al.x*7.3)+11,Math.floor(al.z*5.9)+3), g2=RM.grana(Math.floor(al.z*6.1)+5,Math.floor(al.x*4.7)+19), g3=RM.grana(Math.floor(al.x*3.3)+29,Math.floor(al.z*8.9)+7), ti=PENDE[k];
       al.ix=(g1-.5)*2*ti; al.iz=(g2-.5)*2*ti; al.lg=.86+.28*g3; }      // giro 4c bis: inclinazione e larghezza di ogni pianta dal suo posto (RM.grana, nessun numero a caso in più: gli alberi non si spostano)
-    al.q0=qa; al.yq=yy; mosso=true; d.rotation.set(al.ix,al.r,al.iz); d.position.set(al.x,yy-.05,al.z); var ms=misuraAlbero(al.s*qa*1.25,k)*radura(al); d.scale.set(ms*al.lg,ms,ms*al.lg); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
+    al.q0=qa; al.yq=yy; al.vq=vr; mosso=true; d.rotation.set(al.ix,al.r,al.iz); d.position.set(al.x,yy-.05,al.z); var ms=misuraAlbero(al.s*qa*1.25,k)*radura(al)*vr; d.scale.set(ms*al.lg,ms,ms*al.lg); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
   });
   if(mosso) magliaAlberi[k].instanceMatrix.needsUpdate=true; }
 /* le maglie vicine seguono la visibilità dei loro pacchi */

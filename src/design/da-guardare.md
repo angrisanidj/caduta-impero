@@ -2802,3 +2802,14 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - DALL'ALTO, allontanandosi e avvicinandosi: le colonne dei templi e gli archi del Colosseo non devono scattare. Se succede, riprovare con `?remoti=no`.
 - META SUDANS accanto al Colosseo: ora poggia sul lastricato (prima stava in aria). PORTICO DI BALBO e recinto dell'ISEO: i pilastri arrivano a terra.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 331 · 27 dicembre 2026 · Rovine del Foro, cipressi, frecce della carta
+
+- BASILICA GIULIA nell'800, da vicino, fra i pilastri: archi rotti con i mattoni a raggio, nessuna lamina che sporge; il muro di fondo è tufo rotto a blocchi, con le macerie ai piedi.
+- BASILICA EMILIA nell'800, dalla piazza: colonnato libero, muri di tufo rotti a blocchi dietro, pavimento del portico a lastre.
+- FORO DI TRAIANO nell'800: le porte della basilica Ulpia sono vani scuri, senza battenti; nella piazza, da terra, sassi e schegge fra le lastre.
+- VERDE sulle rovine di tutta la città: i cespugli poggiano sulle creste e non stanno più a mezz'aria.
+- HORTI DOMITIAE (accanto al mausoleo di Adriano): fila intera di cipressi nel 235, con vuoti nel 550, tre alberi sparsi nell'852.
+- MAUSOLEO DI ADRIANO nell'800 e nell'852: niente alberi in cima, terra battuta e un po' d'erba attorno alla torre.
+- CARTA DELL'IMPERO, tappe 378, 409, 410, 451, 507, 552, 711: scorrendo i passi si vedono di nuovo frecce, battaglie e incendi.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

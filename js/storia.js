@@ -18,3 +18,5 @@ interp:function interp(punti,x){
   return punti[punti.length-1][1];
 }
 };
+/* il passo a cui appartiene ogni segno delle scene a passi (campo p scritto sulla lista: JSON lo perde; dal 26 al 27 dicembre 2026 le frecce di sette tappe non si vedevano) */
+[[12,[0,0,1,2,2,2,3,3,3,3]],[19,[0,0,0,1,1,1,1,2,2,3,3]],[20,[0,0,1,1,2,2,3,3,4,4,4,5,5]],[25,[0,0,1,1,1,1,2,2,2,2,2,3,3,3,4,4,4]],[33,[0,0,0,1,1,1,2,2]],[39,[0,0,0,1,1,2,2,2]],[48,[0,0,0,0,1,1,1,2,2,3,3,4,4,4,5,5,5]]].forEach(function(q){ q[1].forEach(function(p,j){ if(p!=null) window.RM_DATI.TAPPE[q[0]].scena[j].p=p; }); });
