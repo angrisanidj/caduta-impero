@@ -31,3 +31,66 @@ body.solo-roma{overflow:hidden;background:#d8c9a8}
 @media (max-width:900px) and (max-height:460px){ .cartiglio{left:calc(122px + env(safe-area-inset-left,0px));right:150px;top:10px} .solo-roma .riquadro.roma .conta{top:60px} .cartiglio div{max-height:44vh} }
 @media (max-width:640px){ .velo-tappa{font-size:20px} }
 @media (prefers-reduced-motion:reduce){ .solo-roma .sipario-figura.viva{animation:none} }
+/* ---- IL VESTITO DELLA PAGINA NUOVA (27 dicembre 2026): gli stessi colori, caratteri e spigoli del racconto (css/racconto.css). Playfair Display per nomi e numeri grandi, DM Sans per il resto; angoli vivi; barra del tempo color vino in fondo allo schermo.
+   Qui cambiano solo colori, caratteri e bordi: posti e misure restano quelli di css/stile.css, salvo la barra, che tocca i lati ---- */
+@font-face{font-family:Cinzel;font-style:normal;font-weight:400 700;font-display:swap;src:url(caratteri/playfair-display-400.woff) format('woff')}      /* l'anno grande delle scene (js/scene-tappe.js) chiede Cinzel: qui è il Playfair della pagina, e a Google non si chiede più nulla */
+body.solo-roma{--pf:'Playfair Display',Georgia,serif;--sf:'DM Sans',system-ui,sans-serif;--cap:var(--sf);--serif:var(--sf);--ui:var(--sf);--ink:#392b2c;--carta:#fffbf2;--carta2:#fffbf2;--line:#d9c8b3;--muted:#6c5158;--porpora:#5b2b42;--vino:#401b2c;--vino-chiaro:#5b2b42;--vino-scuro:#2a1220;--gold:#ac762d;--gold2:#e8c689;--gold3:#f0d6a5;--oro-t:#7d5419;--vetro:rgba(64,27,44,.85);font-family:var(--sf);color:var(--ink)}
+.solo-roma :is(.cartiglio b,.scheda h3,#scheda h3,.conta b,.sipario-titolo,.confronto output,.colli3d span,.regioni3d .rg-nome,.fumetto b){font-family:var(--pf);font-weight:400;letter-spacing:.01em}
+.solo-roma .strade3d span,.solo-roma .regioni3d :is(.rg-q,.rg-nome small),.solo-roma .scheda.regione h3 small,.solo-roma .suggerimento{font-family:var(--sf)}
+.solo-roma :is(.cartiglio,.chiudi-roma,.velo-indietro,.scheda,.evento,.confronto,.legenda-sapere,.fumetto,.rg-nota,.strumenti button,.strumenti .voci,.confronto .viste button,.scheda button,#scheda .sk-parte,#scheda .sk-leggi,.scheda .spaccato-btn,.ev-scena-b,.velo-scena,.piedi-torna,.piedi-aiuto,.tempo,.tempo button,.linea .capo,.linea button.intermezzo,.sipario-linea,.sipario-linea i),body.solo-roma #scheda,body.solo-roma .comandi-scena button,body.solo-roma .comandi-scena #btnPiedi{border-radius:0}
+.solo-roma .chiudi-roma{border:0;background:var(--gold2);color:var(--vino);font-weight:700}.solo-roma .chiudi-roma:hover{background:var(--gold3)}
+.solo-roma .velo-indietro{border:0;background:var(--gold2);color:var(--vino);font-weight:700}
+.solo-roma .cartiglio{border-color:var(--line);background:rgba(255,251,242,.97)}.solo-roma .cartiglio b{font-size:23px;color:var(--oro-t)}.solo-roma .cartiglio span{font-family:var(--pf);font-size:18px;color:var(--vino)}.solo-roma .cartiglio div{border-color:var(--line)}.solo-roma .cartiglio p{font-size:16px;line-height:1.5}.solo-roma .cartiglio span{flex:1}
+.solo-roma .scheda{border-color:var(--line);background:rgba(255,251,242,.98)}.solo-roma .scheda h3,body.solo-roma #scheda h3{font-size:20px;line-height:1.2;color:var(--vino)}
+.solo-roma .evento:not(.chiusa){background:rgba(64,27,44,.96)}.solo-roma .evento.chiusa .ev-riapri{border-radius:0;font-family:var(--pf);background:rgba(64,27,44,.9);border-color:rgba(232,198,137,.45);color:var(--gold2)}.solo-roma .strumenti .voci button:not([aria-pressed="true"]){background:rgba(64,27,44,.95)}
+.solo-roma .sipario{background:#2a1220}.solo-roma .sipario-titolo{letter-spacing:0}.solo-roma .velo-tappa{font-family:var(--sf);font-size:19px}
+.solo-roma .strumenti button,body.solo-roma .comandi-scena button{color:#fff3dc}.solo-roma .strumenti button[aria-pressed="true"],.solo-roma .strumenti .apri[aria-expanded="true"],.solo-roma .strumenti .apri.attivo,body.solo-roma .comandi-scena button[aria-pressed="true"]{background:var(--gold2);color:var(--vino)}
+/* la barra */
+body.solo-roma.roma-grande .tempo{left:0;right:0;bottom:0;border:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--vino);color:#f8f2e7;box-shadow:none}
+.solo-roma .tempo .comandi button{background:none;border-color:transparent;color:#fff3dc}.solo-roma .tempo .comandi button:hover{border-color:var(--gold2);color:var(--gold2)}.solo-roma .tempo .comandi #btnPlay{background:var(--gold2);border-color:var(--gold2);color:var(--vino);font-weight:700}.solo-roma .tempo .comandi #btnPlay:hover{background:var(--gold3);color:var(--vino)}
+.solo-roma .atto-gruppo p{color:#d6c3b4}.solo-roma .atto-gruppo p b{color:#f8f2e7}.solo-roma .atto-gruppo.attivo p,.solo-roma .atto-gruppo.attivo p b{color:var(--gold2)}
+.solo-roma .atto-gruppo div{border-color:#ffffff33}.solo-roma .atto-gruppo.attivo div{border-color:var(--gold2)}.solo-roma .linea.tacche-uguali .atto-gruppo>div{--lin:#ffffff33}.solo-roma .linea.tacche-uguali .atto-gruppo.attivo>div{--lin:var(--gold2)}
+.solo-roma .linea button{background:#7b5765}.solo-roma .linea button.passata{background:#c8a25c}.solo-roma .linea button.intermezzo{background:repeating-linear-gradient(135deg,#7b5765 0 3px,transparent 3px 6px);border-color:#7b5765}.solo-roma .linea button:hover,.solo-roma .linea button.mira{background:#f8f2e7}.solo-roma .linea button[aria-current="true"]{background:#f8f2e7;box-shadow:0 0 0 2px var(--gold2)}
+.solo-roma .linea .capo,.solo-roma .linea .capo:disabled{background:none;border-color:transparent;color:#d6c3b4}.solo-roma .linea .capo .capo-riga{color:inherit}.solo-roma .linea .capo:hover:not(:disabled){background:none;border-color:var(--gold2);color:var(--gold2)}
+/* i nomi degli atti in minuscolo: nella barra ci stanno interi. Con una scheda aperta a sinistra il numero degli abitanti, che le sta sotto, si fa da parte */
+.solo-roma .atto-gruppo p{text-transform:none;letter-spacing:0;gap:5px;font-weight:400}.solo-roma .atto-gruppo p b{font-weight:700}@media (max-width:1400px){.solo-roma .atto-gruppo p{gap:4px}.solo-roma .atto-gruppo p span{font-size:11px;line-height:16px}}.solo-roma :is(.strumenti button,.comandi button,.confronto .viste button,.evento button,.scheda button){text-transform:none;letter-spacing:.01em}@media (min-width:901px),(max-height:460px){.solo-roma .riquadro.roma.con-scheda .conta{visibility:hidden}}
+@media (max-width:900px) and (min-height:461px){.solo-roma .riquadro.roma .conta{top:calc(var(--sotto-cartiglio,112px) + 10px)}}
+@media (max-width:900px){body.solo-roma.roma-grande .tempo{padding-inline:10px}.solo-roma .velo-tappa{font-size:17px}}
+/* 27 dicembre 2026: sul telefono in piedi la legenda «Che cosa sappiamo» e l’aiuto del modo «A piedi» stanno sotto il cartiglio, che può avere due righe; il numero degli abitanti cede loro il posto. «Torna in alto» non tocca più «Strumenti» */
+@media (max-width:700px) and (min-height:461px){
+ .solo-roma .riquadro.roma .legenda-sapere,.solo-roma .riquadro.roma .piedi-aiuto{top:calc(var(--sotto-cartiglio,112px) + 10px)}
+ .solo-roma .riquadro.roma:has(.legenda-sapere:not([hidden])) .conta,.solo-roma.a-piedi .riquadro.roma .conta{visibility:hidden}
+ .solo-roma.a-piedi .riquadro.roma .piedi-torna{left:126px;transform:none;padding:0 11px;letter-spacing:0}
+}
+/* gli altri formati: legenda e «Torna in alto» sotto il cartiglio, mai sopra il titolo; sul telefono coricato il bottone sta sotto «Chiudi» e l’aiuto a destra, fuori dalla didascalia */
+@media (min-width:701px),(max-height:460px){
+ .solo-roma .riquadro.roma .legenda-sapere{top:calc(var(--sotto-cartiglio,58px) + 10px);max-height:calc(100vh - var(--tempo,92px) - var(--sotto-cartiglio,58px) - 76px);overflow-y:auto}
+ .solo-roma.a-piedi .riquadro.roma .piedi-torna{top:calc(var(--sotto-cartiglio,58px) + 10px)}
+ .solo-roma .riquadro.roma .piedi-aiuto{top:calc(var(--sotto-cartiglio,58px) + 64px)}
+}
+@media (max-height:460px){
+ .solo-roma.a-piedi .riquadro.roma .piedi-torna{left:14px;transform:none}
+ .solo-roma .riquadro.roma .piedi-aiuto{top:calc(var(--sotto-cartiglio,58px) + 10px);left:auto;right:12px;transform:none;max-width:310px}
+ .solo-roma.a-piedi .riquadro.roma .conta,.solo-roma .riquadro.roma:has(.evento.vivo:not(.chiusa)) .conta{visibility:hidden}
+}
+/* a scena aperta, sul telefono in piedi, la didascalia si riduce ai bottoni e a «continua», come già col telefono coricato: la scena si vede */
+@media (max-width:700px) and (min-height:461px){
+ .solo-roma.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa){display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;padding:6px 40px 6px 8px}
+ .solo-roma.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa) .ev-scena{order:1;margin:0}
+ .solo-roma.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa) .ev-continua{order:2;margin:0;display:flex;align-items:center;min-height:40px;padding:0 6px;pointer-events:auto;cursor:pointer;font-family:var(--ui);font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--gold3);background:none;border:0}
+ .solo-roma.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa) .ev-testo{display:none}
+}
+/* la didascalia aperta con «continua» non sale sopra il titolo: si ferma sotto e scorre */
+@media (max-width:700px) and (min-height:461px){
+ .solo-roma.roma-grande .riquadro.roma .evento.vivo:not(.raccolta):not(.chiusa){max-height:calc(100dvh - var(--tempo,128px) - var(--sotto-cartiglio,112px) - 86px);overflow-y:auto}
+ .solo-roma.roma-grande .riquadro.roma .evento.vivo:not(.raccolta):not(.chiusa) .ev-testo{max-height:none;overflow:visible}
+ .solo-roma .riquadro.roma:has(.evento.vivo:not(.raccolta):not(.chiusa)) .conta{visibility:hidden}
+}
+/* 28 dicembre 2026: la nota di «Regioni e quartieri» sta sotto il numero degli abitanti, non sopra; col percorso del pellegrino aperto il numero si fa da parte, come con le altre schede, e la riga in alto non passa sotto la crocetta */
+@media (min-width:901px) and (min-height:461px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:140px;left:16px}}
+@media (min-width:701px) and (max-width:900px) and (min-height:461px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:calc(var(--sotto-cartiglio,112px) + 84px)}}
+@media (min-width:701px) and (max-height:460px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:66px;left:auto;right:12px}}
+@media (min-width:901px),(max-height:460px){.solo-roma .riquadro.roma:has(#itinerario:not([hidden])) .conta{visibility:hidden}}
+.solo-roma #itinerario .etichetta{padding-right:34px}
+/* sul telefono coricato, con «Prima e dopo» aperto, la didascalia non trova posto e saliva sotto il titolo: torna quando si chiude */
+@media (max-height:460px){.solo-roma .riquadro.roma.confronto-attivo .evento{visibility:hidden}}

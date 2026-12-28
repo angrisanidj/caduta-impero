@@ -69,7 +69,10 @@ var NOMI_CERTEZZA={A:'posizione e forma certe',B:'posizione certa, forma ricostr
 var NOMI_STATO={uso:'in uso',chiuso:'in disuso',abbandonato:'abbandonato, ma in piedi',spogliato:'spogliato',bruciato:'bruciato',crollato:'danneggiato da un terremoto',cava:'usato come cava',assente:'non ancora costruito'};
 var NOMI_PORTA={uso:'in uso',chiuso:'murata',crollato:'abbattuta dalla piena',assente:'non ancora costruita'};      // le porte delle mura (js/mura.js, RM.statoPorta)
 var NOMI_STATO_MON={circonerone:{abbandonato:'sepolto, non se ne vede nulla'}, insulaaracoeli:{abbandonato:'in rovina, abitata in parte'}};      // 15 dicembre 2026 (riserva 1353): il circo Vaticano nel modello non ha più muri; «abbandonato, ma in piedi» era falso (Liverani 2025)
-function nomeStato(m,st){ var sm=NOMI_STATO_MON[m.id]; if(sm&&sm[st]) return sm[st]; if(m.porta) return NOMI_PORTA[st]||NOMI_STATO[st]; if(m.chiesa) return {uso:'in uso',assente:'non ancora costruita',crollato:'non c’è più'}[st]||NOMI_STATO[st]; var s=(D.MONUMENTI||{})[m.id]; return st==='assente'&&s&&s[0][1]!=='assente'?'scomparso':NOMI_STATO[st]; }      // «assente» dopo essere esistito vuol dire sparito, non «non ancora costruito»
+/* un monumento che nella tappa non c'è più: con un anno (a) si distingue da quello non ancora costruito; se continua in un altro si dice quale, o si dà lo stato di quello (27 dicembre 2026: aprendo la Curia nel 357 e andando all'800 si leggeva «non ancora costruito») */
+var DOPO_MON={curia:'diventata la chiesa di Sant’Adriano',rotondavaticana:'rifatto e in uso',curiaantica:'ricostruita da Diocleziano',eurisace:'nascosto dentro la torre della porta',sepolcrosulpicio:'nascosto dentro la torre della porta',paolocostantino:'sostituita dalla basilica più grande',marcoaurelio:'non più qui, ora al Laterano',pigna:'non più qui, ora nell’atrio di San Pietro'}, EREDE_MON={emilia:'emiliarovina',castrapretorio:'castrapretoriorasa',castrense:'castrensemura'};
+function finito(m,a){ var s=(D.MONUMENTI||{})[m.id]; return !!s&&s.some(function(x){ return x[1]!=='assente'&&x[0]<=a; }); }
+function nomeStato(m,st,a){ if(st==='assente'&&a!==undefined&&finito(m,a)){ if(DOPO_MON[m.id]) return DOPO_MON[m.id]; if(EREDE_MON[m.id]){ var qe=RM.statoMonumento(EREDE_MON[m.id],a); return NOMI_STATO[qe.t>.5?qe.s1:qe.s0]; } return 'scomparso'; } var sm=NOMI_STATO_MON[m.id]; if(sm&&sm[st]) return sm[st]; if(m.porta) return NOMI_PORTA[st]||NOMI_STATO[st]; if(m.chiesa) return {uso:'in uso',assente:'non ancora costruita',crollato:'non c’è più'}[st]||NOMI_STATO[st]; var s=(D.MONUMENTI||{})[m.id]; return st==='assente'&&s&&s[0][1]!=='assente'?'scomparso':NOMI_STATO[st]; }      // «assente» dopo essere esistito vuol dire sparito, non «non ancora costruito»
 function nelAnno(a){ a=Math.round(a); var v=a===8||a===11||(a>=80&&a<90)||(a>=800&&a<900); return (v?"nell'":'nel ')+a; }      // 15 dicembre 2026 (riserva 1359): «nell'800», «nell'8», «nell'11»: davanti a un numero che si legge con una vocale
 var voci=(RM.MONUMENTI||[]).map(function(m){
   var li=document.createElement('li'), s=document.createElement('span'); li.appendChild(s); $('elencoMonumenti').appendChild(li); return {m:m,li:li,s:s,st:''};
@@ -162,6 +165,9 @@ function fraseBreve(t){
   return c.slice(0,j>40?j:MAX).replace(/(\s(?:e|o|di|del|della|dei|degli|delle|a|al|alla|da|dal|dalla|in|nel|nella|su|sul|sulla|con|per|il|lo|la|i|gli|le|un|una|che))+$/,'').replace(/[\s,;:.(«–]+$/,'')+'…';
 }
 function skFoglio(){ return window.matchMedia('(max-width:560px)').matches; }
+/* l'anno da cui comincia una data scritta a parole («772-795», «oggi»): in grigio ciò che per la tappa è ancora futuro; la stessa regola di js/racconto.js */
+function daAnno(k){ if(typeof k==='number') return k; if(/a\.C\.|^fino /.test(k)) return -1; if(k==='oggi') return 2000; var n=/\d+/.exec(k), s=/\b([IVX]+)\b(?=[^a-z]*(?:[IVX]+\b[^a-z]*)?(?:o [a-z ]*[IVX]+ )?(?:e [a-z' ]*[IVX]+ )?secolo)/.exec(k), m={Medioevo:501,Duecento:1201,Trecento:1301,Quattrocento:1401,Cinquecento:1501,Seicento:1601,Settecento:1701,Ottocento:1801,Novecento:1901}, q; for(q in m) if(k.indexOf(q)>=0) return m[q]+(/^fine/.test(k)?80:0); if(n) return +n[0]; if(!s) return -1;
+  var v={I:1,V:5,X:10}, r=s[1], x=0, i; for(i=0;i<r.length;i++) x+=v[r[i]]<(v[r[i+1]]||0)?-v[r[i]]:v[r[i]]; return (x-1)*100+1+(/^dopo/.test(k)?100:/fine d/.test(k.slice(0,s.index))?80:/^seconda metà/.test(k)?50:/^metà/.test(k)?40:0); }
 function scriviScheda(){
   if(!schedaDi) return;
   var m=schedaDi, q=m.porta&&RM.statoPorta?{s0:RM.statoPorta(m.id,anno),t:0}:m.chiesa&&RM.statoChiesa?{s0:RM.statoChiesa(m.id,anno),t:0}:RM.statoMonumento(m.id,anno), st=q.t>.5?q.s1:q.s0, sc=(D.SCHEDE||{})[m.id]||{}, ce=(D.CERTEZZA||{}).provvisorio?null:(D.CERTEZZA||{})[m.id];
@@ -169,13 +175,13 @@ function scriviScheda(){
   if(chiave===schedaChiave) return; schedaChiave=chiave;
   var el=$('scheda'), at=document.activeElement, fk=at&&el.contains(at)?at.getAttribute('data-k'):null, cp=el.querySelector('.sk-corpo'), sy=cp&&!skCima&&el.getAttribute('data-id')===m.id?cp.scrollTop:0;      // fuoco e scorrimento sopravvivono alla riscrittura
   skCima=false;
-  var date=sc.date||[], righe=date.map(function(r){ var futura=typeof r[0]==='number'&&r[0]>anno+.5; return '<li'+(futura?' class="futura"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; }).join('');
+  var date=sc.date||[], righe=date.map(function(r){ var futura=daAnno(r[0])>anno+.5; return '<li'+(futura?' class="futura"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; }).join('');
   var cosa=sc.cosa?String(sc.cosa).trim():'', breve=cosa?fraseBreve(cosa):'';
   var parti=[]; if(cosa) parti.push(['racconto','Il racconto']); if(ce) parti.push(['sapere','Che cosa sappiamo']); if(date.length) parti.push(['date','Le date · '+date.length]);
   var altro=breve!==cosa||!!(ce&&ce[1])||date.length>0, aperta=skAperta&&altro, parte=parti.filter(function(p){ return p[0]===skParte; }).length?skParte:(parti[0]||[''])[0];
   var h='<div class="sk-maniglia" aria-hidden="true"><i></i></div><button type="button" class="chiudi" data-k="chiudi" aria-label="Chiudi la scheda">✕</button>'+
     '<div class="sk-testa"><h3 id="skNome">'+esc(m.nome)+'</h3>'+
-    '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st)+'</span> '+nelAnno(anno)+'</p>'+
+    '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st,anno)+'</span> '+nelAnno(anno)+'</p>'+
     (ce?'<p class="sk-cert"><i class="c'+ce[0]+'" aria-hidden="true"></i>'+NOMI_CERTEZZA[ce[0]]+'</p>':'')+
     (spa?'<p class="spaccato"><button type="button" class="spaccato-btn" data-k="spaccato" aria-pressed="'+RM.spaccato.aperto()+'">'+(RM.spaccato.aperto()?'Richiudi la basilica':'Guarda dentro la basilica')+'</button></p>':'')+
     (aperta&&parti.length>1?'<div class="sk-parti" role="group" aria-label="Parti della scheda">'+parti.map(function(p){ return '<button type="button" class="sk-parte" data-parte="'+p[0]+'" data-k="p-'+p[0]+'" aria-expanded="'+(p[0]===parte)+'" aria-controls="skP-'+p[0]+'">'+p[1]+'</button>'; }).join('')+'</div>':'')+
@@ -278,7 +284,7 @@ function segnaLetto(t){ if(!t.intermezzo || letto(t)) return; letti[chiaveTappa(
 /* ---------- linea del tempo ---------- */
 var bottoni=[], gruppi=D.ATTI.map(function(a,k){
   var g=document.createElement('div'), p=document.createElement('p'), riga=document.createElement('div');
-  g.className='atto-gruppo'; p.innerHTML='<b>'+a.da+'</b><span>'+a.nome+'</span>'+(k===D.ATTI.length-1?'<b class="fine">'+a.a+'</b>':''); g.appendChild(p); g.appendChild(riga); $('linea').appendChild(g); return {g:g,riga:riga,n:0};
+  g.className='atto-gruppo'; p.innerHTML='<b>'+(k?D.TAPPE.filter(function(t){ return !t.intermezzo&&t.anno>a.da; })[0].anno:a.da)+'</b><span>'+a.nome+'</span>'+(k===D.ATTI.length-1?'<b class="fine">'+a.a+'</b>':''); g.appendChild(p); g.appendChild(riga); $('linea').appendChild(g); return {g:g,riga:riga,n:0};
 });
 T.forEach(function(t,i){
   var b=document.createElement('button'); b.type='button'; if(t.intermezzo) b.className='intermezzo';

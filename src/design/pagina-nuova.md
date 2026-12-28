@@ -1,0 +1,21 @@
+# La pagina con la grafica nuova (in rete dal 28 dicembre 2026)
+
+Come è fatta, che cosa genera che cosa, che cosa rifare quando cambia qualcosa. Le note di lavorazione, coi numeri delle prove, stanno fuori dal repository in `src/prove/ottim/altro/SITO-MONTATO.md`; le parole dell'utente in `src/prove/ottim/altro/mix-2/RICHIESTE-27-dic.md`.
+
+## I file
+
+- `index.html`: apertura, testata, carta, veduta di Roma, testo della tappa, «Per approfondire», pagine interne, piede (quattro bottoni), barra del tempo, foglio.
+- `js/racconto.js`: la pagina. Una tappa per volta, indirizzi (`#anno`, `#tappa-N`, `#perche-cadde`, `#monumenti-476`, `#atto-1`…`#atto-6`, `#fonti`, `#metodo`, `#licenze`; i vecchi `#cause`, `#tesi`, `#come` portano alle pagine di oggi), Indietro del browser, condivisione. `js/reti.js` i social, `js/monete.js` le monete di «Perché cadde», `js/atto-breve.js` le pagine degli atti.
+- `css/racconto.css`, `css/carta-racconto.css`, `css/infografiche.css`, `css/caratteri.css` (Playfair Display e DM Sans in `css/caratteri/`, niente caratteri presi da altri siti).
+- `js/testi.js`: le 17 spiegazioni degli storici e le voci del piede (fonti, metodo, licenze). È QUI che si corregge il testo del piede: `index.html` non lo contiene più. Fu generato da `js/cause.js` (che resta come fonte, coi commenti) e dal piede della pagina di prima: chi corregge una spiegazione la corregge in tutti e due.
+- `js/immagini-monumenti.js` e `img/monumenti/` (`<id>-uso.webp`, `<id>-rovina.webp`, `medi/`, `foto/`): le figure dei monumenti fotografate dal modello e 130 fotografie vere da Wikimedia Commons, ognuna con autore, licenza e pagina del file.
+- `roma.html` è la Roma in 3D di prima, coi colori nuovi (`css/solo-roma.css`).
+- La riga degli abitanti nell'apertura è disegnata in `index.html`: se cambia `CURVE.popolazione` in `js/dati.js` va rifatta (formula in `css/racconto.css`).
+- Non più caricati dalla pagina, tenuti per ora: `js/atti.js`, `condividi.js`, `protagonisti.js`, `spenta.js`, `veduta.js`; `css/carta.css`, `cause.css`, `atti.css`, `ritratti.css`, `inviti.css`, `veduta.css`.
+
+## Regole
+
+- Se cambia un monumento 3D si rifà la sua figura: `immagini-fresche.py controlla`, `foto-monumenti.mjs`, `immagini.py`, `immagini-fresche.py firma` (in `src/prove/ottim/altro/mix-2/`).
+- Dopo `js/dati.js` o i monumenti: `node src/collaudo/leggera.mjs`; dopo la città anche le vedute (`src/roma/vedute.mjs`, `vedute.py`). Le vedute si guardano: se il regolatore della qualità scende durante gli scatti escono sfocate (è successo il 27 dicembre dal 472 in poi).
+- Le regole di stile della pagina si fermano alla finestra delle infografiche (`:not(:where(.ig-finestra *))`): una regola nuova su `p`, `h2`, `button`, `svg` deve fare lo stesso.
+- «Oggi» si scrive solo sotto una fotografia di oggi.

@@ -2137,3 +2137,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1915 | BASILICA ULPIA nell'800: la lacuna dell'attico si legge poco; la luce della navata che si intravede è dipinta; posto e forma dello squarcio nel tetto sono una scelta nostra. |
 | 1916 | SUPERFICIE E ROTTURE sono schema: croste e tagli del tufo, frattura e spigolo dei pilastri, attacchi dei setti, brecce e crolli. Detto nelle schede di Giulia, Emilia e foro di Traiano e in fondo alla pagina. La superficie nuova c'è solo su Giulia ed Emilia: gli altri muri rotti hanno quella di prima. |
 | 1917 | ROVINE NUOVE non provate su telefoni veri, Safari e Firefox; non guardato lo sfarfallio mentre ci si muove. |
+| 1918 | FILE DELLA PAGINA DI PRIMA ancora nel repository e non più caricati da `index.html`: `js/atti.js`, `condividi.js`, `protagonisti.js`, `spenta.js`, `veduta.js`; `css/carta.css`, `cause.css`, `atti.css`, `ritratti.css`, `inviti.css`, `veduta.css`. Da togliere dopo aver controllato chi li legge ancora. |
+| 1919 | `src/testi.mjs` e `src/testi/riporta.mjs` leggono ancora `js/cause.js` e il piede da `index.html`: ora spiegazioni e piede stanno in `js/testi.js`. Da aggiornare prima della prossima correzione dei testi. |
+| 1920 | PAGINA NUOVA mai provata su iPhone e Android veri, Safari e Firefox. |
+| 1921 | ARCHI DI SEVERO E DI TITO da vicino nell'852: i pannelli scolpiti e le iscrizioni (`js/rilievi.js`) restano più chiari della pietra annerita attorno. C'era già nella versione di prima. Le figure delle due schede sono quelle scattate senza i pannelli. |
+| 1922 | BIBLIOTECHE DEL FORO DI TRAIANO nell'852: dall'alto si vedono i triangoli dei frontoni in piedi ai due capi del tetto piano. C'era già nella versione di prima. |

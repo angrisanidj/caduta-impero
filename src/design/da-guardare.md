@@ -2821,3 +2821,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - FORO DI TRAIANO, anni 550, 700, 800: tetto della basilica Ulpia dalle tavole nude allo squarcio; nessun albero sul lastricato.
 - DA CONTROLLARE: girare lentamente attorno alla Giulia e dire se i mattoni o il tufo tremolano.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 333 · 28 dicembre 2026 · La pagina con la grafica nuova
+
+- APERTURA e «Comincia il racconto», poi avanti e indietro fra le tappe col dito, con le frecce e con la barra in basso.
+- UNA TAPPA INTERA (312 o 476): carta, «Guarda la scena», Roma in quell'anno, protagonisti, numeri, monumenti, infografica legata.
+- SCHEDE DEI MONUMENTI: figure del modello, fotografie «Com'è oggi» col nome dell'autore.
+- INDICE: tutte le tappe, perché cadde l'Occidente, i monumenti, condivisione.
+- «ENTRA IN 3D» e ritorno; dentro, gli Strumenti uno per uno, anche col telefono coricato.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

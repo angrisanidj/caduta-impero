@@ -318,13 +318,13 @@ const POPOLI = {
     [418, 0.4, 44.6, 'federati', [[2.86, 42.46], [3, 43.18], [1.44, 43.6]]],
     [472, 1.4, 43.6, 'regno'], [508, 3, 43.18, 'regno'], [537, -3.6, 40.2, 'regno']], fine: 711 },      // dopo Vouillé la corte lascia Tolosa: Narbona, poi la Hispania
   ostrogoti: { nome: 'Ostrogoti', peso: 8, t: [[235, 33, 47.2, 'fuori'], [378, 30, 46.5, 'fuori'], [455, 18, 46.5, 'federati', [[26, 46.5], [22, 47]]], [476, 25.4, 43.6, 'federati', [[20.46, 44.82], [22.88, 43.99]]],
-    [493, 12.2, 44.42, 'regno', [[22.88, 43.99], [21.2, 44.73], [20.46, 44.82], [19.61, 44.97], [19, 45.3], [14.5, 46.05], [13.6, 45.85], [10.99, 45.44], [9.19, 45.46], [9.5, 45.4]]]], fine: 554 },   // 488-493: da Novae per Sirmio all'Isonzo, Verona, Milano, l'Adda (11 agosto 490), Ravenna: Giordane, Getica 292-293, e Anonimo Valesiano 49-54. Singidunum e Ulca vengono da Ennodio (a memoria); fra Sirmio ed Emona il tracciato è un'ipotesi
+    [493, 12.2, 44.42, 'regno', [[22.88, 43.99], [21.2, 44.73], [20.46, 44.82], [19.61, 44.97], [19, 45.3], [14.5, 46.05], [13.6, 45.85], [10.99, 45.44], [9.19, 45.46], [9.5, 45.4]]]], fine: 551 },   // 488-493: da Novae per Sirmio all'Isonzo, Verona, Milano, l'Adda (11 agosto 490), Ravenna: Giordane, Getica 292-293, e Anonimo Valesiano 49-54. Singidunum e Ulca vengono da Ennodio (a memoria); fra Sirmio ed Emona il tracciato è un'ipotesi
   vandali:   { nome: 'Vandali e Alani', peso: 7, t: [[235, 20, 49.6, 'fuori'], [402, 15.5, 48.9, 'fuori'],
     [406, 8.27, 50, 'armi', [[12.1, 49.02], [9.93, 49.79]]],                                                                        // lungo Danubio e Meno (ipotesi); Magonza è il passaggio più citato
     [409, -1.65, 42.8, 'armi', [[4.03, 49.25], [2.3, 49.9], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]],                             // Reims e Amiens (Girolamo, lettera 123), poi l'Aquitania e i Pirenei, autunno 409 (Idazio)
     [418, -6.5, 42.5, 'armi', [[-3.7, 42.35], [-5.57, 42.6]]], [420, -5.5, 37.5, 'armi', [[-6.3, 40], [-6.34, 38.92]]],
     [429, 5.4, 36.19, 'armi', [[-5.6, 36.02], [-5.75, 35.9], [-5.6, 35.2], [-4.0, 34.25], [-1.32, 34.88], [0.6, 35.5], [2.23, 36.3]]],               // lo stretto è l'unico tratto per mare
-    [439, 10.32, 36.85, 'regno', [[7.75, 36.88]]]], fine: 534 },                                                                    // 18 dicembre 2026: il punto del regno sta su Cartagine e la rotta è quella della marcia da Ippona (prima finiva 40 km più a sud e accanto alla freccia della tappa sembravano due arrivi distinti)
+    [439, 10.32, 36.85, 'regno', [[7.75, 36.88]]]], fine: 533 },                                                                    // 18 dicembre 2026: il punto del regno sta su Cartagine e la rotta è quella della marcia da Ippona (prima finiva 40 km più a sud e accanto alla freccia della tappa sembravano due arrivi distinti)
   svevi:     { nome: 'Svevi', peso: 4, t: [[235, 11.5, 50.3, 'fuori'], [406, 8, 49.6, 'armi'], [409, -3.6, 42.3, 'armi', [[4.03, 49.25], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]], [411, -8, 42.4, 'armi', [[-5.57, 42.6]]], [418, -8, 42.4, 'regno']], fine: 585 },
   burgundi:  { nome: 'Burgundi', peso: 4, t: [[235, 14.5, 51.5, 'fuori'], [357, 10, 50, 'fuori'], [418, 8.4, 49.6, 'federati'], [451, 6.1, 46.2, 'federati'], [472, 4.9, 45.8, 'regno']], fine: 534 },
   franchi:   { nome: 'Franchi', peso: 7, t: [[235, 7.4, 52.2, 'fuori'], [358, 5.2, 51.4, 'federati'], [476, 3.6, 50.2, 'regno'], [493, 3.2, 49.3, 'regno'], [537, 2.4, 48.8, 'regno']], fine: 852 },
@@ -432,7 +432,7 @@ function confiniFra(A, B) {
    Qui si proiettano e si sfoltiscono ancora: un punto ogni 0,6 unità della carta basta. */
 const FIUMI = JSON.parse(fs.readFileSync(new URL('./grezzi/fiumi-scelti.json', import.meta.url), 'utf8'));
 const corso = L => L.map(l => { let d = '', u = null; for (const c of l) { const p = proj(c); if (!p || p[0] < -20 || p[0] > W + 20 || p[1] < -20 || p[1] > H + 20) { u = null; continue; } if (u && Math.hypot(p[0] - u[0], p[1] - u[1]) < .6) continue; d += (u ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); u = p; } return d; }).filter(d => d.includes('L')).join('');
-const MARI = [[5.6, 39.2, 'Mare Nostrum'], [-8.3, 46.6, 'Oceano'], [18.6, 35.2, 'Mare Interno'], [32.5, 43.4, 'Ponto Eusino']];
+const MARI = [[5.38, 37.92, 'Mare Nostrum'], [-8.3, 46.6, 'Oceano'], [18.6, 35.2, 'Mare Interno'], [33.295, 43.406, 'Ponto Eusino']];
 const linea = l => 'M' + l.map(c => { const p = proj(c); return f1(p[0]) + ' ' + f1(p[1]); }).join('L');
 out.fiumi = [{ d: corso(FIUMI.altri), forte: false }, { d: corso(FIUMI.forti), forte: true }];
 out.mari = MARI.map(m => { const p = proj([m[0], m[1]]); return [f1(p[0]), f1(p[1]), m[2]]; });

@@ -1,0 +1,544 @@
+/* Ricavato dagli stili della pagina in rete: solo le regole della carta. */
+:root{
+  --cap:'Cinzel','Trajan Pro',Georgia,'Times New Roman',serif;
+  --serif:'EB Garamond','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --gold:#A87B2A;--gold2:#D4AE55;--gold3:#F1D99A;--oro-t:#7A5617;      
+  --ink:#221C18;--carta:#F6F4EF;--carta2:#FFFFFF;--line:#E3DDD2;--muted:#5F554B;      
+  --ui:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;      
+  --ombra:0 1px 2px rgba(34,28,24,.06),0 6px 18px -10px rgba(34,28,24,.22);
+  --porpora:#7A1F2B;--vetro:rgba(33,25,18,.8);
+  --vino:#4A1119;--vino-chiaro:#6E1A26;--vino-scuro:#22070B;--crema:#EBDCC8;      
+  
+  --st-roma:#9A2F2A;--st-usurpatore:#F2C85A;--st-federati:#94AC84;--st-regno:#4D6B7C;--st-oriente:#B89ABF;--st-califfato:#48A48C;--st-carolingio:#5A3F78;--st-perso:#DCD0B8;--st-chiesa:#E6C55A;
+}
+.riquadro.impero{aspect-ratio:1000/640}
+#mappa,#mappa svg{display:block;width:100%;height:100%}
+body.impero-grande .tempo{position:fixed;left:16px;right:16px;bottom:12px;z-index:60;margin:0;background:rgba(251,246,234,.92)}
+#mappa{position:relative}
+.m-acque{fill:none;stroke:#F4FAF6;stroke-linejoin:round}
+.m-terra{fill:var(--st-perso)}
+.m-nome-mare{font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.34em;fill:#6E8F93;fill-opacity:.75;text-anchor:middle;pointer-events:none}
+.m-grana{mix-blend-mode:multiply;opacity:.2;pointer-events:none}
+.m-costa{fill:none;stroke:rgba(62,46,30,.55);stroke-width:.7;stroke-linejoin:round;pointer-events:none}
+.m-fiumi path{fill:none;stroke:#8FC0CF;stroke-opacity:.9;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.m-fiumi path.forte{stroke:#A6D6E3;stroke-opacity:1;stroke-width:1.9}
+.m-rilievo{mix-blend-mode:overlay;opacity:.92;pointer-events:none}
+.m-anno{position:absolute;left:14px;top:8px;margin:0;font-family:var(--cap);font-weight:600;font-size:clamp(26px,4.4vw,56px);line-height:1;letter-spacing:.02em;color:rgba(43,36,32,.8);text-shadow:0 1px 0 rgba(251,246,234,.7);pointer-events:none}
+.m-battito{fill:none;stroke:#FBF6EA;stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:battito 2.6s ease-out infinite;pointer-events:none}
+@keyframes battito{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@keyframes scorre{to{stroke-dashoffset:-17}}
+#mappa::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(70,45,20,.28)}
+.m-regione{color:var(--st-perso);fill:currentColor;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;transition:color .9s ease}
+.m-regione.roma{color:var(--st-roma)}
+.m-regione.usurpatore{color:var(--st-usurpatore)}
+.m-regione.federati{color:var(--st-federati)}
+.m-regione.regno{color:var(--st-regno)}
+.m-regione.oriente{color:var(--st-oriente)}
+.m-regione.perso{color:var(--st-perso)}
+.m-regione.conteso{fill:url(#trama-conteso);stroke:url(#trama-conteso)}
+.m-regione.califfato{color:var(--st-califfato)}
+.m-regione.carolingio{color:var(--st-carolingio)}
+.m-nome{font-family:var(--cap);font-size:11px;letter-spacing:.12em;text-transform:uppercase;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(43,36,32,.55);stroke-width:2.4px;pointer-events:none}
+.m-nome.chiaro{fill:var(--ink);stroke:rgba(251,246,234,.8)}
+.m-citta circle{fill:var(--carta2);stroke:var(--ink);stroke-width:1.2}
+.m-citta text{font-family:var(--serif);font-style:italic;font-size:12.5px;fill:var(--ink);paint-order:stroke;stroke:rgba(251,246,234,.85);stroke-width:2.6px}
+.legenda-mappa{position:absolute;left:10px;bottom:8px;display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;background:rgba(251,246,234,.86);border-radius:6px;padding:4px 8px}
+.legenda-mappa span{display:inline-flex;align-items:center;gap:5px}
+.legenda-mappa i{width:11px;height:11px;border-radius:2px;border:1px solid rgba(43,36,32,.25)}
+@media (max-width:1000px){
+.scene[data-vista="roma"] .riquadro.impero{display:none}
+.riquadro.impero{aspect-ratio:auto}
+#mappa{aspect-ratio:1000/640;height:auto}
+.legenda-mappa{position:static;font-size:12.5px;gap:2px 10px;background:none;padding:6px 10px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+.m-regione{transition:none}
+}
+body.impero-grande .tempo{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){
+body.impero-grande .tempo{left:8px;right:8px}
+}
+body.tocco:not(.impero-grande) #mappa svg{touch-action:pan-x pan-y}
+.m-verdun{transition:opacity .9s ease}
+.m-verdun.via{opacity:0}
+.m-verdun path{fill:none;stroke:#FBF6EA;stroke-width:1.6;stroke-dasharray:1 3.2;stroke-linecap:round}
+.m-verdun text{font-family:var(--serif);font-style:italic;font-size:10.5px;text-anchor:middle;fill:#FBF6EA}
+.m-popolo{transition:transform 1.8s ease,opacity .8s ease}
+.m-popolo.via{opacity:0}
+.m-punto{stroke:#FBF6EA;stroke-width:1.8;transition:fill .9s ease}
+.m-cartello{transition:transform .9s ease}
+.m-cartello rect{fill:rgba(251,246,234,.95);stroke-width:1.5;transition:stroke .9s ease}
+.m-cartello text{font-family:var(--serif);font-style:italic;font-size:var(--pf,11.5px);text-anchor:middle;fill:var(--ink)}
+.m-rotta{fill:none;stroke-width:1.6;stroke-dasharray:5 3.5;stroke-linecap:round;stroke-linejoin:round;animation:scorre 1.5s linear infinite;transition:opacity .6s ease}
+.m-rotta-f{fill:none;stroke:rgba(251,246,234,.8);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transition:opacity .6s ease}
+.m-rotta.via,.m-rotta-f.via{opacity:0}
+.m-popolo.fuori .m-punto,.legenda-popoli .p-fuori{fill:#2B2420;background:#2B2420}
+.m-popolo.fuori rect,.m-rotta.fuori{stroke:#2B2420}
+.m-popolo.accordo .m-punto,.legenda-popoli .p-accordo{fill:var(--st-federati);background:var(--st-federati)}
+.m-popolo.accordo rect,.m-rotta.accordo{stroke:var(--st-federati)}
+.m-popolo.armi .m-punto,.legenda-popoli .p-armi{fill:#D2401C;background:#D2401C}
+.m-popolo.armi rect,.m-rotta.armi{stroke:#D2401C}
+.m-rotta.regno{stroke:#2B2420}
+.m-popolo.regno .m-punto,.legenda-popoli .p-regno{fill:#FBF6EA;background:#FBF6EA;stroke:#2B2420}
+.m-popolo.regno rect{stroke:#2B2420}
+.legenda-mappa [hidden],.legenda-popoli [hidden]{display:none}
+.legenda-mappa,.legenda-popoli{align-content:flex-start}
+.legenda-popoli{position:absolute;left:10px;top:8px;right:10px;width:fit-content;max-width:calc(100% - 20px);margin:0;padding:4px 8px;display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;font-size:12.5px;background:rgba(251,246,234,.86);border-radius:6px}
+.legenda-popoli b{font-family:var(--cap);font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.legenda-popoli span{display:inline-flex;align-items:center;gap:5px}
+.legenda-popoli i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(43,36,32,.45)}
+@media (prefers-reduced-motion:reduce){
+.m-popolo{transition:none}
+.m-rotta,.m-battito{animation:none}
+}
+@media (max-width:860px){
+.legenda-popoli{position:static;width:auto;max-width:none;background:none;border-top:1px solid var(--line);border-radius:0;padding:6px 10px 8px}
+}
+.riquadro.impero{aspect-ratio:auto;display:flex;flex-direction:column}
+#mappa{aspect-ratio:1000/640;height:auto;flex:none}
+.legenda-mappa,.legenda-popoli{position:static;width:auto;max-width:none;background:none;border-radius:0;padding:6px 10px;border-top:1px solid var(--line);font-size:12.5px;gap:3px 12px}
+.legenda-popoli em{color:var(--muted);font-size:12px}
+.m-regione.chiesa{color:var(--st-chiesa)}
+.m-regione{stroke-width:.7}
+.comandi-mappa .zoom{display:none}
+body.impero-grande{overflow:hidden}
+body.impero-grande .riquadro.impero{display:flex!important;position:fixed;inset:0;z-index:50;border:0;border-radius:0;align-items:center;justify-content:flex-start;overflow-y:auto;
+  padding-bottom:calc(var(--tempo,92px) + 24px + env(safe-area-inset-bottom,0px))}
+body.impero-grande #mappa::after{display:none}
+body.impero-grande #mappa{aspect-ratio:auto;flex:none;max-width:100%}
+body.impero-grande #mappa svg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+body.impero-grande .comandi-mappa{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;z-index:65}
+body.impero-grande .comandi-mappa .zoom{display:grid}
+body.impero-grande .legenda-mappa,body.impero-grande .legenda-popoli{align-self:stretch}
+body.impero-grande .legenda-popoli:last-of-type{display:none}
+body.impero-largo .riquadro.impero{overflow:hidden;padding-bottom:0}
+body.impero-largo .legenda-mappa,body.impero-largo .legenda-popoli{position:absolute;left:12px;z-index:2;align-self:auto;width:auto;max-width:230px;min-height:0!important;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:2px;
+  background:rgba(251,246,234,.88);border:0;border-radius:6px;padding:6px 9px;font-size:12px}
+body.impero-largo .legenda-mappa{top:clamp(46px,6.2vw,78px);right:auto;bottom:auto}
+body.impero-largo .legenda-popoli{top:auto;right:auto;bottom:calc(var(--tempo,92px) + 36px + env(safe-area-inset-bottom,0px))}
+@media (max-height:559px){
+body.impero-largo .legenda-popoli{display:none}
+body.impero-largo .legenda-mappa{font-size:11px;max-width:190px;top:44px}
+}
+@media (max-height:559px) and (orientation:landscape){
+body.impero-grande .tempo{flex-direction:row;align-items:center;gap:10px;padding:5px 8px}
+body.impero-grande .tempo .comandi button{flex:none;min-height:36px;padding:6px 10px}
+body.impero-grande .tempo .linea button{height:20px}
+}
+body.impero-grande .riquadro.impero{touch-action:pan-y}
+body.impero-grande .tempo{touch-action:manipulation}
+.legenda-mappa,.legenda-popoli{font-family:var(--ui)}
+.legenda-mappa,.legenda-popoli{font-size:12.5px}
+.legenda-popoli b{font-family:var(--ui);font-size:12px;letter-spacing:.08em}
+.legenda-popoli em{font-family:var(--serif);font-size:14px;color:var(--muted)}
+body.impero-grande .tempo{background:rgba(255,255,255,.95)}
+@media (min-width:1001px){
+body.impero-grande .condividi-lato{display:none}
+}
+@media (max-height:559px) and (orientation:landscape){
+body.impero-grande .tempo{flex-direction:row;align-items:center;gap:10px;padding:5px 8px}
+body.impero-grande .tempo .comandi button{flex:none;min-height:40px;padding:6px 10px}
+body.impero-grande .tempo .linea button{height:22px}
+body.impero-grande .atto-gruppo p span{display:none}
+}
+@keyframes salta-pulsa{0%,100%{box-shadow:0 6px 16px -6px rgba(0,0,0,.5)} 50%{box-shadow:0 0 0 6px rgba(212,174,85,.35),0 6px 16px -6px rgba(0,0,0,.5)}}
+@keyframes piede-apri{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes dl-risalta{0%{box-shadow:0 0 0 0 rgba(212,174,85,.0)}20%{box-shadow:0 0 0 6px rgba(212,174,85,.55)}100%{box-shadow:var(--ombra)}}
+@media (max-height:559px){
+body.impero-largo .legenda-mappa{max-height:calc(100vh - 44px - var(--tempo,92px) - 22px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+.riquadro.impero>.ia-velo,.riquadro.impero>.ia-avviso{bottom:auto;aspect-ratio:1000/640}
+body.impero-grande .riquadro.impero>.ia-velo,body.impero-grande .riquadro.impero>.ia-avviso{position:fixed;inset:0;aspect-ratio:auto}
+body.impero-grande .ia-avviso{padding-bottom:calc(var(--tempo,92px) + 20px + env(safe-area-inset-bottom,0px))}
+body.impero-grande .ia-avviso.piccolo{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+@keyframes ia-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-height:559px) and (orientation:landscape){
+body:not(.impero-grande):not(.roma-grande) .ia-avviso:not(.piccolo){place-items:start center;padding-top:62px}
+}
+@media (max-height:559px) and (orientation:landscape){
+body.impero-grande .tempo .linea button.intermezzo{height:11px}
+}
+@keyframes lt-respiro{0%{opacity:0}35%{opacity:1}70%,100%{opacity:0}}
+@keyframes lt-scende{0%,60%,100%{transform:translateY(0)}28%{transform:translateY(3px)}}
+body.impero-grande .comandi .leggi-tappa{display:none}
+body.impero-grande .salta-giu{display:none}
+@keyframes carica-entra{to{opacity:1}}
+@keyframes carica-scorre{from{transform:translateX(0)}to{transform:translateX(92px)}}
+@media (hover:hover) and (pointer:fine){
+.m-didascalia,.m-didascalia *{scrollbar-color:rgba(226,196,120,.8) rgba(255,255,255,.08)}
+:is(.evento,.m-didascalia,.apertura,.piede,.atto-scheda .as-testa) ::-webkit-scrollbar-thumb{background-color:rgba(226,196,120,.8)}
+:is(.evento,.m-didascalia,.apertura,.piede,.atto-scheda .as-testa) ::-webkit-scrollbar-track{background:rgba(255,255,255,.08)}
+body.impero-grande .m-passi::-webkit-scrollbar{display:none}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:700px){
+body:not(.impero-grande) .m-passi::-webkit-scrollbar{display:none}
+}
+@media not ((hover:hover) and (pointer:fine)){
+.m-didascalia,.m-didascalia *{scrollbar-color:rgba(226,196,120,.8) rgba(255,255,255,.08)}
+.m-passi{scrollbar-color:auto}
+}
+@keyframes skEntra{from{opacity:0;transform:translateY(6px)}}
+@keyframes sipario-tappa{0%{opacity:0}2%{opacity:1}12.3%{opacity:1}14.2%{opacity:0}100%{opacity:0}}
+.legenda-luoghi{margin:0;padding:7px 10px;min-height:33px;border-top:1px solid var(--line);font-family:var(--ui,sans-serif);font-size:12.5px;line-height:1.4;display:flex;flex-wrap:wrap;gap:3px 16px;color:var(--ink)}
+.legenda-luoghi[hidden]{display:flex;visibility:hidden}
+.legenda-luoghi span::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 0 2px;background:var(--ink);transform:rotate(45deg);vertical-align:1px}
+.legenda-luoghi b{font-weight:600}
+body.impero-grande .legenda-luoghi{align-self:stretch;flex:none}
+body.impero-largo .legenda-luoghi{position:absolute;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:2;min-height:0;max-width:min(520px,52vw);padding:5px 10px;border:0;border-radius:6px;background:rgba(251,246,234,.92);font-size:12px}
+body.impero-largo .legenda-luoghi[hidden]{display:none}
+.m-didascalia{position:absolute;left:10px;right:58px;bottom:10px;max-width:520px;margin:0;padding:7px 11px;display:flex;flex-direction:column;gap:2px;font-family:var(--ui,sans-serif);font-size:13px;line-height:1.35;color:#FBF6EA;
+  background:rgba(36,30,26,.9);border-left:3px solid var(--gold2);border-radius:3px;opacity:0;transition:opacity .45s;pointer-events:none;z-index:2}
+.m-didascalia.viva{opacity:1}
+.m-didascalia.in-alto{top:10px;bottom:auto;left:auto;right:10px;width:max-content;max-width:min(520px,calc(100% - 96px))}
+.m-didascalia b{font-weight:600;color:var(--gold3)}
+body.impero-grande .m-didascalia{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - 24px));bottom:12px}
+body.impero-grande .m-didascalia:not(.in-alto):has(~.m-passi:not([hidden])){bottom:54px}
+body.impero-grande .m-didascalia.in-alto{top:12px;bottom:auto}
+body.impero-grande .m-didascalia.in-alto{--cm:138px;max-width:min(560px,calc(100% - 24px),calc(100vw - 2*var(--cm) - 16px))}
+@media (max-width:700px){
+body.impero-grande .m-didascalia.in-alto{--cm:156px}
+}
+@media (max-width:640px){
+body.impero-grande .m-didascalia.in-alto{top:calc(64px + env(safe-area-inset-top,0px));max-width:calc(100% - 24px)}
+}
+body.impero-largo.carta-in-regia .legenda-luoghi{opacity:0;pointer-events:none}
+@media (max-width:700px){
+.m-didascalia{font-size:12px;padding:6px 9px;right:60px}
+}
+.m-scena{pointer-events:none}
+.m-scena .marcia{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s ease .15s}
+.m-scena .mare{stroke-dasharray:.035 .03;opacity:0;transition:opacity .9s ease .3s}
+.m-scena .mare.sotto{stroke-dasharray:none;opacity:0}
+.m-scena .punta{opacity:0;transition:opacity .3s ease 1.5s}
+.m-scena .scontro,.m-scena .assedio,.m-scena .fuoco{opacity:0;transition:opacity .4s ease 1.7s}
+.m-scena.viva .marcia{stroke-dashoffset:0}
+.m-scena.viva .mare{opacity:1}
+.m-scena.viva .mare.sotto{opacity:.55}
+.m-scena.viva .punta,.m-scena.viva .scontro,.m-scena.viva .assedio,.m-scena.viva .fuoco{opacity:1}
+.m-scena:not(.viva):not(.passi) *{transition-delay:0s;transition-duration:.35s}
+.m-scena.ferma *{transition:none}
+@media (prefers-reduced-motion:reduce){
+.m-scena *{transition:none}
+}
+.m-scena .m-nome-freccia{font-family:var(--ui,sans-serif);font-weight:600;stroke:#FBF6EA;stroke-linejoin:round;paint-order:stroke;opacity:0;transition:opacity .4s ease 1.2s}
+.m-scena .morte{opacity:0;transition:opacity .4s ease 1.5s}
+.m-scena.viva .m-nome-freccia,.m-scena.viva .morte{opacity:1}
+svg.in-passi .m-rotte,svg.in-passi .m-popoli,svg.in-passi .m-luogo>g{opacity:0;transition:opacity .4s}
+.m-luogo>g{transition:opacity .4s}
+.m-rotte,.m-popoli{transition:opacity .4s}
+.m-scena .passo{transition:opacity .5s}
+.m-scena:is(.passi,.viva) .passo.viva .marcia,.m-scena:is(.passi,.viva) .passo.prima .marcia{stroke-dashoffset:0}
+.m-scena:is(.passi,.viva) .passo.viva .mare,.m-scena:is(.passi,.viva) .passo.prima .mare{opacity:1}
+.m-scena:is(.passi,.viva) .passo.viva .mare.sotto,.m-scena:is(.passi,.viva) .passo.prima .mare.sotto{opacity:.55}
+.m-scena:is(.passi,.viva) .passo.viva :is(.punta,.scontro,.assedio,.fuoco,.morte,.m-nome-freccia),.m-scena:is(.passi,.viva) .passo.prima .punta{opacity:1}
+.m-scena .passo.prima :is(.scontro,.assedio,.fuoco,.morte,.m-nome-freccia){opacity:0}
+.m-scena .passo.prima{opacity:.4}
+.m-scena .passo.prima *{transition:none}
+.m-passi{margin:0;padding:6px 10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;font-family:var(--ui,sans-serif)}
+.m-passi[hidden]{display:none}
+.m-passi>b{font:600 11px/1 var(--ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--oro-t,#7A5A1E);margin-right:4px}
+.m-passi button{font:600 12px/1 var(--ui,sans-serif);color:#241E1A;background:#FBF6EA;border:1px solid rgba(36,30,26,.28);border-radius:999px;padding:5px 9px;cursor:pointer;min-height:26px}
+.m-passi button:hover{border-color:#241E1A}
+.m-passi button:focus-visible{outline:2px solid var(--gold2);outline-offset:1px}
+.m-passi button[aria-current]{background:#241E1A;color:#FBF6EA;border-color:#241E1A}
+.m-passi .m-passo-via{padding:5px 8px;font-size:10px}
+body.impero-grande .m-passi{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;border:0;padding:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:calc(100% - 24px)}
+body.impero-grande .m-passi button{flex:none}
+body.impero-grande .m-passi>b{display:none}
+body.impero-grande .m-passi button{background:rgba(251,246,234,.94)}
+body.impero-grande .m-passi button[aria-current]{background:#241E1A}
+@media (max-width:700px){
+.m-passi{gap:4px;padding:6px 8px}
+.m-passi button{font-size:11.5px;padding:5px 8px;min-height:28px}
+}
+.legenda-mappa,.legenda-popoli{gap:5px 6px}
+.legenda-mappa{align-items:center}
+.legenda-mappa>b{font-family:var(--ui);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+@media (max-height:559px){
+body.impero-largo .legenda-mappa>b{display:none}
+}
+body.impero-largo .legenda-mappa,body.impero-largo .legenda-popoli{gap:4px}
+.legenda-mappa span{min-height:26px;padding:2px 10px 2px 7px;border:1px solid var(--line);border-radius:999px;background:var(--carta2);color:var(--ink);line-height:1.2;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:opacity .25s ease,border-color .2s ease,box-shadow .2s ease}
+.legenda-mappa i{flex:none;width:13px;height:13px;border-radius:3px}
+.legenda-mappa span:hover{border-color:#B9AE9E}
+.legenda-mappa span:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.legenda-mappa span[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.legenda-mappa.con-fuoco span[aria-pressed="false"]{opacity:.5}
+.legenda-mappa span.indicata{border-color:var(--porpora);box-shadow:0 0 0 2px rgba(122,31,43,.22)}
+.m-regione{transition:color .9s ease,opacity .35s ease}
+#mappa svg.m-fuoco .m-regione:not(.acceso){opacity:.16}
+#mappa svg.m-fuoco .m-popolo:not(.via),#mappa svg.m-fuoco .m-rotta:not(.via),#mappa svg.m-fuoco .m-rotta-f:not(.via){opacity:.3}
+#mappa svg.m-fuoco .m-popolo.vivo:not(.via),#mappa svg.m-fuoco .m-rotta.vivo:not(.via),#mappa svg.m-fuoco .m-rotta-f.vivo:not(.via){opacity:1}
+#mappa svg[data-fuoco] .m-popolo:not(.via),#mappa svg[data-fuoco] .m-rotta:not(.via){opacity:.18}
+#mappa svg[data-fuoco="fuori"] .m-popolo.fuori,#mappa svg[data-fuoco="accordo"] .m-popolo.accordo,#mappa svg[data-fuoco="armi"] .m-popolo.armi,#mappa svg[data-fuoco="regno"] .m-popolo.regno,
+#mappa svg[data-fuoco="fuori"] .m-rotta.fuori,#mappa svg[data-fuoco="accordo"] .m-rotta.accordo,#mappa svg[data-fuoco="armi"] .m-rotta.armi{opacity:1}
+@media (prefers-reduced-motion:reduce){
+.m-regione{transition:none}
+}
+.m-chi{position:absolute;z-index:3;margin:0;padding:5px 10px 6px;max-width:min(260px,80%);transform:translate(-50%,-100%);font-family:var(--ui,sans-serif);font-size:12.5px;line-height:1.3;color:#FBF6EA;background:rgba(36,30,26,.94);
+  border-radius:7px;box-shadow:0 4px 14px -4px rgba(0,0,0,.5);pointer-events:none;text-align:center}
+.m-chi.sotto{transform:translate(-50%,0)}
+.m-chi[hidden]{display:none}
+.m-chi b{display:block;font-weight:600;font-size:13.5px;color:var(--gold3,#F1D99A)}
+@media (max-width:700px){
+body:not(.impero-grande) .legenda-mappa,body:not(.impero-grande) #legendaPopoli{position:relative;inset:auto;height:auto;min-height:0!important;max-height:70px;overflow:hidden;font-size:12px;padding:7px 10px 5px;align-items:center;align-content:flex-start}
+body:not(.impero-grande) .legenda-mappa{max-height:101px}
+body:not(.impero-grande) .legenda-mappa span,body:not(.impero-grande) #legendaPopoli span{padding:2px 8px 2px 6px}
+.legenda-mappa{gap:5px 6px}
+.legenda-mappa>b{font-size:11px;letter-spacing:.05em;margin-right:2px}
+body:not(.impero-grande) .legenda-mappa.tagliata,body:not(.impero-grande) #legendaPopoli.tagliata{padding-right:58px}
+body:not(.impero-grande) .legenda-mappa.aperta,body:not(.impero-grande) #legendaPopoli.aperta{max-height:none;padding-bottom:36px}
+body:not(.impero-grande) .legenda-nota{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}
+body:not(.impero-grande) .legenda-nota.aperta{-webkit-line-clamp:unset;display:block}
+.legenda-luoghi{min-height:0}
+}
+#mappa svg{position:absolute;left:0;top:0}
+.m-tetra{transition:opacity .9s ease;pointer-events:none}
+.m-tetra.via{opacity:0}
+.m-tetra path{fill:none;stroke:#FBF6EA;stroke-width:1.6;stroke-dasharray:1 3.2;stroke-linecap:round}
+.m-tetra path.discussa{stroke-width:1.2;stroke-dasharray:2.6 3;stroke-linecap:butt;opacity:.85}
+.m-tetra text{font-family:var(--serif);font-style:italic;font-weight:600;font-size:10.5px;text-anchor:middle;fill:#FBF6EA;paint-order:stroke;stroke:rgba(52,16,16,.78);stroke-width:2.8px;stroke-linejoin:round}
+.m-tetra .rango{font-size:8.5px;letter-spacing:.06em}
+.m-tetra text{pointer-events:auto;cursor:pointer;transition:opacity .3s,fill .3s;font-size:max(10.5px,calc(var(--pf,11.5px)*.86))}
+.m-tetra .rango{font-size:.8em}
+.m-tetra.via text{pointer-events:none}
+.m-tetra text[aria-pressed="true"]{fill:#F1D99A;stroke:rgba(40,14,14,.6)}
+.m-tetra.con-fuoco text[aria-pressed="false"]{opacity:.6}
+.m-tetra text:focus{outline:none}
+.m-tetra text:focus-visible{outline:1.5px solid #F1D99A;outline-offset:2px}
+#mappa svg.m-fuoco .m-regione.acceso.incerto{opacity:.5}
+.legenda-luoghi span.tetra{color:var(--ink2,var(--ink))}
+.legenda-luoghi span.sede{position:relative;cursor:pointer;padding:5px 12px 5px 27px;margin-left:-2px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:background .15s,border-color .15s}
+.legenda-luoghi span.sede::before{position:absolute;left:10px;top:calc(5px + .7em - 3.5px);margin:0}
+.legenda-luoghi span.sede:hover{border-color:var(--gold2)}
+.legenda-luoghi span.sede[aria-pressed="true"]{background:#F4E6C8;border-color:var(--gold2)}
+.legenda-luoghi span.sede:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.legenda-luoghi span.tetra::before{width:16px;height:0;margin:0 7px 0 1px;background:none;border-top:2px dotted currentColor;transform:none;vertical-align:3px}
+.m-didascalia{padding-right:38px}
+.m-did-testo{display:flex;flex-direction:column;gap:2px}
+.m-did-chiudi,.m-did-riapri{pointer-events:auto;cursor:pointer;color:#FBF6EA;border:0;font-family:var(--ui,sans-serif);line-height:1}
+.m-did-chiudi{position:absolute;top:1px;right:1px;width:34px;height:34px;font-size:21px;background:transparent;border-radius:50%;opacity:.85}
+.m-did-chiudi:hover,.m-did-chiudi:focus-visible{opacity:1;background:rgba(255,255,255,.12)}
+.m-did-riapri{display:none}
+.m-didascalia.chiusa{padding:0;background:none;border:0;right:auto;width:auto;max-width:none}
+.m-didascalia.chiusa .m-did-testo,.m-didascalia.chiusa .m-did-chiudi{display:none}
+.m-didascalia.chiusa .m-did-riapri{display:grid;place-items:center;width:34px;height:34px;font-size:16px;font-weight:700;font-style:italic;font-family:Georgia,serif;
+  background:rgba(36,30,26,.9);border:1px solid var(--gold2);border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.m-didascalia:not(.viva) .m-did-chiudi,.m-didascalia:not(.viva) .m-did-riapri{pointer-events:none;visibility:hidden}
+.m-did-chiudi:focus-visible,.m-did-riapri:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (max-width:700px){
+.m-didascalia{padding-right:36px}
+}
+.m-didascalia.in-alto.chiusa{right:10px}
+.m-fuori{position:absolute;z-index:2;display:inline-flex;align-items:center;min-height:32px;padding:5px 11px;font-family:var(--ui,sans-serif);font-size:12.5px;font-weight:600;color:#221C18;
+  background:rgba(251,246,234,.95);border:1px solid var(--gold2);border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.m-fuori[hidden]{display:none}
+.m-via{left:50%;bottom:14px;transform:translateX(-50%);color:#FBF6EA;background:var(--porpora,#5E1A2B);border-color:var(--gold2)}
+.m-via:hover{background:#7A2438}
+body.impero-grande .m-via:has(~.m-passi:not([hidden])){bottom:58px}
+.m-fuori[data-lato="est"]{right:10px;transform:translateY(-50%)}
+.m-fuori[data-lato="ovest"]{left:10px;transform:translateY(-50%)}
+.m-fuori[data-lato="nord"]{top:52px!important;transform:translateX(-50%)}
+.m-fuori[data-lato="sud"]{bottom:10px;transform:translateX(-50%)}
+.m-fuori:hover{background:#fff}
+.m-fuori:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+body.carta-in-regia .m-fuori{display:none}
+@media (max-width:700px){
+.m-fuori{font-size:12px;min-height:30px;padding:4px 9px}
+}
+@media (pointer:coarse){
+.m-passi button{min-height:34px}
+}
+@media (pointer:coarse){
+.legenda-mappa span{position:relative}
+.legenda-mappa span::after{content:"";position:absolute;inset:-3px -3px}
+}
+.m-invita{position:absolute;z-index:3;left:50%;top:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 6px 4px 14px;border:1px solid var(--gold2);border-radius:999px;
+  background:rgba(36,30,26,.92);color:#F6E4B0;font-family:var(--ui,sans-serif);font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.3);white-space:nowrap}
+.m-invita[hidden]{display:none}
+.m-invita button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:30px;padding:0 4px}
+.m-invita .no{width:28px;justify-content:center;border-radius:50%;font-size:17px;color:#D9CBB4}
+.m-invita button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (max-width:700px){
+body:not(.impero-grande) .riquadro.impero{margin-left:-16px;margin-right:-16px;border-left:0;border-right:0;border-radius:0}
+body:not(.impero-grande) .legenda-mappa{max-height:70px}
+body:not(.impero-grande) #legendaPopoli{max-height:39px}
+body:not(.impero-grande) .legenda-nota{-webkit-line-clamp:1}
+body:not(.impero-grande) .m-passi{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body:not(.impero-grande) .m-passi button{flex:none}
+.m-nome{letter-spacing:.08em}
+}
+.m-verdun-parti{pointer-events:none;transition:opacity .9s ease}
+.m-verdun-parti.via{opacity:0}
+.m-verdun-parti .tinta{stroke:none;transition:fill-opacity .35s ease}
+.m-verdun-parti .tinta.carlo{fill:#C8E0FF;fill-opacity:.22}
+.m-verdun-parti .tinta.ludovico{fill:#000;fill-opacity:.42}
+.m-verdun-parti.con-fuoco .tinta{fill-opacity:0}
+.m-verdun-parti .pezzo{fill:var(--st-perso);fill-opacity:0;stroke:none;transition:fill-opacity .35s ease}
+.m-verdun-parti .pezzo.spento{fill-opacity:.84}
+.m-verdun{pointer-events:none}
+.m-verdun path{stroke-width:2}
+.m-verdun path.discussa{stroke-width:1.4;stroke-dasharray:2.6 3;stroke-linecap:butt;opacity:.85}
+.m-verdun text{pointer-events:auto;cursor:pointer;font-weight:600;paint-order:stroke;stroke:rgba(40,22,58,.8);stroke-width:2.8px;stroke-linejoin:round;
+  font-size:max(10.5px,calc(var(--pf,11.5px)*.86));transition:opacity .3s,fill .3s}
+.m-verdun .rango{font-size:.8em;letter-spacing:.06em}
+.m-verdun.via text{pointer-events:none}
+.m-verdun text[aria-pressed="true"]{fill:#F1D99A}
+.m-verdun.con-fuoco text[aria-pressed="false"]{opacity:.6}
+.m-verdun text:focus{outline:none}
+.m-verdun text:focus-visible{outline:1.5px solid #F1D99A;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+.m-verdun-parti .tinta,.m-verdun-parti .pezzo{transition:none}
+}
+.legenda-luoghi span.fratello{cursor:pointer;padding:5px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:background .15s,border-color .15s}
+.legenda-luoghi span.fratello::before{display:none}
+.legenda-luoghi span.fratello:hover{border-color:var(--gold2)}
+.legenda-luoghi span.fratello[aria-pressed="true"]{background:#F4E6C8;border-color:var(--gold2)}
+.legenda-luoghi span.fratello:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#mappa svg text{text-rendering:geometricPrecision}
+#mappa .m-tela{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+#mappa .m-telaio{z-index:0}
+#mappa .m-telaio>svg{position:relative;z-index:3}
+#mappa svg.m-tele :is(.m-mare,.m-acque,.m-terra,.m-grana,.m-costa,.m-fiumi,.m-verdun-parti){display:none}
+#mappa svg.m-tele .m-regione{visibility:hidden;pointer-events:fill;transition:none}
+#mappa svg.m-tele .m-nome-mare{fill:#EAF4F1;fill-opacity:.8}
+.m-segno-citta{pointer-events:none;transition:transform .5s ease}
+@media (prefers-reduced-motion:reduce){
+.m-segno-citta{transition:none}
+}
+.m-citta .m-battito{stroke:#F3CF7A;fill:none}
+.m-scudo-ombra{fill:#1C120A;fill-opacity:.34}
+.m-punto{stroke:#FBF6EA;stroke-width:1.3}
+.m-scudo-luce{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:.8;stroke-linecap:round}
+.m-umbone{fill:#EBCB83;stroke:#2B2420;stroke-width:.5}
+.m-lance,.m-lance-punte{opacity:0;transition:opacity .8s ease}
+.m-lance{fill:none;stroke:#3A281A;stroke-width:1.1;stroke-linecap:round}
+.m-lance-punte{fill:#E9E4DA;stroke:#2B2420;stroke-width:.5;stroke-linejoin:round}
+.m-popolo.armi .m-lance,.m-popolo.armi .m-lance-punte{opacity:1}
+.m-popolo.regno .m-umbone{fill:#7A1F2B}
+.m-cartello .m-fondo{fill:url(#ms-carta);stroke-width:1.1}
+.m-cartello .m-ombra,.m-popolo.fuori .m-cartello .m-ombra,.m-popolo.accordo .m-cartello .m-ombra,.m-popolo.armi .m-cartello .m-ombra,.m-popolo.regno .m-cartello .m-ombra{fill:#1C120A;fill-opacity:.3;stroke:none}
+.m-rotta{stroke-width:1.9;stroke-dasharray:.1 4.15;animation:scorre 1.5s linear 3}
+.m-rotta-f{stroke-width:3.4}
+.m-anno{left:0;top:0;padding:8px 44px 30px 14px;background:radial-gradient(ellipse 100% 100% at 0 0,rgba(28,18,10,.72) 0,rgba(28,18,10,.5) 45%,rgba(28,18,10,0) 100%);color:#FFF8E8;text-shadow:0 0 1px #2B1A10,0 1px 3px rgba(28,18,10,.85),0 0 12px rgba(28,18,10,.55)}
+body.impero-largo .riquadro.impero{background:#437488}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli){display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:0 12px;align-items:stretch;align-content:start;padding:9px 12px 5px;border-top:1px solid var(--line);position:relative;left:auto;top:auto;right:auto;bottom:auto}
+.riquadro.impero #legendaPopoli{padding-top:2px;padding-bottom:9px;border-top:0}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>b{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0;font:600 11.5px/20px var(--cap);letter-spacing:.14em;text-transform:uppercase;color:var(--oro-t,#7A5A1E)}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>b::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(185,143,69,.6),rgba(185,143,69,0))}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span{display:flex;align-items:center;gap:9px;min-height:29px;padding:3px 8px 3px 5px;border:0;border-radius:6px;background:none;font-size:13px;line-height:1.22;color:var(--ink);transition:background .2s ease,opacity .25s ease,box-shadow .2s ease}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span[hidden]{display:none}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span.lunga{grid-column:span 2}
+.riquadro.impero #legendaMappa i{position:relative;flex:none;width:28px;height:18px;border:0;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #FBF6EA,0 0 0 2px rgba(43,30,20,.62),0 2px 3px 1px rgba(43,30,20,.22);margin:2px}
+.riquadro.impero #legendaMappa i::after{content:"";position:absolute;inset:0;background:url(../img/carta-luce.webp) -318px -143px/700px auto;mix-blend-mode:hard-light;opacity:.9}
+.riquadro.impero #legendaPopoli i{flex:none;width:28px;height:22px;margin:0 2px;border:0;border-radius:0;background:none;display:grid;place-items:center}
+.riquadro.impero #legendaPopoli i svg{width:22px;height:22px;overflow:visible;transition:none;opacity:1}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span:hover{background:rgba(201,162,76,.16)}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span:focus-visible{outline:2px solid var(--gold2);outline-offset:-1px}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span[aria-pressed="true"]{background:#F6E8C6;box-shadow:inset 0 0 0 1.5px #B98F45;font-weight:600}
+.riquadro.impero #legendaMappa>span.indicata{background:#F6E8C6;box-shadow:inset 0 0 0 1.5px var(--porpora)}
+.riquadro.impero .leg-altre{right:10px;top:7px;bottom:auto;height:24px;min-width:38px;box-shadow:0 0 0 6px var(--carta2);background:#7A1F2B;border-radius:6px}
+.riquadro.impero #legendaPopoli .leg-altre{top:0}
+.riquadro.impero .legenda-luoghi{padding:9px 12px}
+.riquadro.impero .legenda-luoghi span:not(.tetra):not(.fratello)::before{width:8px;height:8px;margin-right:10px;margin-left:3px;background:linear-gradient(135deg,#C2545C 0 50%,#6B1722 50%);box-shadow:0 0 0 1.4px #C9A24C}
+.legenda-luoghi span.sede,.legenda-luoghi span.fratello{border-radius:7px}
+.riquadro.impero .m-passi{flex-wrap:nowrap;align-items:flex-start;gap:0;padding:10px 12px 8px;overflow-x:auto;scrollbar-width:none}
+.riquadro.impero .m-passi::-webkit-scrollbar{display:none}
+.riquadro.impero .m-passi>b{display:none}
+.riquadro.impero .m-passi .m-passo-via{flex:none;display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0 0 0 2px;margin:0 6px 0 0;border:0;border-radius:50%;background:#7A1F2B;color:#FFF8E8;font-size:12px;box-shadow:0 0 0 1.5px #C9A24C inset}
+.riquadro.impero .m-passi .m-passo-via:hover{background:#97303B}
+.riquadro.impero .m-passi .m-passo{position:relative;flex:1 0 auto;max-width:150px;min-width:62px;min-height:40px;padding:19px 7px 2px;border:0;border-radius:6px;background:none;white-space:normal;font-size:12px;line-height:1.2;color:var(--ink);text-align:center}
+.riquadro.impero .m-passi .m-passo::before{content:"";position:absolute;z-index:1;left:50%;top:5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#FBF6EA;box-shadow:0 0 0 2px #B98F45}
+.riquadro.impero .m-passi .m-passo::after{content:"";position:absolute;left:0;right:0;top:8.5px;height:2px;background:#DCCBA6}
+.riquadro.impero .m-passi .m-passo:nth-of-type(2)::after{left:50%}
+.riquadro.impero .m-passi .m-passo:last-of-type::after{right:50%}
+.riquadro.impero .m-passi .m-passo.fatto::before{background:#B98F45}
+.riquadro.impero .m-passi .m-passo.fatto::after{background:#B98F45}
+.riquadro.impero .m-passi .m-passo:hover::before{box-shadow:0 0 0 2px #7A1F2B}
+.riquadro.impero .m-passi .m-passo[aria-current]{background:none;color:#7A1F2B;font-weight:700}
+.riquadro.impero .m-passi .m-passo[aria-current]::before{width:13px;height:13px;margin-left:-6.5px;top:3px;background:#7A1F2B;box-shadow:0 0 0 2px #C9A24C,0 0 0 5px rgba(201,162,76,.28)}
+body.impero-grande .riquadro.impero .m-passi{padding:9px 12px 6px;border:1px solid rgba(185,143,69,.55);border-radius:10px;background:rgba(251,246,234,.95);box-shadow:0 4px 16px -6px rgba(20,12,6,.6)}
+@media (max-width:700px){
+body:not(.impero-grande) .riquadro.impero :is(#legendaMappa,#legendaPopoli){grid-template-columns:1fr 1fr;gap:0 4px;padding:8px 10px 3px}
+body:not(.impero-grande) .riquadro.impero #legendaMappa{max-height:92px}
+body:not(.impero-grande) .riquadro.impero #legendaPopoli{max-height:66px;padding-top:4px}
+body:not(.impero-grande) .riquadro.impero .legenda-nota:not(.aperta){padding-bottom:0;border-bottom:8px solid transparent}
+body:not(.impero-grande) .riquadro.impero :is(#legendaMappa,#legendaPopoli).aperta{max-height:none;padding-bottom:6px}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli){grid-template-columns:1fr 1fr;gap:0 4px;padding:8px 10px 3px}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span{font-size:12.5px;gap:7px;padding:3px 3px 3px 2px}
+}
+body.impero-largo .riquadro.impero :is(#legendaMappa,#legendaPopoli){position:absolute;left:12px;right:auto;width:226px;max-width:226px;grid-template-columns:1fr;padding:7px 9px 6px;border:1px solid rgba(185,143,69,.55);border-radius:10px;background:rgba(251,246,234,.94);box-shadow:0 4px 16px -6px rgba(20,12,6,.6)}
+body.impero-largo .riquadro.impero #legendaMappa{top:clamp(46px,6.2vw,78px);bottom:auto}
+body.impero-largo .riquadro.impero #legendaPopoli{top:auto;bottom:calc(var(--tempo,92px) + 36px + env(safe-area-inset-bottom,0px))}
+body.impero-largo .riquadro.impero :is(#legendaMappa,#legendaPopoli)>span{min-height:25px;font-size:12.5px;padding:2px 6px 2px 3px;grid-column:auto}
+body.impero-largo .riquadro.impero #legendaMappa i{width:24px;height:15px}
+@media (max-height:559px){
+body.impero-largo .riquadro.impero #legendaPopoli{display:none}
+body.impero-largo .riquadro.impero #legendaMappa{top:44px;width:196px;max-width:196px}
+body.impero-largo .riquadro.impero #legendaMappa>span{font-size:11.5px;min-height:23px}
+}
+body.impero-largo .riquadro.impero .leg-altre{top:5px;height:20px;font-size:11px;box-shadow:none}
+body.impero-grande .riquadro.impero .m-via:has(~.m-passi:not([hidden])){bottom:86px}
+body.impero-grande .riquadro.impero .m-didascalia:not(.in-alto):has(~.m-passi:not([hidden])){bottom:84px}
+@media (max-height:559px){
+body.impero-largo .riquadro.impero .m-passi{left:auto;right:8px;transform:none;max-width:calc(100vw - 332px);padding:6px 8px 3px}
+body.impero-largo .riquadro.impero .m-passi .m-passo{min-height:36px;font-size:11px;max-width:120px}
+}
+.m-nome{font-size:calc(var(--nf,11px)*var(--rz,1))}
+.m-citta text{font-size:calc(var(--cf,13.5px)*var(--rz,1));font-weight:600;transition:transform .5s ease;fill:#FFF6DF;stroke:rgba(38,24,14,.86);stroke-width:2.5px;stroke-linejoin:round}
+@media (max-width:700px){
+.riquadro.impero .leg-altre{top:5px;height:22px}
+}
+.m-nome.chiaro{fill:#5E4830;stroke:rgba(255,250,236,.72);stroke-width:1.8px}
+.m-scena .m-nome-freccia{stroke:#2A1C12}
+.m-didascalia,.m-chi{background:linear-gradient(180deg,rgba(94,22,33,.96),rgba(58,14,21,.96))}
+.m-didascalia.chiusa{background:none}
+.m-didascalia.chiusa .m-did-riapri{background:rgba(94,22,33,.95)}
+.m-didascalia{border:1px solid rgba(227,188,102,.65);border-radius:8px}
+.m-didascalia.chiusa{border:0}
+.m-battito{animation-iteration-count:4;animation-fill-mode:forwards}
+@media (pointer:coarse){
+.m-battito{animation-iteration-count:3}
+}
+.m-nome,.m-nome.chiaro{fill:#3D1A12;fill-opacity:1;font-weight:700;stroke:rgba(255,250,238,.92);stroke-width:3.2px;stroke-linejoin:round}
+.m-nome.avorio{fill:#FFF9EA;stroke:rgba(74,20,18,.84);stroke-width:2.6px}
+.m-citta text{font-style:normal;font-weight:600;letter-spacing:.01em;fill:#5A1420;stroke:rgba(255,251,240,.95);stroke-width:3px}
+#mappa svg.m-tele .m-nome-mare{fill:#17475A;fill-opacity:.92;font-weight:500}
+.m-cartello rect,.m-popolo .m-cartello .m-fondo{stroke-width:.9}
+.m-cartello .m-fondo{fill:#FFFBF0;fill-opacity:.96}
+.m-cartello .m-ombra{fill-opacity:.16!important}
+.m-popolo.fuori .m-cartello .m-fondo,.m-popolo.regno .m-cartello .m-fondo{stroke:#8C7350}
+.m-cartello text{fill:#3E2A1C}
+.m-anno{background:none;color:#6B1B27;text-shadow:0 0 2px #FFFBF0,0 0 5px #FFFBF0,0 0 12px rgba(255,251,240,.9)}
+.riquadro.impero #legendaMappa i::after{inset:4px;background:rgba(250,244,230,.62);box-shadow:0 0 4px 3px rgba(250,244,230,.5);mix-blend-mode:normal;opacity:1;border-radius:2px}
+body.impero-largo .riquadro.impero{background:#7FA9B4}
+@media (max-height:559px){
+body.impero-largo .m-didascalia:not(.in-alto){left:calc(50% + 104px);max-width:min(560px,calc(100% - 232px))}
+body.impero-largo .m-didascalia.in-alto{left:calc(50% + 33px);max-width:min(560px,calc(100vw - 366px))}
+}
+svg.in-passi .m-scena .passo:not(.viva):not(.prima){opacity:0}
+body.impero-largo .legenda-luoghi{max-height:clamp(58px,17vh,140px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+svg.in-passi .m-luogo{opacity:0}
+.m-scena :is(.detto,.m-nome-scena,.rogo){opacity:0;transition:opacity .4s ease 1.4s}
+.m-scena .sacco>path{opacity:0;transition:opacity .9s ease .9s}
+.m-scena.viva :is(.detto,.m-nome-scena,.rogo,.sacco>path){opacity:1}
+.m-scena:is(.passi,.viva) .passo.viva :is(.detto,.m-nome-scena,.rogo,.sacco>path){opacity:1}
+.m-scena .passo.prima :is(.detto,.m-nome-scena,.sacco){opacity:0}
+.m-nome-scena text{font-family:var(--titolo,Georgia,serif);font-weight:600;fill:#5A1420;stroke:rgba(255,251,240,.95);stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
+.riquadro.impero .m-passi .m-passo[aria-current]::after{background:linear-gradient(90deg,#B98F45 50%,#DCCBA6 50%)}
+.riquadro.impero .m-passi .m-passo:nth-of-type(2)[aria-current]::after{background:#DCCBA6}
+.riquadro.impero .m-passi .m-passo:last-of-type[aria-current]::after{background:#B98F45}
+.m-testi{display:contents}
+.m-did-sotto{display:none}
+@media (max-width:700px){
+body:not(.impero-grande) .m-didascalia{display:none}
+body:not(.impero-grande) .m-testi.a-passi{display:grid;border-top:1px solid var(--line)}
+body:not(.impero-grande) .m-testi.a-passi>*{grid-area:1/1}
+body:not(.impero-grande) .m-testi.a-passi .legenda-luoghi{border-top:0;align-content:start}
+body:not(.impero-grande) .m-testi.con-passo .legenda-luoghi{visibility:hidden}
+body:not(.impero-grande) .m-testi.a-passi .m-did-sotto{display:grid;padding:9px 14px 10px;font-family:var(--ui,sans-serif);font-size:14px;line-height:1.42;color:var(--ink);pointer-events:none}
+body:not(.impero-grande) .m-did-sotto p{grid-area:1/1;margin:0;opacity:0;transition:opacity .3s}
+body:not(.impero-grande) .m-did-sotto p.viva{opacity:1}
+body:not(.impero-grande) .m-did-sotto b{color:#7A1F2B;font-weight:700;margin-right:3px}
+}

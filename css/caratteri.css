@@ -1,0 +1,4 @@
+/* I caratteri della pagina, tutti di licenza libera (SIL Open Font License, testi in css/caratteri): Playfair Display per i titoli, DM Sans per il resto. */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(caratteri/dm-sans-400.woff) format('woff')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(caratteri/dm-sans-700.woff) format('woff')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url(caratteri/playfair-display-400.woff) format('woff')}

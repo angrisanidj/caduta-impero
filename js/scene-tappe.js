@@ -3474,10 +3474,13 @@ RM.frame.push(function(){
 /* ---------- regia: la vista va sul luogo dell'evento della tappa ---------- */
 /* Sul telefono in verticale la didascalia dell'evento copre la metà bassa della scena (24 novembre 2026): lì la camera guarda un poco più in basso, così ciò che si racconta
    sale a circa un terzo dall'alto. Il punto guardato si sposta verso la camera lungo il suolo, la camera resta dov'è. */
+/* 27 dicembre 2026: nella Roma a pagina piena il titolo della tappa sta in cima, e a quella quota il soggetto ci finiva sotto (Carlo nell'800). Lì si guarda il centro di ciò che resta libero:
+   quasi il mezzo a scena aperta (la didascalia è ridotta ai bottoni), un poco più in alto quando la didascalia è intera */
+function quotaAlta(){ return document.body.classList.contains('solo-roma')?(chiesta?.05:.18):.42; }
 function alto(v){
   var cam=RM.camera, a=cam&&cam.aspect||1; if(!v||!v.t||a>=.85) return v;
   var yT=RM.h(v.t[0],v.t[1])+1, dx=v.t[0]-v.c[0], dz=v.t[1]-v.c[2], oriz=Math.hypot(dx,dz), alt=v.c[1]-yT; if(oriz<.01||alt<=.05) return v;
-  var giu=Math.atan2(alt,oriz)+Math.atan(.42*Math.tan(cam.fov*Math.PI/360)), d=alt/Math.tan(Math.min(1.45,giu));
+  var giu=Math.atan2(alt,oriz)+Math.atan(quotaAlta()*Math.tan(cam.fov*Math.PI/360)), d=alt/Math.tan(Math.min(1.45,giu));
   return {t:[v.c[0]+dx/oriz*d, v.c[2]+dz/oriz*d], c:v.c};
 }
 function inquadra(v){ return alto(RM.adatta(v)); }
@@ -3602,7 +3605,7 @@ function regia(t,modo){
    le scene costruite quando servono si tolgono dalla città e lasciano andare le loro geometrie (non le forme comuni delle persone, BASI, né i materiali, che sono della città);
    rifatte, sono identiche (stesso filo, FILI). Le scene scritte nel file come prima (vedi l'elenco nel rapporto in src/design/da-recuperare.md) restano costruite e spente. */
 var SCENE_T=[milvio,fuga312,corteo,alzata357,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546,S410,{da:851.6,a:853},{da:551.6,a:553}];      // le ultime due: la processione e la sequenza dell'852, lo schieramento di Narsete
-var costruendo=null, ultimaAttesa=null, btnScena=null, btnRivedi=null, veloEl=null;
+var costruendo=null, ultimaAttesa=null, btnScena=null, btnRivedi=null, veloEl=null, vistaPrima=null;
 function sceneDi(t){ if(!t||t.intermezzo) return []; return SCENE_T.filter(function(s){ return inAnno(s,t.anno); }); }
 function lascia(s){      // la scena torna da costruire: via dalla città, geometrie liberate, parti delle persone tolte
   if(s.auto) return; var forme=new Set(Object.keys(BASI).map(function(k){ return BASI[k]; }));
@@ -3634,18 +3637,21 @@ function chiedi(){
     if(t.anno===800 && interno800 && interno800.liberato && RM.prepara){ RM.prepara(interno800.figli,null,true); interno800.liberato=false; }      // l'interno di San Pietro, lasciato dalla scheda grafica alla chiusura di prima: torna su dietro il velo
     L.forEach(function(q){ if(q.figli){ if(RM.prepara) RM.prepara(q.figli,null,true); return; } [q.g,q.g2].forEach(function(g){ if(g && RM.prepara) RM.prepara([g],null,true); }); });      // pigraV: tutte le sue parti in un disegno di prova solo      // i programmi, prima di togliere il velo
     ultimaAttesa=Math.round(performance.now()-t0); costruendo=null; chiesta=t; modScena(RM_pagina.annoOra()); mostraVelo(false); segna();
+    var vl=RM.voloAttivo&&RM.voloAttivo(); vistaPrima=RM.camera&&RM.controlli?{p:(vl&&vl.p1||RM.camera.position).clone(),t:(vl&&vl.t1||RM.controlli.target).clone(),m:RM.controlli.minDistance}:null;      // se la camera sta ancora volando vale il punto d'arrivo
     fermaTutte(); regia(t,'subito'); }      // anche a tutto schermo la vista va sulla scena chiesta (14 dicembre 2026, riserva 1335: prima restava dov'era e la scena non si vedeva)
   if(L.length || T8) requestAnimationFrame(function(){ requestAnimationFrame(giro); }); else giro();      // due fotogrammi: il velo si vede prima del lavoro
 }
 function mostraVelo(si){ var r=document.querySelector('.riquadro.roma'); if(!r) return;
   if(!veloEl){ veloEl=document.createElement('div'); veloEl.className='velo-scena'; veloEl.setAttribute('role','status'); veloEl.textContent='Preparo la scena…'; r.appendChild(veloEl); }
   veloEl.classList.toggle('su',!!si); }
+/* 27 dicembre 2026 (l'utente: «Chiudi la scena della Roma 3D non funziona?»): le figure sparivano ma la vista restava ferma sul posto vuoto e pareva non essere successo nulla; ora si torna alla vista di prima della scena */
+function vistaDiPrima(){ var q=vistaPrima; vistaPrima=null; if(!q || !RM.volaA || (RM.piedi&&document.body.classList.contains('a-piedi'))) return; if(RM.controlli) RM.controlli.minDistance=q.m; portata=false; RM.volaA([q.t.x,q.t.z],[q.p.x,q.p.y,q.p.z]); }
 function prepBottone(){ if(btnScena) return true; var d=document.getElementById('evento'); if(!d) return false;
   var w=document.createElement('span'); w.className='ev-scena';
   btnScena=document.createElement('button'); btnScena.type='button'; btnScena.className='ev-scena-b';
   btnRivedi=document.createElement('button'); btnRivedi.type='button'; btnRivedi.className='ev-scena-b ev-rivedi'; btnRivedi.textContent='↺ Rivedi'; btnRivedi.setAttribute('aria-label','Rivedi la scena dall\'inizio');
   w.appendChild(btnScena); w.appendChild(btnRivedi); d.insertBefore(w,d.firstChild);
-  btnScena.addEventListener('click',function(e){ e.stopPropagation(); if(chiesta) chiudiScena(false); else chiedi(); });
+  btnScena.addEventListener('click',function(e){ e.stopPropagation(); if(chiesta){ chiudiScena(false); vistaDiPrima(); } else chiedi(); });
   btnRivedi.addEventListener('click',function(e){ e.stopPropagation(); if(!chiesta) return; fermaTutte(); regia(chiesta,'subito'); });      // come il primo tocco: anche a tutto schermo
   [btnScena,btnRivedi].forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); });
   return true; }
