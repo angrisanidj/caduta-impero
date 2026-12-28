@@ -10781,7 +10781,8 @@ function fasiPerAnno(id,fasi,verde){ var o=perId[id]; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0);
   var G=fasi.map(function(F){ return pigra(function(){ var B=new RM.Costruttore(); o.fa(B,F[1]); var g=B.geometria();
     g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }); });
-  if(verde) o.geoVerde=G[G.length-1]();
+  if(Array.isArray(verde)) o.verdi=verde.map(function(v){ return {g:v[2]<0?gU:G[v[2]](),da:v[0],a:v[1],k:v[3],max:v[4]}; });      // 28 dicembre 2026: il verde seminato una volta per ogni fase, ognuno coi suoi anni [dal, al, fase (-1 la geometria di sempre), misura dell'edera, cespuglio più grande]
+  else if(verde) o.geoVerde=G[G.length-1]();
   RM.moduli.push(function(anno){ var q=gU, i; for(i=fasi.length-1;i>=0;i--) if(anno>=fasi[i][0]){ q=G[i](); break; } if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); }
 (function(){ var c0=new THREE.Vector3(), fermo=0;      // si costruiscono quando la camera è ferma da quattro secondi, una ogni due secondi e mezzo, per non far saltare un fotogramma a chi si muove
   RM.frame.push(function(dt){ if(!RM.pigre.length || !RM.disegnata) return; var p=RM.camera.position; if(p.distanceToSquared(c0)>1e-6){ c0.copy(p); fermo=0; return; } fermo+=dt||.016; if(fermo>4){ fermo=1.5; RM.pigre[0](); } }); })();
@@ -10793,7 +10794,7 @@ fasiPerAnno('giano',[[600,1]],true);      // 23 dicembre 2026: attico e cornice 
 fasiPerAnno('marcello',[[700,1]],true);      // 23 dicembre 2026: il secondo ordine perduto alle estremità e l'attico ridotto al mezzo dal 700 (teatroVero, rov)
 fasiPerAnno('horreaseiana',[[268,1],[700,2]],true);      // 22 dicembre 2026 (Ricerca 11): incendio verso il 268, poi interrato
 fasiPerAnno('hortidomitiaecavour',[[150,1]]);      // 22 dicembre 2026 (Ricerca 11): dalla metà del II secolo il muro con esedra
-fasiPerAnno('giove',[[408,1],[455,2],[571,3],[650,4],[780,5]]);      // 26 dicembre 2026: porte senza oro (Stilicone), mezzo tetto (Genserico), statue via (Narsete); 650 e 780: la rovina (anni nostri, SCHEMA, detti in scheda)
+fasiPerAnno('giove',[[408,1],[455,2],[571,3],[650,4],[780,5]],[[0,650,-1],[650,780,3],[780,1e9,4,.5,.7]]);      // 28 dicembre 2026 (l'utente: «cespugli ed edera che volano»): il verde era scelto sul tempio intero e nella rovina restava dove prima c'erano il tetto e i muri alti; ora cresce sulla fase di quegli anni      // 26 dicembre 2026: porte senza oro (Stilicone), mezzo tetto (Genserico), statue via (Narsete); 650 e 780: la rovina (anni nostri, SCHEMA, detti in scheda)
 fasiPerAnno('castraperegrina',[[480,1],[700,2]],true);      // 22 dicembre 2026 (Ricerca 12): dopo Santo Stefano Rotondo i muri a monconi, poi le creste
 fasiPerAnno('stefano',[[530,1]],true);      // Santo Stefano Rotondo a lavori finiti (Krautheimer 1994, p. 15: «terminated by 530»)
 fasiPerAnno('arapacis',[[600,1]],true);      // l'Ara Pacis interrata dal 600 (araPacis, più sopra)
@@ -11384,8 +11385,8 @@ function statoUno(o,anno){
   var ALBERI_K={emiliarovina:.55};      // 6 dicembre 2026 (giro delle basiliche civili): alberi più piccoli dove la rovina è bassa (nell'Emilia erano più alti dei muri rimasti); stessi numeri a caso, solo la misura
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
   function semeDi(id){ var h=2166136261, k; for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619)>>>0; } return 1+h%2147483645; }      // ogni monumento il suo seme (27 novembre 2026): prima un solo filo di numeri per tutti, e aggiungere un monumento spostava il verde di tutti gli altri
-  ruderi.forEach(function(o){ seme=semeDi(o.id);
-    var g=o.geoVerde||o.g.geometry, P0=g.attributes.position.array, T=g.attributes.tipo, alti=[], muri=[], corti=[], bassi=[], strette=[], at=0, am=0, ac=0, ab=0, as=0, i;      // geoVerde: la basilica di Massenzio mette il verde solo dove c'è anche con lo spaccato aperto (29 novembre 2026: sulla volta tolta restava sospeso nella navata)
+  function semina(o,V){ seme=semeDi(o.id);
+    var g=V?V.g:o.geoVerde||o.g.geometry, P0=g.attributes.position.array, T=g.attributes.tipo, alti=[], muri=[], corti=[], bassi=[], strette=[], at=0, am=0, ac=0, ab=0, as=0, i;      // geoVerde: la basilica di Massenzio mette il verde solo dove c'è anche con lo spaccato aperto (29 novembre 2026: sulla volta tolta restava sospeso nella navata)
     for(i=0;i<P0.length;i+=9){
       var tp=T?Math.round(T.array[i/3])%10%5:0; if(tp!==0&&tp!==3) continue;                                // murature e prati dei cortili: niente coppi, chiome
       if(tp===3){ var qy=(P0[i+1]+P0[i+4]+P0[i+7])/3, qa=Math.abs((P0[i+3]-P0[i])*(P0[i+8]-P0[i+2])-(P0[i+5]-P0[i+2])*(P0[i+6]-P0[i])); if(qa>1e-6&&qy<o.alto*.12){ ac+=qa; corti.push([ac,i]); } continue; }      // cortili e giardini dentro il recinto (25 novembre 2026)
@@ -11415,11 +11416,14 @@ function statoUno(o,anno){
     function mettiG(l){ l.forEach(function(q){ var i=q[1], ch=chG((P0[i]+P0[i+3]+P0[i+6])/3,(P0[i+1]+P0[i+4]+P0[i+7])/3,(P0[i+2]+P0[i+5]+P0[i+8])/3); GRI.set(ch,(GRI.get(ch)||0)+areaT(i)); }); }
     mettiG(alti); mettiG(bassi);
     function appoggio(i,p){ var L=Math.max(Math.hypot(P0[i+3]-P0[i],P0[i+5]-P0[i+2]),Math.hypot(P0[i+6]-P0[i+3],P0[i+8]-P0[i+5]),Math.hypot(P0[i]-P0[i+6],P0[i+2]-P0[i+8]))||1, a=0, u, v, w; for(u=-1;u<2;u++) for(v=-1;v<2;v++) for(w=-1;w<2;w++) a+=GRI.get(chG(p[0]+u*latoG,p[1]+w*.12,p[2]+v*latoG))||0; return Math.max(2*areaT(i)/L,Math.sqrt(a)); }
+    var TT=new THREE.Triangle(), PT=new THREE.Vector3(), QT=new THREE.Vector3();
+    function regge(L,x,y,z){ PT.set(x,y,z); for(var i=0;i<L.length;i++){ var j=L[i][1]; if(Math.min(P0[j],P0[j+3],P0[j+6])>x+.08||Math.max(P0[j],P0[j+3],P0[j+6])<x-.08||Math.min(P0[j+2],P0[j+5],P0[j+8])>z+.08||Math.max(P0[j+2],P0[j+5],P0[j+8])<z-.08||Math.min(P0[j+1],P0[j+4],P0[j+7])>y+.08||Math.max(P0[j+1],P0[j+4],P0[j+7])<y-.08) continue;
+      TT.a.fromArray(P0,j); TT.b.fromArray(P0,j+3); TT.c.fromArray(P0,j+6); TT.closestPointToPoint(PT,QT); if(QT.distanceToSquared(PT)<.0064) return true; } return false; }      // 28 dicembre 2026: l'edera che pende deve avere un muro dietro il punto a cui si attacca: su una faccia a triangolo (il fianco di una scala) la cima stava oltre il bordo, nel vuoto. I numeri a caso si consumano lo stesso
     function mondo(p){ return [o.g.position.x+p[0]*c+p[2]*s, o.g.position.y+p[1], o.g.position.z-p[0]*s+p[2]*c]; }
     var kS=Math.min(1,.5+(o.raggio||5)/10);      // sui monumenti piccoli (Minerva Medica) arbusti più piccoli: prima facevano un cappello di palle
     var lib=o.verdeLibero;      // passo 2.10 (terme di Diocleziano): dove la voce lo dice, un posto coperto da un tetto o da una volta si scarta e se ne pesca un altro (fino a trenta volte, poi niente); senza, la sequenza dei numeri a caso è quella di prima
     function prendi(l,tot,r){ var p=punto(pesca(l,tot)[1]), t; if(lib){ for(t=0;t<30&&!lib(p,r);t++) p=punto(pesca(l,tot)[1]); if(t>=30) return null; } return p; }
-    if(alti.length) for(k=0;k<n;k++){ var p=prendi(alti,at,0); if(p) p=inCima(p); if(p){ var eN={o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}; eN.sc=Math.min(eN.sc,Math.max(.14,3.2*appoggio(iP,p)),o.verdeMax||9); if(!numerato()) cespi.push(eN); } }
+    if(alti.length) for(k=0;k<n;k++){ var p=prendi(alti,at,0); if(p) p=inCima(p); if(p){ var eN={o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}; eN.sc=Math.min(eN.sc,Math.max(.14,3.2*appoggio(iP,p)),V&&V.max||o.verdeMax||9); if(!numerato()) cespi.push(eN); } }
     /* Cime dei muri (22 dicembre 2026, giorno delle rovine; veduta di Sadeler: arbusti quasi continui in cima ai muri abbandonati e sulle cornici). I cespugli sopra sono pescati a peso d'area e
        finiscono sulle terrazze; qui una seconda pesca, a peso di lunghezza, sulle sole facce alte e strette: ciuffi piccoli (0,4-1,5 m), a gruppi di uno-tre, non equidistanti. Seme proprio:
        gli altri cespugli e gli alberi restano dove sono. Quanti e come, nessuna fonte lo dice: è una resa. */
@@ -11436,7 +11440,7 @@ function statoUno(o,anno){
       for(t2=0;t2<3;t2++){ if(rnd()<.35+.65*Math.max(0,w[2]*s-w[3]*c)) break; w=pesca(muri,am); }
       if(o.viteSi){ for(t2=0;t2<30&&!o.viteSi(w[1]);t2++) w=pesca(muri,am); if(t2>=30) continue; }      // passo 3.5 (terme di Nerone): dove la voce lo dice, una faccia che non regge l'edera (il fusto di una colonna) si scarta e se ne pesca un'altra; senza, la sequenza dei numeri a caso è quella di prima
       var CV0=g.attributes.color, jv=w[1]/3, vanoV=!!CV0&&Math.abs(CV0.getX(jv)-P.ombra.r)<.016&&Math.abs(CV0.getY(jv)-P.ombra.g)<.004&&Math.abs(CV0.getZ(jv)-P.ombra.b)<.02;      // 27 dicembre 2026: niente edera davanti a una porta o a una finestra (la porta di Saturno era tappata da un telo verde); i numeri a caso si consumano lo stesso
-      var j=w[1], top=Math.max(P0[j+1],P0[j+4],P0[j+7]), bot=Math.min(P0[j+1],P0[j+4],P0[j+7]), q=punto(j), h=(.3+rnd()*.6)*(VITE_K[o.id]||1), appesa=rnd()<.55, fx=appesa?.8+rnd()*.4:1.1+rnd()*.5, fy=appesa?1.4+rnd()*.9:.8+rnd()*.5, mezzo=h*fy*.5;
+      var j=w[1], top=Math.max(P0[j+1],P0[j+4],P0[j+7]), bot=Math.min(P0[j+1],P0[j+4],P0[j+7]), q=punto(j), h=(.3+rnd()*.6)*(V&&V.k||VITE_K[o.id]||1), appesa=rnd()<.55, fx=appesa?.8+rnd()*.4:1.1+rnd()*.5, fy=appesa?1.4+rnd()*.9:.8+rnd()*.5, mezzo=h*fy*.5;
       var yv=appesa?top-mezzo*.92:Math.min(bot+mezzo*.95,top-mezzo), nl=Math.hypot(w[2],w[3])||1, tx=-w[3]/nl, tz=w[2]/nl, u0=1e9, u1=-1e9, kk, uu;      // yv: la quota di prima, che resta nel campo y (taglio dello shader, tetti caduti, VERDE_VIA): le macchie accese anno per anno restano le stesse
       var MU=muri; if(muri.length>=12000){ MU=[]; for(var iM=0;iM<muri.length;iM++){ var jM=muri[iM][1]; if(Math.min(Math.abs(P0[jM]-q[0]),Math.abs(P0[jM+3]-q[0]),Math.abs(P0[jM+6]-q[0]))<1.7&&Math.min(Math.abs(P0[jM+2]-q[2]),Math.abs(P0[jM+5]-q[2]),Math.abs(P0[jM+8]-q[2]))<1.7&&Math.abs((P0[jM]-q[0])*w[2]+(P0[jM+2]-q[2])*w[3])<.08*nl) MU.push(muri[iM]); } }      // 27 dicembre 2026, sera: nei monumenti di più di 12.000 facce (la Giulia) i due controlli qui sotto non si facevano, e restavano nastri verdi appesi nel vuoto degli archi: si guardano solo le facce vicine
       for(kk=0;kk<9;kk+=3){ uu=(P0[j+kk]-q[0])*tx+(P0[j+kk+2]-q[2])*tz; u0=Math.min(u0,uu); u1=Math.max(u1,uu); }      // la faccia scelta lungo il muro, misurata dal punto pescato
@@ -11453,7 +11457,7 @@ function statoUno(o,anno){
       var yG=bot; if(appesa&&bot>.4) yG=Math.max(scende(sh),scende(sh-hw*.7),scende(sh+hw*.7));      // 27 dicembre 2026, sera: si guarda anche ai due lati: su un arco la macchia si ferma dove comincia il vano
       if(yG<o.alto*.36&&yG<=.4) yG=Math.min(yG,top-.4); if(EDERA_F&&appesa) fy=Math.min(fy,Math.max(yG>.4?.1:.4,(top-yG)*1.05)/h);      // 24 dicembre 2026: quella che pende non è più lunga del muro (almeno 4 m): prima, su un muro basso, si vedeva solo il pieno e mai le lingue
       if(!appesa) fy=Math.min(fy,Math.max(.1,top-bot-.04)/(.97*h));      // quella che sale dal piede non arriva sopra la cresta
-      var eV={o:o, p:mondo([q[0]+tx*sh+w[2]*.012,appesa?top-.02:bot+.02,q[2]+tz*sh+w[3]*.012]), l:[q[0],q[2]], y:yv+mezzo, soglia:rnd(), h:h, fx:fx, fy:fy, rz:appesa?0:Math.PI, ry:Math.atan2(w[2]*c+w[3]*s,-w[2]*s+w[3]*c), q:rnd()}; if(!vanoV&&!numerato()) viti.push(eV); }      // 12 dicembre 2026 (riserva 1107): attaccata 20 cm sotto la cresta (appesa) o al piede (rz: la stessa frangia capovolta, le lingue salgono); prima il mezzo della macchia stava sotto la cresta e la punta usciva sopra
+      var eV={o:o, p:mondo([q[0]+tx*sh+w[2]*.012,appesa?top-.02:bot+.02,q[2]+tz*sh+w[3]*.012]), l:[q[0],q[2]], y:yv+mezzo, soglia:rnd(), h:h, fx:fx, fy:fy, rz:appesa?0:Math.PI, ry:Math.atan2(w[2]*c+w[3]*s,-w[2]*s+w[3]*c), q:rnd()}; if(!vanoV&&!numerato()&&(!appesa||regge(MU,q[0]+tx*sh,top-.06,q[2]+tz*sh))) viti.push(eV); }      // 12 dicembre 2026 (riserva 1107): attaccata 20 cm sotto la cresta (appesa) o al piede (rz: la stessa frangia capovolta, le lingue salgono); prima il mezzo della macchia stava sotto la cresta e la punta usciva sopra
     /* alberi (27 novembre 2026): nei cortili, nelle arene, sulle piste e sui pavimenti delle aule, pochi e grandi, ognuno al suo posto (seme del monumento) */
     var na=Math.round((ALBERI[o.id]||0)*(tel?.5:1)), lb=corti.length?corti:bassi, tb=corti.length?ac:ab;
     var mieA=[], s2=semeDi(o.id+'/alberi'), noA=ALBERI_NO[o.id], altA=ALBERI_ALTROVE[o.id], denA=ALBERI_DENTRO[o.id], t3;      // denA (14 dicembre 2026, riserva 1310): dove la voce ha ALBERI_DENTRO il «dentro» vale anche per la prima scelta, non solo per gli alberi rimessi: un albero pescato fuori si rimette dentro e, se in quaranta prove non trova posto, non si mette (il numero può solo calare); le altre voci identiche      // 12 dicembre 2026 (riserve 1106, 1112): un albero con la chioma dentro quella di un altro della stessa voce, o in un posto che ALBERI_NO esclude, si rimette altrove con un filo di numeri a parte (s2): il filo di prima non cambia, e gli alberi buoni restano dov'erano
@@ -11463,7 +11467,8 @@ function statoUno(o,anno){
       if(!alberoBuono(pa,ea)){ var s0=seme; seme=s2; for(t3=0;t3<40;t3++){ var pb=altA?altA(o):punto(pesca(lb,tb)[1]); if((altA||!lib||lib(pb,.7))&&(!ALBERI_DENTRO[o.id]||ALBERI_DENTRO[o.id](pb))&&alberoBuono(pb,ea,!!altA)){ pa=pb; break; } } s2=seme; seme=s0; }      // se in quaranta prove non c'è un posto buono resta il primo: il numero degli alberi non cambia
       if(!altA&&!corti.length&&appoggio(iP,pa)<.4) continue;      // nessun albero in cima a un pilastro
       if(denA&&!denA(pa)) continue; ea.p=mondo(pa); ea.l=[pa[0],pa[2]]; ea.y=pa[1]; alberi.push(ea); mieA.push(ea); }      // passo 2.10: per un albero restano scoperti 7 m attorno al tronco (la chioma è larga da 9 a 20 m)
-  });
+  }
+  ruderi.forEach(function(o){ (o.verdi||[null]).forEach(function(V){ var n0=[cespi.length,viti.length,alberi.length]; semina(o,V); var sg=V?V.g:o.geoVerde||o.g.geometry; [cespi,viti,alberi].forEach(function(l,i){ for(var k=n0[i];k<l.length;k++){ l[k].sg=sg; if(V){ l[k].da=V.da; l[k].a=V.a; } } }); }); });      // o.verdi (fasiPerAnno): una semina per fase; e.da ed e.a dicono in quali anni si vede
   if(!cespi.length&&!viti.length) return;
   var Bc=new RM.Costruttore(), Bv=new RM.Costruttore(), rovo=RM.col(0x4c5a30), secco=RM.col(0x75744a), edera=RM.col(0x3a4f2a);
   /* Giro 4c (7 dicembre 2026; la rassegna: «verde a palline sui cornicioni», «cespugli a rombo o a esagono»). Il cespuglio non è più una palla schiacciata con una pallina secca
@@ -11581,10 +11586,24 @@ function statoUno(o,anno){
     return dc==null||!o.g.visible?0:(MISURA_ALB[o.id]||MISURA[o.id]||1)*(.15+.85*RM.sfuma(0,300,a-dc))*RM.sfuma(0,25,a-dc)*(1-(rv.pulito||0)); }
   /* Si disegnano solo le istanze che si vedono, in fila (m.count): prima si disegnavano tutte, anche quelle a grandezza zero (circa 110.000 triangoli nel caso peggiore).
      Il gradino della qualità ne tiene una parte (RM.QUALITA.verde: 45% in «bassa», 70% sul «telefono»), scelta a caso una volta per tutte (campo q). */
+  /* 28 dicembre 2026 (l'utente: «cespugli ed edera che volano»): il verde si sceglie su una geometria sola (e.sg), ma molti monumenti ne cambiano una o più con gli anni. Quando quella in uso è un'altra si guarda, una volta
+     per geometria, se sotto ogni pianta c'è ancora qualcosa entro 80 cm (una faccia del monumento o il suolo); se non c'è, la pianta non si disegna in quegli anni (e.giu). Le facce si provano solo contro le piante
+     della loro cella di 5 m: un giro solo sui triangoli */
+  var PIANTE_DI={}; [cespi,viti].forEach(function(l){ l.forEach(function(e){ (PIANTE_DI[e.o.id]||(PIANTE_DI[e.o.id]=[])).push(e); }); });
+  function reggi(o){ var g=o.g.geometry, L=PIANTE_DI[o.id], pa=g.attributes.position; o.reggeG=g; if(!L||!pa||!pa.array||!pa.array.length) return;
+    var H=new Map(), Q=[], c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y), gp=o.g.position, I=g.index, n=I?I.count:pa.count, i, a, b, T=new THREE.Triangle(), P=new THREE.Vector3(), V=new THREE.Vector3(), D=.08;
+    L.forEach(function(e){ e.giu=false; if(e.sg===g||Math.abs(e.p[1]-RM.hSuolo(e.p[0],e.p[2]))<.12) return; var dx=e.p[0]-gp.x, dz=e.p[2]-gp.z, q=[dx*c-dz*s, e.p[1]-gp.y+(e.h==null?0:e.rz?.06:-.06), dx*s+dz*c, e], k=Math.floor(2*q[0])*8192+Math.floor(2*q[2]), l=H.get(k); e.giu=true; Q.push(q); if(l) l.push(q); else H.set(k,[q]); });
+    if(!Q.length) return;
+    function prova(q){ if(!q[3].giu||q[1]<y0-D||q[1]>y1+D||q[0]<x0-D||q[0]>x1+D||q[2]<z0-D||q[2]>z1+D) return; P.set(q[0],q[1],q[2]); T.closestPointToPoint(P,V); if(V.distanceToSquared(P)<D*D) q[3].giu=false; }
+    var x0, x1, y0, y1, z0, z1, a0, a1, b0, b1, l;
+    for(i=0;i<n;i+=3){ T.a.fromBufferAttribute(pa,I?I.getX(i):i); T.b.fromBufferAttribute(pa,I?I.getX(i+1):i+1); T.c.fromBufferAttribute(pa,I?I.getX(i+2):i+2);
+      x0=Math.min(T.a.x,T.b.x,T.c.x); x1=Math.max(T.a.x,T.b.x,T.c.x); y0=Math.min(T.a.y,T.b.y,T.c.y); y1=Math.max(T.a.y,T.b.y,T.c.y); z0=Math.min(T.a.z,T.b.z,T.c.z); z1=Math.max(T.a.z,T.b.z,T.c.z);
+      a0=Math.floor(2*(x0-D)); a1=Math.floor(2*(x1+D)); b0=Math.floor(2*(z0-D)); b1=Math.floor(2*(z1+D)); if((a1-a0+1)*(b1-b0+1)>64){ Q.forEach(prova); continue; }
+      for(a=a0;a<=a1;a++) for(b=b0;b<=b1;b++){ l=H.get(a*8192+b); if(l) l.forEach(prova); } } }
   function posa(m,el,anno,alto,fr){
-    var g={}, rc={}, j=0; el.forEach(function(e){
-      var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); }
-      var v=Math.max(0,Math.min(1,(g[o.id]-e.soglia)*5)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || (!alto && senzaTetto(o,e,rc[o.id])) || sudCaduto(o,e,anno) || (VERDE_VIA[o.id]&&VERDE_VIA[o.id](e,anno))) v=0; if(v<=0) return;      // sopra la quota del taglio dello shader la cima è caduta: lì niente verde
+    var g={}, rc={}, j=0; el.forEach(function(e){ if(e.da!=null&&(anno<e.da||anno>=e.a)) return;
+      var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); if(g[o.id]>0&&o.reggeG!==o.g.geometry) reggi(o); }
+      if(e.giu) return; var v=Math.max(0,Math.min(1,(g[o.id]-e.soglia)*5)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || (!alto && senzaTetto(o,e,rc[o.id])) || sudCaduto(o,e,anno) || (VERDE_VIA[o.id]&&VERDE_VIA[o.id](e,anno))) v=0; if(v<=0) return;      // sopra la quota del taglio dello shader la cima è caduta: lì niente verde
       d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,e.rz||0); var sc=(alto?e.h:e.sc)*(.35+.65*v), fX=e.fx||1, fY=e.fy||1, fZ=1; if(!alto){ var c1=e.q*7.13%1, c2=e.q*13.7%1, c3=e.q*29.3%1; fX=.82+.36*c1; fZ=.82+.36*c2; fY=.78+.32*c3; } d.scale.set(sc*fX,sc*fY,sc*fZ); d.updateMatrix(); m.setMatrixAt(j,d.matrix); m.setColorAt(j++,tinta(e)); });
     m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; }
   /* Giro 4c (7 dicembre 2026): il fronte sud del Colosseo cavato dal VI secolo (uSud, js/costruttore.js) si toglie nello shader; il verde che ci cresceva restava sospeso
@@ -11640,7 +11659,7 @@ function statoUno(o,anno){
   }
   var ultimoA=-1, qA=-1;
   function posaAlberi(anno,fr){ if(!ma) return; var g={}, rc={}, j=0;
-    alberi.forEach(function(e){ var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); }
+    alberi.forEach(function(e){ if(e.da!=null&&(anno<e.da||anno>=e.a)) return; var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); }
       var v=Math.max(0,Math.min(1,(g[o.id]-(.35+.3*e.soglia))*4)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || senzaTetto(o,e,rc[o.id]) || sudCaduto(o,e,anno,1)) v=0; if(v<=0) return;
       var sc=e.sc*(.4+.6*v); d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(sc*e.fx,sc,sc*e.fz); d.updateMatrix(); ma.setMatrixAt(j,d.matrix); ma.setColorAt(j++,tinta(e)); });
     ma.count=j; ma.visible=j>0; ma.instanceMatrix.needsUpdate=true; ma.instanceColor.needsUpdate=true; }

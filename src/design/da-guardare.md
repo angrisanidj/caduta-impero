@@ -2836,3 +2836,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - BARRE DI SCORRIMENTO: pagina ed elenco delle tappe.
 - TELEFONO: la barra deve essere quella di prima.
 - NON PROVATI: Safari, Firefox, telefoni veri.
+## Scheda 335 · 28 dicembre 2026 · Cespugli ed edera sospesi
+
+- TEMPIO DI GIOVE CAPITOLINO, 800 e 852: dall'alto dal lato del Campidoglio (la veduta della segnalazione), da terra davanti alla scalinata e dietro il muro di fondo: ogni pianta deve poggiare su un muro, un architrave o a terra; i tre rocchi stanno sui gradini.
+- TERME DI CARACALLA (portico sud), BASILICA EMILIA nel 700, TEATRI di Marcello e di Pompeo: nessun ciuffo nel vuoto.
+- NON PROVATI: telefoni veri, Safari, Firefox.

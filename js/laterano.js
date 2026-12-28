@@ -179,7 +179,7 @@ function giove(B,f,o){ f=f||0; var T0=tel(), y0=HPOD, y1=HPOD+HC, i, k;
     rocchio(B,.55,1.25,HPOD*0+YP,R,.34,.5,M); rocchio(B,1.0,1.95,YP,R,.3,2.3,M); rocchio(B,-.2,2.05,YP,R,.26,1.1,M); rocchio(B,1.82,.2,YP,R,.3,1.7,M); rocchio(B,.3,.3,HPOD,R,.3,.3,M);
     tmBlocchi(B,.6,1.95,.9,.25,14,M,3,YP-.004); tmBlocchi(B,-1.0,2.0,.5,.2,8,M,9,YP-.004); tmBlocchi(B,1.9,-.9,.2,.9,8,T,6,YP-.004); tmBlocchi(B,-1.9,.6,.2,.8,7,M,13,YP-.004);
     tmBlocchi(B,0,-1.95,1.0,.9,16,M,19,HPOD-.004); tmBlocchi(B,.7,.1,.6,.35,8,M,23,HPOD-.004);
-    [[-.75,1.42,.5],[.3,1.18,2.1],[.95,1.5,1.2]].forEach(function(q){ rocchio(B,q[0],YP+(HPOD-YP)*(ZSC-q[1])/(ZSC-ZPOD)-.004,q[1],R*.8,.2,q[2],M); });      // rocchi rimasti sulla scala
+    [[-.75,1.42,.5],[.3,1.18,2.1],[.95,1.5,1.2]].forEach(function(q){ rocchio(B,q[0],q[1],YP+(HPOD-YP)*(ZSC-q[1])/(ZSC-ZPOD)-.004,R*.8,.2,q[2],M); });      // rocchi rimasti sulla scala (28 dicembre 2026: quota e z erano scambiate, e stavano a mezz'aria nel tempio)
     macerieBasse(B,-.95,-1.9,.42,.7,.13,HPOD,3,6,M); macerieBasse(B,.95,-2.3,.35,.55,.11,HPOD,7,5,M); macerieBasse(B,1.9,1.4,.22,.55,.1,YP,9,4,T);
   } else if(f===4) { tmBlocchi(B,1.9,1.0,.2,1.0,9,T,5,YP-.004); tmBlocchi(B,0,-2.0,1.0,.8,8,M,19,HPOD-.004); }
   B.ordine=null; return B; }
