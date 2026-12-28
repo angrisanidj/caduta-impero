@@ -2813,3 +2813,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - MAUSOLEO DI ADRIANO nell'800 e nell'852: niente alberi in cima, terra battuta e un po' d'erba attorno alla torre.
 - CARTA DELL'IMPERO, tappe 378, 409, 410, 451, 507, 552, 711: scorrendo i passi si vedono di nuovo frecce, battaglie e incendi.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 332 · 28 dicembre 2026 · Rovine del Foro, forme e superficie nuove
+
+- BASILICA GIULIA nell'800, dalla via Sacra e da vicino: pilastri rotti con lo spigolo caduto e il nucleo a vista, archi spezzati a mattoni, muro di fondo con una breccia e i blocchi a terra.
+- BASILICA EMILIA nell'800: muri di tufo a blocchi irregolari, tutti diversi, breccia nel muro di mattoni, macerie sui gradini. Il colonnato resta in piedi.
+- FORO DI TRAIANO, anni 550, 700, 800: tetto della basilica Ulpia dalle tavole nude allo squarcio; nessun albero sul lastricato.
+- DA CONTROLLARE: girare lentamente attorno alla Giulia e dire se i mattoni o il tufo tremolano.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

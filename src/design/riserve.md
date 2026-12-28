@@ -2131,3 +2131,9 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1909 | PORTE DELLA BASILICA ULPIA senza battenti dal 780: ipotesi, detta in scheda. Anche il modo in cui sono rotti pilastri, muri di tufo e archi di Giulia ed Emilia è schema, e così posto, numero e forma dei rappezzi della piazza di Traiano e misura delle lastre dell'Emilia: detto nelle schede. |
 | 1910 | MURO DI FONDO DELLA GIULIA: la breccia scende ancora a gradini abbastanza regolari. |
 | 1911 | FRECCE DELLA CARTA e rovine nuove: non provate su telefoni veri, Safari e Firefox. |
+| 1912 | ROVINE DEL FORO: il 6,5 chiesto è mancato di 0,07 (6,43). I giudici indicano ancora la facciata della Giulia quasi intatta e il colonnato dell'Emilia intero: quest'ultimo per le fonti nell'800 era in piedi e non si rompe. |
+| 1913 | COSTO: da vicino a Giulia ed Emilia un fotogramma costa dal 5 al 17% in più sul PC e dal 4 al 12% sul telefono imitato. Accettato dall'utente («Vai poi cerchiamo di ottimizzare tutto alla fine»): da riprendere nell'ottimizzazione finale. |
+| 1914 | GIULIA in rovina: il muro di fondo sta circa 4 metri più avanti di quello intero (dietro ci sono i vani di tufo, a schema). |
+| 1915 | BASILICA ULPIA nell'800: la lacuna dell'attico si legge poco; la luce della navata che si intravede è dipinta; posto e forma dello squarcio nel tetto sono una scelta nostra. |
+| 1916 | SUPERFICIE E ROTTURE sono schema: croste e tagli del tufo, frattura e spigolo dei pilastri, attacchi dei setti, brecce e crolli. Detto nelle schede di Giulia, Emilia e foro di Traiano e in fondo alla pagina. La superficie nuova c'è solo su Giulia ed Emilia: gli altri muri rotti hanno quella di prima. |
+| 1917 | ROVINE NUOVE non provate su telefoni veri, Safari e Firefox; non guardato lo sfarfallio mentre ci si muove. |

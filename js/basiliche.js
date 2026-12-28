@@ -150,7 +150,7 @@ function emilia(B){
 /* ===================================================== LE ROVINE ===================================================== */
 /* Che cosa resta in piedi lo dicono le fonti (schede); COME è rotto è schema nostro. Ogni rovina ha il suo seme (RM.casuale): il filo dei numeri della città non si tocca. */
 var NUC=RM.col(0x8c7f6e), NUC2=RM.col(0x776a5a), MT2=MT.clone().multiplyScalar(.86), MT3=MT.clone().multiplyScalar(1.1), TR2=TR.clone().multiplyScalar(.9), TUF3=RM.col(0xb4a077), TUFR=RM.col(0xb3a68f), TRB=RM.col(0xd8ceb8), MR1=RM.col(0xdcd9d2), MR2=RM.col(0xc9c6be);      // TRB: il travertino dei monconi rotti (si veda blocchi)
-function nucleo(B,fn){ var l=B.lt; B.lt=.48; fn(); B.lt=l; }      // .48: muratura senza conci (la malta e le scaglie, non blocchi squadrati)
+function nucleo(B,fn){ var l=B.lt; B.lt=.4795; fn(); B.lt=l; }      // .48: muratura senza conci (la malta e le scaglie, non blocchi squadrati)
 /* il profilo di una cresta: fra h0 e h1, tratti di lunghezza diversa (15-80 cm... fino a 6 m) ciascuno alla sua quota, un poco in pendenza, e qualche breccia bassa: mai denti uguali né punte regolari */
 function cresta(r,L,h0,h1){ var T=[], x=-.1, prec=r(), i;
   while(x<L+.1){ var l=.07+.6*r()*r(), v=Math.max(0,Math.min(1,prec+(r()-.5)*.5)), pend=(r()-.5)*.3; if(r()<.06) v=-.25-.3*r(); T.push([x,x+l,v,pend]); x+=l; prec=Math.max(0,Math.min(1,v)); }
@@ -182,7 +182,7 @@ function moncone0(B,x,z,y0,w,d,h,col,r){ if(col===TR||col===TR2||col===TRB) retu
   B.quad([x0,y0,z0],[x1,y0,z0],[x1,yb,z0],[x0,yb,z0],col).quad([x1,y0,z0],[x1,y0,z1],[x1,yb,z1],[x1,yb,z0],col).quad([x1,y0,z1],[x0,y0,z1],[x0,yb,z1],[x1,yb,z1],col).quad([x0,y0,z1],[x0,y0,z0],[x0,yb,z0],[x0,yb,z1],col);
   function faccia(ax,az,bx,bz,lo,hi,c){ if(hi-lo<.001) return; B.quad([ax,lo,az],[bx,lo,bz],[bx,hi,bz],[ax,hi,az],c); }
   for(k=0;k<N;k++) for(i=0;i<N;i++){ var t=Y[k][i], nuc=dentro(i,k), c=nuc?((i+k)%2?NUC2:NUC):col;
-    (function(){ var l=B.lt; B.lt=.48; quadSu(B,[X[i],t,Z[k]],[X[i+1],t,Z[k]],[X[i+1],t,Z[k+1]],[X[i],t,Z[k+1]],c); B.lt=l; })();
+    (function(){ var l=B.lt; B.lt=.4795; quadSu(B,[X[i],t,Z[k]],[X[i+1],t,Z[k]],[X[i+1],t,Z[k+1]],[X[i],t,Z[k+1]],c); B.lt=l; })();
     if(i===0) faccia(x0,Z[k],x0,Z[k+1],yb,t,col); if(i===N-1) faccia(x1,Z[k],x1,Z[k+1],yb,t,col);
     if(k===0) faccia(X[i],z0,X[i+1],z0,yb,t,col); if(k===N-1) faccia(X[i],z1,X[i+1],z1,yb,t,col);
     if(i<N-1){ var u=Y[k][i+1]; faccia(X[i+1],Z[k],X[i+1],Z[k+1],Math.min(t,u),Math.max(t,u),(t>u&&!nuc)?col:MT2); }
@@ -216,7 +216,7 @@ function blocchi0(B,x,z,y0,w,d,h,col,r){ if(col===TR||col===TR2) col=TRB; var F=
     if(n===1&&m===.5&&r()<.45){ if(asse) blocco(B,a0,a0+w*m,z0,z0+d*.5,Y1+F,Y1+2*F,col,Math.floor(r()*4)); else blocco(B,x0,x0+w*.5,b0,b0+d*m,Y1+F,Y1+2*F,col,Math.floor(r()*4)); } } }
 /* sul pilastro rotto della fronte resta il segno dell'ordine dorico, come nelle campate intere: lo zoccolo, la mezza colonna spezzata a un rocchio (mai più alta del pilastro) e, dove il pilastro ci arriva, la fascia d'imposta. Quanto ne resta è schema */
 function ordineRotto(B,x,z,h,r){ B.scatola(.178,.028,.168,x,G0,z,MR2); var H=Math.min(h-.012,Math.max(.05,Math.floor(h/.06)*.06-.06*Math.floor(2.4*r()))), R=.046, tel=!!(RM.piccolo||RM.telDef), n=tel?6:12, cz=z-.066, rt=R*(1-.16*H/.786), i, c2=MR1.clone().multiplyScalar(.94);
-  if(H>.06&&r()<.86){ var l0=B.lt; B.lt=.48; B.geo(new THREE.CylinderGeometry(rt,R,H-.028,n,1,true,Math.PI/2,Math.PI).translate(x,G0+.028+(H-.028)/2,cz),MR1); B.lt=l0;
+  if(H>.06&&r()<.86){ var l0=B.lt; B.lt=.4795; B.geo(new THREE.CylinderGeometry(rt,R,H-.028,n,1,true,Math.PI/2,Math.PI).translate(x,G0+.028+(H-.028)/2,cz),MR1); B.lt=l0;
     for(i=0;i<n;i++){ var a=Math.PI*(1+i/n), b=Math.PI*(1+(i+1)/n), y=G0+H; quadSu(B,[x,y+.004,cz],[x+rt*Math.cos(a),y,cz+rt*Math.sin(a)],[x+rt*Math.cos(b),y,cz+rt*Math.sin(b)],[x,y+.004,cz],c2); }
     scanal(B,x,cz,G0+.028,H-.028,R,0,-1,H/.786); }
   if(h>.53) B.scatola(.168,.02,.158,x,G0+.47,z,MR2); }
@@ -251,8 +251,8 @@ function crolliTufo(B,x0,z0,x1,z1,th,y0,alt,s,col,lati,quanti){ var dx=x1-x0, dz
   for(i=0;i<C.length&&presi.length<quanti;i++){ var q=C[i]; if(hm-q[0]<2) break; if(presi.some(function(p){ return Math.abs(p-q[2])<.55; })) continue; presi.push(q[2]);
     RV().caduti(B,x0+dx/L*q[2],z0+dz/L*q[2],y0,dx/L,dz/L,th,lati||(RV().h2(presi.length,s+72)<.5?-1:1),Math.min(1,(hm-q[0])/8),s+presi.length*13,col,TERRA); } }
 function muro(B,x0,z0,x1,z1,th,y0,hf,col,r){ muro0(MUTO,x0,z0,x1,z1,th,y0,hf,col,r);
-  if(hf.tufo){ var s=semeDi(x0,z0,x1), alt=hf.vero||hf, cc=col===TU?TUFR:col; RV().corpo(B,[x0,z0],[x1,z1],th,y0,alt,{seme:s, col:cc, tufo:true}); crolliTufo(B,x0,z0,x1,z1,th,y0,alt,s,cc,hf.lati,hf.quanti||1); return; }
-  RV().corpo(B,[x0,z0],[x1,z1],th,y0,hf.vero||hf,{seme:semeDi(x0,z0,x1), col:col===TU?TUFR:col, pietra:col===TU, passo:col===TU?.075:.042, perdita:.36}); }
+  if(hf.tufo){ var s=semeDi(x0,z0,x1), alt=hf.vero||hf, cc=col===TU?TUFR:col; if(hf.tono) cc=cc.clone().multiplyScalar(hf.tono); RV().corpo(B,[x0,z0],[x1,z1],hf.spesso||th,y0,alt,{seme:s, col:cc, tufo:true, calmo:hf.calmo, guasti:true, pieno:!!hf.calmo}); crolliTufo(B,x0,z0,x1,z1,th,y0,alt,s,cc,hf.lati,hf.quanti||1); return; }
+  RV().corpo(B,[x0,z0],[x1,z1],th,y0,hf.vero||hf,{seme:semeDi(x0,z0,x1), liscio:(hf.vero||hf).liscio, col:col===TU?TUFR:col, pietra:col===TU, passo:col===TU?.075:.042, perdita:.36}); }
 /* la testa di un pilastro spezzato (27 dicembre 2026; i giudici: «scatole in fila»): rottura inclinata verso un lato e irregolare, uno spigolo mancante, la cortina (o il marmo) che finisce a denti; nei pilastri di mattoni il nucleo resta ritto dentro,
    con qualche chiazza di cortina staccata. Ai piedi di quelli bassi il loro crollo. La forma di ogni rottura è schema (bordi irregolari, mai a gradini: vedute Sadeler, rovine-vere.md) */
 function spezzone(B,x,z,y0,w,d,h,col,s,pietra){ var H=RV().h2, P0=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]], an=6.28*H(s,81), A=Math.min(.11,h*.5), cm=2*Math.floor(4*H(s,82)), giu=Math.min(h*.45,.05+.09*H(s,83)), L=[], T=[], Q=[], i, j, l0=B.lt, tl=!!(RM.piccolo||RM.telDef);
@@ -276,7 +276,7 @@ function crolloPilastro(B,x,z,y0,d,manca,col,s,pietra,lato){ if(manca<.2) return
   RV().caduti(B,x-(H(s,102)-.5)*.1,z,y0,1,0,d,v,0,s+9,col,TERRA); }
 function moncone(B,x,z,y0,w,d,h,col,r,intero){ if(col===TR||col===TR2||col===TRB) return blocchi(B,x,z,y0,w,d,h,col,r,intero); moncone0(MUTO,x,z,y0,w,d,h,col,r);
   if(!intero){ spezzone(B,x,z,y0,w,d,h,col,semeDi(x,z,h),false); return; }
-  var s=semeDi(x,z,h), q=RV().h2(s,1), v=(q<.5?-1:1)*Math.min(.032,h*.11), hh=h; RV().corpo(B,[x-w/2,z],[x+w/2,z],d,y0,function(u){ return hh+v*(u/w-.5); },{seme:s, col:col, passo:.027, perdita:.30+.14*RV().h2(s,2)}); }
+  var s=semeDi(x,z,h), q=RV().h2(s,1), v=(q<.5?-1:1)*Math.min(.032,h*.11), hh=h; RV().corpo(B,[x-w/2,z],[x+w/2,z],d,y0,function(u){ return hh+v*(u/w-.5); },{seme:s, col:col, passo:.027, liscio:true, perdita:.10+.10*RV().h2(s,2)}); }
 function blocchi(B,x,z,y0,w,d,h,col,r,intero){ blocchi0(MUTO,x,z,y0,w,d,h,col,r); if(col===TR||col===TR2) col=TRB; if(!intero){ spezzone(B,x,z,y0,w,d,Math.max(.05,h),col,semeDi(x,z,h),true); return; } var s=semeDi(x,z,h), q=RV().h2(s,1), hh=Math.max(.05,h), giu=RV().h2(s,2)<.55?.06:.12;
   RV().corpo(B,[x-w/2,z],[x+w/2,z],d,y0,function(u){ return hh-((q<.5?u<w*.42:u>w*.58)?giu:0); },{seme:s, col:col, pietra:true, passo:.036}); }
 var MT4=MT.clone().multiplyScalar(.74), MALTA_G=RM.col(0xb89c78);
@@ -303,17 +303,54 @@ function arcata(B,xa,xb,z,yi,w,d,u0,u1,su,col,r){ arcata0(MUTO,xa,xb,z,yi,w,d,u0
    capo: 0 arco intero; 1 l'attacco sta sul pilastro di sinistra, -1 su quello di destra */
 var GHI=.056;
 function curvaFuori(e,R){ var q=(R+e)/(R+GHI); return q>=1?0:(R*.92+GHI)*Math.sqrt(1-q*q); }      // quanto è alta sull'imposta la curva di fuori, a distanza e dal filo dell'arco verso il pilastro (negativa: verso il vuoto)
-function arcoPieno(B,c,R,z,yi,d,capo,su,col,s,tl){ var V=RV(), h2=V.h2, tA=Math.acos(R/(R+GHI)), M=capo<0?-1:1, nf=capo?4:1, fette=[], i, j, n=16;
+/* 28 dicembre 2026 (l'utente: «Migliora pilastro rotto Giulia»; i giudici: «lame», «lamiere piegate», «senza nucleo»): ciò che resta di un arco caduto non finisce più a filo ma a denti. La ghiera sporge intera, con tutto il suo spessore, e si
+   rompe mattone per mattone: cinque fette nella profondità e tre nello spessore, ognuna lunga a modo suo, col letto di malta in vista; dietro la ghiera sporge il calcestruzzo del muro. Quanto ne resti (al più 75 cm nel vuoto) è schema */
+var MALTA_R=RM.col(0xc6b596);
+function attaccoRotto(B,c,R,z,yi,d,M,col,s,tl){ var V=RV(), H=V.h2, N=V.NUCLEO, tA=Math.acos(R/(R+GHI)), PA=tl?Math.PI/32:Math.PI/84, nf=tl?3:5, RR=[0,.019,.038,GHI], rC=GHI+.034, l0=B.lt, i, j, k, E=[], ZZ=[z-d/2-.0012];
+  function P(t,rr,zz){ return [c-M*(R+rr)*Math.cos(t), yi+(R*.92+rr)*Math.sin(t), zz]; }
+  function q4(a,b,e,g,nx,ny,nz,cl){ var ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2], vx=e[0]-a[0], vy=e[1]-a[1], vz=e[2]-a[2]; if((uy*vz-uz*vy)*nx+(uz*vx-ux*vz)*ny+(ux*vy-uy*vx)*nz>=0) B.quad(a,b,e,g,cl); else B.quad(a,g,e,b,cl); }
+  for(j=1;j<nf;j++) ZZ.push(z-d/2+d*(j+(H(j,s+71)-.5)*.35)/nf); ZZ.push(z+d/2+.0012);
+  var kA=Math.ceil(tA/PA), pende=H(s,72)<.5?-1:1, ce=Math.ceil(tl?1:3);      // la rottura pende da una parte
+  for(j=0;j<nf;j++){ E.push([]); var b0=kA+(tl?1:2)+Math.round((tl?1.5:4)*(.5+.5*pende*(2*j/(nf-1)-1))); for(i=0;i<3;i++) E[j].push(b0+Math.round((H(j*3+i,s+73)-.4)*(tl?1.5:5))+(i===2?-ce+1:0)); for(i=0;i<3;i++) E[j][i]=Math.max(kA,E[j][i]); E[j].push(Math.floor(tA/PA)); }
+  function su(k){ return Math.min(rC*(.88+.2*H(k,s+75)),R/Math.cos(Math.min(1.4,k*PA))-R); }      // il calcestruzzo dietro la ghiera, che comincia dal filo del pilastro
+  function strato(i,k,alto){ return i<3?(alto?RR[i+1]:RR[i]):alto?Math.max(GHI,su(k)):GHI; }
+  function mat(h0){ return h0<.4?MT:h0<.7?MT2:h0<.85?MT4:MT3; }
+  function fianco(i,k0,k1,zz,nz){ for(var k=k0;k<k1;k++){ if(i===3){ B.lt=V.TIPO; if(su(k+1)>GHI+1e-4) q4(P(k*PA,GHI,zz),P((k+1)*PA,GHI,zz),P((k+1)*PA,strato(3,k+1,1),zz),P(k*PA,strato(3,k,1),zz),0,0,nz,N[Math.floor(4*H(k,s+76))]); continue; }
+      B.lt=.4865; var h0=H(k*3+nz,s), t0=k*PA, tm=t0+PA*(tl?1:.66+.08*h0), t1=t0+PA; q4(P(t0,RR[i],zz),P(tm,RR[i],zz),P(tm,RR[i+1],zz),P(t0,RR[i+1],zz),0,0,nz,mat(h0)); if(!tl) q4(P(tm,RR[i],zz),P(t1,RR[i],zz),P(t1,RR[i+1],zz),P(tm,RR[i+1],zz),0,0,nz,MALTA_R); } }
+  for(j=0;j<nf;j++){ var zA=ZZ[j], zB=ZZ[j+1], e=E[j]; for(i=0;i<4;i++){ var te=e[i]*PA, da=i<3?0:Math.floor(tA/PA);
+      if(e[i]>da){ if(!j) fianco(i,da,e[i],zA,-1); if(j===nf-1) fianco(i,da,e[i],zB,1); if(j<nf-1){ var f2=E[j+1][i]; if(f2!==e[i]) fianco(i,Math.min(f2,e[i]),Math.max(f2,e[i]),zB,e[i]>f2?1:-1); } }
+      var ra=strato(i,e[i],0), rb=strato(i,e[i],1); if(rb-ra>1e-4){ B.lt=V.TIPO; q4(P(te,ra,zA),P(te,rb,zA),P(te,rb,zB),P(te,ra,zB),M*Math.sin(te),Math.cos(te),0,N[Math.floor(4*H(j*4+i,s+78))]); }      // la testa: il letto di malta o la rottura viva
+      var sopra=i<3?Math.max(e[i+1],kA):Math.max(kA,da); for(k=sopra;k<e[i];k++){ B.lt=V.TIPO; var tm=(k+.5)*PA; q4(P(k*PA,strato(i,k,1),zA),P((k+1)*PA,strato(i,k+1,1),zA),P((k+1)*PA,strato(i,k+1,1),zB),P(k*PA,strato(i,k,1),zB),-M*Math.cos(tm),Math.sin(tm),0,N[Math.floor(4*H(k*3+j,s+79))]); }      // il dorso scoperto, coi resti del calcestruzzo
+      var dove=i?e[i-1]:0, passo=i?1:tl?4:5; for(k=dove;k<e[i];k+=passo){ var k1=Math.min(e[i],k+passo), tn=(k+k1)/2*PA; B.lt=i?.4865:l0; q4(P(k*PA,strato(i,k,0),zA),P(k1*PA,strato(i,k1,0),zA),P(k1*PA,strato(i,k1,0),zB),P(k*PA,strato(i,k,0),zB),M*Math.cos(tn),-Math.sin(tn),0,i?mat(H(k*3+j,s+80)):col); } } }      // di sotto: l'intradosso, e la pancia dei mattoni che sporgono
+  /* il muro dietro la ghiera (28 dicembre 2026; i giudici: «vuoto a V», «lame divaricate»): fra il filo del pilastro e il dorso dell'arco resta attaccata la muratura, con la cortina a denti vicino al pilastro e poi il nucleo, che scende a ripiani fino alla punta rotta */
+  var nx=tl?4:8, xp=c-M*R, F=.10+.05*H(s,91), yf=function(x){ return yi+curvaFuori(-x,R); };
+  for(j=0;j<nf;j++){ var X=R-(R+GHI)*Math.cos(E[j][2]*PA)-.004-.02*H(j,s+92), z0=ZZ[j]+(j?0:.0016), z9=ZZ[j+1]-(j<nf-1?0:.0016), y9=null, nc=Math.round(nx*(.35+.35*H(j<nf/2?0:1,s+93))); if(X<.015) continue;
+    for(k=0;k<nx;k++){ var x0=k?X*k/nx:.0003, x1=X*(k+1)/nx, xm=(x0+x1)/2, yt=Math.max(yf(x1)+.006,yf(0)+F*(1-.8*Math.pow(xm/X,1.4))+.03*(H(k*5+j,s+94)-.5)), cort=k<nc&&(!j||j===nf-1), r0=cort?0:.006+.008*H(k+j*3,s+95), A=function(x,y,zz){ return [xp+M*x,y,zz]; };
+      yt=Math.max(yf(x1)+.006,yi+Math.round((yt-yi)/.0116)*.0116); var za=z0+(j?0:r0), zb=z9-(j<nf-1?0:r0), cl=cort?col:N[Math.floor(4*H(k*3+j,s+96))]; B.lt=cort?l0:V.TIPO;
+      if(!j) q4(A(x0,yf(x0),za),A(x1,yf(x1),za),A(x1,yt,za),A(x0,yt,za),0,0,-1,cl); if(j===nf-1) q4(A(x0,yf(x0),zb),A(x1,yf(x1),zb),A(x1,yt,zb),A(x0,yt,zb),0,0,1,cl);
+      B.lt=V.TIPO; cl=N[Math.floor(4*H(k*3+j,s+97))]; q4(A(x0,yt,za),A(x1,yt,za),A(x1,yt,zb),A(x0,yt,zb),0,1,0,cl);
+      if(j) q4(A(x0,yf(x0),z0),A(x1,yf(x1),z0),A(x1,yt,z0),A(x0,yt,z0),0,0,-1,cl); if(j<nf-1) q4(A(x0,yf(x0),z9),A(x1,yf(x1),z9),A(x1,yt,z9),A(x0,yt,z9),0,0,1,cl);
+      if(!k) q4(A(x0,yf(0),za),A(x0,yt,za),A(x0,yt,zb),A(x0,yf(0),zb),-M,0,0,cl); else if(Math.abs(y9-yt)>1e-4) q4(A(x0,Math.min(y9,yt),za),A(x0,Math.max(y9,yt),za),A(x0,Math.max(y9,yt),zb),A(x0,Math.min(y9,yt),zb),y9>yt?M:-M,0,0,cl);
+      if(k===nx-1) q4(A(x1,yf(x1),za),A(x1,yt,za),A(x1,yt,zb),A(x1,yf(x1),zb),M,0,0,cl); y9=yt; } }
+  B.lt=l0; }
+/* l'imposta: una cornice bassa a due listelli, sbocconcellata; sporge 11 cm (prima 17, a spigoli vivi: i giudici «lastra sporgente», «lamiera»). Profilo e rotture sono schema */
+function imposta(B,x,y,z,w,d,s){ var H=RV().h2, l0=B.lt, tl=!!(RM.piccolo||RM.telDef), Q=[[-1,-1],[1,-1],[1,1],[-1,1]], C=[RM.col(0xcfc6b2),RM.col(0xc4baa5),RM.col(0xb8ad97)];
+  function giro(sp,k){ var o=[], i; for(i=0;i<4;i++){ var a=Q[i], b=Q[(i+1)%4], A=[a[0]*(w/2+sp),a[1]*(d/2+sp)], D=[b[0]*(w/2+sp),b[1]*(d/2+sp)], L=Math.hypot(D[0]-A[0],D[1]-A[1]), ux=(D[0]-A[0])/L, uz=(D[1]-A[1])/L, c0=k*(.004+.030*Math.pow(H(i,s+1),2)), c1=k*(.004+.030*Math.pow(H((i+1)%4+9,s+1),2)), m=L*(.3+.35*H(i,s+3)), lg=.018+.03*H(i,s+4), pr=k*sp*(H(i,s+5)<.55?.35+.6*H(i,s+6):.05);
+      o.push([A[0]+ux*c0,A[1]+uz*c0]); if(!tl) o.push([A[0]+ux*(m-lg),A[1]+uz*(m-lg)],[A[0]+ux*m-uz*pr,A[1]+uz*m+ux*pr],[A[0]+ux*(m+lg*.8)-uz*pr*.6,A[1]+uz*(m+lg*.8)+ux*pr*.6],[A[0]+ux*Math.min(L-c1-.004,m+lg*1.7),A[1]+uz*Math.min(L-c1-.004,m+lg*1.7)]); o.push([D[0]-ux*c1,D[1]-uz*c1]); } return o; }
+  var g0=giro(.003,0), g1=giro(.006,.5), g2=giro(.009,1), n=g2.length, i, an=(H(s,7)-.5)*.05, ca=Math.cos(an), sa=Math.sin(an); function V(p,h){ return [x+p[0]*ca+p[1]*sa,y+h,z-p[0]*sa+p[1]*ca]; }
+  B.lt=.4795; for(i=0;i<n;i++){ var j=(i+1)%n, cl=C[Math.floor(3*H(i,s+8))], a=[g0,0,g1,.004,g1,.011,g2,.0125,g2,.024+.0], q; for(q=0;q<8;q+=2) B.quad(V(a[q][i],a[q+1]),V(a[q+2][i],a[q+3]),V(a[q+2][j],a[q+3]),V(a[q][j],a[q+1]),cl); B.tri(V(g2[i],.024),V([0,0],.0245),V(g2[j],.024),C[0]); B.tri(V(g0[j],0),V([0,0],0),V(g0[i],0),C[2]); }
+  B.lt=l0; }
+function arcoPieno(B,c,R,z,yi,d,capo,su,col,s,tl){ if(capo){ if(tl) attaccoRotto(B,c,R,z,yi,d,capo<0?-1:1,col,s,false); else { B.lontano(function(B){ attaccoRotto(B,c,R,z,yi,d,capo<0?-1:1,col,s,true); }); B.medioFine(function(B){ attaccoRotto(B,c,R,z,yi,d,capo<0?-1:1,col,s,false); }); } return; } var V=RV(), h2=V.h2, tA=Math.acos(R/(R+GHI)), M=capo<0?-1:1, nf=capo?4:1, fette=[], i, j, n=16;
   function P(t,rr,zz){ return [c-M*(R+rr)*Math.cos(t), yi+(R*.92+rr)*Math.sin(t), zz]; }
   if(!capo){ var U=[], a0=c-R, fu=function(u){ return yi+curvaFuori(Math.abs(a0+u-c)-R,R); }; for(i=0;i<=n;i++) U.push(c-(R+GHI)*Math.cos(tA+(Math.PI-2*tA)*i/n)-a0); U[0]=0; U[n]=2*R;
-    V.corpo(B,[a0,z],[c+R,z],d,0,function(u){ return Math.max(fu(u)+.03,su(a0+u)); },{seme:s, col:col, U:U, perdita:.34, sotto:function(u){ return fu(u)-.004; }, chiusi:[false,false]}); }
+    V.corpo(B,[a0,z],[c+R,z],d,0,function(u){ return Math.max(fu(u)+.03,su(a0+u)); },{seme:s, col:col, U:U, liscio:su.liscio, perdita:.34, sotto:function(u){ return fu(u)-.004; }, chiusi:[false,false]}); }
   for(j=0;j<nf;j++) fette.push(capo?tA*(nf>1?.62+.36*h2(j,s+60):.85):Math.PI);
-  function disegna(B,fine){ var K=fine?(tl?32:84):14, l0=B.lt, k, q, ex, tE, zA, zB;
+  function disegna(B,fine){ var K=fine?(tl?64:84):14, l0=B.lt, k, q, ex, tE, zA, zB;
     function q4(a,b,e,g,nx,ny,nz,cl){ var ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2], vx=e[0]-a[0], vy=e[1]-a[1], vz=e[2]-a[2]; if((uy*vz-uz*vy)*nx+(uz*vx-ux*vz)*ny+(ux*vy-uy*vx)*nz>=0) B.quad(a,b,e,g,cl); else B.quad(a,g,e,b,cl); }
     function r0(t,te){ return !capo||t<te-1e-6?0:Math.min(GHI,R/Math.cos(t)-R); }      // oltre la rottura resta solo ciò che sta sopra il pilastro
     B.lt=.4865; for(q=-1;q<=1;q+=2){ ex=z+q*(d/2+.0012); tE=fette[q<0?0:nf-1]; var fin=capo?tA:Math.PI, faccia=function(ta,tb,cl){ if(tb-ta<1e-5) return; var ra=r0(ta,tE), rb=r0(tb-2e-6,tE); q4(P(ta,ra,ex),P(tb,rb,ex),P(tb,GHI,ex),P(ta,GHI,ex),0,0,q,cl); };
-      for(k=0;k*Math.PI/K<fin-1e-6;k++){ var h0=h2(k*3+q,s), t0=k*Math.PI/K, t1=Math.min(fin,(k+1)*Math.PI/K), tm=fine?t0+Math.PI/K*(.83+.06*h0):t1, cl=h0<.4?MT:h0<.7?MT2:h0<.85?MT4:MT3, pz=[[t0,Math.min(tm,t1),cl]]; if(fine&&t1>tm) pz.push([tm,t1,MALTA_G]);
-        if(fine) q4(P(t0,GHI,ex),P(t1,GHI,ex),P(t1,GHI,ex-q*.004),P(t0,GHI,ex-q*.004),-M*Math.cos(t0),Math.sin(t0),0,MALTA_G);      // l'orlo di fuori, che entra nel muro
+      for(k=0;k*Math.PI/K<fin-1e-6;k++){ var h0=h2(k*3+q,s), t0=k*Math.PI/K, t1=Math.min(fin,(k+1)*Math.PI/K), tm=fine?t0+Math.PI/K*(.66+.08*h0):t1, cl=h0<.4?MT:h0<.7?MT2:h0<.85?MT4:MT3, pz=[[t0,Math.min(tm,t1),cl]]; if(fine&&t1>tm) pz.push([tm,t1,MALTA_R]);
+        if(fine) q4(P(t0,GHI,ex),P(t1,GHI,ex),P(t1,GHI,ex-q*.004),P(t0,GHI,ex-q*.004),-M*Math.cos(t0),Math.sin(t0),0,MALTA_R);      // l'orlo di fuori, che entra nel muro
         pz.forEach(function(p){ if(capo&&p[0]<tE&&p[1]>tE){ faccia(p[0],tE,p[2]); faccia(tE,p[1],p[2]); } else faccia(p[0],p[1],p[2]); }); } }
     for(j=0;j<nf;j++){ tE=fette[j]; zA=z-d/2+d*j/nf-(j?0:.0012); zB=z-d/2+d*(j+1)/nf+(j<nf-1?0:.0012); var m=tl?Math.ceil(tE*K/Math.PI-1e-6):capo?(fine?5:3):(fine?20:10); B.lt=l0;
       for(k=0;k<m;k++){ var u0=tl?k*Math.PI/K:tE*k/m, u1=tl?Math.min(tE,(k+1)*Math.PI/K):tE*(k+1)/m, um=(u0+u1)/2; q4(P(u0,0,zA),P(u1,0,zA),P(u1,0,zB),P(u0,0,zB),M*Math.cos(um),-Math.sin(um),0,col); }      // l'intradosso
@@ -327,8 +364,8 @@ function arcoPieno(B,c,R,z,yi,d,capo,su,col,s,tl){ var V=RV(), h2=V.h2, tA=Math.
    da quella parte l'arco è caduto e il muro scende rotto verso il vuoto */
 function rinfianco(B,x,z,yi,w,d,su,col,capo,R,attacco){ var s=semeDi(x,z,w+.5), a=x-w/2, k=.42+.3*RV().h2(s,5);
   if(B.archiPieni&&R){ var sx=capo!==-1||attacco, dx=capo!==1||attacco, G=[0,.08,.22,.42,.68,1].map(function(q){ return q*GHI; }), Uw=G.concat(G.map(function(q){ return w-q; }).reverse());      // R: raggio degli archi vicini; attacco: dalla parte caduta resta l'attacco dell'arco
-    RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+.2,h-(h-yi)*k*q*q); },{seme:s, col:col, U:Uw, perdita:.34, sotto:function(u){ return yi+Math.max(0,Math.max(sx?curvaFuori(u,R):0,dx?curvaFuori(w-u,R):0)-.004); }, chiusi:[capo<0,capo>0]}); return; }
-  RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+(capo?.21:.05),h-(h-yi)*k*q*q); },{seme:s, col:col, passo:.03, perdita:.34, sotto:function(){ return yi; }, chiusi:[capo<0,capo>0]}); }
+    RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+.2,h-(h-yi)*k*(su.liscio?(q>.55?.9:0):q*q)); },{seme:s, col:col, U:Uw, liscio:su.liscio, perdita:.34, sotto:function(u){ return yi+Math.max(0,Math.max(sx?curvaFuori(u,R):0,dx?curvaFuori(w-u,R):0)-.004); }, chiusi:[capo<0,capo>0]}); return; }
+  RV().corpo(B,[a,z],[x+w/2,z],d,0,function(u){ var q=capo?(capo<0?1-u/w:u/w):0, h=su(a+u); return Math.max(yi+(capo?.21:.05),h-(h-yi)*k*q*q); },{seme:s, col:col, passo:.03, liscio:su.liscio, perdita:.34, sotto:function(){ return yi; }, chiusi:[capo<0,capo>0]}); }
 /* un pezzo caduto: un solido inclinato come è finito */
 function pezzo(B,w,h,d,x,y,z,col,rx,ry,rz){ var g=new THREE.BoxGeometry(w,h,d); g.rotateX(rx); g.rotateZ(rz); g.rotateY(ry); g.translate(x,y,z); B.geo(g,col); }
 /* un mucchio di macerie (25 dicembre 2026, seconda mano): come i cumuli già approvati dei monumenti crollati (js/monumenti.js): un dosso basso e storto di terra, a maglia fitta e liscia (mai più di 75 cm,
@@ -367,13 +404,13 @@ function dosso(B,x,z,y0,rx,rz,h,r){ var tl=!!(RM.piccolo||RM.telDef), st=tl?.065
     if(v.every(function(q){ return giu[q]; })) via=true;      // tutta dentro un altro mucchio
     if(via) continue;
     v.forEach(function(q){ var yy=pos[3*q+1]; P.push(pos[3*q],yy<y0+.0095?y0-.09:yy,pos[3*q+2]); N.push(nor[3*q],nor[3*q+1],nor[3*q+2]); K.push(col[3*q],col[3*q+1],col[3*q+2]); }); }      // l'orlo entra nel suolo
-  g.dispose(); if(P.length){ var m=new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); m.setAttribute('color',new THREE.Float32BufferAttribute(K,3)); B.lt=2; B.geo(m,TE); B.lt=l0; }
+  g.dispose(); if(P.length){ var m=new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); m.setAttribute('color',new THREE.Float32BufferAttribute(K,3)); B.lt=2.25; B.geo(m,TE); B.lt=l0; }
   (B.dossi||(B.dossi=[])).push([y0,alt]); return alt; }
 function cima(B,x,z,y){ var D=B.dossi||[], i, q; for(i=0;i<D.length;i++){ q=D[i][1](x,z); if(q>.003&&D[i][0]+q>y) y=D[i][0]+q; } return y; }      // un pezzo sta sulla superficie che si vede, non dentro il mucchio vicino
 function mucchio(B,x,z,y0,rx,rz,h,col,r,extra){ var tl=!!(RM.piccolo||RM.telDef), i, l0=B.lt, sc=Math.min(1.5,.55+rx*2);
   if(r()<.6){ var e=r()*6.28; prato(B,x+Math.cos(e)*rx*1.15,z+Math.sin(e)*rz*1.15,y0+.0085,rx*.4,rz*.36,r); }
   var alt=dosso(B,x,z,y0,rx,rz,h,r), valle=r()*6.28, n=tl?6+Math.floor(r()*3):Math.round((14+Math.floor(r()*4))*Math.min(1,.55+sc*.45)), MATT=[MT,MT2,MT3,MT2];
-  B.lt=.48;
+  B.lt=.4795;
   for(i=0;i<n;i++){ var zona=r(), t=zona<.35?r()*6.28:zona<.72?valle+(r()-.5)*2:r()*6.28, q=zona<.35?Math.sqrt(r())*.45:zona<.72?.62+.42*r():Math.sqrt(r()), px=x+Math.cos(t)*rx*q*1.12, pz=z+Math.sin(t)*rz*q*1.12, ys=cima(B,px,pz,y0+Math.max(0,alt(px,pz))), tipo=r(), w, hp, dp, c;
     if(tipo<.62){ var mezzo=r()<.35?.55:1; w=(.034+.026*r())*mezzo; hp=.0085+.0035*r(); dp=.018+.01*r(); c=MATT[Math.floor(r()*4)]; }
     else if(tipo<.8){ w=.03+.028*r(); hp=.012+.011*r(); dp=.022+.018*r(); c=r()<.6?TRB:TU; }
@@ -401,27 +438,71 @@ function falda(B,x0,x1,ya,za,yb,zb,r){ var l0=B.lt; B.lt=-.52; var i, n=Math.rou
 /* ===================================================== EMILIA DOPO IL 410 ===================================================== */
 /* sala scoperta con circa 1 m di terra e macerie, muro di mattoni dietro le botteghe, colonnato di granito rosso sulla fronte fra le due testate doriche (la data è discussa: dopo il 410 per i più,
    Diocleziano per Lipps), e dal 790 la casa di tufo e peperino. La testata verso la Curia e l'avancorpo restano in piedi in tutti gli anni. */
-function emiliaRovina(B,casa){ var r=RM.casuale(410), tel=RM.piccolo, i, x, h, z;
-  prisma(B,SALA,0,.1,TERRA);                                                                                                              // la terra e le macerie sul pavimento: un metro
+/* il metro di terra e macerie della sala dell'Emilia (dossier: «sala scoperta con circa 1 m di terra e macerie»): dossi veri fra 40 cm e 1,3 m, più alti contro i muri. La forma dei dossi è schema */
+function terraSala(B){ var V=RV(), H=V.h2, tl=!!(RM.piccolo||RM.telDef), nx=tl?36:60, nz=tl?12:19, z0=-1.29, z1=1.245, pos=[], col=[], ind=[], c=new THREE.Color(), l0=B.lt, i, k;
+  var TE=RM.col(0x83745f), SU=RM.col(0x9b8c74), MAl=RM.col(0x9b9485), MAT=RM.col(0x8f6a52), ER=RM.col(0x6f744a), SCU=RM.col(0x6a5c4a);
+  for(k=0;k<=nz;k++){ var z=z0+(z1-z0)*k/nz, xa=-4.27-.63*(z+1.31)/2.64+.12, xb=EE-.24; for(i=0;i<=nx;i++){ var x=xa+(xb-xa)*i/nx+(i&&i<nx?(H(i,k+5)-.5)*.035:0), zz=z+(k&&k<nz?(H(k,i+9)-.5)*.03:0);
+      var muri=.055*Math.exp(-(zz-z0)/.22)+.06*Math.exp(-(z1-zz)/.22)+.05*Math.exp(-(x-xa)/.25)+.05*Math.exp(-(xb-x)/.25), a=V.onda(x*1.5,zz*2.1,611), b=V.onda(x*4.3,zz*4.7,612);
+      var y=.043+Math.max(0,a-.4)*.24+(b-.5)*.03+muri*(.5+V.onda(x*2.7,zz,613)); y=Math.max(.043,Math.min(.14,y));
+      pos.push(x,y,zz); var m=H(i*13+k*71,3); c.copy(TE).lerp(SU,Math.min(1,Math.max(0,(y-.04)*11))).lerp(SCU,Math.max(0,.55-b)*1.4); if(V.onda(x*3.3,zz*3.9,614)>.63) c.lerp(ER,.65); if(m<.08) c.lerp(MAl,.7); else if(m<.16) c.lerp(MAT,.7); col.push(c.r,c.g,c.b); } }
+  var W=nx+1; for(k=0;k<nz;k++) for(i=0;i<nx;i++){ var A=k*W+i; ind.push(A,A+W,A+W+1,A,A+W+1,A+1); }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(ind); g.computeVertexNormals(); var g2=g.toNonIndexed(); g.dispose(); B.lt=2.25; B.geo(g2,TE); B.lt=l0; }
+/* le travi bruciate del tetto e le tegole, in tre mucchi (l'incendio è del 410 circa: il resto è schema) */
+function crolloTetto(B){ var H=RV().h2, l0=B.lt, i;
+  [[-2.75,-.45,.4],[.55,.3,-.7],[3.05,-.35,1.1]].forEach(function(q,j){ var s=640+j*31; monte(B,q[0],q[1],.06,.42,.3,.1,s);
+    for(i=0;i<(j===1?5:7);i++){ var lx=.45+.5*H(s+i,1), P=posa(q[0]+(H(s+i,2)-.5)*.35,.15+.011*i,q[1]+(H(s+i,3)-.5)*.25,q[2]+(H(s+i,4)-.5)*2.2,(H(s+i,5)-.5)*.2,(H(s+i,6)-.5)*.34); B.lt=.4865; cassa(B,P,-lx/2,lx*.34,-.024,.024,-.027,.027,CARB); cassa(B,P,lx*.34,lx/2,-.02,.014,-.018,.022,CARB); }
+    B.lt=.4865; for(i=0;i<(RM.piccolo||RM.telDef?14:28);i++){ var a=6.3*H(s+i,7), d=Math.sqrt(H(s+i,8))*.24, T=posa(q[0]+.34*(j===1?-1:1)+Math.cos(a)*d,.135+.085*(1-d/.24)*H(s+i,9)+.0047*(i%4),q[1]+.1+Math.sin(a)*d*.8,H(s+i,10)*6.3,(H(s+i,11)-.5)*.9,(H(s+i,12)-.5)*.9); cassa(B,T,-.033,.033,0,.011,-.024,.024,i%3?COPPI:(i%2?COCCIO:RM.col(0x8f5139))); } });
+  B.lt=l0; }
+/* Una scala di tre gradini, un ripiano largo e altri quattro. Le strisce di terra entrano nelle lacune dei gradini. */
+function gradiniRotti(B,zf,xs,xe,y0){ var H=RV().h2, l0=B.lt, Z=[0,.031,.064,.109,.195,.227,.259,.297], N=(RM.piccolo||RM.telDef)?27:42, X=[], i,j;
+  var MAU=RM.col(0xb9b4a7), MAS=RM.col(0xa6a090), TE=RM.col(0x887563);
+  var dossi=[[-3.48,.61],[-2.08,.40],[-.65,.53],[1.39,.38],[3.04,.60]];
+  function terra(x,z){ var t=0; dossi.forEach(function(q,k){ var c=q[0]+(z-.13)*(.8-1.6*H(k,141)), w=q[1]*(.77+.35*H(k,142)+z*.8);
+      t=Math.max(t,1-Math.abs(x-c)/w); }); return t; }
+  function punto(i,j,davanti){ var x=X[j], z=Z[i], f=terra(x,z), y=y0*(7-i)/7, ys=y0*(1-z/.297);
+    if(i>0&&i<Z.length-1) z+=.018*f+(H(i*43+j,146)-.5)*(.005+.014*f);
+    if(davanti){ var avanti=Z[i+1]; f=terra(x,avanti); ys=y0*(1-avanti/.297); z=avanti;
+      if(i+1<Z.length-1) z+=.018*f+(H((i+1)*43+j,146)-.5)*(.005+.014*f); }
+    return [x,y+(ys-y)*Math.min(1,f*1.6)+(i>0?(H(i*43+j,149)-.5)*.006:0),zf+z]; }
+  for(j=0;j<=N;j++) X.push(xs+(xe-xs)*j/N+(j&&j<N?(H(j,144)-.5)*.65*(xe-xs)/N:0));
+  for(i=0;i<7;i++) for(j=0;j<N;j++){ var x=(X[j]+X[j+1])/2, f=terra(x,(Z[i]+Z[i+1])/2), a=punto(i,j,false), b=punto(i,j+1,false), c=punto(i,j+1,true), d=punto(i,j,true), sporco=Math.min(.83,Math.max(0,(f-.10)*1.3)), tinta=(H(i*43+j,147)<.30?MAU:MA2).clone().lerp(TE,sporco);
+    B.lt=.37; B.quad(d,c,b,a,tinta);
+    var e=i<6?punto(i+1,j,false):[d[0],0,d[2]], f1=i<6?punto(i+1,j+1,false):[c[0],0,c[2]];
+    if(Math.max(d[1]-e[1],c[1]-f1[1])>.001){ B.quad(e,f1,c,d,(H(i*43+j,148)<.5?MAU:MAS).clone().lerp(TE,sporco)); }
+    if(j===0) B.quad([a[0],0,a[2]],[d[0],0,d[2]],d,a,tinta);
+    if(j===N-1) B.quad([c[0],0,c[2]],[b[0],0,b[2]],b,c,tinta); }
+  B.lt=l0; }
+function V_TIPO(){ return RV().TIPO; }
+function emiliaRovina(B,casa){ var SETTI=[], r=RM.casuale(410), tel=RM.piccolo, i, x, h, z;
+  prisma(B,SALA,0,casa?.03:.1,TERRA); if(casa) terraSala(B);                                                                                                              // la terra e le macerie sul pavimento: un metro
   for(i=0;i<11;i++){ x=-4+i*.83+r()*.4; z=-.85+1.7*r(); prato(B,x,z,.1045,.28+.3*r(),.2+.2*r(),r); }
-  for(i=0;i<(tel?10:18);i++){ x=-4.2+8.6*r(); z=(i%3===0)?.95-.2*r():(i%3===1)?-1.05+.25*r():-.8+1.6*r(); mucchio(B,x,z,.095,.2+.25*r(),.14+.16*r(),.07+.14*r(),(i%2)?NUC:TERRA,r,i%4===0?1:i%5===0?2:0); }
+  for(i=0;i<(tel?10:18);i++){ x=-4.2+8.6*r(); z=(i%3===0)?.95-.2*r():(i%3===1)?-1.05+.25*r():-.8+1.6*r(); mucchio(B,x,z,casa?.075:.095,.2+.25*r(),.14+.16*r(),.07+.14*r(),(i%2)?NUC:TERRA,r,i%4===0?1:i%5===0?2:0); }
   for(i=0;i<16;i++){ x=-4.2+i*.57; [-.55,.55].forEach(function(z){ var a=r(); if(a<.55) B.cilindro(.07,.07+.3*r()*r(),x+(r()-.5)*.08,.06,z,AFR,.063,tel?6:8); else if(a<.68) rocchio(B,x+.15*r(),z+(r()-.5)*.4,.1,.062,.25+.3*r(),AFR,r); }); }      // i monconi delle colonne di africano, in gran parte sepolti, e qualche fusto caduto
   muro(B,WN,-1.35,EE,-1.35,.14,0,cresta(r,EE-WN,.14,.8),TR,r);                                                                              // il muro nord, più basso (fino a 8-9 m)
-  muro(B,-4.9,1.3,EE-.02,1.3,.11,0,cresta(r,EE+4.9,.45,1.02),MT,r);                                                                          // il muro di mattoni dietro le botteghe, a cima irregolare (6-12 m: SCHEMA, dura fino all'847)
+  var cm=cresta(r,EE+4.9,.45,1.02); cm.vero=function(u){ var x=-4.9+u, h=.9+.05*(RV().onda(x*1.6,.5,66)-.5); [[-3.6,-2.9,.5],[-2.9,-2.75,1.06],[-.8,-.62,.55],[-.62,.12,.27],[.12,.3,.6],[2.05,2.2,1.05],[2.2,2.75,.46],[3.6,4.2,.7]].forEach(function(q){ if(x>=q[0]&&x<q[1]) h=q[2]; }); return h; }; cm.vero.liscio=true; if(!casa) delete cm.vero; muro(B,-4.9,1.3,EE-.02,1.3,casa?.14:.11,0,cm,MT,r);                                                                          // il muro di mattoni dietro le botteghe, a cima irregolare (6-12 m: SCHEMA, dura fino all'847)
   muro(B,EE-.12,-1.3,EE-.12,1.28,.22,0,cresta(r,2.6,.2,.7),TR,r);
   muro(B,-4.27,-1.31,-4.9,1.33,.2,0,cresta(r,2.7,.25,.85),TR,r);
-  for(i=0;i<6;i++) B.scatola(.5+.8*r(),.07,.07,-3.6+7.2*r(),.1,-.85+1.7*r(),CARB,r()*3.14);
+  for(i=0;i<6;i++) (casa?MUTO:B).scatola(.5+.8*r(),.07,.07,-3.6+7.2*r(),.1,-.85+1.7*r(),CARB,r()*3.14);
+  if(casa) crolloTetto(B);
   /* le botteghe: tramezzi di tufo alti verso il muro di dietro e calati verso il portico, sulla fronte qualche tratto e qualche porta con l'architrave */
   prisma(B,pianta(ZA+.06,ZT),0,.03,TERRA);
   var xe0=casa?.5:XA0, x00=xw(ZT)+.25, passo=(xe0-x00)/12;
   for(i=0;i<=12;i++){ x=x00+i*passo+(r()-.5)*.03; var h0=.3+.55*r(), h1=.05+.3*r(); (function(h0,h1){ var onda=cresta(r,.75,-.07,.07), hf=function(s){ return Math.max(.04,h0+(h1-h0)*s/.7+onda(s)); }, a=RV().h2(i,61), b=RV().h2(i,62), dov=.12+.42*a, giu=.05+.16*b;      // 27 dicembre 2026: i tramezzi calavano dritti e parevano dodici scale uguali; ora ognuno resta alto fino a dove si è rotto, poi scende in poco spazio
-      hf.vero=function(s){ var t=Math.max(0,Math.min(1,(s-dov)/giu)); t=t*t*(3-2*t); return Math.max(.05,h0*(.82+.3*b)+(h1-h0*(.82+.3*b))*t+(RV().onda(s*4+i*3,.5,63)-.5)*.1); }; hf.tufo=!!casa; muro(B,x,ZA+.05,x,ZT-.03,.09,0,hf,(i%4===1)?TUF3:TU,r); })(h0,h1); }
+      if(casa){ dov=[.52,.08,.3,.66,.14,.04,.44,.2,.66,.1,.36,.06,.48][i]; giu=.06+.12*b; }      // 28 dicembre 2026 (tre giudici: «setti isolati, tutti di altezza simile»): chi resta alto per tutta la bottega, chi solo un moncone
+      var alti=.24+.62*[.95,.4,.8,1,.3,.12,.9,.55,1,.25,.75,.15,.6][i]+.05*(b-.5), hT=casa?alti:h0*(.82+.3*b), hB=casa?.15+.1*b+.12*h1:h1; hf.spesso=casa?.118+.022*a:0; hf.tono=casa?[.9,.8,.94,.84,.76][i%5]:0; hf.vero=function(s){ var t=Math.max(0,Math.min(1,(s-dov)/giu)); t=t*t*(3-2*t); return Math.max(.05,hT+(hB-hT)*t+(RV().onda(s*4+i*3,.5,63)-.5)*.1); }; hf.tufo=!!casa; hf.calmo=true; SETTI.push([x,hf.vero(.03)]); muro(B,x,ZA+.05,x,ZT-.03,.09,0,hf,(i%4===1)?TUF3:TU,r); })(h0,h1); }
   for(i=0;i<12;i++){ x=x00+i*passo; var a=r();
     if(a<.24&&i>0){ B.scatola(.07,.34,.1,x+.1,0,ZT-.05,TR).scatola(.07,.34,.1,x+passo-.1,0,ZT-.05,TR).scatola(passo-.08,.065,.12,x+passo/2,.34,ZT-.05,TR2,(r()-.5)*.03); var cp=cresta(r,.12,.35,.55); cp.tufo=!!casa; muro(B,x+passo-.14,ZT-.05,x+passo-.02,ZT-.05,.09,0,cp,TU,r); }
     else if(a<.74){ var lw=passo*(.35+.6*r()); var cl=cresta(r,lw,.05,.4); cl.tufo=!!casa; muro(B,x+.04,ZT-.05,Math.min(xe0-.02,x+.04+lw),ZT-.05,.1,0,cl,TU,r); }
     if(r()<.6) mucchio(B,x+passo*(.3+.4*r()),ZA+.2+.4*r(),.025,.12+.12*r(),.1+.1*r(),.05+.09*r(),(i%2)?NUC:TU,r,i%5===2?1:0); }
+  /* 28 dicembre 2026 (i giudici: «il fondo in mattoni è un telo piatto», «setti isolati»): sopra ogni setto il muro di mattoni porta la cicatrice di dove il setto saliva: una striscia di nucleo e, a corsi alterni, le teste dei blocchi rimasti murati. Quante e quanto sporgano è schema */
+  if(casa){ var Hs=RV().h2, l5=B.lt; SETTI.forEach(function(S,i){ var xs5=S[0], j0=Math.max(2,Math.round(S[1]/.06)), hm=cm.vero(xs5+4.9)-.09-.10*Hs(i,501), y5, k5; if(xs5+.05>EE-.1) return;
+      for(k5=j0;k5*.06+.06<hm&&k5<16;k5++){ y5=k5*.06; var lg=.045+.04*Hs(k5+i*17,502), of=(Hs(k5+i*17,503)-.5)*.02; B.lt=V_TIPO(); B.quad([xs5+of-lg,y5,1.3745],[xs5+of+lg,y5,1.3745],[xs5+of+lg,y5+.06,1.3745],[xs5+of-lg,y5+.06,1.3745],RV().NUCLEO[(k5+i)%4]); B.lt=l5;
+        if((k5+i)%2&&Hs(k5+i*17,504)<.86||Hs(k5+i*17,505)<.16){ var wb=.05+.045*Hs(k5+i*17,506), sp5=.03+.075*Math.pow(Hs(k5+i*17,507),1.5)+(k5===j0?.03:0); B.scatola(wb,.056,sp5+.03,xs5+of*1.5,y5+.002,1.35+(sp5+.03)/2,(i%4===1)?TUF3:TUFR,(Hs(k5,508+i)-.5)*.08); } } });
+    [[-3.45,.42,.05],[-.3,.5,.06],[3.1,.44,.05]].forEach(function(q,i){ monte(B,q[0],ZF+.13+.05*Hs(i,511),.006,q[1],.15+.04*Hs(i,512),q[2],1200+i); });
+    for(var n=0;n<16;n++){ var gx=[-3.45,-.3,3.1][n%3]+(Hs(n,514)-.5)*(n<9?1.1:3), gz=ZF+.02+.27*Hs(n,515), gw=.035+.075*Hs(n,516)*Hs(n,517), gy=Math.max(.004,Y0*(1-(gz-ZF)/.297)); pezzo(B,gw*1.5,gw*(.5+.4*Hs(n,518)),gw,gx,gy+gw*.12,gz,n%3?TUFR:MA2,(Hs(n,519)-.5)*.5,Hs(n,520)*6.3,(Hs(n,521)-.5)*.5); }      // 28 dicembre 2026 (i giudici: «mucchi di cubi posati sopra»): blocchi sparsi e mezzi interrati
+    SETTI.forEach(function(S,i){ if(i>11) return; monte(B,S[0]+passo*(.35+.3*Hs(i,530)),1.42+.05*Hs(i,531),.012,passo*(.3+.12*Hs(i,532)),.1+.06*Hs(i,533),.05+.09*Hs(i,534),1260+i); }); }
   /* portico: pavimento, gradini, colonnato di granito rosso su piedistalli di marmo, architrave; il tetto a una falda sta dove lo tiene la casa */
-  var ltP=B.lt; B.lt=.37; gradini(B,ZF,xw(ZF)+.04,XA0-.02,Y0);      // 27 dicembre 2026, sera (i giudici: «la stessa chiazzatura sfocata»): lastre coi giunti, l'erba e i pezzi mancanti dei pavimenti lasciati; la misura delle lastre è schema
+  var ltP=B.lt; B.lt=.37; if(casa) gradiniRotti(B,ZF,xw(ZF)+.04,XA0-.02,Y0); else gradini(B,ZF,xw(ZF)+.04,XA0-.02,Y0);      // 27 dicembre 2026, sera (i giudici: «la stessa chiazzatura sfocata»): lastre coi giunti, l'erba e i pezzi mancanti dei pavimenti lasciati; la misura delle lastre è schema
   prisma(B,pianta(ZT,ZF),0,Y0,MA);
   prisma(B,[[XA0,ZAV],[XA1+.07,ZAV],[XA1+.07,ZF],[XA0,ZF]],0,Y0,MA); B.lt=ltP;
   var r9=RM.casuale(4111); for(i=0;i<=12;i++){ x=x00+i*passo; [-1,1].forEach(function(s){ if(r9()<.3||(i===0&&s<0)||(i===12&&s>0)) return; mucchio(B,x+s*(.075+.03*r9()),ZA+.18+.42*r9(),.022,.05+.05*r9(),.11+.12*r9(),.03+.05*r9(),r9()<.6?TU:NUC,r9,r9()<.4?2:0); }); }      // ai piedi dei tramezzi il tufo che ne è caduto
@@ -433,7 +514,7 @@ function emiliaRovina(B,casa){ var r=RM.casuale(410), tel=RM.piccolo, i, x, h, z
   B.scatola(xe-xs+.11,.052,.09,(xs+xe)/2,yd+hc,zc,MA2); B.scatola(xe-xs+.13,.024,.13,(xs+xe)/2,yd+hc+.05,zc+.01,MA);                                 // architrave e cornice
   var yt=yd+hc+.074;
   if(casa) falda(B,.42,xe+.06,yt-.006,ZF-.012,yt+.13,ZT-.02,r);
-  var l0=B.lt; B.lt=-.52; for(x=xs+.15;x<(casa?.4:xe);x+=pc){ var a=r(); if(a<.55) continue; var lz=a<.75?.3+.2*r():ZF-ZT; var g=new THREE.BoxGeometry(.035,.035,lz); g.rotateX(a<.75?.5:.2); g.rotateY((r()-.5)*.25); g.translate(x+(r()-.5)*.08,yt+.066-(a<.75?.09:0),a<.75?ZT+lz/2:(ZF+ZT)/2-.04); B.geo(g,P.legnoNudo); } B.lt=l0;      // le travi del tetto rimaste, qualcuna spezzata
+  var l0=B.lt; B.lt=-.52; for(x=xs+.15;x<(casa?.4:xe);x+=pc){ var a=r(); if(a<.55) continue; var lz=a<.75?.3+.2*r():ZF-ZT; var g=new THREE.BoxGeometry(.035,.035,lz); g.rotateX(a<.75?.5:.2); g.rotateY((r()-.5)*.25); g.translate(x+(r()-.5)*.08,yt+.066-(a<.75?.09:0),a<.75?ZT+lz/2:(ZF+ZT)/2-.04); (casa?MUTO:B).geo(g,P.legnoNudo); } B.lt=l0;      // le travi del tetto rimaste, qualcuna spezzata
   for(i=0;i<7;i++){ x=xs+(xe-xs)*r(); mucchio(B,x,ZT+.15+.3*r(),Y0-.004,.1+.14*r(),.08+.08*r(),.04+.06*r(),NUC,r,i%3===0?2:i%3===1?1:0); }
   /* l'avancorpo dorico in piedi: terrazza e attico come prima */
   emiliaAvancorpo(B);
@@ -490,7 +571,9 @@ function giulia(B,rov){
   B.scatola(.065,GA-G0,T,GXA-.033,G0,ZN-T/2,MA2); if(!rov) B.scatola(.065,GA-G0,T,GXB+.033,G0,ZN-T/2,MA2);
   var xe=GXA+nb*pas;
   if(!tel){ for(i=0;i<=nb;i++){ x=GXA+pas*i; mezza(B,x,ZN,G0+.02,GA-G0-.034,.046,0,-1); scanal(B,x,ZN,G0+.02,GA-G0-.034,.046,0,-1); baseCapitello(B,x,ZN,G0+.02,GA-.014,.046,0,-1); } }
-  if(!rov||true){ B.dentro(xe+.07,GA,ZN,PI,function(B){ trabeazione(B,xe+.07-(GXA-.07),0,pas,.07); }); }
+  /* nella rovina la trabeazione manca su due campate, coi bordi diritti; il blocco di cornice è a terra davanti (rovine-vere.md, S6: quali campate è schema) */
+  var VIA=[3,8], tratti=!rov?[[GXA-.07,xe+.07]]:[[GXA-.07,GXA+pas*VIA[0]+.02],[GXA+pas*(VIA[0]+1)-.03,GXA+pas*VIA[1]+.05],[GXA+pas*(VIA[1]+1)+.015,xe+.07]];
+  tratti.forEach(function(q){ B.dentro(q[1],GA,ZN,PI,function(B){ trabeazione(B,q[1]-q[0],0,pas,q[1]<xe?0:.07); }); });
   B.fine(function(B){ for(i=0;i<nb;i++){ var xi=GXA+pas*i; B.scatola(.15,.018,.034,xi,G0+.47,ZN-.004,MA).scatola(.15,.018,.034,xi+pas,G0+.47,ZN-.004,MA); } });
   /* i lati corti, otto campate per lato */
   var p2=(ZS-ZN-.08)/8, aw2=p2-.13;
@@ -508,9 +591,9 @@ function giulia(B,rov){
   B.scatola(GL-2*T-.02,GA-G0-.04,.004,XM,G0+.004,ZS-.108,TU.clone().multiplyScalar(.34));
   }
   var sol=rov?[GXW,GXA+nb*pas+.07]:[GXW,GXE];
-  prisma(B,[[sol[0]+T,GZ1+.0],[sol[1]-T,GZ1+.0],[sol[1]-T,ZN+T],[sol[0]+T,ZN+T]].map(function(p){return [p[0],p[1]];}).reverse().reverse(),GA-.04,GT-.02,MA);
-  B.lt=.3; prisma(B,[[sol[0]+T,GZ1],[sol[1]-T,GZ1],[sol[1]-T,ZN+T],[sol[0]+T,ZN+T]],GT-.02,GT,COCCIO); B.lt=lt0;
-  B.dentro(xe+.07,GT,ZN+.03,PI,function(B){ B.scatola(xe+.14-(GXA-.07),.07,.03,(xe+.14-(GXA-.07))/2-.07+.0,0,0,MA); });                  // parapetto basso della terrazza
+  var fette=!rov?[[sol[0]+T,sol[1]-T,ZN+T]]:[[sol[0]+T,tratti[0][1],ZN+T],[tratti[0][1],tratti[1][0],ZN+T+.2],[tratti[1][0],tratti[1][1],ZN+T],[tratti[1][1],tratti[2][0],ZN+T+.24],[tratti[2][0],sol[1]-T,ZN+T]];
+  fette.forEach(function(q){ prisma(B,[[q[0],GZ1],[q[1],GZ1],[q[1],q[2]],[q[0],q[2]]],GA-.04,GT-.02,MA); B.lt=.3; prisma(B,[[q[0],GZ1],[q[1],GZ1],[q[1],q[2]],[q[0],q[2]]],GT-.02,GT,COCCIO); B.lt=lt0; });
+  tratti.forEach(function(q){ var q1=rov?q[1]:xe+.14; B.scatola(q1-q[0],.07,.03,(q[0]+q1)/2,GT,ZN+.03,MA); });                  // parapetto basso della terrazza
   /* piano alto arretrato di una campata: archi dorici-ionici con lesene ioniche, sulla seconda fila (IPOTESI, detta in scheda) */
   var u0=GXA+pas, nu=rov?Math.max(0,nonsta-3):GNB-2;
   if(nu>0){
@@ -557,10 +640,273 @@ function terraSopra(B,x0,z0,x1,z1,y,h,col,s){ var tel=RM.piccolo||RM.telDef, l0=
     if(Math.abs(Math.max(x0+1.2,Math.min(x1-1.2,(I[k][0]+I[j][0])/2))-Math.max(x0+1.2,Math.min(x1-1.2,(I[j][0]+I[(j+1)%N][0])/2)))>1e-5) B.tri([Math.max(x0+1.2,Math.min(x1-1.2,(I[k][0]+I[j][0])/2)),y+h,cz],P(I[j],y+h),[Math.max(x0+1.2,Math.min(x1-1.2,(I[j][0]+I[(j+1)%N][0])/2)),y+h,cz],col); }
   B.lt=l0; }
 /* un ventaglio di terra e calcinacci sceso da un orlo: alto contro il gradino, si allarga e muore sulla strada */
-function frana(B,x,w,za,zb,ya,yb,s,col){ var tel=RM.piccolo||RM.telDef, l0=B.lt, n=tel?6:12, m=tel?3:6, V=RV(), G=[], i, k; B.lt=2;
+function frana(B,x,w,za,zb,ya,yb,s,col){ var tel=RM.piccolo||RM.telDef, l0=B.lt, n=tel?6:12, m=tel?3:6, V=RV(), G=[], i, k; B.lt=2.25;
   for(k=0;k<=m;k++){ G.push([]); for(i=0;i<=n;i++){ var v=k/m, u=i/n*2-1, lar=w*(.55+.6*v)*(1+.25*(V.onda(v*3+1,u>0?1.5:4.5,s)-.5)), px=x+u*lar+.03*(V.onda(u*4,v*4,s+1)-.5), pz=za+(zb-za)*v, prof=Math.max(0,1-u*u), y=yb+(ya-yb)*Math.pow(1-v,1.25)*(.35+.65*prof)+.03*(V.onda(u*5+3,v*5,s+2)-.4)*prof*(1-v*.6); if(i===0||i===n||k===m) y=(k<=m*.45?ya-.034-(ya-yb)*v*1.1:yb)-.006; G[k].push([px,Math.max(yb-.008,y),pz]); } }
   for(k=0;k<m;k++) for(i=0;i<n;i++){ B.quad(G[k][i],G[k][i+1],G[k+1][i+1],G[k+1][i],col); }
   B.lt=l0; var P0=P?P.travertino:col; if(!tel) for(i=0;i<9;i++){ var a=V.h2(i,s+5)*2-1, b=.25+.75*V.h2(i,s+6), e=.018+.04*Math.pow(V.h2(i,s+7),2); RM.sassoRotto&&RM.sassoRotto(B,x+a*w*(.5+.5*b),yb+(ya-yb)*Math.pow(1-b,1.25)*.7+e*.15,za+(zb-za)*b,e*1.5,e*.8,e,V.h2(i,s+8)*6,.2,.15,i%3?P0:MT,s*9+i); } }
+/* ---------- i crolli a forme grandi (27 dicembre 2026, sera) ----------
+   Tutti i numeri a caso vengono da RV().h2 con semi propri: il filo della città e quello del resto delle basiliche non si toccano. */
+/* un cumulo continuo contro il piede di un muro: a, b i capi [x,z] sull'asse del muro, lato -1 o 1, hm altezza di base, picchi [[u,h]] le rotture (u dal capo a), W quanto si allarga */
+function cordone(B,a,b,lato,y0,hm,W,picchi,s,sodo){ var V=RV(), H=V.h2, tl=!!(RM.piccolo||RM.telDef), dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz); if(L<.1) return; var ux=dx/L, uz=dz/L, nx=-uz*lato, nz=ux*lato, n=Math.max(3,Math.round(L/(tl?.24:.15))), F=[0,.22,.45,.72,1], pos=[], col=[], ind=[], l0=B.lt, i, k, c=new THREE.Color();
+  var TE=RM.col(0x83745f), SU=RM.col(0x968973), MAl=RM.col(0x9b9485), MAT=RM.col(0x8f6a52), ER=RM.col(0x73764f);
+  function alta(u){ var h=hm*(.45+1.1*V.onda(u*2.3,.5,s)); (picchi||[]).forEach(function(p){ var d=(u-p[0])/.34; h+=p[1]*Math.exp(-d*d); }); return h*Math.min(1,.2+Math.min(u,L-u)/.22); }
+  for(i=0;i<=n;i++){ var u=L*i/n, h=alta(u), w=W*(.6+.8*V.onda(u*3.1,.5,s+1))+h*.8;
+    for(k=0;k<F.length;k++){ var f=F[k], o=f*w*Math.min(1,.3+Math.min(u,L-u)/.3), y=k===F.length-1?y0-.025:y0+h*Math.pow(1-f,1.15)+(k?(H(i*7+k,s+2)-.5)*.028:0), ju=(k&&i>0&&i<n)?(H(i+k*31,s+3)-.5)*.045:0;
+      pos.push(a[0]+ux*(u+ju)+nx*o,y,a[1]+uz*(u+ju)+nz*o);
+      var m=H(i*13+k*5,s+4), q=V.onda(u*6,k*.9,s+5); c.copy(TE).lerp(SU,q); if(m<.16) c.lerp(MAl,.7); else if(m<.3) c.lerp(MAT,.65); else if(k>2&&m<.6) c.lerp(ER,.55); col.push(c.r,c.g,c.b); } }
+  var R=F.length; for(i=0;i<n;i++) for(k=0;k<R-1;k++){ var A=i*R+k, C=(i+1)*R+k; if(lato>0) ind.push(A,A+1,C+1,A,C+1,C); else ind.push(A,C+1,A+1,A,C,C+1); }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(ind); g.computeVertexNormals(); var g2=g.toNonIndexed(); g.dispose(); B.lt=2.25; B.geo(g2,TE);
+  /* mattoni e scaglie che affiorano */
+  var np=Math.round(L/(tl?.32:.16)); B.lt=.4795; for(i=0;i<np;i++){ var u2=L*(i+H(i,s+6))/np, f2=.1+.75*H(i,s+7), h2_=alta(u2), w2=W*(.6+.8*V.onda(u2*3.1,.5,s+1))+h2_*.8, big=H(i,s+8)<.14, e=big?.07+.04*H(i,s+9):.028+.026*H(i,s+9), m2=H(i,s+10);
+    pezzo(B,e*1.5,e*(big?.75:.45),e,a[0]+ux*u2+nx*f2*w2,y0+h2_*Math.pow(1-f2,1.15)+e*.12,a[1]+uz*u2+nz*f2*w2,m2<.4?MT2:m2<.55?MT:m2<.82?NUC:m2<.92?MALTA_G:TRB,(H(i,s+11)-.5)*.9,H(i,s+12)*6.3,(H(i,s+13)-.5)*.9); }
+  B.lt=l0; }
+/* un monte di terra e macerie sotto un pezzo caduto: tondo, storto, con l'orlo che entra nel suolo */
+function monte(B,x,z,y0,rx,rz,h,s){ var V=RV(), H=V.h2, tl=!!(RM.piccolo||RM.telDef), n=tl?11:18, F=[0,.35,.66,.88,1.12], pos=[], col=[], ind=[], c=new THREE.Color(), l0=B.lt, i, k;
+  var TE=RM.col(0x83745f), SU=RM.col(0x9b8c74), MAl=RM.col(0xa39c8d), MAT=RM.col(0x8f6a52), ER=RM.col(0x6f744a);
+  for(k=0;k<F.length;k++) for(i=0;i<n;i++){ var a=(i+(k%2)*.5)/n*6.2832, f=F[k]*(k?.8+.4*H(i+k*17,s):0), y=k===F.length-1?y0-.02:y0+h*(1-Math.pow(F[k],1.4)*.85)+(H(i*5+k,s+1)-.5)*h*.35;
+    pos.push(x+Math.cos(a)*rx*f,y,z+Math.sin(a)*rz*f); var m=H(i*13+k*5,s+2); c.copy(TE).lerp(SU,H(i+k*29,s+3)); if(m<.18) c.lerp(MAl,.75); else if(m<.34) c.lerp(MAT,.7); else if(k>2&&m<.6) c.lerp(ER,.5); col.push(c.r,c.g,c.b); }
+  for(k=0;k<F.length-1;k++) for(i=0;i<n;i++){ var j=(i+1)%n, A=k*n+i, Bn=k*n+j, C=A+n, D=Bn+n; if(k%2) ind.push(A,D,C,A,Bn,D); else ind.push(A,Bn,C,Bn,D,C); }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(ind); g.computeVertexNormals(); var g2=g.toNonIndexed(); g.dispose(); B.lt=2.25; B.geo(g2,TE);
+  B.lt=.4795; for(i=0;i<(tl?9:20);i++){ var a2=6.3*H(i,s+4), d=.25+.75*H(i,s+5), e=.03+.045*Math.pow(H(i,s+6),2), m2=H(i,s+7); pezzo(B,e*1.5,e*.6,e,x+Math.cos(a2)*rx*d,y0+h*(1-Math.pow(d,1.4)*.85)+e*.1,z+Math.sin(a2)*rz*d,m2<.45?MT2:m2<.6?MT:m2<.85?NUC:MALTA_G,(H(i,s+8)-.5),H(i,s+9)*6.3,(H(i,s+10)-.5)); }
+  B.lt=l0; }
+/* la terna che porta un pezzo caduto dal suo sistema a quello dell'edificio */
+function posa(x,y,z,ry,rx,rz){ var M=new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx,ry,rz,'YXZ')), v=new THREE.Vector3(); return function(a,b,c){ v.set(a,b,c).applyMatrix4(M); return [x+v.x,y+v.y,z+v.z]; }; }
+function sei(B,P,q,col){ var F=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,4,7,3]], V=q.map(function(p){ return P(p[0],p[1],p[2]); }); F.forEach(function(f){ B.quad(V[f[0]],V[f[1]],V[f[2]],V[f[3]],col); }); }
+function cassa(B,P,x0,x1,y0,y1,z0,z1,col){ sei(B,P,[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],col); }
+/* un pezzo d'arco caduto: i mattoni a raggio, con la malta in mezzo, e sopra il calcestruzzo del muro rotto a sbalzi */
+function arcoCaduto(B,x,y,z,ry,rx,R,ap,d,s){ var V=RV(), H=V.h2, P=posa(x,y,z,ry,rx,0), n=Math.max(6,Math.round(ap*R/.0125)), nN=Math.max(6,Math.round(ap*R/.05)), k, l0=B.lt;
+  function pt(t,rr,w){ return [rr*Math.cos(t)-R*Math.cos(ap/2)*0, rr*Math.sin(t)-R*.8, w]; }
+  function spicchio(t0,t1,r0,r1a,r1b,col,w0,w1){ if(w0===undefined){ w0=-d/2; w1=d/2; } sei(B,P,[pt(t0,r0,w0),pt(t1,r0,w0),pt(t1,r1b,w0),pt(t0,r1a,w0),pt(t0,r0,w1),pt(t1,r0,w1),pt(t1,r1b,w1),pt(t0,r1a,w1)],col); }
+  var t00=1.5708-ap/2; for(k=0;k<n;k++){ var t0=t00+ap*k/n, t1=t00+ap*(k+1)/n, tm=t0+(t1-t0)*.84, h=H(k,s), e=H(k,s+5), o=(k<3||k>n-4)?.03*H(k,s+6):0; B.lt=.4865; for(var j=0,w0=-d/2;w0<d/2-.004&&j<5;j++){ var w1=Math.min(d/2,-d/2+(j+(k%2?.5:1))*.059), hj=H(k*7+j,s+8); if(d/2-w1<.012) w1=d/2; if(hj>.035) spicchio(t0,tm,R+.0035*hj*hj+o,R+.07,R+.07,hj<.38?MT:hj<.66?MT2:hj<.84?MT4:MT3,w0,w1-.0015); w0=w1; } if(k%4===0) spicchio(t0,t00+ap*Math.min(n,k+4)/n,R+.0055+(k<4||k>n-5?.03:0),R+.066,R+.066,MALTA_R,-d/2+.003,d/2-.003);
+  }
+  B.lt=V.TIPO; for(k=0;k<nN;k++) if(H(k,s+3)>.12) spicchio(t00+ap*k/nN,t00+ap*(k+1.02)/nN,R+.07,R+.1+.09*H(k,s+1),R+.1+.09*H(k+1,s+1),V.NUCLEO[k%4]);
+  B.lt=l0; }
+/* un tratto di pilastro o di muro di mattoni caduto intero: i corsi di cortina ormai di taglio, il nucleo alle rotture. lx lungo il pezzo, ly alto, lz spesso */
+function trattoCaduto(B,x,y,z,ry,rx,rz,lx,ly,lz,s){ var V=RV(), H=V.h2, P=posa(x,y,z,ry,rx,rz), tl=!!(RM.piccolo||RM.telDef), n=Math.round(lx/(tl?.03:.0095)), k, l0=B.lt, m=3, j;
+  function fin(f){ return .5+.5*Math.min(1,f/.12+.35*H(Math.floor(f*n/3),s+1)); }      // verso le due rotture il pezzo si assottiglia
+  B.lt=.4865;
+  for(k=0;k<n;k++){ var a=-lx/2+lx*k/n, b=a+lx/n*(tl?1:.68), q=Math.min(k,n-1-k)/n, e=fin(q), zz=-lz/2, z1;
+    for(j=0;j<m;j++){ z1=j===m-1?lz/2:-lz/2+lz*(j+.75+.5*H(k*3+j,s+6))/m; var h=H(k*5+j,s), cl=h<.4?MT:h<.7?MT2:h<.85?MT4:MT3; if(!(q<.05&&H(j*3+Math.floor(k/2),s+2)<.45)) cassa(B,P,a,b,-ly/2,-ly/2+ly*Math.min(1,e+.03*H(k*7+j,s+7)),zz,z1-.0016,cl); zz=z1; } if(!tl&&q>.04) cassa(B,P,b,a+lx/n,-ly/2+.0012,-ly/2+ly*e-.0012,-lz/2+.0012,lz/2-.0012,MALTA_R); }
+  B.lt=V.TIPO; for(j=0;j<14;j++){ var w=.03+.04*H(j,s+3), ex=(j%2?1:-1)*(lx/2-.02), yz=(H(j,s+4)-.5)*ly*.8, zc=(H(j,s+5)-.5)*lz*.8; cassa(B,P,ex-w*.7,ex+w*.6,yz-w/2,yz+w/2,zc-w/2,zc+w/2,V.NUCLEO[j%4]); }
+  B.lt=l0; }
+/* il muro di fondo della Giulia: due paramenti di conci affiancati che si rompono in punti diversi, la breccia con un bordo diritto e uno a blocchi, e dietro i tramezzi dei vani di tufo («retro con vani in tufo», Platner e Ashby).
+   Quanti vani, dove cadano le brecce e quanto resti: schema */
+function giuliaFondo(B){ var V=RV(), H=V.h2, x0=GXW+.25, x1=GXE-.25, zA=ZS-.452, zB=ZS-.38, k;
+  function profilo(F){ var f=function(u){ var x=x0+u, h=.9+.08*V.onda(x*.9,.5,81); F.forEach(function(q){ if(x>=q[0]&&x<q[1]) h=q[2]; }); return h; }; return f; }
+  var fa=profilo([[-4.7,-4.2,.6],[-2.9,-2.2,1.14],[-1.55,-1.33,1.2],[-1.33,-.62,.2],[-.62,-.42,.42],[-.42,-.28,.62],[-.28,.46,.24],[.46,.66,.5],[.66,.84,.68],[.9,1.25,1.14],[1.75,1.96,1.18],[1.96,2.5,.3],[2.5,2.72,.55],[3.2,3.9,1.16]]);
+  var fb=profilo([[-4.7,-4.35,.75],[-2.75,-2.05,1.06],[-1.12,-.55,.36],[-.55,-.35,.54],[-.1,.3,.4],[.3,.62,.68],[.72,1.2,1.06],[2.15,2.6,.48],[2.6,2.9,.72],[3.3,4.1,1.08]]);
+  [[zA,fa,811],[zB,fb,812]].forEach(function(q){ V.corpo(B,[x0,q[0]],[x1,q[0]],.068,G0,q[1],{seme:q[2], col:TUFR, tufo:true, calmo:true, guasti:true, semplice:false}); });
+  crolliTufo(B,x0,zA,x1,zA,.068,G0,fa,811,TUFR,-1,4);
+  var zt=ZS-.346, zf=ZS-.02, L=zf-zt;
+  [[-3.85,.74,.45],[-2.5,.46,.3],[-1.05,1.04,.62],[.55,.6,.36],[2.75,.9,.5],[4.25,.4,.3]].forEach(function(q,i){ V.corpo(B,[q[0],zt],[q[0],zf],.085,G0,function(u){ return u<L*(.35+.3*H(i,83))?q[1]:q[2]; },{seme:830+i, col:TUFR, tufo:true, calmo:true, semplice:true});
+    cordone(B,[q[0]-.02,zt],[q[0]-.02,zf],i%2?1:-1,G0+.004,.05,.12,[],850+i); });
+  cordone(B,[x0,zA-.03],[x1,zA-.03],-1,G0+.012,.07,.17,[[-.98-x0,.13],[.08-x0,.13],[2.23-x0,.11]],861);
+  /* i conci caduti nelle brecce */
+  B.lt=0; [-.98,.08,2.23].forEach(function(cx,j){ for(k=0;k<9;k++){ var s=870+j*20+k; pezzo(B,.12+.07*H(k,s),.06,.075,cx+(H(k,s+1)-.5)*.75,G0+.07+.09*H(k,s+2)*(k<4?.4:1),zA-.1-.3*H(k,s+3),k%3?TUFR:TUF3,(H(k,s+4)-.5)*.7,H(k,s+5)*3,(H(k,s+6)-.5)*.7); } }); B.lt=0; }
+/* a terra: i cumuli lungo i piedi delle arcate, la terra portata sulla terrazza, i pezzi grandi caduti */
+/* un blocco di trabeazione caduto intero: il profilo di architrave, fregio e cornice tirato lungo, le due teste spezzate a punti diversi */
+function corniceCaduta(B,P,h,col,rotto,s){ var H=RV().h2, l0=B.lt, i, m, q, PR=[[-.09,-.085],[.05,-.085],[.055,-.035],[.066,-.031],[.066,-.018],[.052,-.014],[.054,.028],[.09,.042],[.094,.056],[.135,.062],[.14,.082],[.152,.092],[.15,.1],[-.1,.1],[-.105,.03]], n=PR.length, E=[[],[]], C=[];
+  for(m=0;m<2;m++){ for(i=0;i<n;i++) E[m].push((m?1:-1)*(h-.055*H(i>>1,s+m*7)-.014*H(i,s+m*7+3))); C.push((m?1:-1)*(h-.075-.03*H(m,s+5))); }
+  for(i=0;i<n;i++){ q=(i+1)%n; B.quad(P(E[1][i],PR[i][1],PR[i][0]),P(E[1][q],PR[q][1],PR[q][0]),P(E[0][q],PR[q][1],PR[q][0]),P(E[0][i],PR[i][1],PR[i][0]),col); }
+  B.lt=.4795; for(i=0;i<n;i++){ q=(i+1)%n; B.tri(P(C[1],.005,.01),P(E[1][q],PR[q][1],PR[q][0]),P(E[1][i],PR[i][1],PR[i][0]),rotto); B.tri(P(C[0],.005,.01),P(E[0][i],PR[i][1],PR[i][0]),P(E[0][q],PR[q][1],PR[q][0]),rotto); }
+  B.lt=l0; }
+function giuliaCrolli(B,nb,xe){ var X0=CX0+.1, DX=(CX1-CX0-.2)/14, Y=G0+.02, l0=B.lt, H=RV().h2;
+  var fila=function(z,i,j,picchi,s,W){ var a=[X0+i*DX-.12,z], b=[X0+j*DX+.12,z], p=picchi.map(function(q){ return [q[0]-a[0],q[1]]; }); cordone(B,a,b,-1,Y,.075,W,p,s); cordone(B,a,b,1,Y,.06,W*.8,p,s+1); };
+  fila(CZ0,0,5,[[-2.42,.13]],901,.2); fila(CZ0,8,14,[[2.8,.13]],903,.2); fila(CZ1,1,8,[[-1.2,.13]],905,.2); fila(CZ1,9,13,[[2.9,.11]],907,.2);
+  var zA=GXA+(nb+1)*GPAS; cordone(B,[zA-.15,GZ1],[GXE-.25,GZ1],-1,Y,.07,.17,[],911); cordone(B,[zA-.15,GZ1],[GXE-.25,GZ1],1,Y,.07,.2,[],912);
+  cordone(B,[zA-.1,ZN+.05],[GXE-.15,ZN+.05],1,Y,.07,.2,[],913); 
+  cordone(B,[GXE,ZN+.1],[GXE,ZS-.55],1,Y,.08,.2,[],915); cordone(B,[GXA,ZN+T+.02],[xe,ZN+T+.02],1,GT-.012,.03,.12,[],917); cordone(B,[GXA,GZ1-.075],[xe,GZ1-.075],-1,GT-.012,.035,.13,[],918);
+  /* i pezzi grandi: dove stanno e quanti è schema */
+  [[-2.4,-1.15],[2.75,-.4],[-1.1,.5],[.15,1.5],[3.9,-1.3]].forEach(function(q,i){ monte(B,q[0],q[1],Y-.01,.44,.3,.13,930+i); });
+  arcoCaduto(B,-2.46,Y+.17,-1.15,.35,-.85,.31,1.15,.19,941); arcoCaduto(B,-2.02,Y+.07,-1.02,-.35,-1.32,.31,.55,.19,946); trattoCaduto(B,2.75,Y+.16,-.4,.5,.08,.16,.82,.19,.18,942); trattoCaduto(B,-1.1,Y+.19,.5,-.3,-.85,.1,.66,.46,.15,943);
+  arcoCaduto(B,.2,Y+.15,1.5,2.75,-1.1,.3,1.0,.17,944); arcoCaduto(B,-.16,Y+.06,1.36,2.1,-1.38,.3,.5,.17,947); trattoCaduto(B,3.9,Y+.15,-1.3,-.65,-.25,-.16,.62,.2,.19,945);
+  /* davanti alle due campate senza trabeazione: i blocchi di cornice sul loro monte, accostati al gradino (la via Sacra restava in uso: spinti da parte). Non farli sporgere oltre z -2,85: più in là la scatola della basilica arriva
+     a ridosso di chi guarda l'Emilia dal Foro, e la Giulia, alle sue spalle, si disegna intera (300.000 triangoli per nessun punto) */
+  var PIE=RM.col(0xc6c2b8), PIE2=RM.col(0xaea99e), ROTTO=RM.col(0xb9b2a2), VEC=RM.col(0xa8a294);
+  [3,8].forEach(function(k,i){ var x=GXA+GPAS*(k+.5), z=ZN-.22; monte(B,x,z,.004,.46,.17,.16,950+i);
+    [[-.17,.31,i?.5:-.42,i?-.16:.2],[.21,.2,i?.25:-.62,i?.3:-.26]].forEach(function(q,j){ B.lt=.4795; corniceCaduta(B,posa(x+q[0]*(i?-1:1),.165-.03*j,z+(j?.07:-.02),Math.PI+q[2]*(j?1.4:.45),q[2]*.6-.25,q[3]),q[1]/2,VEC,ROTTO,970+k*5+j); });
+    B.lt=l0; monte(B,x+(i?-.42:.46),z+.02,.004,.24,.15,.1,960+i); for(var n=0;n<9;n++){ var e=.05+.07*H(n,k+975); pezzo(B,e*1.4,e*.8,e,x+(H(n,k+976)-.5)*.85,.05+.09*H(n,k+977),z+(H(n,k+978)-.6)*.28,n%3?PIE2:(n%2?NUC:PIE),(H(n,k+979)-.5)*1.3,H(n,k+980)*6.3,(H(n,k+981)-.5)*1.3); } });
+  B.lt=l0; }
+function quadGiulia(B,a,b,c,d,verso,col){
+  if(verso) B.quad(a,b,c,d,col); else B.quad(d,c,b,a,col);
+}
+function fasciaGiulia(B,a,b,c,d,col,verso,giunto){
+  function lungo(p,q){ return p.map(function(m,i){ return m+(q[i]-m)*giunto; }); }
+  /* 28 dicembre 2026: i cunei erano grossi 13 cm; i mattoni romani stanno sui 4: ogni cuneo si divide in tre (due sul telefono), ognuno col suo giunto di malta */
+  var n=(RM.piccolo||RM.telDef)?2:3, g0=giunto, k; function tra(p,q,s){ return p.map(function(m,i){ return m+(q[i]-m)*s; }); }
+  for(k=0;k<n;k++){ var a1=tra(a,b,k/n), b1=tra(a,b,(k+1)/n), d1=tra(d,c,k/n), c1=tra(d,c,(k+1)/n); giunto=g0-.05*(k%2); var ab=lungo(a1,b1), dc=lungo(d1,c1), cl=k?col.clone().multiplyScalar(k===1?.9:1.08):col;
+    quadGiulia(B,a1,ab,dc,d1,verso,cl); quadGiulia(B,ab,b1,c1,dc,verso,MALTA_R); }
+}
+function corpoPilastroGiulia(B,x,z,y,w,d,s,scaglia){      // fusto pieno e collarino marmoreo; dove la cortina manca, il nucleo rientra
+  var V=RV(), H=V.h2, l0=B.lt, t=y-.012, p=.0045,
+      C=[[x-w/2-p,z-d/2-p],[x+w/2+p,z-d/2-p],[x+w/2+p,z+d/2+p],[x-w/2-p,z+d/2+p]], i;
+  function P(a,h){ return [a[0],h,a[1]]; }
+  /* 28 dicembre 2026 (tre giudici: «una finestrella tagliata», «un buco nel modello»): è caduto lo spigolo, per corsi interi, largo sotto la cornice e in punta verso il basso; dietro, il nucleo. Dove e quanto è schema */
+  var dp=.012, fL=[.30,.16,.24,.09,.2,.14,.33,.27,.45,.4,.58,.7,.84], fR=[.62,.78,.7,.86,.74,.8,.6,.66,.47,.52,.33,.22,.12], nr=fL.length, hr=.0262, y0r=t-.0065;
+  for(i=0;i<4;i++){
+    var a=C[i], b=C[(i+1)%4], L=[P(a,G0),P(b,G0),P(b,t),P(a,t)];
+    if(!scaglia||i>1){ B.quad(L[3],L[2],L[1],L[0],MT); continue; }
+    (function(a,b,prima){ var ll=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/ll, uz=(b[1]-a[1])/ll, k;      // s lungo la faccia, dd verso l'interno
+      function T(s,y,dd){ return [a[0]+ux*s-uz*dd,y,a[1]+uz*s+ux*dd]; }
+      function q4(s0,s1,ya,yb,dd,cl){ B.quad(T(s0,ya,dd),T(s1,ya,dd),T(s1,yb,dd),T(s0,yb,dd),cl); }
+      function piano(s0,s1,y,su){ if(s1-s0<.0008) return; var q=[T(s0,y,0),T(s0,y,dp),T(s1,y,dp),T(s1,y,0)]; if(su) B.quad(q[0],q[1],q[2],q[3],MT3); else B.quad(q[3],q[2],q[1],q[0],MT2); }
+      q4(0,ll,t,y0r,0,MT); q4(0,ll,y0r-nr*hr,G0,0,MT);
+      var X=[]; for(k=0;k<nr;k++) X.push(ll*Math.max(.04,Math.min(.96,(prima?fL[k]:fR[k])+(H(k,s+(prima?16:17))-.5)*.08)));
+      if(prima){ piano(X[0],ll,y0r,false); piano(X[nr-1],ll,y0r-nr*hr,true); } else { piano(0,X[0],y0r,false); piano(0,X[nr-1],y0r-nr*hr,true); }
+      for(k=0;k<nr;k++){ var ya=y0r-k*hr, yb=ya-hr, e=X[k], m0=prima?e:dp, m1=prima?ll-dp:e, mm=m0+(m1-m0)*(.3+.4*H(k,s+18));
+        if(prima){ q4(0,e,ya,yb,0,k%3===1?MT2:MT); B.quad(T(e,yb,dp),T(e,yb,0),T(e,ya,0),T(e,ya,dp),MT2); } else { q4(e,ll,ya,yb,0,k%3===2?MT2:MT); B.quad(T(e,yb,0),T(e,yb,dp),T(e,ya,dp),T(e,ya,0),MT3); }
+        if(m1-m0>.002){ B.lt=V.TIPO; q4(m0,mm,ya,yb,dp,V.NUCLEO[k%4]); q4(mm,m1,ya,yb,dp,V.NUCLEO[(k+1)%4]); B.lt=l0; }
+        if(k<nr-1){ var z=X[k+1]; if(prima) piano(Math.min(e,z),Math.max(e,z),yb,z>e); else piano(Math.min(e,z),Math.max(e,z),yb,z<e); } }
+    })(a,b,i===0);
+  }
+  var F=[[-.013,.003],[-.004,.0125],[.0005,.0145],[.0155,.0145],[.018,.0115]], J=[], MR=RM.col(0xd0c8b9);
+  for(i=0;i<F.length;i++){
+    var h=F[i][0]+y, q=F[i][1], a=w/2+q, b=d/2+q, sm=(scaglia?.013:.007)+.004*H(s,20), tu=scaglia?[.012,.02,.027,.036,.033][i]:.004+.005*H(s,21);      // lo spigolo di marmo caduto con quello di mattoni
+    J.push([[x-a+sm,h,z-b],[x+a-tu,h,z-b],[x+a-tu*(.66+.1*(i%2)),h,z-b+tu*(.52-.12*(i%2))],[x+a,h,z-b+tu],[x+a,h,z+b],[x-a,h,z+b],[x-a,h,z-b+sm]]);
+  }
+  B.lt=.4795;
+  for(i=0;i<J.length-1;i++) for(var j=0;j<J[i].length;j++){
+    var k=(j+1)%J[i].length;
+    B.quad(J[i+1][j],J[i+1][k],J[i][k],J[i][j],MR);
+  }
+  for(i=1;i<J[4].length-1;i++) B.tri(J[4][0],J[4][i+1],J[4][i],MR);
+  B.lt=l0;
+}
+function arcoNavataGiulia(B,A,da,a,z,yi,w,d,su,col,aS,aD){      // intradosso, ghiere e corpo della navata condividono gli spigoli; ai due capi cambia il profilo attraverso lo spessore
+  var V=RV(), H=V.h2, l0=B.lt, tl=!!(RM.piccolo||RM.telDef), K=tl?37:58, R=(A[da+1]-A[da]-w)/2,
+      z0=z-d/2, z1=z+d/2, N=V.NUCLEO, s=semeDi(A[da],z,yi), rF=R+GHI, aF=.92*R+GHI, i;
+  function cima(x){ return Math.max(yi+.23,su(x)); }
+  function coperta(P,Q,cl){ B.lt=V.TIPO; B.quad(P[0],P[1],Q[1],Q[0],cl); B.lt=l0; }
+  function tono(h){ return h<.35?MT:h<.65?MT2:h<.83?MT3:MT4; }
+  function fronte(P,Q,L,col){ B.quad(Q[0],P[0],L[1][0],L[0][0],col).quad(P[1],Q[1],L[0][1],L[1][1],col); }
+  function pari(x){ return [[x,cima(x),z0],[x,cima(x),z1]]; }
+  function intero(x0,x1,ss){
+    var c=(x0+x1)/2, t0, X=[], I=[], E=[], U=[], k, j;
+    for(k=0;k<=K;k++){
+      t0=Math.PI*k/K; var cs=Math.cos(t0), sn=Math.sin(t0), xn=c-rF*cs, yn=yi+aF*sn, xi=c-R*cs, yb=yi+R*.92*sn;
+      if(k===0) xn=x0-GHI; if(k===K) xn=x1+GHI;
+      X.push(xn); I.push([[xi,yb,z0],[xi,yb,z1]]); E.push([[xn,yn,z0],[xn,yn,z1]]);
+      U.push([[xn,Math.max(yn+.034,cima(xn))+(H(k>>1,ss+30)-.5)*.012*sn,z0],[xn,Math.max(yn+.034,cima(xn))+(H(k>>1,ss+31)-.5)*.014*sn,z1]]);
+    }
+    for(k=0;k<K;k++){
+      B.quad(I[k][0],I[k+1][0],I[k+1][1],I[k][1],col);
+      B.lt=.4865;
+      for(j=0;j<2;j++) fasciaGiulia(B,I[k][j],I[k+1][j],E[k+1][j],E[k][j],tono(H(k*2+j,ss)),!!j,.86+.04*H(k,ss+1));
+      B.lt=l0;
+    }
+    for(k=0;k<K;){
+      var l=Math.min(K,k+(tl?3:4));
+      for(j=k+1;j<l;j++) if(Math.abs(U[j][0][1]-U[j-1][0][1])>.032){ l=j; break; }
+      for(j=k;j<l;j++) B.tri(E[j][0],U[k][0],E[j+1][0],col).tri(E[j+1][1],U[k][1],E[j][1],col);
+      B.tri(E[l][0],U[k][0],U[l][0],col).tri(E[l][1],U[l][1],U[k][1],col);
+      var sopra=U[k], dopo=U[l], xm=(X[k]+X[l])*.5, ym=(sopra[0][1]+sopra[1][1]+dopo[0][1]+dopo[1][1])*.25;
+      var mezzo=[xm,ym+(H(k,ss+32)-.42)*.024,z+(H(k,ss+33)-.5)*d*.24];
+      B.lt=V.TIPO;
+      B.tri(sopra[0],sopra[1],mezzo,N[1]).tri(sopra[1],dopo[1],mezzo,N[0]).tri(dopo[1],dopo[0],mezzo,N[2]).tri(dopo[0],sopra[0],mezzo,N[0]);
+      B.lt=l0;
+      k=l;
+    }
+  }
+  function chiusura(x,M,resto,ss){
+    var giunto=x-M*(w/2-GHI), bordo=w-GHI, tgi=cima(giunto)-yi, ferita=z===CZ0&&M<0&&da===9,
+        profondita=tl?[0,.17,.48,.8,1]:[0,.13,.31,.52,.73,.89,1], Kp=tl?8:12, fette=[];
+    function P(u,h,q){ return [giunto+M*u,yi+h,z0+d*q]; }
+    function sezione(q,j){
+      var riva=j===0||j===profondita.length-1, faccia=resto?(.32+.45*q+(j===0||j===1?-.03:0)):.2,
+          fine=resto?.50+.22*q+(H(j,ss+38)-.5)*.15:0, alto=Math.min(tgi-.033,Math.max(.22,tgi*(faccia+.13))),
+          base=[], gh=[], k;
+      var morso=Math.floor(Kp*.37), fascia=ferita&&j===0;
+      if(ferita){
+        fine=.29+.19*q+.07*H(j,ss+54);      // 28 dicembre 2026 (i giudici: «un cuneo incollato», «sporge senza appoggio»): l'attacco resta sopra la cornice
+        alto=Math.min(tgi-.108,.19+.11*q+.052*H(j,ss+57));
+      }
+      if(resto){
+        for(k=0;k<=Kp;k++){
+          var t=fine*k/Kp, cs=Math.cos(t), sn=Math.sin(t), tolto=fascia&&k>morso,
+              pr=tolto?(.082+.103*H(k,ss+58))*Math.min(1,(k-morso)*.65):0,
+              le=(j===0&&ferita&&k>morso?.008*(H(k,ss+59)-.3):0);
+          base.push(P(bordo+R*(1-cs),R*.92*sn,q));
+          gh.push(P(bordo+R-rF*cs+le,aF*sn,q+pr));
+        }
+      } else {
+        base.push(P(bordo*(riva?.75:.97),0,q));
+        gh.push(P(bordo*(riva?.75:.97),.065+.025*H(j,ss+41),q));
+      }
+      var sp=gh[gh.length-1], u=M*(sp[0]-giunto), ys=sp[1]-yi,
+          g1=P(u+(resto?.017:-.008)+(H(j,ss+42)-.5)*.025,Math.max(ys+.05,alto*.61),q),
+          g2=P(bordo*(resto?(riva?.25:.78):(riva?.34:.53))+(H(j,ss+43)-.5)*.028,Math.max(g1[1]-yi+.04,alto),q),
+          g3=P(bordo*(riva?.025:.23)+(H(j,ss+44)-.5)*.013,Math.max(g2[1]-yi+.039,alto+.052),q),
+          g4=P(0,tgi,q);
+      if(M*(g3[0]-giunto)<.005) g3[0]=giunto+M*.005;
+      var orlo=[base[base.length-1],sp,g1,g2,g3,g4];
+      if(ferita){
+        var ritira=fascia?.15:q, ril=.78+.62*ritira;
+        orlo[2]=P(bordo*(.64+.17*ritira)+.019*H(j,ss+61),Math.max(ys+.051,alto*.66),q+(fascia?.14:0));
+        orlo[3]=P(bordo*(.47+.15*ritira)+.015*H(j,ss+62),alto,q+(fascia?.18:0));
+        orlo[4]=P(bordo*(.40+.12*ritira)-.011*H(j,ss+63),alto+.052*ril,q+(fascia?.17:0));
+        orlo.splice(5,0,P(bordo*(.2+.12*ritira)+.012*H(j,ss+64),alto+.130*ril,q+(fascia?.11:0)));
+      }
+      return {base:base,gh:gh,orlo:orlo,morso:morso};
+    }
+    for(var j=0;j<profondita.length;j++) fette.push(sezione(profondita[j],j));
+    function lato(F,esterno){
+      var G=F.gh, q=esterno?1:0, verso=M>0?!!esterno:!esterno, fascia=ferita&&!esterno;
+      if(resto){
+        for(var k=0;k<Kp;k++){
+          var vivo=fascia&&k>=F.morso, cl=tono(H(k+esterno*17,ss));
+          B.lt=vivo?V.TIPO:.4865;
+          if(vivo) quadGiulia(B,F.base[k],F.base[k+1],G[k+1],G[k],verso,k%4===0?MT3:N[k%4]);
+          else fasciaGiulia(B,F.base[k],F.base[k+1],G[k+1],G[k],cl,verso,.82+.07*H(k,ss+45));
+        }
+        B.lt=l0;
+      }
+      var contorno=resto?G.concat(F.orlo.slice(2)):F.orlo, p=[P(0,0,q)].concat(contorno);
+      if(fascia){
+        var vivo=contorno.slice(F.morso), ciglio=[vivo[0]], n=vivo.length-1;      // gli orli della cortina e della frattura sono la stessa superficie
+        for(var k=1;k<n;k++){
+          var v=vivo[k], u=(v[0]-giunto)*M, taglio=.18+.49*H(k,ss+66);
+          ciglio.push(P(Math.max(.004,u*taglio),v[1]-yi,0));
+        }
+        ciglio.push(vivo[n]);
+        p=[P(0,0,q)].concat(G.slice(0,F.morso),ciglio);
+        B.lt=V.TIPO;
+        for(k=0;k<n;k++){
+          var colpo=k%5===3?MT2:N[Math.floor(4*H(k,ss+67))];
+          if(k===0) B.tri(ciglio[0],vivo[1],ciglio[1],colpo);
+          else if(k===n-1) B.tri(ciglio[k],vivo[k],vivo[n],colpo);
+          else B.quad(ciglio[k],vivo[k],vivo[k+1],ciglio[k+1],colpo);
+        }
+        B.lt=l0;
+      }
+      var faccia=p.map(function(t){ return new THREE.Vector2(M*(t[0]-giunto),t[1]-yi); });
+      THREE.ShapeUtils.triangulateShape(faccia,[]).forEach(function(tri){
+        B.tri(p[tri[0]],p[tri[verso?1:2]],p[tri[verso?2:1]],col);
+      });
+    }
+    lato(fette[0],0); lato(fette[fette.length-1],1);
+    for(j=0;j<fette.length-1;j++){
+      var P0=fette[j], P1=fette[j+1];
+      for(var k=0;k<P0.base.length-1;k++) quadGiulia(B,P0.base[k],P1.base[k],P1.base[k+1],P0.base[k+1],M<0,col);
+      B.lt=V.TIPO;
+      for(k=0;k<P0.orlo.length-1;k++){
+        var cl=N[Math.floor(4*H(j*7+k,ss+46))], cb=N[Math.floor(4*H(j*7+k,ss+47))];
+        if(M>0) B.tri(P0.orlo[k],P0.orlo[k+1],P1.orlo[k],cl).tri(P1.orlo[k],P0.orlo[k+1],P1.orlo[k+1],cb);
+        else B.tri(P0.orlo[k],P1.orlo[k],P0.orlo[k+1],cl).tri(P1.orlo[k],P1.orlo[k+1],P0.orlo[k+1],cb);
+      }
+      B.lt=l0;
+    }
+  }
+  for(i=da;i<a;i++){
+    intero(A[i]+w/2,A[i+1]-w/2,s+i*41);
+    if(i>da){
+      var xa=A[i]-w/2+GHI, xb=A[i]+w/2-GHI, Q=pari(xa), P=pari(xb);
+      fronte([[xa,yi,z0],[xa,yi,z1]],[[xb,yi,z0],[xb,yi,z1]],[P,Q],col);
+      coperta(Q,P,N[1]);
+    }
+  }
+  chiusura(A[da],-1,aS,s+47);
+  chiusura(A[a],1,aD,s+86);
+}
 function giuliaRovina(B,nb,xe){ var TR=MR1, TR2=MR2;      // 26 dicembre 2026: ciò che resta della fronte è marmo bianco, non travertino (Platner e Ashby; LTUR I): il pilastro di travertino di oggi è moderno
 
   var r=RM.casuale(700), tel=RM.piccolo, i, x, z, h, k, l0=B.lt;
@@ -571,35 +917,36 @@ function giuliaRovina(B,nb,xe){ var TR=MR1, TR2=MR2;      // 26 dicembre 2026: c
   /* le file di pilastri di mattone: ognuno rotto a modo suo. 0: al primo filare; 1: basso; 2: mezzo; 3: fino all'imposta. Gli archi e gli attacchi stanno dove si legge dalla piazza */
   var IMP=.66;
   function fila(zz,n,xa,pasf,quote,w,d,col,regge){ var j, xs=[]; for(j=0;j<n;j++){ var xx=xa+j*pasf, t=quote[j%quote.length], hh=t===0?.035+.05*r():t===1?.14+.2*r():t===2?.38+.24*r():IMP; xs.push(xx);
-      var big=t<2&&r()<.5?1.35:1; var mx=xx+(r()-.5)*.02, mz=zz+(r()-.5)*.015, mw=w*(.9+.24*r())*big, md=d*(.9+.2*r())*big; moncone(B,mx,mz,G0,mw,md,hh,t===0?TR2:col,r,t===3); if(t<3) crolloPilastro(B,mx,mz,Yt-.004,md,IMP-hh,t===0?TR2:col,semeDi(mx,mz,hh),t===0,0);
-      if(t===3){ B.scatola(w+.034,.026,d+.034,xx,G0+IMP-.01,zz,TR2,(r()-.5)*.07); moncone(regge(j)?MUTO:B,xx,zz,G0+IMP+.014,w*.98,d*.98,.05+.2*r(),col,r); }      // l'imposta di marmo e il moncone sopra; dove il pilastro regge gli archi sopra c'è il loro muro (rinfianco), non anche il moncone
+      var big=t<2&&r()<.5?1.35:1; var mx=xx+(r()-.5)*.02, mz=zz+(r()-.5)*.015, mw=w*(.9+.24*r())*big, md=d*(.9+.2*r())*big; if(t===3){ mx=xx; mz=zz; mw=w+.002; md=d+.002; } var raccordato=t===3&&regge(j); moncone(raccordato?MUTO:B,mx,mz,G0,mw,md,hh,t===0?TR2:col,r,t===3); if(t<3) crolloPilastro(B,mx,mz,Yt-.004,md,IMP-hh,t===0?TR2:col,semeDi(mx,mz,hh),t===0,0);
+      if(t===3){ r(); if(raccordato) corpoPilastroGiulia(B,xx,zz,G0+IMP,w,.139,semeDi(xx,zz,.3),zz===CZ0&&j===9); else imposta(B,xx,G0+IMP-.007,zz,w,d,semeDi(xx,zz,.3)); moncone(raccordato?MUTO:B,xx,zz,G0+IMP+.014,w*.98,d*.98,.05+.2*r(),col,r); }      // l'imposta di marmo e il moncone sopra; dove il pilastro regge gli archi sopra c'è il loro muro (rinfianco), non anche il moncone
       if(r()<.45) mucchio(B,xx+(r()-.5)*.2,zz+(r()<.5?-1:1)*(.1+.08*r()),Yt-.004,.12+.14*r(),.1+.1*r(),.05+.09*r(),(j%2)?NUC:MT2,r,0); }
     return xs; }
   var X0=CX0+.1, DX=(CX1-CX0-.2)/14;
   var A0=fila(CZ0,15,X0,DX,[3,3,3,3,3,2,1,0,1,3,3,3,3,3,3],.13,.13,MT,function(j){ return j<=4||j>=9; });
   var A1=fila(CZ1,15,X0,DX,[2,1,3,3,3,3,3,3,0,1,3,3,3,2,3],.13,.13,MT,function(j){ return (j>=2&&j<=7)||(j>=10&&j<=12); });
   var muroSu=function(y){ var c=cresta(r,10,y-.07,y+.12); return function(x){ return c(x+5); }; };
+  /* 27 dicembre 2026, sera (i giudici: «orlo a seghetto»): tratti quasi piani, poche rotture grandi coi bordi diritti e uno spuntone (rovine-vere.md, S6). Dove cadano è schema. cresta() si chiama lo stesso: il suo filo di numeri resta */
+  var rotta=function(vecchia,base,F){ var f=function(x){ var h=base+.035*(RV().onda(x*1.7,.5,71)-.5); F.forEach(function(q){ if(x>=q[0]&&x<q[1]) h=q[2]; }); return h; }; f.liscio=true; return f; };
   /* 27 dicembre 2026 (i giudici: «scatole in fila»): non più pilastri sparsi, ma due tratti di arcate per fila, col muro sopra rotto in alto, e in mezzo il crollo, coi monconi e i cumuli proprio lì sotto */
-  var r2=RM.casuale(701), AI=G0+IMP+.018, arcate=function(A,z,da,a,y,aS,aD){ var su=muroSu(y), k; for(k=da;k<a;k++) arcata(B,A[k],A[k+1],z,AI,.13,.11,0,1,su,MT,r); for(k=da;k<=a;k++){ rinfianco(B,A[k],z,AI,.13,.11,su,MT,k===da?-1:k===a?1:0,(DX-.13)/2,k===da?aS:aD); mucchio(B,A[k]+.03*(r2()-.5),z+.03*(r2()-.5),Yt-.004,.13+.07*r2(),.12+.05*r2(),.035+.045*r2(),k%2?NUC:TERRA,r2,k%3===1?1:0); } }, sA=function(x){ return G0+1.02; };
-  B.archiPieni=true; arcate(A0,CZ0,0,4,G0+1.62,false,true); arcate(A0,CZ0,9,14,G0+1.24,true,false); arcate(A1,CZ1,2,7,G0+1.36,true,true); arcate(A1,CZ1,10,12,G0+1.2,true,true);
-  B.senzaSpalla=true;
-  arcata(B,A0[4],A0[5],CZ0,AI,.13,.11,0,.3,sA,MT,r2); arcata(B,A0[8],A0[9],CZ0,AI,.13,.11,.74,1,sA,MT,r2); arcata(B,A1[1],A1[2],CZ1,AI,.13,.11,.8,1,sA,MT,r2); arcata(B,A1[7],A1[8],CZ1,AI,.13,.11,0,.3,sA,MT,r2); arcata(B,A1[9],A1[10],CZ1,AI,.13,.11,.76,1,sA,MT,r2); arcata(B,A1[12],A1[13],CZ1,AI,.13,.11,0,.24,sA,MT,r2); B.senzaSpalla=false;
+  var r2=RM.casuale(701), AI=G0+IMP+.018, arcate=function(A,z,da,a,y,aS,aD,base,F){ var su=rotta(muroSu(y),base,F), k; for(k=da;k<a;k++) arcata0(MUTO,A[k],A[k+1],z,AI,.13,.139,0,1,su,MT,r); arcoNavataGiulia(B,A,da,a,z,AI,.13,.139,su,MT,aS,aD); for(k=da;k<=a;k++){ mucchio(B,A[k]+.03*(r2()-.5),z+.03*(r2()-.5),Yt-.004,.13+.07*r2(),.12+.05*r2(),.035+.045*r2(),k%2?NUC:TERRA,r2,k%3===1?1:0); } }, sA=function(x){ return G0+1.02; };
+  B.archiPieni=true; arcate(A0,CZ0,0,4,G0+1.62,false,true,1.56,[[-2.75,-2.08,1.11],[-2.08,-1.95,1.8]]); arcate(A0,CZ0,9,14,G0+1.24,true,false,1.3,[[1.3,1.55,1.56],[2.45,3.15,1.09],[3.9,4.3,1.55]]); arcate(A1,CZ1,2,7,G0+1.36,true,true,1.44,[[-1.6,-.8,1.1],[-.8,-.66,1.72]]); arcate(A1,CZ1,10,12,G0+1.2,true,true,1.3,[[2.55,3.3,1.08]]);
+  arcata0(MUTO,A0[4],A0[5],CZ0,AI,.13,.139,0,.3,sA,MT,r2); arcata0(MUTO,A0[8],A0[9],CZ0,AI,.13,.139,.74,1,sA,MT,r2); arcata0(MUTO,A1[1],A1[2],CZ1,AI,.13,.139,.8,1,sA,MT,r2); arcata0(MUTO,A1[7],A1[8],CZ1,AI,.13,.139,0,.3,sA,MT,r2); arcata0(MUTO,A1[9],A1[10],CZ1,AI,.13,.139,.76,1,sA,MT,r2); arcata0(MUTO,A1[12],A1[13],CZ1,AI,.13,.139,0,.24,sA,MT,r2);      // Le vecchie arcate girano su MUTO per conservare la sequenza dei numeri.
   /* la seconda fila davanti (z=GZ1) e la fronte, a est delle campate in piedi */
   var nf=GNB-nb, qf=[2,0,1,3,3,0], qg=[3,3,1,0,3,3];      // a est il crollo sta fra le campate in piedi e l'angolo
   var F=[], Gq=[];
   for(k=0;k<nf;k++){ x=GXA+(nb+1+k)*GPAS; var t=qf[k%qf.length], hk; F.push(x);      // la fronte: blocchi di travertino, qualche nucleo di mattoni
     if(t===0){ var h0=.05+.06*r(); blocchi(B,x,ZN,G0,.15,.14,h0,TR,r); crolloPilastro(B,x,ZN,Yt-.004,.14,IMP-h0,TR,semeDi(x,ZN,h0),true,1); }
-    else if(t===3){ blocchi(B,x,ZN,G0,.15,.14,IMP,TR,r,true); B.scatola(.19,.03,.16,x,G0+IMP-.005,ZN,TR2,(r()-.5)*.06); moncone(MUTO,x,ZN,G0+IMP+.035,.13,.12,.06+.12*r(),MT,r); }      // sopra c'è il muro degli archi (rinfianco)
+    else if(t===3){ blocchi(B,x,ZN,G0,.15,.14,IMP,TR,r,true); r(); imposta(B,x,G0+IMP+.010,ZN,.16,.13,semeDi(x,ZN,.3)); moncone(MUTO,x,ZN,G0+IMP+.035,.13,.12,.06+.12*r(),MT,r); }      // sopra c'è il muro degli archi (rinfianco)
     else { hk=t===1?.14+.14*r():.34+.22*r(); blocchi(B,x,ZN,G0,.15,.14,hk,TR,r); crolloPilastro(B,x,ZN,Yt-.004,.14,IMP-hk,TR,semeDi(x,ZN,hk),true,1); }
     if(t>0) ordineRotto(B,x,ZN,t===3?IMP:hk,r2);
     if(r()<.7) mucchio(B,x+GPAS*(.3+.4*r()),ZN+.3+.22*r(),Yt-.004,.16+.18*r(),.1+.12*r(),.05+.1*r(),(k%3)?NUC:TR2,r,k%4===1?1:k%4===3?2:0); }
-  var sF=muroSu(G0+1.06), sF2=muroSu(G0+1.1); arcata(B,F[3],F[4],ZN,G0+IMP+.035,.15,.12,0,1,sF,MT,r); arcata(B,F[4],F[5],ZN,G0+IMP+.035,.15,.12,0,1,sF2,MT,r); [[3,sF,-1],[4,sF,0],[5,sF2,1]].forEach(function(q){ rinfianco(B,F[q[0]],ZN,G0+IMP+.035,.15,.12,q[1],MT,q[2],(GPAS-.15)/2,q[0]===3); }); B.senzaSpalla=true; arcata(B,F[2],F[3],ZN,G0+IMP+.035,.15,.12,.74,1,sA,MT,r2); B.senzaSpalla=false;      // sulla fronte, verso l'angolo est, restano due archi del nucleo di mattoni, senza il marmo
+  var sF=rotta(muroSu(G0+1.06),1.24,[]), sF2=rotta(muroSu(G0+1.1),1.3,[[F[4]+.14,F[4]+.5,1.08]]); arcata(B,F[3],F[4],ZN,G0+IMP+.035,.15,.12,0,1,sF,MT,r); arcata(B,F[4],F[5],ZN,G0+IMP+.035,.15,.12,0,1,sF2,MT,r); [[3,sF,-1],[4,sF,0],[5,sF2,1]].forEach(function(q){ rinfianco(B,F[q[0]],ZN,G0+IMP+.035,.15,.12,q[1],MT,q[2],(GPAS-.15)/2,q[0]===3); }); B.senzaSpalla=true; arcata(B,F[2],F[3],ZN,G0+IMP+.035,.15,.12,.74,1,sA,MT,r2); B.senzaSpalla=false;      // sulla fronte, verso l'angolo est, restano due archi del nucleo di mattoni, senza il marmo
   for(k=0;k<nf;k++){ x=GXA+(nb+1+k)*GPAS; var u=qg[k%qg.length];
     Gq.push(x); var hg=u===0?.06+.05*r():u===1?.16+.2*r():u===2?.42+.22*r():IMP; moncone(B,x,GZ1,G0,.13,.12,hg,(u===0)?TR2:MT,r,u===3); if(u<3) crolloPilastro(B,x,GZ1,Yt-.004,.12,IMP-hg,(u===0)?TR2:MT,semeDi(x,GZ1,hg),u===0,0);
     if(u===3){ B.scatola(.164,.026,.154,x,G0+IMP-.01,GZ1,TR2,0); moncone(k<2||k>3?MUTO:B,x,GZ1,G0+IMP+.014,.128,.118,.06+.16*r(),MT,r); }
     if(r()<.55) mucchio(B,x+(r()-.5)*.3,GZ1+(r()<.5?-.2:.22),Yt-.004,.14+.16*r(),.1+.12*r(),.05+.09*r(),(k%2)?NUC:MT2,r,k%5===2?1:0); }
-  var sG=muroSu(G0+1.12); arcata(B,Gq[0],Gq[1],GZ1,AI,.13,.11,0,1,sG,MT,r2); var sG2=muroSu(G0+1.16); arcata(B,Gq[4],Gq[5],GZ1,AI,.13,.11,0,1,sG2,MT,r2); B.senzaSpalla=true; arcata(B,Gq[1],Gq[2],GZ1,AI,.13,.11,0,.26,sA,MT,r2); B.senzaSpalla=false;
-  [[0,sG,-1],[1,sG,1],[4,sG2,-1],[5,sG2,1]].forEach(function(q){ rinfianco(B,Gq[q[0]],GZ1,AI,.13,.11,q[1],MT,q[2],(GPAS-.13)/2,q[0]===1); });
+  var sG=rotta(muroSu(G0+1.12),1.3,[[Gq[0]+.2,Gq[0]+.42,1.09]]); arcata(B,Gq[0],Gq[1],GZ1,AI,.13,.14,0,1,sG,MT,r2); var sG2=rotta(muroSu(G0+1.16),1.34,[]); arcata(B,Gq[4],Gq[5],GZ1,AI,.13,.14,0,1,sG2,MT,r2); B.senzaSpalla=true; arcata(B,Gq[1],Gq[2],GZ1,AI,.13,.11,0,.26,sA,MT,r2); B.senzaSpalla=false;
+  [[0,sG,-1],[1,sG,1],[4,sG2,-1],[5,sG2,1]].forEach(function(q){ rinfianco(B,Gq[q[0]],GZ1,AI,.13,.14,q[1],MT,q[2],(GPAS-.13)/2,q[0]===1); });
   /* le campate rimaste in piedi, al capo di est: il muro alto rotto sul taglio, e a terra ciò che è caduto */
   for(i=0;i<9;i++){ x=xe+.05+1.1*r(); z=ZN+.28+r()*.7; mucchio(B,x,z,Yt-.004,.14+.2*r(),.1+.14*r(),.06+.12*r(),(i%2)?NUC:MA2.clone().multiplyScalar(.75),r,i%3===0?2:i%3===1?1:0); }
   /* la testata di ovest resta (chiesa); quella di est: campate intere, attacchi e monconi */
@@ -610,14 +957,14 @@ function giuliaRovina(B,nb,xe){ var TR=MR1, TR2=MR2;      // 26 dicembre 2026: c
     zz.forEach(function(q,j){ var t=tipo[j]; if(t===3){ blocchi(B,q,0,G0,.14,.14,.82,TR,r,true); B.scatola(.18,.03,.16,q,G0+.815,0,TR2,(r()-.5)*.06); }
       else { hk=t===0?.07:t===1?.22+.14*r():.5+.15*r(); blocchi(B,q,0,G0,.14,.14,hk,TR,r); crolloPilastro(B,q,0,Yt-.004,.14,.82-hk,TR,semeDi(q,1,hk),true,1); }
       if(t>0) ordineRotto(B,q,0,t===3?.8:hk,r2); });
-    arcata(B,zz[0],zz[1],0,G0+.855,.14,.12,0,1,muroSu(G0+1.32),TR,r); arcata(B,zz[1],zz[2],0,G0+.855,.14,.12,0,1,muroSu(G0+1.26),TR,r);
-    arcata(B,zz[2],zz[3],0,G0+.855,.14,.12,0,1,muroSu(G0+1.2),TR,r); B.senzaSpalla=true; arcata(B,zz[3],zz[4],0,G0+.855,.14,.12,0,.28,muroSu(G0+1.2),TR,r2); arcata(B,zz[4],zz[5],0,G0+.855,.14,.12,.74,1,muroSu(G0+1.2),TR,r2); B.senzaSpalla=false; arcata(B,zz[7],zz[8],0,G0+.855,.14,.12,0,1,muroSu(G0+1.18),TR,r2); arcata(B,zz[6],zz[7],0,G0+.855,.14,.12,0,1,muroSu(G0+1.24),TR,r); arcata(B,zz[5],zz[6],0,G0+.855,.14,.12,0,1,muroSu(G0+1.16),TR,r);
-    [[0,1.3,-1],[1,1.27,0],[2,1.22,0],[3,1.2,1],[5,1.17,-1],[6,1.2,0],[7,1.2,0],[8,1.18,1]].forEach(function(q){ rinfianco(B,zz[q[0]],0,G0+.855,.14,.12,function(){ return G0+q[1]; },TR,q[2],(p2-.14)/2,q[0]===3||q[0]===5); });
+    arcata(B,zz[0],zz[1],0,G0+.855,.14,.12,0,1,rotta(muroSu(G0+1.32),1.5,[]),TR,r); arcata(B,zz[1],zz[2],0,G0+.855,.14,.12,0,1,rotta(muroSu(G0+1.26),1.5,[[.55,.9,1.27]]),TR,r);
+    arcata(B,zz[2],zz[3],0,G0+.855,.14,.12,0,1,rotta(muroSu(G0+1.2),1.42,[]),TR,r); B.senzaSpalla=true; arcata(B,zz[3],zz[4],0,G0+.855,.14,.12,0,.28,rotta(muroSu(G0+1.2),1.42,[]),TR,r2); arcata(B,zz[4],zz[5],0,G0+.855,.14,.12,.74,1,rotta(muroSu(G0+1.2),1.42,[]),TR,r2); B.senzaSpalla=false; arcata(B,zz[7],zz[8],0,G0+.855,.14,.12,0,1,rotta(muroSu(G0+1.18),1.36,[]),TR,r2); arcata(B,zz[6],zz[7],0,G0+.855,.14,.12,0,1,rotta(muroSu(G0+1.24),1.42,[[2.95,3.3,1.27]]),TR,r); arcata(B,zz[5],zz[6],0,G0+.855,.14,.12,0,1,rotta(muroSu(G0+1.16),1.36,[]),TR,r);
+    [[0,1.3,-1],[1,1.27,0],[2,1.22,0],[3,1.2,1],[5,1.17,-1],[6,1.2,0],[7,1.2,0],[8,1.18,1]].forEach(function(q){ var fq=function(){ return G0+q[1]+.14; }; fq.liscio=true; rinfianco(B,zz[q[0]],0,G0+.855,.14,.12,fq,TR,q[2],(p2-.14)/2,q[0]===3||q[0]===5); });
     for(j=0;j<8;j++) if(r()<.7) mucchio(B,zz[j]+p2*.5,.3+.25*r(),Yt-.004,.14+.16*r(),.1+.1*r(),.05+.1*r(),(j%2)?NUC:TR2,r,j%3===1?2:0); }); B.recinto=recG; B.archiPieni=false;
   /* il muro di fondo (parete sud, di tufo), continuo e rotto, con tre tratti alti dove poggiavano le volte del corridoio (27 dicembre 2026, sera: gli spicchi di volta che ne pendevano erano un'invenzione e sembravano massi incollati al muro: tolti; ai piedi restano le macerie) */
   var SP=[-2.6,.5,3.4], cs=cresta(r,GXE-GXW,.46,1.0);
-  var fondo=function(s){ var xx=GXW+.25+s, h=cs(s), j; for(j=0;j<SP.length;j++){ var d=Math.abs(xx-SP[j]-.3); if(d<.62) h=Math.max(h,1.16-Math.max(0,d-.4)*1.8); } return h; }; fondo.tufo=true; fondo.lati=-1; fondo.quanti=6; muro(B,GXW+.25,ZS-.06,GXE-.25,ZS-.06,.13,G0,fondo,TU,r);
-  SP.forEach(function(sx,j){ spicchio0(MUTO,sx,sx+.55+.08*j,ZS-.12,G0+.62,.5,[1.1,.85,1.25][j],r); mucchio(B,sx+.3,ZS-.45,Yt-.004,.34,.2,.14,NUC,r,j===1?2:0); });
+  var fondo=function(s){ var xx=GXW+.25+s, h=cs(s), j; for(j=0;j<SP.length;j++){ var d=Math.abs(xx-SP[j]-.3); if(d<.62) h=Math.max(h,1.16-Math.max(0,d-.4)*1.8); } return h; }; muro0(MUTO,GXW+.25,ZS-.06,GXE-.25,ZS-.06,.13,G0,fondo,TU,r); giuliaFondo(B);
+  SP.forEach(function(sx,j){ spicchio0(MUTO,sx,sx+.55+.08*j,ZS-.12,G0+.62,.5,[1.1,.85,1.25][j],r); mucchio(B,sx+.3,ZS-.72,Yt-.004,.34,.2,.14,NUC,r,j===1?2:0); });
   /* le due pareti della navata non ci sono più: restano i pilastri; ai piedi le macerie */
   for(i=0;i<(tel?14:30);i++){ x=i%5<3?X0+DX*(4.6+3.8*r()):CX0+(CX1-CX0)*r(); z=(i%3===0)?(CZ0+CZ1)/2+(r()-.5)*1.2:(i%3===1)?CZ0-.22-.3*r():CZ1+.22+.5*r(); mucchio(B,x,z,Yt-.004,.14+.24*r(),.1+.18*r(),.05+.11*r(),(i%4)?NUC:TR2,r,i%5===0?1:i%7===0?2:0); }
   /* la chiesa di Santa Maria nel corridoio ovest, col tetto suo (Platner e Ashby: nel VII-VIII secolo; pianta e altezza: SCHEMA) */
@@ -633,6 +980,7 @@ function giuliaRovina(B,nb,xe){ var TR=MR1, TR2=MR2;      // 26 dicembre 2026: c
     muro(B,bx-.18,bz-.12,bx+.18,bz-.12,.04,Yt,cresta(r,.36,.24,.28),cm,r); muro(B,bx-.18,bz-.12,bx-.18,bz+.12,.04,Yt,cresta(r,.24,.16,.24),cm,r); muro(B,bx+.18,bz-.12,bx+.18,bz+.12,.04,Yt,cresta(r,.24,.16,.24),cm,r);
     B.lt=-.52; for(k=0;k<6;k++){ var g=new THREE.BoxGeometry(.064,.012,.34); g.rotateX(.24+(r()-.5)*.05); g.translate(bx-.17+k*.068,Yt+.27+(r()-.5)*.008,bz+.01); B.geo(g,(k%3)?P.legnoNudo:CARB); }
     [-.16,.16].forEach(function(dx){ B.scatola(.022,.2,.022,bx+dx,Yt,bz+.14,CARB); }); B.lt=l0; });
+  giuliaCrolli(B,nb,xe);
 }
 /* la calcara (una fornace da calce fu trovata sul pavimento; forma e misure SCHEMA): anello basso di pietrame in filari, stretto verso l'alto e mezzo smontato, con la bocca; dentro cenere e calce */
 /* una pietra sbozzata: un parallelepipedo coi vertici scostati, senza la faccia di sotto */
@@ -643,16 +991,16 @@ function calcara(B,cx,cz,y0,r){ var i, k, l0=B.lt, CALCE=RM.col(0x9b9486), MALTA
   function P1(a,R,y){ return [cx+Math.cos(a)*R,y,cz+Math.sin(a)*R]; }
   function liscio(n,a,b){ var v=[], j, g, w; for(j=0;j<n;j++) v.push(a+b*r()); for(g=0;g<2;g++){ w=v.slice(); for(j=0;j<n;j++) v[j]=.25*w[(j+n-1)%n]+.5*w[j]+.25*w[(j+1)%n]; } return v; }      // un orlo tondeggiante: a caso punto per punto le chiazze venivano a stella
   function bocca(a){ return Math.abs(Math.atan2(Math.sin(a-1.9),Math.cos(a-1.9)))<.34; }
-  B.lt=2; for(i=0;i<6;i++){ var t=r()*6.28, q=.16+.13*r(), px=cx+Math.cos(t)*q, pz=cz+Math.sin(t)*q, rr=.028+.045*r(), yc=quota(B,px,pz,rr*1.3,y0+.0085), A=[], mm=liscio(12,.45,.95); for(k=0;k<12;k++){ var m=rr*mm[k]; A.push([px+Math.cos(k*.5236)*m,yc,pz+Math.sin(k*.5236)*m]); }
+  B.lt=2.25; for(i=0;i<6;i++){ var t=r()*6.28, q=.16+.13*r(), px=cx+Math.cos(t)*q, pz=cz+Math.sin(t)*q, rr=.028+.045*r(), yc=quota(B,px,pz,rr*1.3,y0+.0085), A=[], mm=liscio(12,.45,.95); for(k=0;k<12;k++){ var m=rr*mm[k]; A.push([px+Math.cos(k*.5236)*m,yc,pz+Math.sin(k*.5236)*m]); }
     for(k=0;k<12;k++) B.tri([px,yc+.001,pz],A[(k+1)%12],A[k],CALCE); }      // la calce sparsa attorno
   var NS=26, H=[]; for(i=0;i<NS;i++) H.push(y0+.009+.006*r());      // l'anello di malta, basso
   for(i=0;i<NS;i++){ var a=i*6.2832/NS, a1=(i+1)*6.2832/NS; if(bocca((a+a1)/2)) continue; var h0=H[i], h1=H[(i+1)%NS];
     B.quad(P1(a,.14,y0-.006),P1(a1,.14,y0-.006),P1(a1,.129,h1),P1(a,.129,h0),MALTA); quadSu(B,P1(a,.129,h0),P1(a1,.129,h1),P1(a1,.108,h1),P1(a,.108,h0),MALTA); B.quad(P1(a1,.104,y0-.006),P1(a,.104,y0-.006),P1(a,.108,h0),P1(a1,.108,h1),MALTA); }
-  B.lt=.48;
+  B.lt=.4795;
   var an=r(), fine=an+6.2832;      // un solo giro di pietre di 15-30 cm, annegate nella malta per più di metà
   while(an<fine-.1){ var w=r()<.35?.012+.007*r():.021+.011*r(), am=an+w*.5/.122; an+=(w+.001+.004*r())/.122; if(bocca(am)) continue;
     var hs=.009+.013*r(); sasso(B,w,hs,.02+.018*r(),cx+Math.cos(am)*(.116+.012*r()),y0+.009+.006*r(),cz+Math.sin(am)*(.1205+.004*r()),TIPI[Math.floor(r()*5)],(r()-.5)*.25,-am-1.5708+(r()-.5)*.3,(r()-.5)*.25,r); }
-  B.lt=2; B.cilindro(.108,.014,cx,y0-.006,cz,CARB,.1,14); B.cilindro(.065,.016,cx,y0+.004,cz,CALCE,.012,11);
+  B.lt=2.25; B.cilindro(.108,.014,cx,y0-.006,cz,CARB,.1,14); B.cilindro(.065,.016,cx,y0+.004,cz,CALCE,.012,11);
   var mx=cx+Math.cos(1.9)*.155, mz=cz+Math.sin(1.9)*.155, B2=[], mb=liscio(9,.035,.035); for(k=0;k<9;k++){ var mr=mb[k]; B2.push([mx+Math.cos(k*.698)*mr,y0+.012,mz+Math.sin(k*.698)*mr]); }
   for(k=0;k<9;k++) B.tri([mx,y0+.016,mz],B2[(k+1)%9],B2[k],CARB); B.lt=l0; }      // davanti alla bocca la cenere
 

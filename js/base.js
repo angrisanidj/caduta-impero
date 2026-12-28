@@ -2988,11 +2988,23 @@ if(renderer.capabilities.isWebGL2) (function(){
     RM.fluido.copertiN=n; ultimo=null; }
   var copDopo=scene.onAfterRender; scene.onAfterRender=function(r,s,camera){ if(copDopo) copDopo.apply(this,arguments); if(copOra && camera===RM.camera){ copOra=false; copChiedi(camera); } };
   function inVista(o){ for(;o;o=o.parent) if(!o.visible) return false; return true; }
+  /* LA SCATOLA AL POSTO DELLA SFERA (27 dicembre 2026, sera). Three scarta chi sta fuori campo con la sfera d'ingombro, che per un edificio lungo e basso è quasi tutta vuota: guardando l'Emilia, la Giulia
+     alle spalle entrava per tre metri di sfera e si disegnava intera due volte (300.000 triangoli per nessun punto). Qui chi passa con la sfera si riprova con la scatola vera, larga 3 m in più per parte come
+     quella dei coperti: se gli otto angoli stanno tutti oltre lo stesso piano della veduta non si disegna, né nella prima passata né a colori. Le ombre non cambiano. L'immagine è la stessa. RM.fluido.scatole=false lo spegne */
+  RM.fluido.scatole=!/[?&]scatole=no/.test(location.search); RM.fluido.scatoleN=0;
+  var scaM=new THREE.Matrix4(), scaN=new Int8Array(6);
+  function fuoriScatola(o,g,P){ if(!g.boundingBox) g.computeBoundingBox(); var b=g.boundingBox, m=.3, e=scaM.multiplyMatrices(P||primaM,o.matrixWorld).elements, k, x, y, z, X, Y, Z, W; if(b.min.x>b.max.x) return false; scaN.fill(0);
+    for(k=0;k<8;k++){ x=k&1?b.max.x+m:b.min.x-m; y=k&2?b.max.y+m:b.min.y-m; z=k&4?b.max.z+m:b.min.z-m;
+      X=e[0]*x+e[4]*y+e[8]*z+e[12]; Y=e[1]*x+e[5]*y+e[9]*z+e[13]; Z=e[2]*x+e[6]*y+e[10]*z+e[14]; W=e[3]*x+e[7]*y+e[11]*z+e[15];
+      if(X>W) scaN[0]++; if(X<-W) scaN[1]++; if(Y>W) scaN[2]++; if(Y<-W) scaN[3]++; if(Z>W) scaN[4]++; if(Z<-W) scaN[5]++; }
+    for(k=0;k<6;k++) if(scaN[k]===8) return true; return false; }
+  RM.fluido.fuoriScatola=fuoriScatola;      // per la prova: src/prove/notte/rov7/prova-scatole.mjs
   function primaDisegna(camera,sc){ var i, k, o, g, d; RM.fluido.primaN=0; primaFatta=primaGiro+1;
     if((primaGiro++)%180===0){ primaCand.length=0; scene.traverse(function(q){ if(q.isMesh && !q.isInstancedMesh && q.material && q.material.userData && q.material.userData.rovina && !q.material.isMeshDepthMaterial) primaCand.push(q); }); }
-    primaF.setFromProjectionMatrix(primaM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)); primaPos.setFromMatrixPosition(camera.matrixWorld); primaScelti.length=0;
+    primaF.setFromProjectionMatrix(primaM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)); primaPos.setFromMatrixPosition(camera.matrixWorld); primaScelti.length=0; RM.fluido.scatoleN=0;
     for(i=0;i<primaCand.length;i++){ o=primaCand[i]; g=o.geometry; if(!g || !g.attributes.position || !inVista(o)) continue; if(!g.boundingSphere) g.computeBoundingSphere();
-      primaS.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); d=primaS.center.distanceTo(primaPos); if(primaS.radius<PRIMA_R*d || !primaF.intersectsSphere(primaS) || !comune(o.material) || (copOra && o.__cop)) continue;
+      primaS.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if(!primaF.intersectsSphere(primaS)) continue; if(RM.fluido.scatole && !preparando && fuoriScatola(o,g)){ o.__fu=primaFatta; RM.fluido.scatoleN++; continue; }
+      d=primaS.center.distanceTo(primaPos); if(primaS.radius<PRIMA_R*d || !comune(o.material) || (copOra && o.__cop)) continue;
       o.__pd=Math.max(0,d-primaS.radius); primaScelti.push(o); }
     if(!primaScelti.length && primaPronta) return;
     primaScelti.sort(function(a,b){ return a.__pd-b.__pd; }); if(preparando) primaScelti.length=Math.min(1,primaScelti.length);
@@ -3007,6 +3019,7 @@ if(renderer.capabilities.isWebGL2) (function(){
       group=group.ombraCasa;
     }
     if(copOra && object.__cop && camera===RM.camera && sc===scene && material.userData && material.userData.rovina) return;      // coperto: si veda MONUMENTI COPERTI
+    if(primaFatta && object.__fu===primaFatta && camera===RM.camera && sc===scene && material.userData && material.userData.rovina) return;      // fuori campo con la scatola: si veda LA SCATOLA AL POSTO DELLA SFERA
     if(object.isInstancedMesh!==true && material && material.userData && material.userData.rovina){ var cm=comune(material);
       if(cm){ copia(material,cm); ultimo=null; var ug=PRIMA_UG && primaFatta && object.__pg===primaFatta && camera===RM.camera && sc===scene; cm.depthWrite=!ug; cm.polygonOffset=ug; cm.polygonOffsetUnits=ug?-4:0;      // 26 dicembre 2026: dove la profondità c'è già, il colore si calcola una volta sola per punto; quattro passi di margine, perché su altre schede grafiche i due calcoli possono differire dell'ultima cifra
         ORIG.call(this,camera,sc,geometry,cm,object,group); cm.depthWrite=true; cm.polygonOffset=false; cm.polygonOffsetUnits=0; ultimo=cm; return; } }
