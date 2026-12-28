@@ -19,3 +19,5 @@ Come è fatta, che cosa genera che cosa, che cosa rifare quando cambia qualcosa.
 - Dopo `js/dati.js` o i monumenti: `node src/collaudo/leggera.mjs`; dopo la città anche le vedute (`src/roma/vedute.mjs`, `vedute.py`). Le vedute si guardano: se il regolatore della qualità scende durante gli scatti escono sfocate (è successo il 27 dicembre dal 472 in poi).
 - Le regole di stile della pagina si fermano alla finestra delle infografiche (`:not(:where(.ig-finestra *))`): una regola nuova su `p`, `h2`, `button`, `svg` deve fare lo stesso.
 - «Oggi» si scrive solo sotto una fotografia di oggi.
+- La barra del tempo ha due vesti: quella del telefono e delle finestre piccole, e quella da computer (`largo`, almeno 1000x560; blocco in fondo a `css/racconto.css`). Chi la tocca riprova 390x800, 812x375, 1000, 1280 e 1920, e la barra di `roma.html`, che deve restare uguale nei colori e nei rombi.
+- Le barre di scorrimento della storia stanno in fondo a `css/racconto.css`, quelle della Roma in 3D in fondo a `css/stile.css`.

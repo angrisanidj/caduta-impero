@@ -2143,3 +2143,5 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1921 | ARCHI DI SEVERO E DI TITO da vicino nell'852: i pannelli scolpiti e le iscrizioni (`js/rilievi.js`) restano più chiari della pietra annerita attorno. C'era già nella versione di prima. Le figure delle due schede sono quelle scattate senza i pannelli. |
 | 1922 | BIBLIOTECHE DEL FORO DI TRAIANO nell'852: dall'alto si vedono i triangoli dei frontoni in piedi ai due capi del tetto piano. C'era già nella versione di prima. |
 | 1923 | TAVOLE AL CREPUSCOLO di «Roma si svuota» (`src/roma/crepuscolo.mjs`): sono del 27 dicembre, prima del tetto della basilica Ulpia e delle rovine nuove di Giulia ed Emilia. Da quella distanza il Foro è grande pochi millimetri; da rifare insieme alla prossima uscita della città. |
+| 1924 | BARRA DEL TEMPO E BARRE DI SCORRIMENTO nuove (voce 52) non provate su Safari e Firefox; la riga dorata sull'atto di adesso usa `:has()`, che nei browser vecchi manca. |
+| 1925 | INGRESSO NELLA ROMA IN 3D ancora di 40-55 secondi su questo PC e 56-61 sul telefono imitato: il primo zip dell'altro agente non lo accorcia. |

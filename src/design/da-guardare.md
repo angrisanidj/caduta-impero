@@ -2829,3 +2829,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - INDICE: tutte le tappe, perché cadde l'Occidente, i monumenti, condivisione.
 - «ENTRA IN 3D» e ritorno; dentro, gli Strumenti uno per uno, anche col telefono coricato.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 334 · 28 dicembre 2026 · Barra del tempo su computer e barre di scorrimento
+
+- STORIA, da computer: passare col mouse sulle caselle, cliccarne una, premere il bottone tondo e fermarlo, aprire l'elenco dalla riga con l'anno. Provare anche con la finestra stretta.
+- ROMA IN 3D, da computer: rombi degli intermezzi e riquadro chiaro.
+- BARRE DI SCORRIMENTO: pagina ed elenco delle tappe.
+- TELEFONO: la barra deve essere quella di prima.
+- NON PROVATI: Safari, Firefox, telefoni veri.

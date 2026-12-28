@@ -95,3 +95,11 @@ body.solo-roma.roma-grande .tempo{left:0;right:0;bottom:0;border:0;padding:8px 1
 .solo-roma #itinerario .etichetta{padding-right:34px}
 /* sul telefono coricato, con «Prima e dopo» aperto, la didascalia non trova posto e saliva sotto il titolo: torna quando si chiude */
 @media (max-height:460px){.solo-roma .riquadro.roma.confronto-attivo .evento{visibility:hidden}}
+/* STESSA BARRA DELLA STORIA, su computer (28 dicembre 2026): stessi colori delle caselle e il rombo per l'intermezzo in fondo a ogni atto, come in css/racconto.css */
+@media (min-width:1000px) and (min-height:560px){
+ .solo-roma .linea button{background:#896473}.solo-roma .linea button.passata{background:#c9a266}.solo-roma .linea button[aria-current="true"]{background:#fff6de}
+ .solo-roma .linea button.intermezzo,.solo-roma .linea button.intermezzo[aria-current="true"]{position:relative;background:none;border:0;box-shadow:none;height:20px;border-radius:0}
+ .solo-roma .linea button.intermezzo::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:1px;background:#896473;transform:translate(-50%,-50%) rotate(45deg)}
+ .solo-roma .fumetto{padding:8px 14px 9px;border:1px solid #dfcfb4;border-radius:8px;background:#fffaf0;color:var(--vino);box-shadow:0 8px 24px #2a10203d}.solo-roma .fumetto b{color:#94631f;font-size:1.2em}.solo-roma .fumetto i{display:none}
+ .solo-roma .linea button.intermezzo.passata::before{background:#c9a266}.solo-roma .linea button.intermezzo:is(:hover,.mira)::before{width:14px;height:14px;background:#f6dcab}.solo-roma .linea button.intermezzo[aria-current="true"]::before{width:14px;height:14px;background:#fff6de}
+}
