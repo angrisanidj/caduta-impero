@@ -421,7 +421,7 @@ function mucchio(B,x,z,y0,rx,rz,h,col,r,extra){ var tl=!!(RM.piccolo||RM.telDef)
   if(rx>.15&&RM.rovine){ var sM=semeDi(x,z,rx), nM=1+Math.floor(2.6*RV().h2(sM,1)), iM; for(iM=0;iM<nM;iM++){ var aM=6.28*RV().h2(sM,iM+3), dM=.25+.6*RV().h2(sM,iM+9), xM=x+Math.cos(aM)*rx*dM, zM=z+Math.sin(aM)*rz*dM, gM=.05+.075*RV().h2(sM,iM+15); if(B.recinto&&B.recinto(xM,zM)<gM*.7) continue; RV().masso(B,xM,cima(B,xM,zM,y0+Math.max(0,alt(xM,zM)))-.012,zM,gM*1.5,gM*(.55+.4*RV().h2(sM,iM+21)),gM,aM*2,sM+iM*7,MT2); } }      // blocchi di muratura caduti, con un resto di cortina (Piranesi, Caracalla e Massenzio)
   if(extra===1) rocchio(B,x+rx*(.6+.4*r())*(r()<.5?-1:1),z+(r()-.5)*rz,y0,.038+.012*r(),.08+.1*r(),r()<.5?MA2:TRB,r);
   if(extra===2) cornice(B,x+(r()-.5)*rx,z+rz*.8*(r()<.5?-1:1),y0,.12+.14*r(),r); }
-function rocchio(B,x,z,y0,rr,l,col,r){ var g=new THREE.CylinderGeometry(rr,rr*1.05,l,10,1,false); g.rotateZ(Math.PI/2); g.rotateX(r()*6); g.rotateY(r()*3.14); g.translate(x,y0+rr*.86,z); B.geo(g,col); }
+function rocchio(B,x,z,y0,rr,l,col,r){ var giro=r()*6, ry=r()*3.14; if(RM.rovine){ RM.rovine.rocchio(B,x,z,y0,rr,l,ry,col,{liscio:true, seme:1+Math.floor(giro*157)}); return; } var g=new THREE.CylinderGeometry(rr,rr*1.05,l,10,1,false); g.rotateZ(Math.PI/2); g.rotateX(giro); g.rotateY(ry); g.translate(x,y0+rr*.86,z); B.geo(g,col); }      // due numeri a caso come prima
 function cornice(B,x,z,y0,l,r){ var ry=r()*3.14; B.scatola(l,.045,.1,x,y0-.004,z,MA2,ry); B.scatola(l*.96,.026,.14,x,y0+.038,z,MA,ry); }
 /* una chiazza di terra con l'erba (contorno storto) */
 /* le chiazze che si accavallano stanno ad almeno 4,5 cm una dall'altra (due facce alla stessa quota tremolano) */

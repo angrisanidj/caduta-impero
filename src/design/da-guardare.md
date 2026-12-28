@@ -2841,3 +2841,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TEMPIO DI GIOVE CAPITOLINO, 800 e 852: dall'alto dal lato del Campidoglio (la veduta della segnalazione), da terra davanti alla scalinata e dietro il muro di fondo: ogni pianta deve poggiare su un muro, un architrave o a terra; i tre rocchi stanno sui gradini.
 - TERME DI CARACALLA (portico sud), BASILICA EMILIA nel 700, TEATRI di Marcello e di Pompeo: nessun ciuffo nel vuoto.
 - NON PROVATI: telefoni veri, Safari, Firefox.
+## Scheda 336 · 28 dicembre 2026 · Edera, muri rotti e tempio di Giove
+
+- TEMPIO DI GIOVE CAPITOLINO, 800: da dietro (breccia nel muro di fondo, vuoti, edera), dall'alto (mucchi di crollo nelle celle), davanti alla scala (gradini sconnessi e due frane, rocchi scanalati, trabeazione caduta), da terra (pilastri del portico spezzati ognuno a modo suo, colonna isolata senza il blocco in bilico).
+- TEMPIO DI GIOVE CAPITOLINO, 300: porte di bronzo e statue di caccia sui portici.
+- EDERA, nell'800, da computer: tempio di Apollo Sosiano, teatro di Pompeo, tempio di Saturno. Nessun ciuffo deve stare staccato dalla pianta.
+- NON PROVATI: telefoni veri, Safari, Firefox.
