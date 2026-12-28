@@ -89,6 +89,7 @@ body.solo-roma.roma-grande .tempo{left:0;right:0;bottom:0;border:0;padding:8px 1
 /* 28 dicembre 2026: la nota di «Regioni e quartieri» sta sotto il numero degli abitanti, non sopra; col percorso del pellegrino aperto il numero si fa da parte, come con le altre schede, e la riga in alto non passa sotto la crocetta */
 @media (min-width:901px) and (min-height:461px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:140px;left:16px}}
 @media (min-width:701px) and (max-width:900px) and (min-height:461px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:calc(var(--sotto-cartiglio,112px) + 84px)}}
+@media (max-width:700px) and (min-height:461px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:calc(var(--sotto-cartiglio,112px) + 10px);max-width:190px}}
 @media (min-width:701px) and (max-height:460px){.solo-roma.roma-grande .riquadro.roma .rg-nota{top:66px;left:auto;right:12px}}
 @media (min-width:901px),(max-height:460px){.solo-roma .riquadro.roma:has(#itinerario:not([hidden])) .conta{visibility:hidden}}
 .solo-roma #itinerario .etichetta{padding-right:34px}
