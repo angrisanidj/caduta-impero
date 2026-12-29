@@ -1723,3 +1723,47 @@ Immagine: zero pixel diversi nelle viste ferme (sei anni, quattro viste al PC, d
   - Strumenti e registro: `src/prove/ottim/m28d/` (`RITORNO-C.md`), fuori dal repository. La modifica pilota dell'altro agente (forme nascoste costruite su richiesta) NON è entrata: corretta, ma risparmia 16 MB sul PC e 6,5 sul telefono e allunga il primo salto fra tappe.
   - TOLTI gli undici file della pagina di prima (riserva 1918, chiusa). Infografiche chiuse per la 1.0: Longobardi, Franchi e sbarchi passano alla 1.1.
   - NON PROVATI: telefoni veri, Safari, Firefox.
+
+## (56) Gli ingressi dei fori (29 dicembre 2026)
+
+- Causa principale dei fori «chiusi»: a piedi il VELO dei colonnati (il piano che si vede solo da lontano) e i rocchi caduti invisibili entravano nella pianta degli urti: ogni fila di tre o più colonne era un muro. `geoTri` in `js/camera.js` ora li salta (segno +5 oltre 10 in «tipo»; «fila» negativa solo se il monumento ha rovina < 0,15). Vale in tutta la città, solo «A piedi».
+- Porte vere con `muroForato` in Traiano, Augusto, Cesare, Nerva, Pace; mostre con `mostraPorta`, rivestimento forato con `fodera`, zoccolo rotto con `zoccoloRotto`; `portico()` ha `porte.z0` e `porte.mostre`.
+- Fonti e misure: `src/testi/dossier/ingressi-fori.md`, sezione «Costruito».
+- Secondo giro (controllo): gradini di T7 e T8 uno per porta, muro prolungato contro la fessura, piano del portico nord-est di Traiano fermato al muro (ne usciva di quasi 4 m, anche prima); sala fra Augusto e Traiano chiusa fino alle pareti; zoccoli del foro di Augusto rimessi; passaggi di Cesare spostati di 1,5 m; `rocchiVia` accosta alla colonna i rocchi davanti alle porte; basilica Ulpia con blocchi sulle soglie dal 780.
+- Prove del secondo giro: `src/prove/ingressi-fori/esiti.md`.
+- REGOLA: chi prova se si passa da una porta usa un anno vero (`RM_pagina.anno`: il numero dopo # nell'indirizzo non basta) e parte col piede sul pavimento, non sul terreno sotto.
+- REGOLA: chi aggiunge un piano finto o un pezzo nascosto dallo shader controlla che non diventi un muro a piedi.
+- Dopo il secondo controllo: le cinque porte della basilica Ulpia dal 780 sono murate con pietre e mattoni di recupero, alte più di 3 m (i blocchi caduti, a una e a due file, si scalavano dai mucchi vicini e sembravano già un muro: terzo controllo, 14.000 posizioni provate per porta, nessuna entra); `inSalaTraiano` in `VERDE_VIA` toglie il verde dentro la sala coperta fra Augusto e Traiano.
+
+## (57) Nessuna regione senza colore sulla carta (29 dicembre 2026)
+
+- L'utente: «Sulla mappa, perchè non si vede il colore sulla Britannia?», «Non solo in questo anno, verifica sempre». Causa: in `CAMBI` lo stato `perso` non si dipinge, e dopo la fine del governo romano nove regioni restavano `perso` o senza stato: Britannia e Galles 409-552, Agri Decumates 260-534, Dacia 271-852, Pannonia 472-542, Mauri e Mauretania 493-663, Carantania 568-756, Dalmazia e Mesie 663-843, Baleari 711-852.
+- Adesso: `CAMBI` dà a ognuna un regno, un popolo o `ignoto`. Voci nuove in `REGNI` (`js/mappa.js`): `goti`, `alamanni`, `isola` (righe, «Britanni e Anglosassoni, confine ignoto»), `mauri`, `slavi`; stato nuovo `ignoto` (righe chiare, «nessun potere noto»); voce «terre mai romane» sempre in legenda. Le righe stanno nella tabella `TRAME`, i quadratini della legenda in `campione(s)`.
+- Fonti lette e scelte, regione per regione: `src/testi/dossier/mappa-regioni-bianche.md` (il capitolo 13 è la verifica che ha corretto cinque attribuzioni) e il commento sopra `CAMBI`. Riserve 1938-1940.
+- Quote del cruscotto: cambiano nel 472 (Occidente da 31,3 a 33,1), nel 546 (Oriente da 125,1 a 114,6) e nell'843 (Oriente da 40,3 a 39,9).
+- «Chi governa l'Occidente» segue la carta: colori in `COLORE_STATO`, `GB_REGNI`, `INCHIOSTRI`, `NOME_ST`, nomi nuovi nelle fasi 439-589; nella legenda corta del telefono «nessun potere noto» non si taglia. Il piede dice che cosa vogliono dire righe e «terre degli…».
+- Guardati: le 59 carte in griglia, la pagina a 1280 e a 390 con la legenda, «Chi governa» a 1280 e 390, e barbari, navi, Campi Catalaunici, Capo Bon, Adrianopoli, partiti. Colori distinti anche per chi non distingue rosso e verde (calcolo, differenza minima 11 fra quelli presenti insieme, salvo `isola`, che si riconosce dalle righe).
+- REGOLA: una regione che Roma perde non si lascia `perso`: si scrive chi la tiene, o `ignoto`. Si controlla con un giro sulle 59 tappe che non resti `perso`.
+
+## (58) Acquedotti rifatti nella resa e nelle rovine (29 dicembre 2026)
+
+- Base dell'altro agente (zip del 29 dicembre), poi tre giri nostri; l'utente: «Su queste lavora tu e risolvi i problemi se la base è buona». Tutto in `js/mura.js`, dalla riga 700 in poi; mura e porte (righe 1-560) non toccate, le ha l'altro agente.
+- Che cosa è cambiato: peperino e tufo a blocchi sugli stessi filari dei conci (prima sembravano assi di legno), sole fisso sui fianchi stretti delle pile (via il bordo a tubo), ghiere, imposte, cornici, intradossi in luce; canale dell'Aniene Nuovo sopra la Claudia; arco di Druso con volta, colonne di giallo antico, trabeazione; ramo dei trofei con gli archi di rinforzo di Ashby (8,47 e 20,73 m); nell'800 pile spezzate con l'avvio d'arco, macerie, toppe a corsi, canale caduto a tratti, cespugli.
+- `quotaResa(li,q)`: la quota disegnata del canale, diversa da quella usata per i calcoli, che resta in `el`: chi legge le altezze delle campate da fuori usa ancora quelle vecchie. Il bugnato sta nel programma `misure-acquedotti` (uno in più: la chiave è in `matI.customProgramCacheKey`).
+- Voti, due giudici ciechi nuovi su 21 vedute: computer da 4,24 a 6,02, telefono da 4,01 a 5,71; nessuna veduta sotto la rete. Il 7 non è raggiunto (riserva 1941). Tabelle: `src/prove/ottim/acq29/voti-giro3.md`.
+- Tempi a ordine alternato su otto vedute: computer 13,19 e 13,37 ms, telefono imitato 12,45 e 11,56 ms (`tempi-giro3.md`). Costo in `da-recuperare.md`.
+
+## (59) Carta dell'Impero: i quattordici punti dell'utente (29 dicembre 2026)
+
+- Parole dell'utente in `src/prove/foto-utente/mappa-29dic/` e nella consegna `src/prove/consegne/mappa-14-punti.md`; fonti nei fascicoli `mappa-popoli-marce.md` (letture nostre) e `mappa-ricerca29.md` (confronto con la Ricerca 29). Copia di lavoro `src/prove/ottim/mappa30/sito`, diario accanto, unione a tre vie con `src/prove/ottim/unione31/unisci.py`.
+- PASSARE ALLA TAPPA DOPO: bottoni «Indietro» e «Avanti · anno» con il numero della tappa che viene, frecce della tastiera, dito sul testo (`js/racconto.js`, `css/racconto.css`, `index.html`).
+- UN MOVIMENTO, UN SEGNO SOLO: la rotta a punti del popolo sparisce dove c'è già la freccia della scena; nelle tappe a riposo resta solo l'ultimo tratto di chi si muove.
+- MARCE NUMERATE (quinto elemento di una `marcia`: il numero): Clodoveo in sette passi, Arabi in sei, Attila; tondo e nome si piazzano insieme, a destra o a sinistra (`numeri`, `volteN`, `VERSO_N` in `disegnaScena`); i passi già fatti restano come filo sottile.
+- STORIA CORRETTA: Unni «presenza senza un confine» (righe) dal 378 al 429; Greutungi al posto di «Ostrogoti» nel IV secolo; Goti federati in Mesia inferiore dal 384 al 395; Spagna tornata romana nel 418 e contesa solo in Gallecia; Britanni di Ambrosio fino alla linea dei cimiteri sassoni (zona `ambrosio`, linea indicativa); nel 568 i Longobardi si fermano prima di Milano (Paolo Diacono: Milano il 3 settembre 569); Bulgari per terra, non sul mare; terre della Chiesa del 756 senza Ancona, Osimo, Umana e Città di Castello; Terracina e Gaeta imperiali.
+- QUATTRO IMPERATORI (293): una tinta a testa e quattro voci di legenda fisse sotto la carta.
+- NOMI: quelli sulle frecce, sulle croci e nei cartellini evitano i tondi dei passi già fatti e il corpo delle frecce (`scenaFatta.linee`); nello zoom i cartellini restano piccoli.
+- MACCHIA SENZA COLORE alla foce del Guadalquivir: il poligono delle province lascia fuori la laguna antica; ora è un pezzo di `hispania` (`piu` nel generatore). REGOLA: dopo un cambio in `genera.mjs` si contano le macchie di terra senza regione dentro l'Impero.
+
+- NOMI COPERTI DURANTE L'AVVICINAMENTO (aggiunta della sera): la causa era una sola. Città, nomi di regione, targhe e bordi si misuravano com'erano a carta intera, anche quando la scena era ingrandita. REGOLA: mentre la regia si avvicina tutto si misura com'è lì (`scalaVicina`, `rettoNomeOra`, `rettoCittaVista`), e vale l'inquadratura del passo (`visteP`, `fuoriVista`), non il bordo della carta (`bordiVista`, spento nello zoom: spingeva «Persiani» sotto le spade di Edessa). Nei passi cartellini, rombi e punti dei popoli sono spenti e non occupano posto (`inPassi`).
+- Croci, spade e fuochi evitano anche le frecce (`suFilo` in `sistemaSegni`); una croce porta con sé il nome di chi muore e non sta mai dalla parte del nome della città (`nomeDi`, `sulNome`); il nome di una città si spegne se il suo disegno è fuori dall'inquadratura (`segnaTagli`), quello di una regione se una freccia lo attraversa o una zona lo copre (`zoneOra`).
+- STRUMENTO: `src/prove/ottim/mappa30/foto2.mjs` con `SCONTRI=1` fotografa le scene e stampa le scritte coperte o tagliate (`scontri.js`, righe GUAI); `giro44.sh t|c` le fa tutte (68 foto per dispositivo). Resta un avviso solo, voluto: 846, «Carlo il Calvo» e «Lotario» quasi si toccano ma si leggono.

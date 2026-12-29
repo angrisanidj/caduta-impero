@@ -72,7 +72,11 @@
     return l; }
   function geoTri(r,o,m,t0,fine){      // i triangoli della geometria di o con la matrice m, da t0; si ferma a fine (tempo); restituisce dove è arrivato, o -1
     var g=o.geometry, p=g.attributes.position.array, ix=g.index?g.index.array:null, nT=ix?ix.length/3:g.attributes.position.count/3, e=m.elements, t, a, b, c;
+    var tp=PIEDI&&g.attributes.fila&&g.attributes.tipo?g.attributes.tipo.array:null, tv, mon=o.userData&&o.userData.mon, fi=null;
+    if(tp && mon && RM.rovina){ try{ if(RM.rovina(mon,annoR).r<.15) fi=g.attributes.fila.array; }catch(e){} }      // a piedi il velo dei colonnati (il piano che si vede solo da lontano: segno +5 oltre 10 in «tipo») non è un muro: fra le colonne si passa (29 dicembre 2026, ingressi dei fori)
     for(t=t0;t<nT;t++){
+      if(tp){ tv=tp[ix?ix[t*3]:t*3]; if(tv>=10 && tv%10>=4.5) continue; }
+      if(fi && fi[ix?ix[t*3]:t*3]<-.5) continue;      // i rocchi caduti di un colonnato quasi intero: lo shader ne mostra pochi, e quali lo decide la scheda grafica (MANCA in js/costruttore.js). Qui non sono muri: meglio attraversarne uno che si vede che urtarne molti che non si vedono (29 dicembre 2026)
       if((t&255)===0 && t>t0 && performance.now()>fine) return t;
       a=(ix?ix[t*3]:t*3)*3; b=(ix?ix[t*3+1]:t*3+1)*3; c=(ix?ix[t*3+2]:t*3+2)*3;
       triangolo(r,

@@ -2853,3 +2853,29 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - RESA: deve essere quella di prima. Se un edificio appare deformato, aprire la stessa vista con `?riposo=no` nell'indirizzo e dire se lì è a posto.
 - «A PIEDI»: entrare, camminare un minuto, uscire.
 - NON PROVATI: telefoni veri, Safari, Firefox.
+
+## Scheda 338: ingressi dei fori (voce 56)
+
+- «A piedi», anni 300 e 800. Traiano: dal foro di Augusto, tre porte, corte, sala, porta sulla piazza. Pace: dal foro di Nerva, cinque porte. Cesare: dall'Argileto accanto alla Curia.
+- Entrare anche dal Foro di Augusto verso Cesare (due porte e il portale di mattoni).
+- Camminare fra le colonne di un portico qualsiasi: ora si passa.
+- Basilica Ulpia nell'800: le porte sono murate con pietre di recupero, non si entra.
+- Traiano, porte in testa al portico di nord-est (T7, T8): un gradino per porta.
+- NON PROVATI: telefono vero, Safari, Firefox, collaudo completo.
+
+## Scheda 339: colori della carta (voce 57)
+
+- **Che cosa guardare**: la carta nel 409 (Britannia azzurra), nel 468 (Britannia a righe, Alamanni blu scuro), nel 663 (Slavi verdi, Mauri oliva), nell'800 (Dacia a righe chiare). In legenda le voci «nessun potere noto» e «terre mai romane». Poi «Chi governa l'Occidente», dal 439 al 589.
+- **Da sapere**: dove le fonti non dicono chi governava ci sono le righe chiare, non un colore. Il 630 per la Britannia tutta anglosassone è una scelta nostra (riserva 1939).
+
+## Scheda 340: acquedotti (voce 58)
+
+- **Che cosa guardare**: la Claudia presso porta Maggiore nel 300 e nell'800, da terra e dall'alto; l'arco di Druso; gli archi neroniani; il ramo dei trofei di Mario; la Vergine in rovina nell'800.
+- **Da sapere**: rotture, macerie e toppe sono ipotesi; la Claudia e gli archi neroniani restano più alti del vero (riserva 1942).
+- **Sul telefono**: che la scena resti fluida girando attorno a porta Maggiore nell'800.
+
+## Scheda 341: la carta dopo i tuoi quattordici punti (voce 59)
+
+- **Che cosa guardare**: 293 (quattro imperatori), 378 e 394 (Greutungi, Unni, Goti federati), 402 e 406 (una freccia sola), 409 con la scena fino ad Ambrosio, 418, 507 (Clodoveo a passi numerati), 568, 711 (Arabi a passi numerati), 756. Poi i bottoni «Indietro» e «Avanti».
+- **Da sapere**: le strade fra una città e l'altra e la linea dei Britanni sono schemi (riserva 1949).
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

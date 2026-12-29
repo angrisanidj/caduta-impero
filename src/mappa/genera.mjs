@@ -66,7 +66,8 @@ const TAGLI = {
   romagna:   [[10.85, 43.6], [10.85, 44], [11, 44.6], [11.4, 44.95], [11.4, 45.3], [13, 45.3], [13, 43.6]],                                                   // la Regio VIII a est del Panaro: l'Esarcato (Bologna, Ravenna, Rimini)
   bolognese: [[10.85, 43.6], [10.85, 44], [11, 44.6], [11.4, 44.95], [11.4, 45.3], [11.95, 45.3], [11.95, 44.75], [12, 44.4], [12, 43.6]],                 // Bologna, Imola, Faenza, Ferrara: fuori dalla donazione del 756 (Faenza e Ferrara al papa nel 757, il resto nel 774)
   pentapoli: [[12.4, 44.05], [12.25, 43.75], [12.45, 43.35], [12.75, 43.25], [13.15, 43.35], [13.5, 43.4], [13.65, 43.55], [13.3, 44.05]],                    // da Pesaro ad Ancona
-  corridoio: [[12.15, 43.5], [12.35, 43.5], [12.55, 43.3], [12.5, 43.2], [12.5, 42.75], [12.58, 42.5], [12.5, 42.38], [12.3, 42.42], [12.3, 42.75], [12.2, 43.1]],                                        // Perugia, Todi, Amelia: la striscia che tiene uniti Ravenna e Roma
+  ancona:    [[13.38, 43.75], [13.38, 43.42], [13.5, 43.4], [13.65, 43.55], [13.55, 43.7]],      // Ancona, Osimo, Umana: fuori dalle città consegnate nel 756 (Liber Pontificalis, vita di Stefano II, ed. Duchesne I 453-454 e nota 51)
+  corridoio: [[12.3, 42.42], [12.3, 42.75], [12.28, 42.95], [12.02, 43.02], [11.99, 43.2], [12.15, 43.27], [12.42, 43.3], [12.45, 43.4], [12.65, 43.35], [12.5, 43.2], [12.5, 42.75], [12.58, 42.5], [12.5, 42.38]],                                        // Perugia, Todi, Amelia: la striscia che tiene uniti Ravenna e Roma
   tuscia:    [[11.6, 41.6], [11.6, 42.2], [11.8, 42.2], [12.05, 42.3], [12.2, 42.33], [12.2, 42.52], [12.32, 42.52], [12.4, 42.45], [12.9, 42.45], [12.9, 41.6]],                           // l'Etruria a sud di Blera, Sutri e Orte: con Roma dal VI secolo
   campania:  [[13.76, 41], [13.78, 41.25], [13.95, 41.42], [14.1, 41.55], [15.3, 41.6], [15.3, 40.3], [13.76, 40.3]],                                         // la Regio I a est del Garigliano
   napoli:    [[13.95, 41], [14.3, 40.98], [14.55, 40.85], [14.72, 40.62], [14.35, 40.5], [14.15, 40.5], [13.8, 40.68]],                                                     // il ducato di Napoli, con Sorrento e Amalfi
@@ -93,7 +94,7 @@ const REGIONI = {
   settimania: { nome: 'Settimania', prov: ['Narbonensis'], dentro: 'settimania', fuori: ['burgundia'] },
   burgundia:  { nome: 'Burgundia', prov: BURG, dentro: 'burgundia', fuori: ['sapaudia', 'settimania'] },
   sapaudia:   { nome: 'Sapaudia', prov: BURG, dentro: ['burgundia', 'sapaudia'] },
-  hispania:   { nome: 'Hispania', prov: ['Tarraconensis', 'Baetica', 'Lusitania'], fuori: ['gallaecia', 'asturie', 'marca', 'spania', 'baleari'] },
+  hispania:   { nome: 'Hispania', prov: ['Tarraconensis', 'Baetica', 'Lusitania'], fuori: ['gallaecia', 'asturie', 'marca', 'spania', 'baleari'], piu: [{ terra: [[-6.9, 36.7], [-6.9, 37.6], [-5.6, 37.6], [-5.6, 36.7]] }] },      // piu: la laguna antica alla foce del Guadalquivir, oggi palude: senza, restava una macchia di terra senza colore
   baleari:    { nome: 'Baleari', prov: ['Tarraconensis'], dentro: 'baleari' },      // seguono la Sardegna fino al VII secolo, poi restano a sé
   gallaecia:  { nome: 'Gallaecia', prov: ['Tarraconensis', 'Lusitania'], dentro: 'gallaecia' },
   asturie:    { nome: 'Asturie e Cantabria', prov: ['Tarraconensis'], dentro: 'asturie', fuori: ['gallaecia'] },
@@ -105,7 +106,8 @@ const REGIONI = {
   ravenna:    { nome: 'Romagna e Ravenna', prov: ['VIII'], dentro: 'romagna', fuori: ['bolognese'] },
   bolognese:  { nome: 'Bologna, Imola e Ferrara', prov: ['VIII'], dentro: ['romagna', 'bolognese'] },
   spoleto:    { nome: 'Umbria e Piceno', prov: ['VI', 'V'], fuori: ['pentapoli', 'corridoio'] },
-  pentapoli:  { nome: 'Pentapoli e corridoio di Perugia', prov: ['VI', 'V'], dentro: 'pentapoli', piu: [{ prov: ['VI', 'VII'], dentro: 'corridoio' }] },
+  ancona:     { nome: 'Ancona, Osimo e Umana', prov: ['VI', 'V'], dentro: ['ancona', 'pentapoli'] },
+  pentapoli:  { nome: 'Pentapoli e corridoio di Perugia', prov: ['VI', 'V'], dentro: 'pentapoli', fuori: ['ancona'], piu: [{ prov: ['VI', 'VII'], dentro: 'corridoio' }] },
   roma:       { nome: 'Lazio', prov: ['I'], fuori: ['campania'], piu: [{ prov: ['VII'], dentro: 'tuscia', fuori: ['corridoio'] }] },
   campania:   { nome: 'Campania', prov: ['I'], dentro: 'campania', fuori: ['napoli'] },
   napoli:     { nome: 'Ducato di Napoli', prov: ['I'], dentro: 'napoli' },
@@ -162,11 +164,11 @@ const VERDUN = {
      - Pannonia e Dalmazia, franche dall'846 (CAMBI in js/dati.js), non sono in nessuna parte: restano del viola pieno, senza tinta. */
   parti: {
     carlo:    ['gallia', 'soissons', 'aquitania', 'alvernia', 'settimania', 'marca'],
-    lotario:  ['sapaudia', 'italia_nord', 'liguria', 'spoleto', 'corsica', 'ravenna', 'bolognese', 'pentapoli', 'roma'],
+    lotario:  ['sapaudia', 'italia_nord', 'liguria', 'spoleto', 'corsica', 'ravenna', 'bolognese', 'pentapoli', 'ancona', 'roma'],
     ludovico: ['sassonia', 'turingia', 'decumati', 'rezia', 'carantania']
   },
   frisia: ['frisia'],                                                                                   // con Lotario, ma senza fonte
-  incerte: { lotario: ['frisia', 'ravenna', 'bolognese', 'pentapoli', 'roma'] },                       // al tocco del nome restano più chiare
+  incerte: { lotario: ['frisia', 'ravenna', 'bolognese', 'pentapoli', 'ancona', 'roma'] },                       // al tocco del nome restano più chiare
   tagliate: { belgica: ['carlo', 'lotario', 'ludovico'], burgundia: ['carlo', 'lotario'], provenza: ['carlo', 'lotario'] }
 };
 /* La tetrarchia (293-305): le aree di comando dei quattro, disegnate come Verdun ma senza linee a mano: i tratti sono i bordi comuni dei gruppi di regioni qui sotto,
@@ -189,7 +191,7 @@ const VERDUN = {
 const TETRARCHIA = {
   gruppi: {
     costanzo:    ['gallia', 'bretagna', 'belgica', 'soissons', 'aquitania', 'alvernia', 'provenza', 'settimania', 'burgundia', 'sapaudia'],
-    massimiano:  ['italia_nord', 'liguria', 'venezia', 'ravenna', 'bolognese', 'spoleto', 'pentapoli', 'roma', 'campania', 'napoli', 'benevento', 'salento', 'otranto', 'calabria', 'bruzio',
+    massimiano:  ['italia_nord', 'liguria', 'venezia', 'ravenna', 'bolognese', 'spoleto', 'pentapoli', 'ancona', 'roma', 'campania', 'napoli', 'benevento', 'salento', 'otranto', 'calabria', 'bruzio',
                   'sicilia', 'sardegna', 'corsica', 'rezia', 'africa', 'numidia', 'mauri', 'mauretania'],
     hispania:    ['hispania', 'baleari', 'gallaecia', 'asturie', 'marca', 'spania'],                    // con Massimiano, ma discussa
     galerio:     ['carantania', 'pannonia', 'dalmazia', 'mesia_sup', 'mesia_inf', 'balcani'],
@@ -198,7 +200,7 @@ const TETRARCHIA = {
   },
   /* le coppie di aree di cui si traccia il bordo comune via terra (gli stretti non contano) */
   linee: [['costanzo', 'massimiano'], ['massimiano', 'galerio'], ['massimiano', 'diocleziano'], ['costanzo', 'hispania', 'discussa'], ['galerio', 'tracia', 'discussa']],
-  nomi: [[2.2, 47.3, 'Costanzo', 'cesare', 'costanzo'], [7.6, 35.25, 'Massimiano', 'augusto', 'massimiano', 'hispania'], [22.2, 42.6, 'Galerio', 'cesare', 'galerio', 'tracia'], [33.6, 37.75, 'Diocleziano', 'augusto', 'diocleziano']]      // Massimiano sta in Numidia: l'Italia è già piena di nomi
+  nomi: [[2.0, 47.4, 'Costanzo', 'cesare a Treviri', 'costanzo'], [7.6, 34.6, 'Massimiano', 'augusto a Milano', 'massimiano', 'hispania'], [21.6, 41.9, 'Galerio', 'cesare a Sirmio', 'galerio', 'tracia'], [33.2, 37.9, 'Diocleziano', 'augusto a Nicomedia', 'diocleziano']]      // Massimiano sta in Numidia: l'Italia è già piena di nomi
 };
 /* una geometria GeoJSON diventa un multipoligono piano, sfoltito: punti a meno di 0,4 unità dal precedente si saltano */
 function piano(geo) {
@@ -284,6 +286,7 @@ const LUOGHI = { magonza: [8.27, 50.0, 'Magonza'], abritto: [26.52, 43.53, 'Abri
      sono i due capi, schematici, delle incursioni e dell'arrivo dei Sassoni; la Cornovaglia segna l'ovest rimasto ai Britanni */
   dover: [1.25, 51.15, 'Dover'], york: [-1.08, 53.96, 'York'], cornovaglia: [-4.9, 50.45, 'Cornovaglia'], frisiac: [6.9, 53.3, 'Frisia'], rivafrisia: [6.1, 53.42, 'Frisia'], rivaanglia: [1.72, 52.62, 'Anglia orientale'], marenord: [3.2, 53.1, 'Mare del Nord'], anglia: [1.0, 52.55, 'Anglia orientale'],
   fano: [13.0, 43.84, 'Fano'], cesena: [12.24, 44.14, 'Cesena'], urbino: [12.64, 43.73, 'Urbino'], salona: [16.48, 43.54, 'Salona'], tournai: [3.39, 50.61, 'Tournai'], angouleme: [0.16, 45.65, 'Angoulême'], pescara: [13.8, 42.3, 'Abruzzo'], benevento: [14.78, 41.13, 'Benevento'],
+  britovest: [-3.6, 52.25, 'Britanni'], sassest: [0.2, 52.5, 'Sassoni'], medjerda: [9.3, 36.5, 'Medjerda'], sahel: [10.3, 35.85, 'Sahel'], sahel2: [10.15, 36.4, 'Sahel'], yebala: [-5.55, 35.7, 'Rif'], ceuta: [-5.32, 35.88, 'Ceuta'], cordova: [-4.78, 37.88, 'Cordova'], rif: [-5.6, 35.2, 'Rif'], cheliff: [0.6, 35.5, 'Cheliff'], mesia: [25.6, 43.5, 'Mesia inferiore'],
   catal_v: [3.05, 48.2, 'Visigoti'], catal_a: [2.85, 48.6, 'Alani'], catal_r: [3.05, 49.0, 'Romani'], catal_s: [3.7, 47.95, 'Unni'], catal_e: [5.3, 48.7, 'Unni'] };
 
 /* Cammini e marce sono stati controllati contro la linea di costa il 22 novembre 2026 (prova nel browser: si campiona ogni tracciato e si chiede a `isPointInFill` della terra):
@@ -317,21 +320,21 @@ const POPOLI = {
     [415, 2.17, 41.38, 'armi', [[4.8, 43.95], [3, 43.18], [2.86, 42.46]]],
     [418, 0.4, 44.6, 'federati', [[2.86, 42.46], [3, 43.18], [1.44, 43.6]]],
     [472, 1.4, 43.6, 'regno'], [508, 3, 43.18, 'regno'], [537, -3.6, 40.2, 'regno']], fine: 711 },      // dopo Vouillé la corte lascia Tolosa: Narbona, poi la Hispania
-  ostrogoti: { nome: 'Ostrogoti', peso: 8, t: [[235, 33, 47.2, 'fuori'], [378, 30, 46.5, 'fuori'], [455, 18, 46.5, 'federati', [[26, 46.5], [22, 47]]], [476, 25.4, 43.6, 'federati', [[20.46, 44.82], [22.88, 43.99]]],
+  ostrogoti: { nome: 'Greutungi', poi: [[455, 'Ostrogoti']], peso: 8, t: [[235, 33, 47.2, 'fuori'], [378, 31.3, 47.3, 'fuori'], [455, 18, 46.5, 'federati', [[26, 46.5], [22, 47]]], [476, 25.4, 43.6, 'federati', [[20.46, 44.82], [22.88, 43.99]]],
     [493, 12.2, 44.42, 'regno', [[22.88, 43.99], [21.2, 44.73], [20.46, 44.82], [19.61, 44.97], [19, 45.3], [14.5, 46.05], [13.6, 45.85], [10.99, 45.44], [9.19, 45.46], [9.5, 45.4]]]], fine: 551 },   // 488-493: da Novae per Sirmio all'Isonzo, Verona, Milano, l'Adda (11 agosto 490), Ravenna: Giordane, Getica 292-293, e Anonimo Valesiano 49-54. Singidunum e Ulca vengono da Ennodio (a memoria); fra Sirmio ed Emona il tracciato è un'ipotesi
   vandali:   { nome: 'Vandali e Alani', peso: 7, t: [[235, 20, 49.6, 'fuori'], [402, 15.5, 48.9, 'fuori'],
     [406, 8.27, 50, 'armi', [[12.1, 49.02], [9.93, 49.79]]],                                                                        // lungo Danubio e Meno (ipotesi); Magonza è il passaggio più citato
     [409, -1.65, 42.8, 'armi', [[4.03, 49.25], [2.3, 49.9], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]],                             // Reims e Amiens (Girolamo, lettera 123), poi l'Aquitania e i Pirenei, autunno 409 (Idazio)
-    [418, -6.5, 42.5, 'armi', [[-3.7, 42.35], [-5.57, 42.6]]], [420, -5.5, 37.5, 'armi', [[-6.3, 40], [-6.34, 38.92]]],
+    [411, -6.2, 42.6, 'armi', [[-3.7, 42.35], [-5.57, 42.6]]], [418, -6.5, 42.5, 'armi'], [420, -5.5, 37.5, 'armi', [[-6.3, 40], [-6.34, 38.92]]],
     [429, 5.4, 36.19, 'armi', [[-5.6, 36.02], [-5.75, 35.9], [-5.6, 35.2], [-4.0, 34.25], [-1.32, 34.88], [0.6, 35.5], [2.23, 36.3]]],               // lo stretto è l'unico tratto per mare
-    [439, 10.32, 36.85, 'regno', [[7.75, 36.88]]]], fine: 533 },                                                                    // 18 dicembre 2026: il punto del regno sta su Cartagine e la rotta è quella della marcia da Ippona (prima finiva 40 km più a sud e accanto alla freccia della tappa sembravano due arrivi distinti)
+    [439, 10.32, 36.85, 'regno', [[7.75, 36.88], [9.3, 36.5]]]], fine: 533 },                                                                    // 18 dicembre 2026: il punto del regno sta su Cartagine e la rotta è quella della marcia da Ippona (prima finiva 40 km più a sud e accanto alla freccia della tappa sembravano due arrivi distinti)
   svevi:     { nome: 'Svevi', peso: 4, t: [[235, 11.5, 50.3, 'fuori'], [406, 8, 49.6, 'armi'], [409, -3.6, 42.3, 'armi', [[4.03, 49.25], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]], [411, -8, 42.4, 'armi', [[-5.57, 42.6]]], [418, -8, 42.4, 'regno']], fine: 585 },
   burgundi:  { nome: 'Burgundi', peso: 4, t: [[235, 14.5, 51.5, 'fuori'], [357, 10, 50, 'fuori'], [418, 8.4, 49.6, 'federati'], [451, 6.1, 46.2, 'federati'], [472, 4.9, 45.8, 'regno']], fine: 534 },
   franchi:   { nome: 'Franchi', peso: 7, t: [[235, 7.4, 52.2, 'fuori'], [358, 5.2, 51.4, 'federati'], [476, 3.6, 50.2, 'regno'], [493, 3.2, 49.3, 'regno'], [537, 2.4, 48.8, 'regno']], fine: 852 },
   alamanni:  { nome: 'Alamanni', peso: 4, t: [[235, 10.5, 49.6, 'fuori'], [260, 9.2, 48.5, 'fuori']], fine: 506 },
   /* gli Unni: l'avanzata verso ovest è ciò che mette in moto i Goti nel 376 (Ammiano XXXI 2-3); per il 405-406 è la tesi di Heather, discussa. Date: Don verso il 370, Dnestr nel 376,
      basso Danubio verso il 400 (Uldino), pianura ungherese negli anni 420 (ma c'è chi la anticipa) */
-  unni:      { nome: 'Unni', peso: 8, t: [[370, 38.4, 47.2, 'fuori'], [375, 33.5, 47, 'fuori'], [376, 29.5, 47, 'fuori'], [400, 26, 44.6, 'fuori'], [425, 20.2, 47, 'fuori', [[23.6, 45.8]]],
+  unni:      { nome: 'Unni', peso: 8, t: [[370, 38.4, 47.2, 'fuori'], [375, 33.5, 47, 'fuori'], [376, 34.5, 47.5, 'fuori'], [400, 26, 44.6, 'fuori', [[31.5, 48], [28.3, 46.5]]], [425, 20.2, 47, 'fuori', [[23.6, 45.8]]],
     [451, 4.4, 48.9, 'armi', [[16.6, 47.6], [14.3, 48.3], [11.5, 48.9], [8.27, 50], [6.18, 49.12], [1.9, 47.9]]],                   // Metz, Orléans, poi i Campi Catalaunici
     [451.9, 19.5, 47.3, 'fuori', [[6.18, 49.12], [8.27, 50], [14.3, 48.3]]],
     [452, 10.75, 45.25, 'armi', [[17.9, 46.5], [14.5, 46.05], [13.37, 45.77], [9.19, 45.46], [9.16, 45.19]]],                       // Aquileia, Milano, Pavia, il Mincio
@@ -339,7 +342,7 @@ const POPOLI = {
   sassoni:   { nome: 'Angli e Sassoni', peso: 4, t: [[235, 9.2, 54, 'fuori'], [451, 0.6, 52.4, 'armi'], [568, 0.6, 52.4, 'regno']], fine: 852 },      // il tratto verso la Britannia è davvero per mare
   longobardi:{ nome: 'Longobardi', peso: 7, t: [[235, 10.6, 53.3, 'fuori'], [493, 16.2, 48.4, 'fuori'], [546, 18, 46.9, 'federati'], [568, 13.4, 46.1, 'armi', [[15.87, 46.42], [14.5, 46.05], [14.07, 45.9]]], [572, 9.2, 45.2, 'regno']], fine: 774 },
   avari:     { nome: 'Avari', peso: 5, t: [[562, 28.5, 45.3, 'fuori'], [568, 19.5, 46.8, 'regno', [[26, 45.7], [23.6, 46.77], [21.3, 46.2]]]], fine: 796 },
-  bulgari:   { nome: 'Bulgari', peso: 5, t: [[663, 38.4, 47.7, 'fuori'], [680, 29.3, 45.4, 'fuori', [[36.5, 47.5], [34, 47.3], [31.5, 47.1], [30.1, 46.4]]], [681, 27.12, 43.38, 'regno', [[28.2, 45.2], [27.9, 44.2]]]], fine: 852 }
+  bulgari:   { nome: 'Bulgari', peso: 5, t: [[663, 39.6, 46.3, 'fuori'], [680, 29.0, 45.35, 'fuori', [[39.4, 47.6], [37.0, 47.9], [33.8, 47.4], [31.5, 47.6], [29.6, 46.85], [28.9, 46.0], [28.7, 45.6]]], [681, 27.12, 43.38, 'regno', [[28.45, 45.2], [28.5, 44.4], [27.9, 43.25]]]], fine: 852 }
 };
 const out = { w: W, h: H, terra: tracciato(TERRA), regioni: {}, citta: {}, popoli: {} };
 for (const [id, q] of Object.entries(POPOLI)) out.popoli[id] = { nome: q.nome, poi: q.poi || [], peso: q.peso, fine: q.fine, t: q.t.map(v => { const p = proj([v[1], v[2]]), o = [v[0], f1(p[0]), f1(p[1]), v[3]]; if (v[4]) o.push(v[4].map(c => { const w = proj(c); return [f1(w[0]), f1(w[1])]; })); return o; }) };
@@ -363,6 +366,12 @@ for (const [id, r] of Object.entries(REGIONI)) {
   const mi = misura(intera), mt = misura(m);
   if (mi.tot - mt.tot > 1 || m.length !== intera.length) console.log('costa', id.padEnd(11), 'pezzi', intera.length, '→', m.length, '· area', Math.round(mi.tot), '→', Math.round(mt.tot));
   out.regioni[id] = { nome: r.nome, peso: Math.round(mt.tot), est: !!r.est, oltre: !!r.terra, d: tracciato(m), c: [f1(mi.cx), f1(mi.cy)] };
+}
+/* 418-: forme di una scena sola. Ambrosio Aureliano (Gildas 25-26): i Britanni liberi a ovest di una linea indicativa (fascicolo mappa-popoli-marce, § 6), ritagliata sulla Britannia disegnata. Nessuna fonte dà un confine: è un'ipotesi */
+{
+  const poli = [[-2.1, 49.8], [-2.1, 50.6], [-1.8, 51.1], [-1.7, 51.7], [-1.6, 52.3], [-1.2, 53.0], [-1.1, 53.6], [-1.12, 53.93], [-0.78, 54.07], [0.3, 54.1], [0.3, 56.0], [-7.0, 56.0], [-7.0, 49.8]];
+  const brit = pc.union(FORME.britannia, FORME.galles);
+  out.zone = { ambrosio: { d: tracciato(pc.intersection(brit, [[poli.concat([poli[0]]).map(c => proj(c))]])), stato: 'britanni' } };
 }
 out.luoghi = {};
 for (const [id, c] of Object.entries(LUOGHI)) { const p = proj([c[0], c[1]]); out.luoghi[id] = { nome: c[2], x: f1(p[0]), y: f1(p[1]) }; }

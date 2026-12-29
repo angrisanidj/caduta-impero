@@ -27,7 +27,7 @@ RM.MONUMENTI=[
 {"id":"mercatitraiano","nome":"Mercati di Traiano","x":3.9,"z":-31.1,"raggio":4.6},
 {"id":"foroaugusto","nome":"Foro di Augusto e tempio di Marte Ultore","x":11.4,"z":-18.8,"raggio":8},
 {"id":"foronerva","nome":"Foro di Nerva e tempio di Minerva","x":10.6,"z":-9.1,"raggio":7},
-{"id":"forocesare","nome":"Foro di Cesare e tempio di Venere Genitrice","x":0.4,"z":-13.5,"raggio":8.8},
+{"id":"forocesare","nome":"Foro di Cesare e tempio di Venere Genitrice","x":0.4,"z":-13.5,"raggio":8.9},
 {"id":"forotraiano","nome":"Foro di Traiano e basilica Ulpia","x":-1.2,"z":-27.9,"raggio":14},
 {"id":"pace","nome":"Tempio della Pace","x":19.1,"z":-4.4,"raggio":7.5},
 {"id":"marforio","nome":"Marforio (statua di un dio fluviale)","x":-5.3,"z":-5.9,"raggio":0.3},

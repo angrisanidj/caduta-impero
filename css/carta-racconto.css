@@ -9,7 +9,7 @@
   --porpora:#7A1F2B;--vetro:rgba(33,25,18,.8);
   --vino:#4A1119;--vino-chiaro:#6E1A26;--vino-scuro:#22070B;--crema:#EBDCC8;      
   
-  --st-roma:#9A2F2A;--st-usurpatore:#F2C85A;--st-federati:#94AC84;--st-regno:#4D6B7C;--st-oriente:#B89ABF;--st-califfato:#48A48C;--st-carolingio:#5A3F78;--st-perso:#DCD0B8;--st-chiesa:#E6C55A;
+  --st-roma:#9A2F2A;--st-usurpatore:#F2C85A;--st-federati:#94AC84;--st-regno:#4D6B7C;--st-oriente:#B89ABF;--st-califfato:#48A48C;--st-carolingio:#5A3F78;--st-perso:#DCD0B8;--st-fuori:#EDE5D3;--st-ignoto:#9C8B66;--st-chiesa:#E6C55A;
 }
 .riquadro.impero{aspect-ratio:1000/640}
 #mappa,#mappa svg{display:block;width:100%;height:100%}
@@ -381,7 +381,7 @@ body:not(.impero-grande) .m-passi button{flex:none}
 .m-verdun path{stroke-width:2}
 .m-verdun path.discussa{stroke-width:1.4;stroke-dasharray:2.6 3;stroke-linecap:butt;opacity:.85}
 .m-verdun text{pointer-events:auto;cursor:pointer;font-weight:600;paint-order:stroke;stroke:rgba(40,22,58,.8);stroke-width:2.8px;stroke-linejoin:round;
-  font-size:max(10.5px,calc(var(--pf,11.5px)*.86));transition:opacity .3s,fill .3s}
+  font-size:max(13px,calc(var(--pf,11.5px)*1.12));transition:opacity .3s,fill .3s}
 .m-verdun .rango{font-size:.8em;letter-spacing:.06em}
 .m-verdun.via text{pointer-events:none}
 .m-verdun text[aria-pressed="true"]{fill:#F1D99A}
@@ -542,3 +542,29 @@ body:not(.impero-grande) .m-did-sotto p{grid-area:1/1;margin:0;opacity:0;transit
 body:not(.impero-grande) .m-did-sotto p.viva{opacity:1}
 body:not(.impero-grande) .m-did-sotto b{color:#7A1F2B;font-weight:700;margin-right:3px}
 }
+/* 29 dicembre 2026: i passi numerati di una marcia (Clodoveo, Alarico, gli Arabi). Il passo in corso ha il nastro e la punta; quelli fatti restano un filo col numero, senza punte né code */
+.m-scena .zona,.m-scena .num{opacity:0;transition:opacity .5s ease .6s}
+.m-scena.viva .zona,.m-scena.viva .num,.m-scena:is(.passi,.viva) .passo.viva :is(.zona,.num),.m-scena:is(.passi,.viva) .passo.prima[data-num] .num{opacity:1}
+.m-scena .passo.prima:not([data-num]) :is(.zona,.num){opacity:0}
+.m-scena .num text{font-family:var(--ui,sans-serif);font-weight:700;fill:#1F2A36}
+.m-scena .nv{display:none}
+.m-scena.passi .passo.viva .nv{display:inline}
+.m-scena.passi .passo.viva .filo:not(.extra){display:none}
+.m-scena.passi .passo.viva .filo.extra{display:none}
+.m-scena .passo[data-num].prima{opacity:1}
+.m-scena:is(.passi,.viva) .passo.prima[data-num] :is(.punta,.extra){opacity:0}
+.m-scena:not(.passi) .passo[data-num] :is(.punta,.extra){opacity:0}
+.m-scena[data-numerata]:not(.passi) .passo.prima:not([data-num]){opacity:0}
+/* le quattro zone della tetrarchia e i nomi grandi sopra */
+.m-tetra .zona-t{transition:opacity .35s ease}
+.m-tetra .zona-t.spenta{opacity:.22}
+.m-tetra.via .zona-t{pointer-events:none}
+.m-tetra text{font-size:max(17px,calc(var(--pf,11.5px)*1.35));stroke-width:3.4px;stroke:rgba(40,12,12,.85)}
+.m-tetra .rango{font-size:.66em;font-style:normal;letter-spacing:.02em}
+/* le voci sotto la carta hanno tutte la stessa forma */
+.legenda-luoghi span:not(.tetra):not(.fratello){position:relative;padding:5px 12px 5px 27px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.legenda-luoghi span:not(.tetra):not(.fratello)::before{position:absolute;left:8px;top:calc(5px + .7em - 4px)}
+.m-scena[data-numerata] .passo.prima .filo.extra.altro{display:none}
+.m-scena[data-numerata].passi .passo.prima .punta{opacity:0}
+#mappa svg.m-conzone .m-nome{opacity:0}
+.m-scena.passi:not([data-numerata]) .passo.prima{opacity:0}
