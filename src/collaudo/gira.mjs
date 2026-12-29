@@ -63,7 +63,7 @@ async function apri(){ const pg=await collega(); ws=new WebSocket(pg.webSocketDe
   await new Promise(r=>ws.onopen=r);
   await manda('Runtime.enable'); await manda('Log.enable'); await manda('Page.enable');
   await manda('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false,screenWidth:1920,screenHeight:1080});
-  const t=Date.now(); await manda('Page.navigate',{url:'http://127.0.0.1:'+PORTA+'/?qualita=media&riquadri=0&scene=sempre#300'});      // scene=sempre (11 dicembre 2026): le scene delle tappe si accendono da sole nel loro anno, come prima delle scene su richiesta
+  const t=Date.now(); await manda('Page.navigate',{url:'http://127.0.0.1:'+PORTA+'/?qualita=media&riquadri=0&scene=sempre'+(FOTO?'&qualita=fissa':'')+'#300'});      // scene=sempre (11 dicembre 2026): le scene delle tappe si accendono da sole nel loro anno, come prima delle scene su richiesta; qualita=fissa per le foto (29 dicembre 2026): il regolatore spegneva le ombre a metà degli scatti
   for(let k=0;k<240;k++){ await new Promise(r=>setTimeout(r,500)); try{ if(await valuta('!!(window.RM&&RM.disegnata&&window.RM_pagina&&RM.frame&&RM.scene)',5000)) break; }catch(e){} if(k===239) throw new Error('La pagina non finisce di caricarsi'); }
   const costruzione=Date.now()-t;
   await valuta("new Promise(function(r,e){ var s=document.createElement('script'); s.src='src/collaudo/collaudo.js?'+Date.now(); s.onload=function(){ r(1); }; s.onerror=e; document.head.appendChild(s); })");
@@ -100,7 +100,7 @@ async function giroFoto(){ const oggi=new Date().toISOString().slice(0,10), dir=
   const prima=fs.readdirSync(dir).filter(n=>/^\d{4}-\d\d-\d\d/.test(n)).sort(); let nome=oggi, k=2; while(fs.existsSync(path.join(dir,nome))) nome=oggi+'-'+(k++);
   const prec=prima.length?path.join(dir,prima[prima.length-1]):null, qui=path.join(dir,nome); fs.mkdirSync(qui);
   const cambi=[];
-  for(const anno of [300,800]){ await valuta('(async function(){ RM_mappa&&RM_mappa.fermaRegia&&RM_mappa.fermaRegia(); RM.senzaGiro=true; RM_pagina.anno('+anno+'); for(var i=0;i<4;i++){ RM.frame.forEach(function(f){ f(.1); }); await new Promise(function(r){ setTimeout(r,30); }); } RM_pagina.anno('+anno+'); return 1; })()');
+  for(const anno of [300,800]){ await valuta('(async function(){ window.RM_mappa&&RM_mappa.fermaRegia&&RM_mappa.fermaRegia(); RM.senzaGiro=true; RM_pagina.anno('+anno+'); for(var i=0;i<4;i++){ RM.frame.forEach(function(f){ f(.1); }); await new Promise(function(r){ setTimeout(r,30); }); } RM_pagina.anno('+anno+'); return 1; })()');
     const urls=[], tit=[];
     for(const v of VISTE){ const url=await valuta('RM_collaudoFoto('+JSON.stringify(v)+')'); const f=anno+'-'+v.n+'.jpg'; fs.writeFileSync(path.join(qui,f),Buffer.from(url.split(',')[1],'base64')); urls.push(url); tit.push(anno+' '+v.n);
       if(prec&&fs.existsSync(path.join(prec,f))){ const vecchio='data:image/jpeg;base64,'+fs.readFileSync(path.join(prec,f)).toString('base64'); const q=await valuta('RM_collaudoDiff('+JSON.stringify(vecchio)+','+JSON.stringify(url)+')'); cambi.push([f,q]); } }

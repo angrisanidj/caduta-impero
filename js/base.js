@@ -3343,7 +3343,7 @@ RM.vertici=(function(){
       for(k=0;k<nk;k++){ z=dim[k]; w=V[k]; var o3=W[k], x2=i*z, y2=nu*z; for(c=0;c<z;c++) o3[y2+c]=w[x2+c]; }
       idx[i]=nu; cacheV[p]=++nu; if(nu>troppi) return 0; }
     if(nu>n*.9) return 0;
-    for(k=0;k<nk;k++){ a=A[nomi[k]]; z=dim[k]; var b=new THREE.BufferAttribute(new Float32Array(W[k].slice(0,nu*z).buffer),z,a.normalized); b.usage=a.usage; g.setAttribute(nomi[k],b); }
+    for(k=0;k<nk;k++){ a=A[nomi[k]]; z=dim[k]; var b=new (RM.Lista||THREE.BufferAttribute)(new Float32Array(W[k].slice(0,nu*z).buffer),z,a.normalized); b.usage=a.usage; g.setAttribute(nomi[k],b); }
     var ix; if(nu<65536){ ix=new Uint16Array(n); for(i=0;i<n;i++) ix[i]=idx[i]; } else ix=idx.slice(0,n);
     g.setIndex(new THREE.BufferAttribute(ix,1));
     g.dispose();      // se il primo disegno parziale l'aveva già caricata, la scheda grafica lascia i vecchi tamponi e prende i nuovi
@@ -3393,6 +3393,62 @@ RM.vertici=(function(){
   dati.svuota=function(){ attesa.forEach(una); cacheV=idxV=null; scarto.length=0; };      // per le prove
   function morta(){ this.userData.morta=true; attesa.delete(this); }      // chi chiama dispose() ha finito con quella geometria (di solito ne ha fatta una nuova al suo posto): non si indicizza una geometria già scartata
   dati.registra=function(g){ if(NO || dati.fatto) return; g.addEventListener('dispose',morta); reg.push(WR?new WeakRef(g):g); };      // le geometrie del costruttore, anche quelle che non stanno in scena (varianti degli anni)
+  return dati; })();
+/* FORME A RIPOSO (28-29 dicembre 2026, ottimizzazione della memoria). Di ogni forma il browser tiene due copie: quella della scheda grafica, che serve a disegnare, e quella in memoria (attribute.array), che dopo il primo disegno
+   non legge quasi più nessuno; in più i monumenti che cambiano negli anni tengono anche le forme che in quell'anno non si vedono. Nell'800 erano 403 MB sul PC e 140 sul telefono. Qui la copia in memoria si compatta:
+   i valori di una forma sono pochi e ripetuti, quindi di ogni attributo si tiene la tavola dei valori diversi (coi loro bit esatti) e, per ogni vertice, il numero della voce. La copia della scheda grafica non si tocca: il disegno
+   non cambia e non costa di più. Chi legge attribute.array (il verde, il tocco, le prove, un contesto grafico perso e ripreso) ritrova da sé la lista intera, identica al bit: la lettura la rifà e la rimette al suo posto.
+   Possono riposare solo le liste che RM.vertici crea riordinando i vertici a costruzione finita (tipo RM.Lista): fin lì la città si costruisce con gli attributi comuni di three, perché un tipo in più, o array riscritto nel prototipo di tutti,
+   allungava l'ingresso di due o tre secondi. Lista ha getX, getY e getZ suoi, così le letture degli altri attributi non incontrano un quinto tipo: oltre quattro il browser le fa dieci volte più lente (29 dicembre 2026).
+   Si lavora quando nessuno tocca la pagina da due secondi e mezzo, al più tre millesimi per fotogramma, solo sulle forme del costruttore, mai su quelle vive o dinamiche, e solo su quelle che la scheda grafica ha già
+   ricevuto: una forma mai mostrata (di un altro anno) resta intera, perché rifarla alla prima comparsa allungava il primo viaggio fra le tappe sul telefono.
+   Dopo quattro risvegli una forma resta sveglia: qualcuno la legge spesso. Nel modo «A piedi» non si lavora. Se la memoria finisce mentre si compatta, il lavoro si butta e si smette (guasto): le liste restano intere. ?riposo=no la spegne. RM.riposo dà forme, prima e dopo (byte), risvegli, msRisvegli, msLavoro. */
+RM.riposo=(function(){
+  var dati={spento:/[?&]riposo=no/.test(location.search)||typeof WeakRef!=='function'||!RM.vertici, giro:true, forme:0, prima:0, dopo:0, risvegli:0, msRisvegli:0, msLavoro:0}; if(dati.spento) return dati;
+  var note=[], coda=[], volte=new WeakMap(), tAnno=-1e9, tMano=-1e9, tSveglia=-1e9, lav=null, TAV=1<<17, tab=null, pal=null;
+  class Lista extends THREE.BufferAttribute{ constructor(a,z,n){ super(a,z,n); this.riposo=null; this.caricata=false; this.onUploadCallback=caricata; }      // gli stessi campi, sempre, da sveglia e a riposo
+    get array(){ return this.lista||sveglia(this); }
+    set array(v){ if(this.riposo) alza(this); this.lista=v; }
+    getX(i){ return (this.lista||sveglia(this))[i*this.itemSize]; }
+    getY(i){ return (this.lista||sveglia(this))[i*this.itemSize+1]; }
+    getZ(i){ return (this.lista||sveglia(this))[i*this.itemSize+2]; } }
+  function caricata(){ this.caricata=true; dati.giro=true; }      // la chiama three quando ha dato la lista alla scheda grafica
+  Lista.prototype.constructor=THREE.BufferAttribute;      // una copia (clone) torna un attributo comune
+  RM.Lista=Lista;      // la usa indicizza, in RM.vertici
+  var registra=RM.vertici.registra; RM.vertici.registra=function(g){ note.push(new WeakRef(g)); return registra.apply(this,arguments); };
+  function adatta(g){ var A=g.attributes, k, a, sveglio=false; if(!A.position || A.position.count<300 || g.isInstancedBufferGeometry || g.userData.viva || (volte.get(g)|0)>3) return false;
+    for(k in A){ a=A[k]; if(a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute || a.usage===THREE.DynamicDrawUsage) return false; if(a.riposo || !(a instanceof Lista)) continue; if(!a.caricata) return false; if(!(a.array instanceof Float32Array) || a.array.length!==a.count*a.itemSize) return false; sveglio=true; }
+    return sveglio; }
+  /* la tavola dei valori diversi: w numeri per voce (1, oppure 3 presi insieme), dal posto c, ogni z. Si riempie a bocconi di 12.000 vertici: true quando è finita, null se le voci sono più di 65.536 */
+  function tavola(p){ var a=p.a, U=p.U, n=a.count, z=a.itemSize, M=TAV-1, ix=p.ix, nu=p.nu, i=p.i, f=Math.min(n,i+12000), j, h, u, q, x, y, d;
+    if(p.w===1) for(j=i*z+p.c;i<f;i++,j+=z){ x=U[j]; h=Math.imul(x^(x>>>15),0x9E3779B1); h=(h^(h>>>13))&M; while((u=tab[h])!==0 && pal[u-1]!==x) h=(h+1)&M; if(u===0){ if(nu===65536) return null; pal[nu]=x; u=tab[h]=++nu; } ix[i]=u-1; }
+    else for(j=i*3;i<f;i++,j+=3){ x=U[j]; y=U[j+1]; d=U[j+2]; h=Math.imul(x^(x>>>15),0x9E3779B1); h=Math.imul(h^y^(y>>>15),0x85EBCA6B); h=Math.imul(h^(h>>>13)^d^(d>>>15),0xC2B2AE35); h=(h^(h>>>15))&M;
+      while((u=tab[h])!==0){ q=(u-1)*3; if(pal[q]===x && pal[q+1]===y && pal[q+2]===d) break; h=(h+1)&M; } if(u===0){ if(nu===65536) return null; q=nu*3; pal[q]=x; pal[q+1]=y; pal[q+2]=d; u=tab[h]=++nu; } ix[i]=u-1; }
+    p.nu=nu; p.i=i; return i===n; }
+  function passo(){ var p=lav.passi[lav.k], a=p.a, n=a.count, z=a.itemSize, r, i, j, x; if(a.riposo){ p.ver=a.version; lav.k++; return; }
+    if(!p.U){ p.ver=a.version; p.U=new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length); p.ix=new Uint16Array(n); p.nu=p.i=0; if(!tab){ tab=new Int32Array(TAV); pal=new Uint32Array(65536*3); } else tab.fill(0); }
+    var ok=tavola(p); if(ok===false) return;
+    if(ok===null && p.w===3){ lav.k++; p.U=p.ix=null; lav.passi.splice(lav.k,0,{a:a,w:1,c:0},{a:a,w:1,c:1},{a:a,w:1,c:2}); return; }
+    if(ok) r={w:p.w, c:p.c, ix:p.nu<=256?new Uint8Array(p.ix):p.ix, v:pal.slice(0,p.nu*p.w)};
+    if(!ok || r.v.byteLength+r.ix.byteLength>n*p.w*4){ x=new Uint32Array(n*p.w); if(p.w===3) x.set(p.U); else for(i=0,j=p.c;i<n;i++,j+=z) x[i]=p.U[j]; r={w:p.w,c:p.c,ix:null,v:x}; }
+    lav.k++; p.U=p.ix=null; if(!lav.fatti.has(a)) lav.fatti.set(a,[]); lav.fatti.get(a).push(r); }
+  function peso(L){ return L.reduce(function(s,r){ return s+r.v.byteLength+(r.ix?r.ix.byteLength:0); },0); }
+  function corica(a,L){ dati.prima+=a.count*a.itemSize*4; dati.dopo+=peso(L); a.lista=null; a.riposo=L; }
+  function alza(a){ dati.prima-=a.count*a.itemSize*4; dati.dopo-=peso(a.riposo); a.riposo=null; dati.giro=true; tSveglia=performance.now(); }
+  function sveglia(a){ var t=performance.now(), n=a.count, z=a.itemSize, F=new Float32Array(n*z), V=new Uint32Array(F.buffer);
+    a.riposo.forEach(function(r){ var ix=r.ix, v=r.v, i, j, q; if(r.w===3){ if(!ix) V.set(v); else for(i=0,j=0;i<n;i++,j+=3){ q=ix[i]*3; V[j]=v[q]; V[j+1]=v[q+1]; V[j+2]=v[q+2]; } } else if(!ix) for(i=0,j=r.c;i<n;i++,j+=z) V[j]=v[i]; else for(i=0,j=r.c;i<n;i++,j+=z) V[j]=v[ix[i]]; });
+    alza(a); a.lista=F; dati.risvegli++; dati.msRisvegli+=performance.now()-t; return F; }
+  function cerca(){ var S=new Set(); coda=[]; note=note.filter(function(w){ var g=w.deref(); if(!g || S.has(g)) return false; S.add(g); if(adatta(g)) coda.push(w); return true; }); }
+  function comincia(g){ var A=g.attributes, k, a, c, P=[]; for(k in A){ a=A[k]; if(a.riposo || !(a instanceof Lista)) continue; if(a.itemSize===3 && k!=='position') P.push({a:a,w:3,c:0}); else for(c=0;c<a.itemSize;c++) P.push({a:a,w:1,c:c}); } lav={g:g, passi:P, k:0, fatti:new Map()}; }
+  function finisci(){ var g=lav.g, v=volte.get(g)|0, ferma=lav.passi.every(function(p){ return p.a.version===p.ver; }); if(ferma){ volte.set(g,v+1); if(!v) dati.forme++; lav.fatti.forEach(function(L,a){ if(!a.riposo) corica(a,L); }); } lav=null; }      // ferma: nessuno l'ha riscritta intanto
+  function lavora(){ if(dati.guasto) return; var t0=performance.now();
+    if((RM.piedi && RM.piedi.attivo()) || t0-tMano<2500 || t0-tAnno<4000 || t0-tSveglia<4000 || !RM.disegnata || !RM.vertici.fatto || RM.vertici.attesa.size || RM.inViaggio) return;
+    try{ if(!lav && !coda.length){ if(!dati.giro){ tab=pal=null; return; } dati.giro=false; cerca(); return; }
+    do{ if(!lav){ var w=coda.shift(), g=w&&w.deref(); if(!g) break; comincia(g); } else if(lav.k<lav.passi.length) passo(); else finisci(); }while((lav||coda.length) && performance.now()-t0<2.5); }
+    catch(e){ lav=tab=pal=null; coda=[]; dati.guasto=String(e&&e.message||e); }      // memoria finita a metà lavoro: la forma resta intera (corica arriva solo a lavoro finito) e non si riprova più
+    dati.msLavoro+=performance.now()-t0; }
+  ['pointerdown','pointermove','wheel','keydown','touchstart','touchmove'].forEach(function(e){ window.addEventListener(e,function(){ tMano=performance.now(); },{capture:true,passive:true}); });
+  document.addEventListener('DOMContentLoaded',function(){ RM.moduli.push(function(){ dati.giro=true; lav=null; coda=[]; tAnno=performance.now(); }); RM.frame.push(lavora); });      // a ogni cambio d'anno il lavoro a metà si butta
   return dati; })();
 RM.preparaAlVelo=preparaAllAvvio;
 /* Ingresso svelto: roma.html chiama questi due fra un file e l'altro, mentre la città si costruisce. Tre programmi (il materiale dei monumenti e i suoi fratelli) vogliono da soli una ventina di secondi:

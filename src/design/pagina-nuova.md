@@ -11,7 +11,7 @@ Come è fatta, che cosa genera che cosa, che cosa rifare quando cambia qualcosa.
 - `js/immagini-monumenti.js` e `img/monumenti/` (`<id>-uso.webp`, `<id>-rovina.webp`, `medi/`, `foto/`): le figure dei monumenti fotografate dal modello e 130 fotografie vere da Wikimedia Commons, ognuna con autore, licenza e pagina del file.
 - `roma.html` è la Roma in 3D di prima, coi colori nuovi (`css/solo-roma.css`).
 - La riga degli abitanti nell'apertura è disegnata in `index.html`: se cambia `CURVE.popolazione` in `js/dati.js` va rifatta (formula in `css/racconto.css`).
-- Non più caricati dalla pagina, tenuti per ora: `js/atti.js`, `condividi.js`, `protagonisti.js`, `spenta.js`, `veduta.js`; `css/carta.css`, `cause.css`, `atti.css`, `ritratti.css`, `inviti.css`, `veduta.css`.
+- Tolti il 28 dicembre 2026 (non più caricati da nessuna pagina; si ritrovano nella storia di git fino al commit `1d4faad`): `js/atti.js`, `condividi.js`, `protagonisti.js`, `spenta.js`, `veduta.js`; `css/carta.css`, `cause.css`, `atti.css`, `ritratti.css`, `inviti.css`, `veduta.css`.
 
 ## Regole
 

@@ -2847,3 +2847,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TEMPIO DI GIOVE CAPITOLINO, 300: porte di bronzo e statue di caccia sui portici.
 - EDERA, nell'800, da computer: tempio di Apollo Sosiano, teatro di Pompeo, tempio di Saturno. Nessun ciuffo deve stare staccato dalla pianta.
 - NON PROVATI: telefoni veri, Safari, Firefox.
+## Scheda 337 · 29 dicembre 2026 · Roma in 3D con meno memoria
+
+- TELEFONO, prima di tutto l'iPhone: entrare nella Roma in 3D, passare una decina di tappe avanti e indietro, lasciarla ferma mezzo minuto, ripartire. La pagina non deve ricaricarsi da sola. Se succede: dire l'anno e che cosa si stava facendo.
+- RESA: deve essere quella di prima. Se un edificio appare deformato, aprire la stessa vista con `?riposo=no` nell'indirizzo e dire se lì è a posto.
+- «A PIEDI»: entrare, camminare un minuto, uscire.
+- NON PROVATI: telefoni veri, Safari, Firefox.
