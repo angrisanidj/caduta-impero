@@ -229,3 +229,11 @@ Riga del 27 dicembre 2026, sera, e «PARTENZA» del 26 dicembre, spostate qui il
 Si legge per primo `src/prove/notte/consegne24/passaggio-27.md` (fuori dal repository): che cosa fare adesso («Cerca di salire a 7.»), stato delle rovine nuove, strumenti, rito di pubblicazione, che cosa manca prima di pubblicare i monumenti, redesign. Le partenze di prima stanno in `src/design/stato-archivio.md`.
 
 - 28 dicembre 2026, mattina. Versione 20261228-0949 (commit `7d99e31`; voci (50) e (51), riserve fino a 1923, scheda 333). (1) Rovine nuove del Foro nell'800, basiliche Giulia ed Emilia e foro di Traiano: voto cieco da 5,43 a 6,43; il 7 non è raggiunto. (2) `index.html` con la grafica nuova: 59 tappe, schede, strumenti della città e «Entra in 3D» provati a 390 e a 1280 senza errori; mai provati telefoni veri, Safari, Firefox e lettori di schermo. REGOLE: se una classe del collaudo peggiora rispetto alla rete si chiede all'utente PRIMA di pubblicare; ogni forma nuova si fotografa e si misura anche con `TEL=1` (`src/prove/notte/pv.mjs`); le vedute rifatte si guardano una per una, perché se la qualità scende durante gli scatti escono sfocate; le altre regole del 27 dicembre (confronto con la rete, `B.medioFine`, valori vivi, `RM.rara`) stanno nell'archivio. PROSSIMO, l'utente: «poi cerchiamo di ottimizzare tutto alla fine»: ottimizzare pagina e città (costi in `src/design/da-recuperare.md`; pacchetto per l'altro agente in `src/prove/ottim/altro/per-altro-agente/`); ALLA FINE le zone percorribili da terra, scelte con l'utente. TETTO: 55% sul totale, poi si chiede (azzeramento 31 dicembre); extra zero.
+
+## Frasi sul tetto di consumo tolte dallo «Stato» il 30 dicembre 2026 (parola per parola)
+
+Dal 30 dicembre 2026 il tetto in vigore sta solo nella riga «TETTO IN VIGORE» della «PARTENZA» di `CLAUDE.md`.
+
+- Dalla riga del 29 dicembre 2026 (versione 20261229-0802): TETTO: dal 29 dicembre, ore 16, TOLTO fino a giovedì 31 dicembre alle 12 (l'utente: «togli il tetto»); extra zero, quindi niente lavori nuovi oltre il 97%.
+- Dalla riga del 28 dicembre 2026, pomeriggio (versione 20261228-1501): TETTO DEL 28 DICEMBRE, l'utente: «Si oggi 65% di limite»; poi si chiede; extra zero.
+- Dalla regola sui subagenti («Una cosa ma buona alla volta», in «Regole dell'utente»): DAL 18 DICEMBRE 2026 (l'utente: «Al massimo 2 subagenti alla volta e tetto 35%»)

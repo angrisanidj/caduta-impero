@@ -1026,6 +1026,7 @@ var VB=[95,55,810,518];
    tinta chiara all'interno e colore pieno in una fascia lungo i confini, su tele dipinte una volta sola, una per ciascun momento; il cambio passa da ovest a est con una maschera.
    I nomi sono scritti qui sotto uno per uno, in unità della carta: st lo stato, n la scritta, x y il punto, d la curva su cui sta, f il corpo in pixel, s lo spazio fra le lettere,
    a l'allineamento, da il punto da cui parte il filo; t le stesse cose per le carte piccole (t:0 = lì il nome va in legenda). Sono i nomi della legenda della carta, accorciati */
+/* 30 dicembre 2026 (l'utente, sulla carta del 727: «Quante volte ci sono gli arabi qui?»): il nome degli Arabi si scrive una volta sola, in Spagna; l'Africa ha lo stesso colore e sta nella stessa voce di legenda */
 var NOMI_GOVERNO=[
   [{st:'roma',n:'IMPERO',x:335,y:200,f:28,s:.2,t:{x:320,y:190,f:16,s:.1}},{st:'roma',n:'D’OCCIDENTE',x:335,y:233,f:28,s:.14,t:{x:320,y:230,f:16,s:.05}},
    {st:'oriente',n:'IMPERO',x:800,y:378,f:24,s:.2,t:{x:778,y:390,f:14.5,s:.1}},{st:'oriente',n:'D’ORIENTE',x:800,y:406,f:24,s:.12,t:{x:778,y:426,f:14.5,s:.04}},{st:'regno:unni',n:'Unni',x:782,y:186,f:21}],
@@ -1050,10 +1051,10 @@ var NOMI_GOVERNO=[
   [{st:'regno:isola',n:'Britanni e',x:306,y:102,f:18},{st:'regno:isola',n:'Anglosassoni',x:306,y:121,f:18},{st:'regno:franchi',n:'FRANCHI',x:362,y:214,f:29,s:.24,t:{x:338,y:214,f:17,s:.14}},{st:'regno:visigoti',n:'VISIGOTI',x:212,y:376,f:25,s:.16,t:{x:214,y:380,f:15,s:.02}},
    {st:'oriente',n:'IMPERO',x:800,y:378,f:24,s:.2,t:{x:778,y:390,f:14.5,s:.1}},{st:'oriente',n:'D’ORIENTE',x:800,y:406,f:24,s:.12,t:{x:778,y:426,f:14.5,s:.04}},{st:'oriente',n:'Oriente',x:470,y:530,f:21,i:1},
    {st:'regno:longobardi',n:'LONGOBARDI',x:492,y:192,f:24,s:.06,a:'start',da:[440,282,488,190],t:{f:15}},{st:'regno:longobardi',n:'',da:[512,362,536,200]},{st:'regno:avari',n:'Avari',x:610,y:244,f:21},{st:'regno:britanni',n:'Britanni',x:230,y:180,f:18,a:'end',t:0}],
-  [{st:'regno:franchi',n:'FRANCHI',x:362,y:214,f:29,s:.24,t:{x:338,y:214,f:17,s:.14}},{st:'califfato',n:'ARABI',x:215,y:384,f:27,s:.24,t:{f:16,s:.14}},{st:'califfato',n:'ARABI',d:'M170 484Q290 456 420 514',f:27,s:.4,t:{f:16,s:.24}},
+  [{st:'regno:franchi',n:'FRANCHI',x:362,y:214,f:29,s:.24,t:{x:338,y:214,f:17,s:.14}},{st:'califfato',n:'ARABI',x:215,y:384,f:27,s:.24,t:{f:16,s:.14}},
    {st:'oriente',n:'IMPERO',x:800,y:378,f:24,s:.2,t:{x:778,y:390,f:14.5,s:.1}},{st:'oriente',n:'D’ORIENTE',x:800,y:406,f:24,s:.12,t:{x:778,y:426,f:14.5,s:.04}},
    {st:'regno:longobardi',n:'LONGOBARDI',x:492,y:192,f:24,s:.06,a:'start',da:[440,282,488,190],t:{f:15}},{st:'regno:longobardi',n:'',da:[512,362,536,200]},{st:'regno:asturie',n:'Asturie',x:142,y:254,f:20,da:[172,298,146,262]},{st:'regno:avari',n:'Avari',x:610,y:244,f:21},{st:'regno:bulgari',n:'Bulgari',x:698,y:252,f:20},{st:'regno:anglosassoni',n:'Anglosassoni',x:306,y:112,f:20},{st:'regno:britanni',n:'Britanni',x:230,y:180,f:18,a:'end',t:0}],
-  [{st:'carolingio',n:'IMPERO',x:368,y:190,f:28,s:.2,t:{x:340,y:184,f:16,s:.1}},{st:'carolingio',n:'DEI FRANCHI',x:368,y:223,f:28,s:.12,t:{x:340,y:224,f:16,s:.03}},{st:'califfato',n:'ARABI',x:215,y:384,f:27,s:.24,t:{f:16,s:.14}},{st:'califfato',n:'ARABI',d:'M170 484Q290 456 420 514',f:27,s:.4,t:{f:16,s:.24}},
+  [{st:'carolingio',n:'IMPERO',x:368,y:190,f:28,s:.2,t:{x:340,y:184,f:16,s:.1}},{st:'carolingio',n:'DEI FRANCHI',x:368,y:223,f:28,s:.12,t:{x:340,y:224,f:16,s:.03}},{st:'califfato',n:'ARABI',x:215,y:384,f:27,s:.24,t:{f:16,s:.14}},
    {st:'oriente',n:'IMPERO',x:800,y:378,f:24,s:.2,t:{x:778,y:390,f:14.5,s:.1}},{st:'oriente',n:'D’ORIENTE',x:800,y:406,f:24,s:.12,t:{x:778,y:426,f:14.5,s:.04}},
    {st:'regno:asturie',n:'Asturie',x:142,y:254,f:20,da:[172,298,146,262]},{st:'chiesa',n:'Terre della Chiesa',x:548,y:300,f:19,a:'start',da:[484,322,544,300],t:{n:'Chiesa'}},{st:'regno:longobardi',n:'Longobardi',x:480,y:424,f:18,da:[516,362,494,408],t:0},
    {st:'regno:bulgari',n:'Bulgari',x:698,y:252,f:20},{st:'regno:anglosassoni',n:'Anglosassoni',x:306,y:112,f:20},{st:'regno:britanni',n:'Britanni',x:230,y:180,f:18,a:'end',t:0}]];

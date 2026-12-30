@@ -2898,3 +2898,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: tutti gli undici quadri, sul PC e sul telefono; l'incendio (quadro 5: fiamme, fumo, bagliore nelle stanze); la visita alla Casa del Menandro (tre soste, tre persone); il tetto che si apre e si chiude; le due case del Foro di Nerva. La gente per strada: deve camminare, non correre, soprattutto quando si apre l'insula (quadro 2) e nel quadro 1.
 - **Da sapere**: due giudici ciechi hanno preferito la nuova 43 volte su 44 (media da 5,36 a 6,66); restano deboli le persone piccole, gli interni un po' scuri dell'insula e la pianta sotto la stazione Termini; tetti di Nerva, imposte, vesti e volti sono ipotesi dette in pagina.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 345: la carta, dodici osservazioni (voce 63)
+
+- **Che cosa guardare**: dal 402 al 406 e dal 410 al 418, avanti e indietro, il segno dei Goti (via terra); 409 (Britannia di un colore solo mentre la carta si sposta); 418, 429, 451, 476, 493, 534, 537, 597, 756 passo per passo; 711, primi tre passi (Persiani ed Eraclio), Alessandria, i toni di blu dei condottieri, la barra dei sedici passi; in fondo al testo di ogni passo la riga con frecce e segni; infografica dei governi nel 727 e nell'800 (un solo «Arabi»); le vedute di Roma dell'846 e dell'852 (San Pietro senza e con le mura, dallo stesso punto).
+- **Da sapere**: le strade sulla carta sono uno schema (riserva 1970); il limite di Ambrosio Aureliano è indicativo (1971).
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

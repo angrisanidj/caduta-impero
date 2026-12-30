@@ -2183,3 +2183,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1961 | CASE, strada: il divieto dei carri di giorno fino al IV secolo è una lettura (Montalbano, pp. 47-48); altri lasciano aperto quando finì. |
 | 1962 | CASE, voti ciechi 6,66 e non 8 (30 dicembre 2026): persone piccole e rigide, case di contorno ripetute, interni dell'insula scuri, bordo netto del fuoco in basso e nessuno che reagisce, il quadro 9 (casa di piazza dei Cinquecento) ancora da plastico, cupole lisce delle terme. |
 | 1963 | CASE, Casa del Menandro: vesti, colori, gesti e volti delle tre persone sono ipotesi; l'anfora è un tipo da tavola generico. |
+| 1970 | CARTA, strade: i cammini fra una sosta e l'altra dei Visigoti (410-418), dei Vandali (406-429), di Odoacre (476) e di Attila (451-452) sono uno schema; nessuna fonte dà la strada né i valichi. Detto nei testi del 418; nelle altre scene solo nel piede. |
+| 1971 | CARTA, terra di Ambrosio Aureliano (476): il limite fra Britanni e Sassoni a puntini è indicativo (lo dice il testo del passo); Gildas non dà confini. |
+| 1972 | CARTA, battaglie dell'Adda (490) e di Decimum (533): il punto è indicativo; per l'Adda l'Anonimo Valesiano dice solo «sul fiume Adda». |
+| 1973 | ROMA IN 3D, avviso in pagina: «crolli delle piene: nessuna casa a -45.86 -121.49» e «-45.53 -120.67»: due case che la piena dovrebbe far crollare non ci sono più in quel punto. Innocuo, da ripulire quando si tocca `js/eventi.js`. |

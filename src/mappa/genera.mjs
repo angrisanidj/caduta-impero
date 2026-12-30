@@ -289,6 +289,12 @@ const LUOGHI = { magonza: [8.27, 50.0, 'Magonza'], abritto: [26.52, 43.53, 'Abri
      sono i due capi, schematici, delle incursioni e dell'arrivo dei Sassoni; la Cornovaglia segna l'ovest rimasto ai Britanni */
   dover: [1.25, 51.15, 'Dover'], york: [-1.08, 53.96, 'York'], cornovaglia: [-4.9, 50.45, 'Cornovaglia'], frisiac: [6.9, 53.3, 'Frisia'], rivafrisia: [6.1, 53.42, 'Frisia'], rivaanglia: [1.72, 52.62, 'Anglia orientale'], marenord: [3.2, 53.1, 'Mare del Nord'], anglia: [1.0, 52.55, 'Anglia orientale'],
   fano: [13.0, 43.84, 'Fano'], cesena: [12.24, 44.14, 'Cesena'], urbino: [12.64, 43.73, 'Urbino'], salona: [16.48, 43.54, 'Salona'], tournai: [3.39, 50.61, 'Tournai'], angouleme: [0.16, 45.65, 'Angoulême'], pescara: [13.8, 42.3, 'Abruzzo'], benevento: [14.78, 41.13, 'Benevento'],
+  /* 30 dicembre 2026: i Vandali dal 409 al 430 (Idazio, letto su thelatinlibrary): Braga, da cui escono dalla Gallecia, e Cartagena; `gallecia` e `lusitania` sono punti di una regione, non città */
+  gallecia: [-7.0, 42.5, 'Gallecia'], braga: [-8.42, 41.55, 'Braga'], cartagena: [-0.99, 37.62, 'Cartagena'], lusitania: [-5.9, 39.6, 'Lusitania'],
+  /* Eraclio, 624: Cesarea di Cappadocia (Kayseri) e Teodosiopoli (Erzurum), dove passa verso l'Armenia; Calcedonia (Kadiköy), il campo dei Persiani nel 626 */
+  cesareacapp: [35.49, 38.72, 'Cesarea'], teodosiopoli: [41.27, 39.91, 'Teodosiopoli'], calcedonia: [29.03, 40.98, 'Calcedonia'],
+  /* Odoacre e Teodorico: Favianis (Mautern, sul Danubio: Eugippio), Virunum come passaggio delle Alpi (schema), l'Adda della battaglia del 490 (il punto non è detto) e la rotta di Nepote da Ravenna a Salona */
+  favianis: [15.57, 48.39, 'Favianis'], virunum: [14.37, 46.7, 'Virunum'], adda: [9.78, 45.19, 'Adda'], adriatico1: [12.95, 44.3, 'Adriatico'], adriatico2: [14.9, 43.35, 'Adriatico'], adriatico3: [16.15, 43.38, 'Adriatico'],
   britovest: [-3.6, 52.25, 'Britanni'], sassest: [0.2, 52.5, 'Sassoni'], medjerda: [9.3, 36.5, 'Medjerda'], sahel: [10.3, 35.85, 'Sahel'], sahel2: [10.15, 36.4, 'Sahel'], yebala: [-5.55, 35.7, 'Rif'], ceuta: [-5.32, 35.88, 'Ceuta'], cordova: [-4.78, 37.88, 'Cordova'], rif: [-5.6, 35.2, 'Rif'], cheliff: [0.6, 35.5, 'Cheliff'], mesia: [25.6, 43.5, 'Mesia inferiore'],
   catal_v: [3.05, 48.2, 'Visigoti'], catal_a: [2.85, 48.6, 'Alani'], catal_r: [3.05, 49.0, 'Romani'], catal_s: [3.7, 47.95, 'Unni'], catal_e: [5.3, 48.7, 'Unni'] };
 
@@ -319,7 +325,7 @@ const POPOLI = {
     [408, 14.37, 46.7, 'armi', [[20.1, 41.1], [19.5, 42.1], [18.4, 43.85], [16.37, 45.48], [14.5, 46.05]]],                         // Emona e il Norico (Zosimo V 29)
     [409, 12.5, 42.3, 'armi', [[14.5, 46.05], [13.37, 45.77], [12.84, 45.76], [12.42, 45.54], [10.03, 45.13], [11.34, 44.49], [12.57, 44.06], [13.15, 43.5], [13, 42.4], [12.52, 42.52]]],   // autunno 408: Aquileia, Concordia, Altino, Cremona, Bologna, Rimini, il Piceno, Roma (Zosimo V 37, letto)
     [410, 12.5, 41.9, 'armi'],
-    [412, 4.9, 44.93, 'armi', [[14.3, 40.95], [14.8, 40.78], [15.1, 40.62], [15.6, 40.1], [16.25, 39.3], [16.5, 38.88], [16.05, 38.35], [15.68, 38.12], [16.05, 38.35], [16.5, 38.88], [16.25, 39.3], [15.6, 40.1], [15.1, 40.62], [14.9, 40.95], [12.48, 41.9], [11.25, 43.77], [10.3, 44.8], [8.6, 44.9], [7.7, 45.07], [6.75, 44.9]]],   // fino a Reggio e ritorno, poi le Alpi (il valico è un'ipotesi)
+    [412, 4.9, 44.93, 'armi', [[14.3, 40.95], [14.8, 40.78], [15.1, 40.62], [15.6, 40.1], [16.25, 39.3], [16.5, 38.88], [16.05, 38.35], [15.68, 38.12], [16.05, 38.35], [16.5, 38.88], [16.25, 39.3], [15.6, 40.1], [15.1, 40.62], [14.9, 40.95], [12.48, 41.9], [10.5, 43.84], [9.7, 45.05], [8.2, 44.9], [7.05, 45.14]]],   // fino a Reggio e ritorno per Roma (Giordane 159), poi le Alpi (strada e valico sono un'ipotesi)
     [415, 2.17, 41.38, 'armi', [[4.8, 43.95], [3, 43.18], [2.86, 42.46]]],
     [418, 0.4, 44.6, 'federati', [[2.86, 42.46], [3, 43.18], [1.44, 43.6]]],
     [472, 1.4, 43.6, 'regno'], [508, 3, 43.18, 'regno'], [537, -3.6, 40.2, 'regno']], fine: 711 },      // dopo Vouillé la corte lascia Tolosa: Narbona, poi la Hispania
@@ -328,7 +334,8 @@ const POPOLI = {
   vandali:   { nome: 'Vandali e Alani', peso: 7, t: [[235, 20, 49.6, 'fuori'], [402, 15.5, 48.9, 'fuori'],
     [406, 8.27, 50, 'armi', [[12.1, 49.02], [9.93, 49.79]]],                                                                        // lungo Danubio e Meno (ipotesi); Magonza è il passaggio più citato
     [409, -1.65, 42.8, 'armi', [[4.03, 49.25], [2.3, 49.9], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]],                             // Reims e Amiens (Girolamo, lettera 123), poi l'Aquitania e i Pirenei, autunno 409 (Idazio)
-    [411, -6.2, 42.6, 'armi', [[-3.7, 42.35], [-5.57, 42.6]]], [418, -6.5, 42.5, 'armi'], [420, -5.5, 37.5, 'armi', [[-6.3, 40], [-6.34, 38.92]]],
+    [411, -6.2, 42.6, 'armi', [[-3.7, 42.35], [-5.57, 42.6]]], [418, -6.5, 42.5, 'armi'], [420, -5.5, 37.5, 'armi', [[-8.42, 41.55], [-6.34, 38.92]]],      // per Braga: Idazio
+    
     [429, 5.4, 36.19, 'armi', [[-5.6, 36.02], [-5.75, 35.9], [-5.6, 35.2], [-4.0, 34.25], [-1.32, 34.88], [0.6, 35.5], [2.23, 36.3]]],               // lo stretto è l'unico tratto per mare
     [439, 10.32, 36.85, 'regno', [[7.75, 36.88], [9.3, 36.5]]]], fine: 533 },                                                                    // 18 dicembre 2026: il punto del regno sta su Cartagine e la rotta è quella della marcia da Ippona (prima finiva 40 km più a sud e accanto alla freccia della tappa sembravano due arrivi distinti)
   svevi:     { nome: 'Svevi', peso: 4, t: [[235, 11.5, 50.3, 'fuori'], [406, 8, 49.6, 'armi'], [409, -3.6, 42.3, 'armi', [[4.03, 49.25], [1.9, 47.9], [0.6, 44.2], [-1.32, 43.01]]], [411, -8, 42.4, 'armi', [[-5.57, 42.6]]], [418, -8, 42.4, 'regno']], fine: 585 },
@@ -405,7 +412,13 @@ for (const [id, r] of Object.entries(REGIONI)) {
 {
   const poli = [[-2.1, 49.8], [-2.1, 50.6], [-1.8, 51.1], [-1.7, 51.7], [-1.6, 52.3], [-1.2, 53.0], [-1.1, 53.6], [-1.12, 53.93], [-0.78, 54.07], [0.3, 54.1], [0.3, 56.0], [-7.0, 56.0], [-7.0, 49.8]];
   const brit = pc.union(FORME.britannia, FORME.galles);
-  out.zone = { ambrosio: { d: tracciato(pc.intersection(brit, [[poli.concat([poli[0]]).map(c => proj(c))]])), stato: 'britanni' } };
+  /* 30 dicembre 2026: la linea è una curva morbida, non una spezzata (tre giri di Chaikin fra la costa sud e quella dello Yorkshire: si sposta di pochi chilometri, meno di quanto valga il dato). `linea`: il solo tratto fra le due genti, senza le coste */
+  let filo = poli.slice(1, 10).map(c => proj(c)); for (let g = 0; g < 3; g++) { const n = [filo[0]]; for (let i = 1; i < filo.length; i++) { const [a, b] = [filo[i - 1], filo[i]]; n.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } n.push(filo[filo.length - 1]); filo = n; }
+  const attorno = [proj(poli[0]), ...filo, ...poli.slice(10).map(c => proj(c))];
+  const inTerra = p => brit.some(q => q.reduce((d, a) => { for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > p[1]) !== (a[j][1] > p[1]) && p[0] < (a[j][0] - a[i][0]) * (p[1] - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) d = !d; return d; }, false));
+  const fitto = []; for (let i = 1; i < filo.length; i++) for (let k = 0; k < 6; k++) fitto.push([filo[i - 1][0] + (filo[i][0] - filo[i - 1][0]) * k / 6, filo[i - 1][1] + (filo[i][1] - filo[i - 1][1]) * k / 6]);
+  const da = fitto.findIndex(inTerra), a = fitto.length - 1 - fitto.slice().reverse().findIndex(inTerra);
+  out.zone = { ambrosio: { d: tracciato(pc.intersection(brit, [[attorno.concat([attorno[0]])]])), stato: 'britanni', linea: 'M' + fitto.slice(da, a + 1).filter((p, i, l) => i % 3 === 0 || i === l.length - 1).map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') } };
 }
 out.luoghi = {};
 for (const [id, c] of Object.entries(LUOGHI)) { const p = proj([c[0], c[1]]); out.luoghi[id] = { nome: c[2], x: f1(p[0]), y: f1(p[1]) }; }
