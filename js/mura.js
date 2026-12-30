@@ -61,6 +61,26 @@ var mura=(function(){
      of flanking wall on the left side» (Procopio, Guerra gotica I 14, 15, Dewing); la nota di Dewing: a sinistra di chi difende, in pianta ┏ ┏ ┏. Chi difende guarda fuori (-z locale): la sua sinistra è -x */
   var MP=new RM.Costruttore(), MA=new RM.Costruttore();
   for(k=0;k<4;k++){ MP.scatola(.13,.14,.1,-.375+k*.25,0,-.133,P.mattone); MA.scatola(.13,.14,.1,-.375+k*.25,0,-.133,P.mattone).scatola(.025,.14,.12,-.375+k*.25-.0525,0,-.023,P.mattone); }      // i merli stanno sul filo esterno; dal giro 3 hanno la base a y 0 e la loro matrice non si allunga col muro (prima crescevano con lui: 2 m nel muro rialzato)
+  /* La cornice delle torri (30 dicembre 2026): sotto un piano inclinato, sopra una fascia dritta. Con la lastra piatta la faccia di sotto, in ombra piena, disegnava un filo nero; tutta svasata non si leggeva
+     più. semplice: solo il piano inclinato, per le torri lungo la cinta, che sono centinaia. La forma è uno schema */
+  function cornice(B,x,z,w,dp,y,h,sp,c,semplice){
+    var a=w/2, b=dp/2, A=a+sp, D=b+sp, i, j, t=y+h, g=semplice?t:y+h*.3, u=[[-1,1],[1,1],[1,-1],[-1,-1]];
+    for(i=0;i<4;i++){ j=(i+1)%4; B.quad([x+u[i][0]*a,y,z+u[i][1]*b],[x+u[j][0]*a,y,z+u[j][1]*b],[x+u[j][0]*A,g,z+u[j][1]*D],[x+u[i][0]*A,g,z+u[i][1]*D],c);
+      if(!semplice) B.quad([x+u[i][0]*A,g,z+u[i][1]*D],[x+u[j][0]*A,g,z+u[j][1]*D],[x+u[j][0]*A,t,z+u[j][1]*D],[x+u[i][0]*A,t,z+u[i][1]*D],c); }
+    B.quad([x-A,t,z+D],[x+A,t,z+D],[x+A,t,z-D],[x-A,t,z-D],c);
+  }
+  function merlo(B,x0,x1,y,h,z0,z1,ala,c,l){
+    var p=[[x0,z0],[x0,z1+ala]];
+    if(ala) p.push([x0+l,z1+ala],[x0+l,z1]);
+    p.push([x1,z1],[x1,z0]);
+    var t=y+h, k;
+    function v(i,a){ return [p[i][0],a,p[i][1]]; }
+    for(k=0;k<p.length;k++){ var j=(k+1)%p.length; B.quad(v(k,y),v(j,y),v(j,t),v(k,t),c); }
+    if(ala){
+      B.quad(v(0,t),[x0,t,z1],v(4,t),v(5,t),c);
+      B.quad([x0,t,z1],v(1,t),v(2,t),v(3,t),c);
+    } else B.quad(v(0,t),v(1,t),v(2,t),v(3,t),c);
+  }
   /* La galleria del rialzo (giro 3): «Above this point comes a gallery, or covered rampart-walk, lit by an open arcade at the back and protected in front by a thick wall,
      pierced with a varying number of loop-holes» (Richmond p. 10); «Three types of gallery were built, the first with six or seven loop-holes (one to each bay), the second
      with two (one to every other bay), the third with only one» (p. 68). Qui un tipo solo: sette arcate verso la città e sette feritoie verso fuori per tratto. Disegnata per un
@@ -78,8 +98,12 @@ var mura=(function(){
   var PA=new RM.Costruttore(); for(k=0;k<9;k++) PA.scatola(.022,.17+(k%3)*.03,.022,-.45+k*.1125,0,-.42-(k%2)*.07,P.tronco);      // i pali piantati fuori
   /* torre quadrata, sporgente circa 3 m dalla cortina («project about 10 feet», Platner); la larghezza, 7,5 m, è indicativa */
   /* Le torri sporgono verso l'esterno (24 novembre 2026): prima, su 96 lati della cinta su 99, sporgevano verso la città. Il lato esterno è il -z locale dei tratti. */
-  var W=new RM.Costruttore().scatola(.75,1.42,.66,0,0,-.18,P.mattone).scatola(.75,.06,.66,0,1.42,-.18,P.tufo);
-  [[-.25,.08],[.25,.08],[-.25,-.45],[.25,-.45]].forEach(function(p){ W.scatola(.18,.16,.12,p[0],1.48,p[1],P.mattone); });
+  var W=new RM.Costruttore().scatola(.75,1.42,.66,0,0,-.18,P.mattone);
+  cornice(W,0,-.18,.75,.66,1.41,.07,.013,P.mattone.clone().multiplyScalar(1.09),true);
+  [[-.25,.075],[.25,.075],[-.25,-.435],[.25,-.435]].forEach(function(p){
+    merlo(W,p[0]-.085,p[0]+.085,1.48,.105,p[1]-.06,p[1]+.06,0,P.mattone);
+  });
+  incasso(W,0,1.135,.51,.035,.21,P.mattone,true);
   var mat=RM.matPietra(classe('mura')), tratti, torri, merli, galleria, toppe, pali, geoMP=MP.geometria(), geoMA=MA.geometria(), PEZZI=[];      // le maglie si fanno dopo le porte (giro 3): i pezzi di cinta accanto alle porte sono istanze dei tratti
 
   /* ---------- le porte, una per una (28 novembre 2026) ----------
@@ -103,24 +127,134 @@ var mura=(function(){
   var areaM=0; M.forEach(function(p,i){ var q=M[(i+1)%M.length]; areaM+=p[0]*q[1]-q[0]*p[1]; });
   if(areaM<0) posti.forEach(function(o){ o.ang+=PI; });      // -z locale sempre fuori dalla città: lo dice il verso del poligono della cinta (una prova col punto fuori sbagliava a porta Portese, che sta su uno spigolo)
   /* pezzi */
-  function merli(B,x0,x1,y,z,col,n){ n=n||Math.max(2,Math.round((x1-x0)/.25)); for(var k=0;k<n;k++) B.scatola(.11,.12,.1,x0+(x1-x0)*(k+.5)/n,y,z,col); }
-  function finestre(B,x0,x1,y,h,w,n,zf){ B.aperture(x1,zf+.07,x0,zf+.07,n,y,h,w); }      // vani scuri sulla faccia esterna (zf), da x0 a x1
-  function tonda(B,x,r,h,col,o){ o=o||{}; var zc=o.zc!=null?o.zc:-.17, y0=o.base||0;      // torre semicircolare che sporge fuori dalla cortina; o.zoc: zoccolo [colore, altezza]; o.fin: file di finestre
+  function merli(B,x0,x1,y,z,col,n){
+    if(B.sagomaMura) return merliSagoma(B,x0,x1,y,z,col,n);
+    n=n||Math.max(2,Math.round((x1-x0)/.25));
+    var passo=(x1-x0)/n, r=Math.min(.061,passo*.25);
+    for(var k=0;k<n;k++){ var x=x0+passo*(k+.5); merlo(B,x-r,x+r,y,.12,z-.05,z+.05,0,col); }
+  }
+  function incasso(B,x,y,z,w,h,col,feritoia){
+    if(!feritoia){      // una finestra: la ghiera segue l'arco e c'è il davanzale (B.mostra, solo sul PC); gli stipiti dritti sembravano persiane
+      var mp=B.mostra, fp=B.inFila; B.mostra={s:Math.min(.02,w*.22),c:col.clone().multiplyScalar(.9),q:col.clone().multiplyScalar(1.06)}; B.inFila=true;
+      B.vano(x,y,-z-.005,-1,0,w,h); B.mostra=mp; B.inFila=fp; return;
+    }
+    var a=w/2, sp=Math.min(.023,w*.25), u=a, d=.008, c=col.clone().multiplyScalar(.79);
+    B.vano(x,y,-z-.005,-1,0,w,h,true);
+    B.quad([x-a,y,-z-.005],[x-u,y-.007,-z-d],[x-u,y+h,-z-d],[x-a,y+h,-z-.005],c);
+    B.quad([x+a,y+h,-z-.005],[x+u,y+h,-z-d],[x+u,y-.007,-z-d],[x+a,y,-z-.005],c.clone().multiplyScalar(1.21));
+    var v=u+sp*.6, yy=y-.007;
+    B.quad([x-v,yy,-z-d-.008],[x-v,y,-z-.006],[x+v,y,-z-.006],[x+v,yy,-z-d-.008],col);
+    B.quad([x-v,yy-.012,-z-d-.008],[x-v,yy,-z-d-.008],[x+v,yy,-z-d-.008],[x+v,yy-.012,-z-d-.008],c);
+  }
+  function finestre(B,x0,x1,y,h,w,n,zf,col){      // col: il muro in cui si aprono, se non è di mattone
+    if(B.sagomaMura) return finestreSagoma(B,x0,x1,y,h,w,n,zf);
+    for(var k=0;k<n;k++) incasso(B,x0+(x1-x0)*(k+.5)/n,y,-zf,w,h,col||MAT,false);
+  }
+  function tonda(B,x,r,h,col,o){
+    if(B.sagomaMura) return tondaSagoma(B,x,r,h,col,o);
+    o=o||{}; var zc=o.zc!=null?o.zc:-.17, y0=o.base||0, su=o.zoc?Math.max(y0,o.zoc[1]+y0):y0;
+    var N=RM.telDef||RM.piccolo||MURA_PR?16:24, sp=.026, cf=col.clone().multiplyScalar(1.13);
+    if(o.zoc) B.cilindro(r+.01,o.zoc[1],x,y0,zc,o.zoc[0],null,N,true);
+    if(h>su) B.cilindro(r,h-su,x,su,zc,col,null,N,true);
+    var ym=su+(h-su)*.62, ci=col.clone().multiplyScalar(.96);
+    B.cilindro(r,.014,x,h-.049,zc,ci,r+sp,N,true).cilindro(r+sp,.035,x,h-.035,zc,cf,null,N,true).cilindro(r+sp,.02,x,h,zc,cf,r+.016,N);      // il piano inclinato chiude la fascia di sotto: aperta, dal basso si vedeva il cielo fra lei e la torre
+    if(h-su>.45) B.cilindro(r,.012,x,ym-.012,zc,ci,r+.02,N,true).cilindro(r+.02,.037,x,ym,zc,cf,r+.016,N);      // il piano di sopra è orizzontale: inclinato, visto di taglio dal basso, faceva una riga chiara a tratti
+    for(var k=0;k<5;k++){
+      var a=PI*(1.12+k*.19);
+      B.dentro(x+Math.cos(a)*(r-.044),0,zc+Math.sin(a)*(r-.044),-a-PI/2,function(C){ merlo(C,-.049,.049,h+.02,.11,-.048,.048,0,col); });
+    }
+    (o.fin||[]).forEach(function(y){ [-.55,0,.55].forEach(function(a){
+      B.dentro(x+Math.sin(a)*(r+.004),0,zc-Math.cos(a)*(r+.004),-a,function(C){ incasso(C,0,y,0,.07,.16,col,false); });
+    }); });
+  }
+  function quadra(B,x,w,dp,h,col,o){
+    if(B.sagomaMura) return quadraSagoma(B,x,w,dp,h,col,o);
+    o=o||{}; var zc=-.17-dp/2+.12, y0=o.zoc?o.zoc[1]:0, cf=col.clone().multiplyScalar(1.12);
+    if(o.zoc){
+      B.scatola(w+.02,y0,dp+.02,x,0,zc,o.zoc[0]);
+      if(o.bugne) for(var i=0;i<3;i++) for(var j=0;j<3;j++){
+        (function(i,j){ var q=i*3+j*5+(x>0?4:0), n=10, rg=.05*(.82+.09*(q*7%5)), sg=.034*(.8+.1*(q*3%5)), bx=x-w*.3+i*w*.3+((q*5%7)-3)*.004, by=.5+j*.25+((q*3%7)-3)*.004, zf=zc-dp/2, k, P0=[], P1=[], P2=[];      // le bugne: sbozzate, un poco diverse una dall'altra (schema)
+          for(k=0;k<n;k++){ var an=k*2*PI/n, e=1+.09*Math.sin(k*2.3+q); P0.push([bx+rg*e*Math.cos(an),by+rg*e*Math.sin(an),zf+.002]); P1.push([bx+rg*.86*e*Math.cos(an),by+rg*.86*e*Math.sin(an),zf-sg*.62]); P2.push([bx+rg*.45*Math.cos(an),by+rg*.45*Math.sin(an),zf-sg]); }
+          for(k=0;k<n;k++){ var m=(k+1)%n; B.quad(P0[m],P0[k],P1[k],P1[m],o.zoc[0]).quad(P1[m],P1[k],P2[k],P2[m],o.zoc[0]).tri(P2[m],P2[k],[bx,by,zf-sg*1.05],o.zoc[0]); }
+        })(i,j);
+      }
+    }
+    if(h>y0) B.scatola(w,h-y0,dp,x,y0,zc,col);
+    cornice(B,x,zc,w,dp,h-.045,.049,.0135,cf);      // la cima 4 mm sopra il corpo: mai due facce nello stesso piano
+    if(y0>.05&&h>y0+.1) cornice(B,x,zc,w+.02,dp+.02,y0-.013,.035,.008,o.zoc[0]);      // sporge 8 cm: a 2 cm dal rivestimento faceva una riga a tratti
+    else if(h>1.5) cornice(B,x,zc,w,dp,h*.62,.035,.0085,cf);
+    merli(B,x-w/2,x+w/2,h,zc-dp/2+.05,col,4);
+    (o.fin||[]).forEach(function(y){ finestre(B,x-w*.3,x+w*.3,y,.15,.07,2,zc-dp/2); });
+  }
+  function cortina(B,W,H,dc,forn,col,o){
+    if(B.sagomaMura) return cortinaSagoma(B,W,H,dc,forn,col,o);
+    o=o||{};
+    if(o.basso){ RM.muroForato(B,W,o.basso[1],dc,forn,o.basso[0],0); if(H>o.basso[1]) B.scatola(W,H-o.basso[1],dc,0,o.basso[1],0,col); }
+    else RM.muroForato(B,W,H,dc,forn,col,0);
+    if(o.merli!==false) merli(B,-W/2+.06,W/2-.06,H,-dc/2+.05,o.merliCol||col);
+    var telef=MURA_PR||RM.telDef||RM.piccolo, sotto=o.basso?o.basso[0]:col, top=0;
+    var ghiera=sotto===TRAV?TRAV.clone().lerp(RM.col(0xcfc7b6),.45):sotto===MAT?MAT.clone().multiplyScalar(1.14):sotto.clone().multiplyScalar(1.05);      // il tono della ghiera sta vicino a quello del muro (resa)
+    var cg=o.basso||col===TRAV?RM.col(0xcfc7b6):MAT.clone().multiplyScalar(.8), cc=o.basso?o.basso[0]:TRAV;
+    [1,-1].forEach(function(q){ B.dentro(0,0,0,q>0?0:PI,function(C){
+      forn.forEach(function(f){
+        if(f[3]) return;
+        var a=f[1]/2, x=f[0]*q, ys=f[2]-a, gi=Math.min(.09,a*.34);
+        top=Math.max(top,f[2]+gi);
+        ghieraPorta(C,W,dc,forn,f,q,ghiera,Math.min(.075,a*.3));
+        if(!telef) [-1,1].forEach(function(k){ C.scatola(gi*1.25,.045,.03,x+k*(a+gi*.6),ys-.045,dc/2,cc); });      // le imposte, come in rete
+      });
+    }); });
+    if(telef) return;      // sul telefono niente cornici né imposte, come in rete
+    var y1=o.basso?Math.max(o.basso[1],top+.03):top+.05; if(o.liscia) return;
+    if(y1<H-.12) B.scatola(W-.01,.045,dc+.05,0,y1,0,cc);      // la cornice sopra l'arco, come in rete (schema)
+    B.scatola(W-.01,.04,dc+.04,0,H-.06,0,col===TRAV?TRAV:cg);
+  }
+  function ghieraPorta(B,W,dc,forn,f,q,col,g){
+    var x=f[0]*q, a=f[1]/2, ys=f[2]-a, sinistra=-W/2+.004, destra=W/2-.004, telef=RM.piccolo||RM.telDef;
+    var citta=q>0; if(telef&&citta) return;      // -z locale è fuori dalla città: q>0 è la faccia interna, che sul telefono non ha ghiera
+    forn.forEach(function(v){
+      if(v===f) return;
+      var d=v[0]*q-x, mezzo=x+(d+Math.sign(d)*(a-v[1]/2))/2;      // mezzeria del pilone fra i due vani, anche se hanno luci diverse
+      if(d<0) sinistra=Math.max(sinistra,mezzo+.004);
+      if(d>0) destra=Math.min(destra,mezzo-.004);
+    });
+    var N=telef?11:citta?9:15, passo=PI/N, M=telef||citta?6:8;
+    var fondo=dc/2, z=fondo+.0085, zm=fondo+.0045, giunto=.0015/a, tipo=B.lt;
+    var ombra=col.clone().multiplyScalar(.72), risvolto=col.clone().multiplyScalar(.85), malta=col.clone().multiplyScalar(.72);
+    B.lt=.48;      // stesso materiale delle mura, senza i filari orizzontali
+    function dentro(t,r,z0){ return [x-r*Math.cos(t),ys+r*Math.sin(t),z0]; }
+    function fuori(t,z0,piu){ var e=a+g+(piu||0); return [Math.max(sinistra,Math.min(destra,x-e*Math.cos(t))),ys+e*Math.sin(t),z0]; }
+    function aFilo(p){ return [p[0],p[1],fondo]; }
+    var k, t0, t1;
+    for(k=0;k<M;k++){ t0=PI*k/M; t1=PI*(k+1)/M; B.quad(dentro(t0,a*1.022,zm),dentro(t1,a*1.022,zm),fuori(t1,zm,-.001),fuori(t0,zm,-.001),malta); }      // il letto di malta che si vede nei giunti
+    for(k=0;k<N;k++){
+      var chiave=k===(N-1)/2, piu=chiave?.014:0;
+      t0=k*passo+(k?giunto:0); t1=(k+1)*passo-(k<N-1?giunto:0);
+      var p0=dentro(t0,a,z), p1=dentro(t1,a,z), e0=fuori(t0,z,piu), e1=fuori(t1,z,piu);
+      B.quad(p0,p1,e1,e0,col.clone().multiplyScalar(chiave?1.07:1+.05*Math.sin(k*2.39+.4)));
+      B.quad(aFilo(p0),aFilo(p1),p1,p0,ombra).quad(e0,e1,aFilo(e1),aFilo(e0),risvolto);
+    }
+    B.lt=tipo;
+  }
+  /* La sagoma di riferimento mantiene la quota e gli attacchi della cinta. I rilievi della nuova maglia non entrano nel calcolo. */
+  function merliSagoma(B,x0,x1,y,z,col,n){ n=n||Math.max(2,Math.round((x1-x0)/.25)); for(var k=0;k<n;k++) B.scatola(.11,.12,.1,x0+(x1-x0)*(k+.5)/n,y,z,col); }
+  function finestreSagoma(B,x0,x1,y,h,w,n,zf){ B.aperture(x1,zf+.07,x0,zf+.07,n,y,h,w); }      // vani scuri sulla faccia esterna (zf), da x0 a x1
+  function tondaSagoma(B,x,r,h,col,o){ o=o||{}; var zc=o.zc!=null?o.zc:-.17, y0=o.base||0;      // torre semicircolare che sporge fuori dalla cortina; o.zoc: zoccolo [colore, altezza]; o.fin: file di finestre
     if(o.zoc) B.cilindro(r+.01,o.zoc[1],x,y0,zc,o.zoc[0],null,16);
     var LT=RM.telDef||RM.piccolo||MURA_PR?16:28; B.cilindro(r,h-y0,x,y0,zc,col,null,LT).cilindro(r+.03,.05,x,h,zc,col,null,LT); if(LT>16&&!y0&&!o.zoc) B.cilindro(r+.025,.12,x,0,zc,TRAV,r+.012,LT); if(LT>16) B.cilindro(r+.018,.035,x,y0+(h-y0)*.62,zc,col,null,LT);      // 22 dicembre 2026: zoccolo e una cornice (schema)
     for(var k=0;k<5;k++){ var a=PI*(1.12+k*.19); B.scatola(.1,.12,.1,x+Math.cos(a)*(r-.04),h+.05,zc+Math.sin(a)*(r-.04),col); }
     (o.fin||[]).forEach(function(y){ [-.55,0,.55].forEach(function(a){ var ax=x+Math.sin(a)*(r+.004), az=zc-Math.cos(a)*(r+.004); B.dentro(ax,0,az,-a,function(C){ C.vano(0,y,0,1,0,.07,.16); }); }); });
   }
-  function quadra(B,x,w,dp,h,col,o){ o=o||{}; var zc=-.17-dp/2+.12, y0=0;      // torre o bastione quadrato che sporge fuori; o.zoc: rivestimento in basso [colore, altezza]
+  function quadraSagoma(B,x,w,dp,h,col,o){ o=o||{}; var zc=-.17-dp/2+.12, y0=0;      // torre o bastione quadrato che sporge fuori; o.zoc: rivestimento in basso [colore, altezza]
     if(o.zoc){ B.scatola(w+.02,o.zoc[1],dp+.02,x,0,zc,o.zoc[0]); y0=o.zoc[1]; if(o.bugne) for(var i=0;i<3;i++) for(var j=0;j<3;j++) B.geo(new THREE.CylinderGeometry(.04,.04,.025,8).rotateX(PI/2).translate(x-w*.3+i*w*.3,.5+j*.25,zc-dp/2-.02),o.zoc[0]); }      // i tondi in rilievo sui blocchi di marmo («circular bosses», Platner e Ashby, Porta Appia e Porta Flaminia)
     if(h>y0) B.scatola(w,h-y0,dp,x,y0,zc,col);
-    merli(B,x-w/2,x+w/2,h,zc-dp/2+.05,col,4);
-    (o.fin||[]).forEach(function(y){ finestre(B,x-w*.3,x+w*.3,y,.15,.07,2,zc-dp/2); });
+    merliSagoma(B,x-w/2,x+w/2,h,zc-dp/2+.05,col,4);
+    (o.fin||[]).forEach(function(y){ finestreSagoma(B,x-w*.3,x+w*.3,y,.15,.07,2,zc-dp/2); });
   }
-  function cortina(B,W,H,dc,forn,col,o){ o=o||{};      // il muro della porta coi fornici aperti; o.basso: [colore, altezza] la parte bassa (travertino o marmo), il resto col
+  function cortinaSagoma(B,W,H,dc,forn,col,o){ o=o||{};      // il muro della porta coi fornici aperti; o.basso: [colore, altezza] la parte bassa (travertino o marmo), il resto col
     if(o.basso){ RM.muroForato(B,W,o.basso[1],dc,forn,o.basso[0],0); if(H>o.basso[1]) B.scatola(W,H-o.basso[1],dc,0,o.basso[1],0,col); }
     else RM.muroForato(B,W,H,dc,forn,col,0);
-    if(o.merli!==false) merli(B,-W/2+.06,W/2-.06,H,-dc/2+.05,o.merliCol||col);
+    if(o.merli!==false) merliSagoma(B,-W/2+.06,W/2-.06,H,-dc/2+.05,o.merliCol||col);
     if(MURA_PR||RM.telDef||RM.piccolo) return;
     /* 22 dicembre 2026 (rassegna dei voti): gli archi delle porte erano fori ritagliati in un muro liscio. Ora hanno l'archivolto (conci di travertino o due giri di mattoni), le imposte, una cornice dove il paramento cambia o sopra
        l'arco e una sotto i merli, sulle due facce. Cornici e archivolti ci sono sulle porte rimaste; misure e sporti qui sono schema */
@@ -172,7 +306,7 @@ var mura=(function(){
     B.dentro(.35,0,-1.15,0,function(C){ cortina(C,4.5,H,.4,[[-.8,.5,.85],[.6,.5,.85]],MAT,{basso:col===MAT?null:[col,1.0]});
       if(onorio) quadra(C,1.65,1.2,.75,ht,MAT,{zoc:[TRAV,1.1]}); else tonda(C,1.65,.55,ht,MAT,{zc:-.05});
       if(quadre){ quadra(C,-2.6,.8,.8,2.05,MAT,onorio?{zoc:[TRAV,1.0]}:null); quadra(C,2.65,.8,.8,2.05,MAT,onorio?{zoc:[TRAV,1.0]}:null); }
-      if(murata) C.scatola(.52,.86,.42,.6,0,0,PIET); });
+      if(murata) C.scatola(.52,.86,.36,.6,0,0,PIET); });      // il tamponamento sta 2 cm dentro il filo: davanti, a 42 cm, bucava la ghiera e ne restavano pezzi sparsi
     B.scatola(.3,H,1.0,-1.9,0,-.65,MAT).scatola(.3,H,1.0,2.6,0,-.65,MAT); }
   /* il cortile dietro porta Appia (giro 3; Richmond, «The Vantage-Court»): «Behind the Gate lay a walled court», del secondo periodo (Massenzio); «The walls of the court
      joined the south-west and south-east angles of the Arch», l'arco detto di Druso, «made to serve as the back gate of the court». Le misure vengono dai due capi: la faccia
@@ -182,7 +316,7 @@ var mura=(function(){
   function corteLatina(B){ B.dentro(0,0,.95,0,function(C){ cortina(C,1.0,1.25,.4,uno(.42,.85),MAT,{merli:false}); }); B.scatola(.25,1.25,.8,-.62,0,.55,MAT).scatola(.25,1.25,.8,.62,0,.55,MAT); }      // il cortile interno di porta Latina (Todd p. 52): misure schema
   function chiusaOnorio(B,murata){ var k, x;
     cortina(B,.78,1.41,.42,uno(.411,.805),TRAV,{merli:false,liscia:true}); B.scatola(.82,.04,.46,0,1.32,0,TRAV);      // la cornice che gira sui fianchi. Le quote contano i 3 m di fondazione sotto il suolo (o.y): imposta .3+.3, chiave .3+.51, finestre da .3+.79, cima .3+1.11
-    if(!murata) finestre(B,-.372,.372,1.09,.12,.056,6,-.215);
+    if(!murata) finestre(B,-.372,.372,1.09,.12,.056,6,-.215,TRAV);
     else { for(k=0;k<6;k++){ x=-.31+.124*k; B.scatola(.056,.12,.012,x,1.09,-.212,MAT); B.scatola(.01,.07,.016,x,1.115,-.2145,P.ombra); } B.scatola(.411,.8,.36,0,0,0,PIET); } }
   var FORME={
     /* 1 dicembre 2026: le fasi seguono Richmond 1930 e Todd 1978 (src/testi/topografia-fonti.md, «Mura e porte: correzioni dalle fonti lette (1 dicembre)»): Aureliano dal 271;
@@ -229,7 +363,7 @@ var mura=(function(){
     portalatina:[[0,function(B){ aurelioSemplice(B); }],
       [309,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),MAT); tonda(B,-.85,.38,1.9,MAT); tonda(B,.85,.38,1.9,MAT); corteLatina(B); }],      // Massenzio (Todd p. 52): un cortile interno; fuori la porta sale col muro
       [402,function(B){      // Onorio: fornice di blocchi irregolari di travertino, cinque finestre e una sesta di mattone, merli di pietra; torri semicircolari che non superano la cortina (in parte lasciate a mezzo: Todd p. 63)
-      cortina(B,1.15,1.95,.45,uno(.42,.98),TRAV,{merliCol:TRAV}); finestre(B,-.5,.3,1.25,.2,.08,5,-.225); finestre(B,.38,.5,1.25,.2,.08,1,-.225); B.scatola(.2,.32,.02,.44,1.2,-.23,MAT);      // l'arco più alto che largo, come nella fotografia di oggi (Wikimedia Commons, «Porta Latina de Rome»); 1 dicembre 2026: le finestre erano spente da un commento a metà riga
+      cortina(B,1.15,1.95,.45,uno(.42,.98),TRAV,{merliCol:TRAV}); finestre(B,-.5,.3,1.25,.2,.08,5,-.225,TRAV); if(B.sagomaMura) finestre(B,.38,.5,1.25,.2,.08,1,-.225); B.scatola(.2,.32,.02,.44,1.2,-.23,MAT);      // l'arco più alto che largo, come nella fotografia di oggi (Wikimedia Commons, «Porta Latina de Rome»); 1 dicembre 2026: le finestre erano spente da un commento a metà riga
       tonda(B,-.85,.38,1.9,MAT); tonda(B,.85,.38,1.9,MAT); corteLatina(B); }]],
     portaportuense:[[0,aurelioDoppia],[402,function(B){ cortina(B,1.45,1.95,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); tonda(B,-1.02,.4,2.25,MAT); tonda(B,1.02,.4,2.25,MAT); B.scatola(.9,.12,.02,0,1.05,-.23,MARMO); }]],      // due fornici anche dopo Onorio (Todd p. 61) e torri semicircolari; nel 403 l'iscrizione di Onorio
     portasettimiana:[[0,function(B){ cortina(B,.65,1.15,.4,uno(.32,.7),MAT); }],[402,function(B){ cortina(B,.65,1.65,.4,uno(.32,.7),MAT); }]],      // forse solo una posterula: nessuna torre (schema)
@@ -278,7 +412,8 @@ var mura=(function(){
   posti.forEach(function(o,j){
     var f=FORME[o.id]||[[0,function(B){ aurelioSemplice(B); }]], hs=RM.hSuolo||RM.h, c=Math.cos(o.ang), s=Math.sin(o.ang), lo=1e9, hi=-1e9, bx=new THREE.Box3(), v3=new THREE.Vector3();
     o.fasi=[];
-    var BB=f.map(function(fa){ var B=new RM.Costruttore(); fa[1](B,o); if(o.senzaStrada && !TRATTO_DENTRO[o.id]) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; });      // TRATTO_DENTRO: si veda qui sopra
+    function costruisci(fa,sagoma){ var B=new RM.Costruttore(); B.sagomaMura=sagoma; fa[1](B,o); if(o.senzaStrada && !TRATTO_DENTRO[o.id]) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; }
+    var BB=f.map(function(fa){ return costruisci(fa,true); });      // TRATTO_DENTRO: si veda qui sopra
     var s0=1e9, s1=-1e9, sp=[], w0=1e9, w1=-1e9;      // quanto la porta occupa lungo la cinta (i punti a meno di 60 cm dalla linea del muro): in tutte le fasi (s0, s1) e fase per fase (sp, col suo spessore)
     BB.forEach(function(B){ var a0=1e9, a1=-1e9, z0=1e9, z1=-1e9; for(var q=0;q<B.pos.length;q+=3){ v3.set(B.pos[q],B.pos[q+1],B.pos[q+2]); bx.expandByPoint(v3); if(Math.abs(v3.z)<.6){ a0=Math.min(a0,v3.x); a1=Math.max(a1,v3.x); } if(v3.y>.05){ z0=Math.min(z0,v3.z); z1=Math.max(z1,v3.z); } }
       if(o.id==='portaprenestina'||o.id==='portatiburtina'){ a0=Math.min(a0,-1.5); a1=Math.max(a1,1.5); }      // l'arco dell'acquedotto, largo 30 m
@@ -319,7 +454,7 @@ var mura=(function(){
       L.forEach(function(q){ var du=q[1][0]-q[0][0], dw=q[1][1]-q[0][1], Lq=Math.hypot(du,dw); if(Lq<.02) return;
         var A=[o.x+q[0][0]*c+q[0][1]*s, o.z-q[0][0]*s+q[0][1]*c], Bq=[o.x+q[1][0]*c+q[1][1]*s, o.z-q[1][0]*s+q[1][1]*c];
         PEZZI.push({x:(A[0]+Bq[0])/2, z:(A[1]+Bq[1])/2, ang:Math.atan2(-(Bq[1]-A[1]),Bq[0]-A[0]), len:Lq+.04, j:q.j, da:da, a:a, bassa:q.bassa}); }); });
-    BB.forEach(function(B,k){ var fa=f[k], g=B.geometria();
+    BB.forEach(function(B,k){ var fa=f[k], g=costruisci(fa,false).geometria();
       var m=istanze(g,mat,1); m.setColorAt(0,new THREE.Color(1,1,1)); m.userData.porta=o.id; o.fasi.push({da:fa[0],m:m,a:f[k+1]?f[k+1][0]:1e9}); });
   });
   RM.porte=posti; RM.passiMura=passi; RM.pezziMura=PEZZI;      // 25 dicembre 2026: solo per le prove (le sonde leggono i tratti accanto alle porte)
@@ -385,7 +520,8 @@ var mura=(function(){
      (Anonimo Valesiano 66-67: quale tratto, non è detto; sono gli stessi del ponteggio). Il segno RM_PAT_MURA dà alle mura colature dai merli, piede umido e verde sulle creste. */
   mat.defines=mat.defines||{}; mat.defines.RM_PATI=''; mat.defines.RM_PAT_MURA=''; mat.userData.patinaPropria=true; mat.userData.patina.value=1;
   var patI=new THREE.InstancedBufferAttribute(new Float32Array(NI),1);
-  [tratti,torri,merli,galleria,toppe].forEach(function(m){ m.geometry.setAttribute('aPatina',patI); }); geoMA.setAttribute('aPatina',patI);      // geoMA: la geometria dei merli con l'ala, scambiata nel 536,9
+  [tratti,torri,merli,galleria].forEach(function(m){ m.geometry.setAttribute('aPatina',patI); }); geoMA.setAttribute('aPatina',patI);      // geoMA: la geometria dei merli con l'ala, scambiata nel 536,9
+  var patT=new THREE.InstancedBufferAttribute(new Float32Array(passi.length),1); toppe.geometry.setAttribute('aPatina',patT);      // le toppe sono in fila fitta: la loro patina ha un attributo suo, stesso nome e tipo
   if(RM.qualita) RM.qualita.quando(function(g){ var d2=RM.QUALITA.galleria[g]?1:0; if(d2===detGal) return; detGal=d2; var vec=galleria.geometry, nuova=geoGalleria(d2?7:3);      // al cambio di gradino cambia solo il numero delle arcate della galleria
     nuova.setAttribute('aPatina',patI); galleria.geometry=nuova; vec.dispose(); });
   posti.forEach(function(o){ o.fasi.forEach(function(f){ f.pat=new THREE.InstancedBufferAttribute(new Float32Array(1),1); f.m.geometry.setAttribute('aPatina',f.pat); }); });      // la patina di ogni porta, fase per fase
@@ -521,7 +657,7 @@ var mura=(function(){
         f.pat.array[0]=pAn; f.pat.needsUpdate=true;      // le porte invecchiano dal 271 (la patina comincia dopo il 400); 1 dicembre 2026: porta Flaminia non è più rifatta nel 848
       });
     });
-    var cantPapi=false, paliSu=false, ala=anno>=536.9;
+    var cantPapi=false, paliSu=false, nT=0, ala=anno>=536.9;
     passi.forEach(function(p,j){
       if(p.y==null){ var cx=Math.cos(p.ang)*p.len/2, cz=-Math.sin(p.ang)*p.len/2, ya=RM.h(p.x-cx,p.z-cz), yb=RM.h(p.x+cx,p.z+cz); p.y=(ya+yb)/2-.3; p.yt=ya-.3; p.pend=Math.atan2(yb-ya,p.len); }   // sui pendii la cortina segue il terreno invece di salire a gradoni
       var c=cant>=1?1:cant<=0?0:Math.max(.1,Math.min(1,(cant-p.turno*.55)/.45));      // quanto è alto questo tratto: 0,1 sono i primi filari sopra la fondazione, lungo tutto il tracciato
@@ -537,7 +673,8 @@ var mura=(function(){
       var TA=.92, tgt=p.torreBassa?HR/1.48:1.59, hT=Math.max((alt<=1?alt*TA:TA+(tgt-TA)*rR)*c,.0001), syT=hT*giu;
       var galH=(!p.fiume&&!p.senzaGalleria&&!muroGiu&&rR>0)?(altP-HA)*c*giu:0;      // la galleria del rialzo: dalla cima del muro di Aureliano alla cima nuova
       d.position.set(p.x,y,p.z); d.rotation.set(piega,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend)+.05,sy,1); d.updateMatrix(); tratti.setMatrixAt(j,d.matrix);
-      if(toppa){ d.position.set(p.x-Math.sin(p.ang)*.17,y,p.z-Math.cos(p.ang)*.17); d.scale.set((p.len/Math.cos(p.pend))*.62,sy*.8,.32); d.updateMatrix(); toppe.setMatrixAt(j,d.matrix); d.position.set(p.x,y,p.z); } else zero(toppe,j);      // il rattoppo di Belisario: una toppa di pietre sulla faccia esterna, larga sei decimi del tratto (schema)
+      var haToppa=toppa&&!p.taglio&&!p.sullAnello;
+      if(haToppa){ d.position.set(p.x-Math.sin(p.ang)*.17,y,p.z-Math.cos(p.ang)*.17); d.scale.set((p.len/Math.cos(p.pend))*.62,sy*.8,.32); d.updateMatrix(); toppe.setMatrixAt(nT,d.matrix); d.position.set(p.x,y,p.z); }      // il rattoppo di Belisario (la toppa di pietre della rete); le toppe in fila: si disegnano solo quelle che ci sono
       var mSu=!(senzaMerli||muroGiu||toppa||breccia>.02||(p.riva791&&r791));
       p.st={y:y, sy:sy, piega:piega, merli:mSu, galH:galH, gal0:HA*c*giu};      // per i pezzi di cinta accanto alle porte (PEZZI), che prendono lo stato del loro passo
       if(mSu) sopra(merli,j,p.len/Math.cos(p.pend)+.05,sy,1); else zero(merli,j);
@@ -547,15 +684,17 @@ var mura=(function(){
       d.position.set(p.x-Math.cos(p.ang)*p.len/2+(p.torreDx||0)*Math.cos(p.ang),p.yt,p.z+Math.sin(p.ang)*p.len/2-(p.torreDx||0)*Math.sin(p.ang)); d.rotation.set(0,p.ang,0,'YZX'); d.scale.set(cf,torreGiu?hT*.12:syT,cf); d.updateMatrix(); torri.setMatrixAt(j,d.matrix);      // una torre a ogni passo; a terra resta il moncone
       d.rotation.order='XYZ';
       tinta.copy(anno>=p.rifatto?RICUPERO:p.mattone); if(breccia>0&&!toppa) tinta.multiplyScalar(1-.28*breccia);      // la faccia squarciata da Totila: il nucleo di calcestruzzo, più scuro del paramento (schema)
-      tratti.setColorAt(j,tinta); torri.setColorAt(j,cf>1?CHIARA.copy(tinta).lerp(TRAV_TINTA,.35):tinta); merli.setColorAt(j,tinta); galleria.setColorAt(j,tinta); toppe.setColorAt(j,BIANCO); p.st.tinta=tinta.clone();      // le torri del 442: le fasce di travertino, rese come una tinta più chiara (schema)
+      tratti.setColorAt(j,tinta); torri.setColorAt(j,cf>1?CHIARA.copy(tinta).lerp(TRAV_TINTA,.35):tinta); merli.setColorAt(j,tinta); galleria.setColorAt(j,tinta); p.st.tinta=tinta.clone();      // le torri del 442: le fasce di travertino, rese come una tinta più chiara (schema)
       var rf=TEOD.indexOf(j)>=0&&anno>=493.5?493.5:0; p.ev.forEach(function(e){ if(e.a>530&&e.a<9999&&e.tipo!=='totila'&&anno>=e.a&&e.a>rf) rf=e.a; }); patI.array[j]=rf?pAn-PA(rf):pAn;      // patina: dall'ultimo restauro (Teodorico dove stanno i suoi bolli, Belisario nel 536, i papi); la fine della breccia di Totila non è un restauro: il rattoppo è di pietre vecchie
+      if(haToppa){ toppe.setColorAt(nT,BIANCO); patT.array[nT]=patI.array[j]; nT++; }
       var suPonteggio=rialzoP||(c>.1&&c<1)||(teod&&TEOD.indexOf(j)>=0)||lavori;
       if((lavori||rialzoP)&&!p.sullAnello) cantPapi=true;      // riserva 866: il ponteggio di un passo che non si disegna non accende la maglia
       if(suPonteggio){ d.position.set(p.x,y,p.z); d.rotation.set(0,p.ang,p.pend); d.scale.set(p.len/Math.cos(p.pend),(rialzoP?HR:altP)*Math.min(1,c+.2),1); } else d.scale.set(0,0,0);      // ponteggio sui tratti che stanno salendo, un poco più alto del muro
       d.updateMatrix(); ponteggi.setMatrixAt(j,d.matrix);
-      if(p.taglio||p.sullAnello){ zero(tratti,j); zero(merli,j); zero(galleria,j); zero(toppe,j); zero(pali,j); zero(ponteggi,j); }      // il passo che attraversa una porta: il muro accanto sono i PEZZI (qui sotto). Riserva 866: anche il passo sull'arco del Castrense, dove il muro è l'anello
+      if(p.taglio||p.sullAnello){ zero(tratti,j); zero(merli,j); zero(galleria,j); zero(pali,j); zero(ponteggi,j); }      // il passo che attraversa una porta: il muro accanto sono i PEZZI (qui sotto). Riserva 866: anche il passo sull'arco del Castrense, dove il muro è l'anello
       if(p.senzaTorre||p.fiume) zero(torri,j);      // nessuna torre sul muro del Tevere (si veda p.fiume)
     });
+    toppe.count=nT; patT.needsUpdate=true;
     /* i pezzi di cinta accanto alle porte: nella fase della porta dell'anno, con lo stato del passo tagliato da cui vengono */
     PEZZI.forEach(function(q,k){ var i=passi.length+k, p=passi[q.j], st=p&&p.st;
       if(q.y==null){ var cx=Math.cos(q.ang)*q.len/2, cz=-Math.sin(q.ang)*q.len/2, ya=RM.h(q.x-cx,q.z-cz), yb=RM.h(q.x+cx,q.z+cz), hs=RM.hSuolo||RM.h; q.y=Math.min((ya+yb)/2,hs(q.x-cx,q.z-cz),hs(q.x+cx,q.z+cz),hs(q.x,q.z))-.3; q.pend=Math.atan2(yb-ya,q.len); }

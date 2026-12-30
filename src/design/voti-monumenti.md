@@ -254,7 +254,7 @@ Porte guardate nel 420 (dopo Onorio; il 410 è di notte) e nell'800; ponti dalla
 
 | id | nome | anni | Fonti | Vicino | Lontano | Rovina | VOTO | che cosa manca per l'8 | 8? | sigla | ore |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| mura | Mura di Aureliano | 300, 330, 800 | 8 | 6 | 7 | 6 | 6 | torri, merli e rialzo di Massenzio leggibili; mattone uniforme liscio a conci grandi; in ombra quasi nero, nell'800 tutto il circuito è bruno scuro | sì | R | 1 |
+| mura | Mura di Aureliano | 300, 330, 800 | 8 | 6 | 7 | 6 | 6 | torri, merli e rialzo di Massenzio leggibili; mattone uniforme liscio a conci grandi; in ombra quasi nero, nell'800 tutto il circuito è bruno scuro. 30 dicembre 2026 (voce 61): porte rifatte, due giudici ciechi sulle sole porte da 5,05 e 5,25 a 5,62 e 5,52: il voto resta 6 (che cosa manca: riserve 1957-1959) | sì | R | 1 |
 | portaflaminia | Porta Flaminia | 420, 800 | 8 | 6 | 6 | 6 | 6 | bastioni di marmo con file di fori tondi regolari (le grappe) che sembrano un disegno; fornice piccolo e scuro | sì | R | 0,5 |
 | portaappia | Porta Appia | 420, 800 | 8 | 6 | 6 | 6 | 6 | torri tonde su bastioni di marmo giuste; nell'800 quasi nera (oggi è la porta meglio conservata); una tomba a blocco copre la vista da terra | sì | R | 0,5 |
 | portaostiense | Porta Ostiense | 420, 800 | 8 | 7 | 6 | 6 | 6 | due torri tonde sul marmo, un fornice: leggibile; nell'800 la faccia in ombra è nera | sì | R | 0,5 |

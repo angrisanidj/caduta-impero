@@ -2886,3 +2886,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Anche**: 378 con la scena (la riva nord del Danubio, dove c'erano blocchi rossi squadrati); 711, passi 3 e 4 (la freccia va da Ceuta a Gibilterra e poi nella battaglia).
 - **Che cosa guardare nella città**: circo Variano, palazzo Sessoriano e Castra Nova nel 235: nessuna casa dentro.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 343: le porte delle mura (voce 61)
+
+- **Che cosa guardare**: porta Appia nel 420 e nell'800 (arco, tondi, cornici, finestre), porta Latina, porta Prenestina e porta Tiburtina nell'800; dal telefono gli archi, che prima erano fori lisci.
+- **Da sapere**: cornici, davanzali, conci e tondi sono uno schema (lo dice la scheda delle mura); i tondi sembrano ancora un po' sassi (riserva 1958); a porta Aurelia il prato copre il piede dell'ingresso, come prima (riserva 1957).
+- **NON PROVATI**: telefoni veri, Safari, Firefox.
