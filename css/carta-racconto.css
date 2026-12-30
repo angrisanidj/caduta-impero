@@ -568,3 +568,18 @@ body:not(.impero-grande) .m-did-sotto b{color:#7A1F2B;font-weight:700;margin-rig
 .m-scena[data-numerata].passi .passo.prima .punta{opacity:0}
 #mappa svg.m-conzone .m-nome{opacity:0}
 .m-scena.passi:not([data-numerata]) .passo.prima{opacity:0}
+/* 29 dicembre 2026: il rilievo sopra la zona di Ambrosio (js/mappa.js, rilievoSopra) e i nomi dei tre fratelli di Verdun grandi come quelli dei tetrarchi */
+.m-scena .zona-velo{pointer-events:none;opacity:0;transition:opacity .5s ease .6s}
+.m-scena.viva .zona-velo,.m-scena:is(.passi,.viva) .passo.viva .zona-velo{opacity:.85}
+.m-scena .passo.prima:not([data-num]) .zona-velo{opacity:0}
+.m-verdun text{font-size:max(16px,calc(var(--pf,11.5px)*1.3));stroke-width:3.4px;stroke:rgba(30,16,50,.88)}
+.m-verdun .rango{font-size:.66em;font-style:normal;letter-spacing:.02em}
+.m-verdun path{stroke-width:2.6}
+/* a tutto schermo, ingrandendo, i nomi grandi non superano quelli delle regioni; quelli che il bordo taglia o che cadrebbero su una città si spengono (js/mappa.js, segnaTagli) */
+body.impero-grande :is(.m-tetra,.m-verdun) text{font-size:max(12px,calc(var(--pf,11.5px)*1.35))}
+:is(.m-tetra,.m-verdun) text.m-tagliato{opacity:0!important;pointer-events:none}
+/* nella legenda i quattro imperatori e i tre fratelli hanno la tinta piena che hanno sulla carta: gli altri campioni sono chiari al centro come le regioni */
+.riquadro.impero #legendaMappa [data-t] i::after{content:none}
+.riquadro.impero #legendaMappa [data-t]{font-weight:600}
+/* sul mare più scuro i nomi dei mari tornano chiari, con un filo scuro intorno */
+#mappa svg.m-tele .m-nome-mare{fill:#F3FAF7;fill-opacity:.95;paint-order:stroke;stroke:rgba(16,52,66,.6);stroke-width:2.4px;stroke-linejoin:round}

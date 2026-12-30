@@ -494,6 +494,13 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
     if(inAcqua(b.x,b.z)){ caso(C2,b.x,b.z,'casa nell\'acqua',3); return; }
     if(ANNO>=271){ var r=Math.hypot(w,d); for(var j=0;j<MU.length;j++){ var p=MU[j], q=MU[(j+1)%MU.length]; if(dSeg(b.x,b.z,p[0],p[1],q[0],q[1])<Math.min(w,d)*.8){ caso(C2,b.x,b.z,'casa tagliata dalle mura',1); return; } } } });
   K['ingombri.case']=chiudi(C2,0);
+  /* 30 dicembre 2026 (l'utente: «Una casa nel Circo Variano?»): una casa su una pista o in un cortile non tocca nessun muro, e la classe qui sopra non la vede. Trentadue raggi dal centro della casa, fino a 600 m:
+     se almeno 27 incontrano lo stesso monumento, la casa gli sta dentro */
+  var C2b=classe('case (isolati presenti) chiuse dentro un monumento: almeno 27 raggi su 32 dal centro della casa incontrano lo stesso monumento entro 600 m; quanto = raggi');
+  (RM.isolati||[]).forEach(function(b){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; var cont={};
+    for(var a=0;a<32;a++){ var ca=Math.cos(a*Math.PI/16), sa=Math.sin(a*Math.PI/16), visti={}; for(var d=.25;d<60;d+=.25){ var q=CEL[Math.round((b.x+ca*d)*2)+','+Math.round((b.z+sa*d)*2)]; if(q) for(var n=0;n<q.length;n++){ var m=MON[q[n]].id; if(!visti[m]){ visti[m]=1; cont[m]=(cont[m]||0)+1; } } } }
+    Object.keys(cont).forEach(function(m){ if(cont[m]>=27) caso(C2b,b.x,b.z,'casa chiusa dentro '+m,cont[m]); }); });
+  K['ingombri.caseChiuse']=chiudi(C2b,0);
   /* angolo muro-strada di ogni porta (dal 271) */
   var C3=classe('porte con la via che entra a meno di 75 gradi dal muro; quanto = 90 meno l\'angolo');
   if(ANNO>=271) (RM.portePosti||[]).forEach(function(p){ if(p.senzaStrada) return; var best=1e9, dir=null; RM_TOPO.strade.forEach(function(l){ for(var i=0;i<l.length-1;i++){ var d=dSeg(p.x,p.z,l[i][0],l[i][1],l[i+1][0],l[i+1][1]); if(d<best){ best=d; dir=[l[i+1][0]-l[i][0],l[i+1][1]-l[i][1]]; } } });

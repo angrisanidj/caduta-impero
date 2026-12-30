@@ -142,7 +142,7 @@ const REGIONI = {
   frisia:     { nome: 'Frisia', terra: [[4.2, 51.8], [5.1, 51.7], [6.1, 51.7], [6.6, 52.4], [7, 53], [7.2, 53.3], [8.55, 53.55], [8.55, 53.9], [4.5, 53.6]] },
   sassonia:   { nome: 'Sassonia', terra: [[6.4, 52.3], [7.2, 53.3], [8.55, 53.55], [9, 53.9], [8.9, 54.35], [10.13, 54.35], [10.6, 53.4], [11.63, 52.13], [11, 51.6], [9.65, 51.4], [8.6, 51.15], [6.8, 51.55], [6.2, 51.7]] },
   turingia:   { nome: 'Assia, Turingia e Franconia', terra: [[7, 50.1], [6.3, 50.9], [6.1, 51.75], [6.8, 51.55], [8.6, 51.15], [9.65, 51.4], [11, 51.6], [11.95, 51.45], [12.3, 50.6], [12.75, 49.5], [13.45, 48.57], [12.1, 49.02], [9.7, 48.8], [8.98, 50.08], [8.2, 49.9]] },
-  moravia:    { nome: 'Moravia', terra: [[15.2, 49.6], [16.2, 50.15], [17.7, 50.15], [18.6, 49.6], [19.3, 49.3], [19.1, 48.2], [18.8, 47.8], [17.1, 48], [16.9, 48.6], [15.9, 48.8]] },
+  moravia:    { nome: 'Moravia', terra: [[15.2, 49.6], [16.2, 50.15], [17.7, 50.15], [18.6, 49.6], [19.3, 49.3], [19.1, 48.2], [18.85, 47.7], [18, 47.55], [17.05, 47.9], [16.9, 48.6], [15.9, 48.8]] },
   alfold:     { nome: 'Pianura pannonica', terra: [[18.85, 47.8], [19.3, 48.1], [21.5, 48.4], [22.4, 48.2], [22.6, 47.6], [22, 47], [21.6, 46.2], [20.4, 44.8], [19, 45.4], [18.95, 47.4]] },
   valacchia:  { nome: 'Oltre il basso Danubio', terra: [[24.4, 43.7], [24.4, 45.5], [25.4, 45.6], [26.2, 45.6], [26.5, 46.4], [26.2, 47.5], [26.6, 48.3], [28, 48.5], [29.5, 47.9], [30.3, 46.3], [29.7, 45.2], [27.3, 44.1]] },
   steppa:     { nome: 'Steppa del mar Nero', terra: [[30, 46.9], [29.4, 48], [30.5, 49.5], [33, 49.8], [38.5, 50], [38.5, 47.1], [37.5, 47], [35.3, 46.4], [33.7, 46.15], [31.5, 46.6]] }
@@ -249,7 +249,7 @@ const LUOGHI = { magonza: [8.27, 50.0, 'Magonza'], abritto: [26.52, 43.53, 'Abri
   capobon: [11.0, 37.08, 'Capo Bon'],
   /* punti di passaggio delle marce e delle rotte disegnate dalle scene (SCENE_CARTA in js/dati.js): non hanno un cartellino */
   nisibi: [41.22, 37.07, 'Nisibi'], emesa: [36.72, 34.73, 'Emesa'], metz: [6.18, 49.12, 'Metz'], orleans: [1.91, 47.9, 'Orléans'], piacenza: [9.7, 45.05, 'Piacenza'], verona: [10.99, 45.44, 'Verona'],
-  napoli: [14.25, 40.85, 'Napoli'], siracusa: [15.29, 37.07, 'Siracusa'], tangeri: [-5.75, 35.9, 'Tangeri'], toledo: [-4.02, 39.86, 'Toledo'], susa: [7.05, 45.14, 'Susa'], lione: [4.83, 45.76, 'Lione'],
+  napoli: [14.25, 40.85, 'Napoli'], siracusa: [15.29, 37.07, 'Siracusa'], tangeri: [-5.79, 35.8, 'Tangeri'], toledo: [-4.02, 39.86, 'Toledo'], susa: [7.05, 45.14, 'Susa'], lione: [4.83, 45.76, 'Lione'],
   ippona: [7.75, 36.88, 'Ippona'], rimini: [12.57, 44.06, 'Rimini'], tibisco: [20.2, 46.6, 'pianura del Tibisco'], egeo: [25.6, 38.4, 'Egeo'], ionio: [18.6, 37.2, 'Ionio'], tirreno: [11.6, 39.6, 'Tirreno'], oltrereno: [9.6, 50.3, 'oltre il Reno'],
   /* punti che tengono le marce sulla terra e le rotte sul mare (controllati con la linea di costa, 22 novembre 2026) */
   tarifa: [-5.6, 36.0, 'Tarifa'], taza: [-4.0, 34.25, 'Taza'], tlemcen: [-1.32, 34.88, 'Tlemcen'], cesarea: [2.19, 36.4, 'Cesarea'], sitifi: [5.41, 36.19, 'Sitifi'], cirta: [6.61, 36.36, 'Cirta'],
@@ -265,6 +265,9 @@ const LUOGHI = { magonza: [8.27, 50.0, 'Magonza'], abritto: [26.52, 43.53, 'Abri
   ginevra: [6.14, 46.2, 'Ginevra'], martigny: [7.07, 46.1, 'Martigny'], aosta: [7.32, 45.74, 'Aosta'], ivrea: [7.88, 45.47, 'Ivrea'], calpe: [-5.36, 36.16, 'Gibilterra'],
   propontide: [26.92, 40.46, 'Propontide'], gallipoli: [26.76, 40.4, 'Gallipoli'], lampsaco: [26.66, 40.36, 'Lampsaco'], ellesponto: [26.55, 40.29, 'Ellesponto'], abido: [26.46, 40.2, 'Abido'],
   cicladi: [25.8, 37.92, 'Cicladi'], cicladisud: [25.6, 36.58, 'Cicladi'], malea: [23.31, 36.12, 'capo Malea'], mopsuestia: [35.62, 36.96, 'Mopsuestia'], isso: [36.25, 36.95, 'Isso'], portesirie: [36.22, 36.49, 'Porte Sirie'], lentini: [15.0, 37.29, 'Lentini'],
+  /* 30 dicembre 2026: i Visigoti dal 413 al 418 e gli Arabi da Toledo a Poitiers (src/testi/dossier/mappa-arabi-visigoti.md); i passi dei Pirenei e Dax sono solo punti di passaggio, schemi */
+  valence: [4.89, 44.93, 'Valence'], nimes: [4.36, 43.84, 'Nîmes'], narbona: [3.0, 43.18, 'Narbona'], pirenei: [2.86, 42.46, 'Pirenei'], barcellona: [2.17, 41.42, 'Barcellona'], saragozza: [-0.88, 41.65, 'Saragozza'],
+  siviglia: [-5.99, 37.39, 'Siviglia'], merida: [-6.34, 38.92, 'Merida'], dax: [-1.05, 43.71, 'Dax'], roncisvalle: [-1.32, 43.0, 'Pirenei'], battaglia711: [-5.8, 36.33, 'la battaglia'], battaglia732: [0.56, 47.0, 'fra Poitiers e Tours'],      // punti di comodo: vicino a Gibilterra (Cronaca del 754) e fra le due città
   /* tappe della storia religiosa del IV secolo (src/testi/tappe-cristianesimo.md): il Frigido è il Vipacco presso Aidussina (identificazione corrente; il punto esatto della battaglia non si conosce); Mursa è Osijek */
   frigido: [13.9, 45.88, 'Frigido'], mursa: [18.69, 45.55, 'Mursa'], torino: [7.68, 45.07, 'Torino'], brescia: [10.22, 45.54, 'Brescia'], modena: [10.93, 44.65, 'Modena'],
   /* la marcia di Giuliano nel 363 (Ammiano XXIII 2-5): Batne è Suruç, Callinico è Raqqa, Circesio è alla foce del Khabur; a Dura la carta finisce, Ctesifonte sta oltre il bordo */
@@ -312,7 +315,7 @@ const POPOLI = {
     [397, 20.1, 41.1, 'federati', [[21.8, 39.6], [20.9, 39.7]]],                                                                    // Epiro (Bury, cap. V)
     [402, 7.9, 44.7, 'armi', [[19.5, 42.1], [18.4, 43.85], [16.37, 45.48], [14.5, 46.05], [13.37, 45.77], [9.19, 45.46], [8.2, 44.9]]],     // Aquileia, Milano, Asti, Pollenzo: Bury; il tratto dall'Epiro a Siscia non è attestato
     [403, 16.37, 45.48, 'federati', [[10.99, 45.44], [13.37, 45.77], [14.5, 46.05]]],                                               // dopo Verona, «fra Dalmazia e Pannonia»
-    [406, 20.7, 39.4, 'federati', [[18.4, 43.85], [19.5, 42.1], [20.1, 41.1]]],
+    [406, 20.87, 39.62, 'federati', [[18.4, 43.85], [19.5, 42.1], [20.1, 41.1], [20.6, 40.2]]],                                       // Epiro, la terra dei Molossi (Zosimo V 26 e 29; Sozomeno VIII 25 e IX 4, letti il 29 dicembre 2026): fra Dodona e Giannina, il punto preciso è uno schema. La data è discussa, fra il 405 e il 407
     [408, 14.37, 46.7, 'armi', [[20.1, 41.1], [19.5, 42.1], [18.4, 43.85], [16.37, 45.48], [14.5, 46.05]]],                         // Emona e il Norico (Zosimo V 29)
     [409, 12.5, 42.3, 'armi', [[14.5, 46.05], [13.37, 45.77], [12.84, 45.76], [12.42, 45.54], [10.03, 45.13], [11.34, 44.49], [12.57, 44.06], [13.15, 43.5], [13, 42.4], [12.52, 42.52]]],   // autunno 408: Aquileia, Concordia, Altino, Cremona, Bologna, Rimini, il Piceno, Roma (Zosimo V 37, letto)
     [410, 12.5, 41.9, 'armi'],
@@ -361,11 +364,42 @@ function misura(m) {
 }
 const RIQUADRO = [[[[0, 0], [W, 0], [W, H], [0, H], [0, 0]]]];      // TERRA finisce sul bordo della carta: fuori dal riquadro la regione resta com'era, perché il suo peso non cambi
 for (const [id, r] of Object.entries(REGIONI)) {
-  const intera = forma(r), isole = intera.filter(pol => !pc.intersection([pol], TERRA).length);      // isolette che la costa semplificata non ha: restano come sono, non spariscono
+  const intera = forma(r), isole = intera.filter(pol => !pc.intersection([pol], TERRA).length && misura([pol]).tot > 1);      // isolette che la costa semplificata non ha: restano come sono, non spariscono. Le briciole sotto l'unità quadrata no: davanti a Cadice sembravano un segno
   const m = r.terra ? intera : pc.union(pc.intersection(intera, TERRA), pc.difference(intera, RIQUADRO), ...isole.map(pol => [pol])); FORME[id] = m;      // le terre mai romane sono già ritagliate sulla terraferma
   const mi = misura(intera), mt = misura(m);
   if (mi.tot - mt.tot > 1 || m.length !== intera.length) console.log('costa', id.padEnd(11), 'pezzi', intera.length, '→', m.length, '· area', Math.round(mi.tot), '→', Math.round(mt.tot));
   out.regioni[id] = { nome: r.nome, peso: Math.round(mt.tot), est: !!r.est, oltre: !!r.terra, d: tracciato(m), c: [f1(mi.cx), f1(mi.cy)] };
+}
+/* VUOTI (30 dicembre 2026, l'utente: «Perché queste piccole strisce bianche di territorio sulla costa vicino Bordeaux?»). I poligoni delle province e la costa disegnata vengono da due atlanti:
+   dove la provincia finisce prima della costa, o due province vicine non combaciano, restava terra senza regione, quindi senza colore (933 pezzi, quasi tutti sulle coste). Ogni pezzo
+   piccolo che tocca una regione passa alla regione più vicina, a quadretti se ne tocca più d'una. Il peso (la quota di territorio) e il centro del nome restano quelli di prima */
+{
+  const arr = (m, k, s) => m.map(p => p.map(a => { const r = a.slice(0, -1).map((q, i) => [Math.round(q[0] * k) / k + (s ? Math.sin(i * 7.3 + s) * s * 1e-3 : 0), Math.round(q[1] * k) / k + (s ? Math.cos(i * 5.1 + s) * s * 1e-3 : 0)]); r.push(r[0]); return r; }));
+  /* da qui in poi la libreria dei poligoni, quando si ferma su due lati quasi coincidenti, riprova con i punti arrotondati o spostati di un millesimo */
+  for (const che of ['union', 'intersection', 'difference']) { const vera = pc[che]; pc[che] = (...m) => { try { return vera(...m); } catch (e) { /* si riprova */ } for (const [k, s] of [[1e3, 0], [1e2, 0], [1e3, .7], [1e3, 1.3], [1e3, 2.1], [1e2, 3.7], [1e2, 5.3]]) try { return vera(...m.map((q, n) => arr(typeof q[0][0][0] === 'number' ? [q] : q, k, n ? s + n * .01 * !!s : 0))); } catch (e) { /* si riprova */ } throw new Error('poligoni: ' + che + ' non riesce'); }; }
+  const prova = (che, a, b) => pc[che](arr(a, 1e3, 0), arr(b, 1e3, 0));
+  const area = p => Math.abs(p[0].reduce((s, q, i, l) => { const n = l[(i + 1) % l.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0) / 2);
+  const scatola = p => p[0].reduce((m, q) => [Math.min(m[0], q[0]), Math.min(m[1], q[1]), Math.max(m[2], q[0]), Math.max(m[3], q[1])], [1e9, 1e9, -1e9, -1e9]);
+  const lati = {}; for (const [id, f] of Object.entries(FORME)) lati[id] = f.flatMap(p => p.flatMap(a => a.slice(0, -1).map((q, i) => [q[0], q[1], a[i + 1][0], a[i + 1][1]])));
+  const dista = (x, y, L) => { let m = 1e9; for (const [a, b, c, d] of L) { const dx = c - a, dy = d - b, u = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1))), h = Math.hypot(x - a - u * dx, y - b - u * dy); if (h < m) m = h; } return m; };
+  let vuoti = TERRA; for (const f of Object.values(FORME)) for (const pol of f) vuoti = prova('difference', vuoti, [pol]);
+  const dai = {}; let quanti = 0, tot = 0;
+  for (const g of vuoti) {
+    const A = area(g); if (A < .02 || A > 60) continue;      // i pezzi grandi sono le terre fuori dall'impero
+    const [x0, y0, x1, y1] = scatola(g), vicini = Object.keys(lati).map(id => [id, lati[id].filter(l => Math.max(l[0], l[2]) > x0 - 6 && Math.min(l[0], l[2]) < x1 + 6 && Math.max(l[1], l[3]) > y0 - 6 && Math.min(l[1], l[3]) < y1 + 6)]).filter(v => v[1].length && g[0].some(q => dista(q[0], q[1], v[1]) < .3));
+    if (!vicini.length) {      // un'isola intera che nessuna provincia disegna (Pantelleria, Gozo, alcune Cicladi, Guernsey): passa alla regione romana più vicina, non oltre 20 unità; a nord di y 120 (Man, Orcadi) Roma non governava
+      if (y0 < 120) continue; let m = 20, chi = null; for (const id of Object.keys(lati)) { const d = dista((x0 + x1) / 2, (y0 + y1) / 2, lati[id]); if (d < m) { m = d; chi = id; } }
+      if (chi && !REGIONI[chi].terra) { (dai[chi] = dai[chi] || []).push(g); quanti++; tot += A; } continue;
+    }
+    quanti++; tot += A;
+    if (vicini.length === 1) { (dai[vicini[0][0]] = dai[vicini[0][0]] || []).push(g); continue; }
+    /* fra una provincia e una terra mai romana il poligono disegnato a mano è il secondo: la provincia finisce già sul fiume (il Danubio fra la Mesia e la pianura valacca), quindi il vuoto grande è tutto di là */
+    const oltre = vicini.filter(v => REGIONI[v[0]].terra); if (A > 3 && oltre.length === 1) { (dai[oltre[0][0]] = dai[oltre[0][0]] || []).push(g); continue; }
+    const passo = Math.max(.4, Math.min(1.5, Math.sqrt((x1 - x0) * (y1 - y0)) / 30)), celle = {}; for (let x = x0; x < x1; x += passo) for (let y = y0; y < y1; y += passo) { const cx = x + passo / 2, cy = y + passo / 2; let m = 1e9, chi = null; for (const [id, L] of vicini) { const d = dista(cx, cy, L); if (d < m) { m = d; chi = id; } } (celle[chi] = celle[chi] || []).push([[[x, y], [x + passo, y], [x + passo, y + passo], [x, y + passo], [x, y]]]); }
+    for (const [id, c] of Object.entries(celle)) for (const pol of prova('intersection', [g], pc.union(...c.map(q => [q])))) (dai[id] = dai[id] || []).push(pol);
+  }
+  for (const [id, pezzi] of Object.entries(dai)) { let m = FORME[id]; for (const g of pezzi) m = prova('union', m, [g]); FORME[id] = m; out.regioni[id].d = tracciato(m); }
+  console.log('vuoti riempiti', quanti, 'pezzi, area', Math.round(tot));
 }
 /* 418-: forme di una scena sola. Ambrosio Aureliano (Gildas 25-26): i Britanni liberi a ovest di una linea indicativa (fascicolo mappa-popoli-marce, § 6), ritagliata sulla Britannia disegnata. Nessuna fonte dà un confine: è un'ipotesi */
 {

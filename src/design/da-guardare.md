@@ -2879,3 +2879,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: 293 (quattro imperatori), 378 e 394 (Greutungi, Unni, Goti federati), 402 e 406 (una freccia sola), 409 con la scena fino ad Ambrosio, 418, 507 (Clodoveo a passi numerati), 568, 711 (Arabi a passi numerati), 756. Poi i bottoni «Indietro» e «Avanti».
 - **Da sapere**: le strade fra una città e l'altra e la linea dei Britanni sono schemi (riserva 1949).
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 342: la carta dopo le segnalazioni della sera, e le case nei monumenti (voce 60)
+
+- **Che cosa guardare sulla carta**: 293 e 301 (rilievo sotto i colori), 406 (Goti in Epiro, a terra), 409, il mare, 418 con la scena (cinque numeri), 711 con la scena (undici numeri, fino a Poitiers, e lo stretto), 843 (legenda della divisione; toccare i nomi), le coste attorno a Bordeaux.
+- **Anche**: 378 con la scena (la riva nord del Danubio, dove c'erano blocchi rossi squadrati); 711, passi 3 e 4 (la freccia va da Ceuta a Gibilterra e poi nella battaglia).
+- **Che cosa guardare nella città**: circo Variano, palazzo Sessoriano e Castra Nova nel 235: nessuna casa dentro.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

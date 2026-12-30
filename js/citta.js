@@ -555,6 +555,10 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
    case e giardini lo dice Richmond 1930 (il palazzo del Laterano, src/design/riserve.md, 432); quante e dove, è schema. Stanno in coda, senza lotto (gq null) né alberi: posto,
    rango e numero delle altre case non cambiano. */
 RM.casePrimaMura=0;
+/* 30 dicembre 2026 (l'utente, con una cattura del 235: «Una casa nel Circo Variano?»): tre di queste case stavano dentro un monumento, perché le zone vietate del circo sono quelle del suo posto di novembre
+   (VARIANO0 in js/monumenti.js) e la caserma dei Castra Nova sporge oltre i 60 m tenuti liberi: una sulla pista del circo, una contro il corridoio del palazzo Sessoriano, una nel cortile dei Castra Nova.
+   Trovate con src/prove/ottim/carta33/circo-sonda.js, che cerca le case circondate dai muri di un monumento; ora lo fa il collaudo. Si tolgono all'ultimo, dopo metti: le altre case restano identiche */
+var NO_PRIMA_MURA=[[272.807,45.007],[257.37,53.265],[174.265,81.811]];
 (function(){
   var celle={}, M=12, nuove=[];
   function chiave(x,z){ return Math.floor(x/M)+','+Math.floor(z/M); }
@@ -584,7 +588,7 @@ RM.casePrimaMura=0;
       b.seme=semePosto(qx,qz,i,j)^0x4D555241; b.reg=-1; b.regF=reg; b.sub=0; b.gq=null; b.w0=b.w; b.d0=b.d; b.vuoto=1; b.prov=1; b.lib=1;
       posaPendio(b);
       if(b.ridotta || b.y-.15-hMin>.85 || b.yMonte-(b.y-.06)>.1) continue;      // sul pendio forte niente, come le case a filo delle vie
-      nuove.push(b); metti(b); }
+      metti(b); if(!NO_PRIMA_MURA.some(function(q){ return Math.hypot(b.x-q[0],b.z-q[1])<.5; })) nuove.push(b); }
   });
   nuove.forEach(function(b){ isolati.push(b); }); RM.casePrimaMura=nuove.length;
 })();
