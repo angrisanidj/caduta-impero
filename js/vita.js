@@ -1272,7 +1272,7 @@ function posaBanchi(L){
   L.riva=riva.filter(function(s){ return !usati[s]; }); L.terra=terra.filter(function(s){ return !usati[s]; });
   if(!L.riva.length) L.riva=L.terra.slice(); if(!L.terra.length) L.terra=L.riva.slice();
 }
-function banchiVisibili(on){ mMerc.visible=on && mMerc.count>0; }
+function banchiVisibili(on){ mMerc.visible=!!on && mMerc.count>0; }
 
 /* I carri. Di giorno pochi (la Tabula Heracleensis li vieta in città «post solem ortum neve ante horam X», salvo i materiali per i templi e le opere pubbliche, le macerie,
    i carri vuoti o del letame; che valesse ancora dopo il II secolo non è attestato, e la pagina lo dice), di notte un poco di più. Accanto ai cantieri aperti in quell'anno

@@ -2904,3 +2904,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: dal 402 al 406 e dal 410 al 418, avanti e indietro, il segno dei Goti (via terra); 409 (Britannia di un colore solo mentre la carta si sposta); 418, 429, 451, 476, 493, 534, 537, 597, 756 passo per passo; 711, primi tre passi (Persiani ed Eraclio), Alessandria, i toni di blu dei condottieri, la barra dei sedici passi; in fondo al testo di ogni passo la riga con frecce e segni; infografica dei governi nel 727 e nell'800 (un solo «Arabi»); le vedute di Roma dell'846 e dell'852 (San Pietro senza e con le mura, dallo stesso punto).
 - **Da sapere**: le strade sulla carta sono uno schema (riserva 1970); il limite di Ambrosio Aureliano è indicativo (1971).
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 347: acquedotti alleggeriti e 429 (voci 63 e 65)
+
+- **Che cosa guardare**: `roma.html` nel 300 e nell'800, gli acquedotti da lontano e poi da vicino (porta Maggiore, trofei di Mario, Claudia, Vergine): gli archi non devono cambiare forma mentre ci si avvicina; ponte Aurelio (oggi ponte Sisto) prima e dopo il 772; i banchi del mercato. Nella storia, il 429: sei passi, dal Reno a Ippona.
+- **Da provare su un iPhone vero**: se muovendosi vicino agli acquedotti la scena è più fluida (riserva 1974).
+- **NON PROVATI**: telefoni veri, Safari, Firefox.

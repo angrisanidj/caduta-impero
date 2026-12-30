@@ -979,7 +979,7 @@ var acque=(function(){
     var a=lista[lista.length-1], x=.5, y=a[0], z=a[1];
     B.quad([-x,y,z],[x,y,z],[x,y,-z],[-x,y,-z],a[2]);
   }
-  function volta(B,luce,alto,mezzo,prof,spalla,col,ghiera,negliArchi,div){
+  function volta(B,luce,alto,mezzo,prof,spalla,col,ghiera,negliArchi,div,continua){
     var s, n=div||(tel?12:16);
     function punto(t,d,z){ return [(luce+d)*Math.cos(t),Math.min(alto,(luce+d)*Math.sin(t)),z]; }
     function spigolo(p){ return [p[0],alto,p[2]]; }
@@ -993,7 +993,13 @@ var acque=(function(){
       B.quad(a,na,nb,b,negliArchi);
       [-1,1].forEach(function(f){
         var z=f*prof, p0=punto(t0,corona,z), p1=punto(t1,corona,z);
-        B.quad(p0,p1,spigolo(p1),spigolo(p0),col);
+        if(continua && tel){
+          var meta=n/2, punta=spigolo(punto(s<meta?PI:0,corona,z));      // ogni metà del timpano lontano è piana, un ventaglio conserva tutto il contorno
+          B.tri(p0,p1,punta,col);
+          if(s===meta-1 && p1[1]<alto) B.tri(p1,spigolo(p1),punta,col);
+          if(s===meta && p0[1]<alto) B.tri(p0,punta,spigolo(p0),col);
+        } else B.quad(p0,p1,spigolo(p1),spigolo(p0),col);
+        if(continua){ B.quad(punto(t0,0,z),punto(t1,0,z),p1,p0,continua); return; }      // la ghiera lontana conserva l'anello e il colore medio sul filo della luce
         var rid=Math.min(.016,.0045/luce), tA=t0-rid, tB=t1+rid, chiave=s===Math.floor(n/2), c=ghiera(s,chiave);
         var q0=punto(tA,.0025,g*f), q1=punto(tB,.0025,g*f), q2=punto(tB,corona*.96,g*f), q3=punto(tA,corona*.96,g*f);
         B.quad(punto(t0,0,z),punto(t1,0,z),p1,p0,spalla).quad(q0,q1,q2,q3,c);
@@ -1001,11 +1007,12 @@ var acque=(function(){
       });
     }
   }
-  function arcata(claudia,canale,resti){
+  function arcata(claudia,canale,resti,leggera){
     var B=new RM.Costruttore(), alto=claudia?cC:c, luce=claudia?rC:r;
     var muratura=tono(1), letto=tono(.74,.49), intradosso=tono(1.14,.49);
     var conci=Array.from({length:8},function(_,i){ return tono(1.0+.12*RM.grana(i+13,36),.49); });
-    volta(B,luce,alto,.5,.5,letto,muratura,function(i,k){ return k?tono(1.14,.49):conci[i%8]; },intradosso);
+    volta(B,luce,alto,.5,.5,letto,muratura,function(i,k){ return k?tono(1.14,.49):conci[i%8]; },intradosso,
+      leggera?8:0,leggera?tono(1.04,.49):null);      // otto spicchi come nel velo, stesse imposte, stesso raggio e stesse cornici
     var ombra=tono(.82,.49), cornice=tono(.99,.49), fine=canale?(claudia?tettoC:tetto):c+.043;      // cornici dello stesso tono della pietra: chiare sembravano nastri appoggiati
     var corso=[[alto,.5,ombra],[alto,.532,ombra],[alto+.018,.532,cornice],[alto+.028,.568,cornice],[alto+.043,.568,ombra]];
     if(canale&&claudia) corso.push([.393,.485,muratura],[.505,.485,cornice],[.505,.529,cornice],[.529,.529,ombra],[.529,.441,muratura],[.655,.441,cornice],[.655,.508,cornice]);      // lo speco di sopra è di conci, non una lastra liscia
@@ -1234,6 +1241,12 @@ var acque=(function(){
   var monconi=[0,1,2,3].map(function(v){ return gruppo('monconi'+v,moncone(v),N); });
   var verde=null;
   RM.maglieAcque=maglie;
+  RM.livelliArcate.aggiungi(maglie,{
+    arcate:function(){ return arcata(false,true,false,true); },
+    spente:function(){ return arcata(false,false,false,true); },
+    claudia:function(){ return arcata(true,true,false,true); },
+    claudiaR:function(){ return arcata(true,false,true,true); }
+  },tel);
   function pezzo(B){ var m=B.maglia(mat); m.castShadow=m.receiveShadow=true; RM.scene.add(m); return m; }
   var pezzi=pezzo(PEZZI), druso=pezzo(DRUSO), drusoTardo=pezzo(DRUSO_TARDO); RM.matPietraAcque=mat;
   ATTICI_CADUTI.forEach(function(o){ o.m=pezzo(o.B); });
@@ -1757,7 +1770,7 @@ var acque=(function(){
     P2.needsUpdate=true; })();
   RM.moduli.push(function(anno){ storie.forEach(function(s){
     var su=anno>=s.dal&&!(s.fino&&anno>=s.fino), r=(s.rotto&&anno>=s.rotto)||(s.taglio&&anno>=s.taglio[0]&&anno<s.taglio[1]), pi=s.pile&&anno>=s.pile;      // taglio: un varco solo in quegli anni (ponte Milvio nel 312)
-    s.intero.visible=su&&!r&&!pi; if(s.mezzo) s.mezzo.visible=su&&r; if(s.resti) s.resti.visible=pi; });
+    s.intero.visible=su&&!r&&!pi; if(s.mezzo) s.mezzo.visible=!!(su&&r); if(s.resti) s.resti.visible=!!pi; });      // 30 dicembre 2026: sempre un sì o un no: con «undefined» three r128 disegna, e il ponte rotto stava dentro quello intero
     cantieri.forEach(function(c){ c.g.visible=anno>=c.da&&anno<c.a; }); });
   /* l'isola: fiancate di travertino e piano.
      27 novembre 2026 (l'utente: «E l'isola Tiberina?»; voce Insula Tiberina di Platner e Ashby riletta lo stesso giorno, src/testi/topografia-fonti.md, «La patina del tempo»):

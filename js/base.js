@@ -2840,6 +2840,159 @@ RM.selva=(function(){
   function aggiungi(m){ if(TOCCO_Q||!m) return; if(!fatto) avvia(); L.push({m:m,geo:null}); }
   return {aggiungi:aggiungi, stato:function(){ return L.map(function(e){ return {n:e.quante,livelli:e.liv?e.liv.map(function(d){ return [d.count,d.geometry.index.count/3]; }):null}; }); }};
 })();
+RM.livelliArcate=(function(){
+  var gruppi=[], nascoste=[], aColori=[], ombre=[], attivo=false, telefono=false;
+  var F=new THREE.Frustum(), veduta=new THREE.Matrix4(), proiezione=new THREE.Matrix4(), mondo=new THREE.Matrix4(), identita=new THREE.Matrix4(), scatola=new THREE.Box3();
+  var piani=new Float64Array(42), cameraPrima, altezzaPrima, scatto=0;
+  var proiezioneEsatta=new THREE.Matrix4(), vistaEsatta=new THREE.Matrix4(), cameraEsatta;
+  var PASSO=.15, GIRO=.003, MARGINE=.03, ENTRA=.34, RESTA=.52, TETTO=2300000, byte=0;      // passo e giro fra due liste, margine fisso in unità, soglie del dettaglio in pixel
+  function triangoli(g){ var n=g.index?g.index.count:g.attributes.position.count; return Math.max(0,Math.min(n-g.drawRange.start,g.drawRange.count))/3; }
+  function cameraNuova(cam,altezza){
+    if(cam!==cameraPrima || altezza!==altezzaPrima || !proiezione.equals(cam.projectionMatrix)) return true;
+    var A=mondo.elements, B=cam.matrixWorld.elements, x=A[12]-B[12], y=A[13]-B[13], z=A[14]-B[14], q=0;
+    if(x*x+y*y+z*z>PASSO*PASSO) return true;
+    for(var i=0;i<11;i++){ if(i%4===3) continue; var d=A[i]-B[i]; q+=d*d; }
+    return q>GIRO*GIRO;
+  }
+  function esatta(cam){
+    if(cam===cameraEsatta && proiezioneEsatta.equals(cam.projectionMatrix) && vistaEsatta.equals(cam.matrixWorldInverse)) return;
+    cameraEsatta=cam; proiezioneEsatta.copy(cam.projectionMatrix); vistaEsatta.copy(cam.matrixWorldInverse);
+    F.setFromProjectionMatrix(veduta.multiplyMatrices(proiezioneEsatta,vistaEsatta));
+  }
+  function leggi(e){
+    var m=e.m, g=m.geometry, p=g.attributes.position, n=m.count, M=m.instanceMatrix.array, b=e.limiti, s=e.stati;
+    if(!b || s.length<n){
+      var cap=s?s.length:0, nuovo=Math.min(m.instanceMatrix.count,Math.max(n,Math.ceil(cap*1.2)));
+      if(byte+(nuovo-cap)*29>TETTO) nuovo=n;
+      if(byte+(nuovo-cap)*29>TETTO) return false;
+      b=e.limiti=new Float32Array(7*nuovo); s=e.stati=new Uint8Array(nuovo); byte+=(nuovo-cap)*29;
+    } else s.fill(0,0,n);
+    scatola.setFromBufferAttribute(p);     // la sfera di three qui può essere quella temporanea di RM.fluido.scarta
+    var a=scatola.min, t=scatola.max, x=(a.x+t.x)*.5, y=(a.y+t.y)*.5, z=(a.z+t.z)*.5, hx=t.x-x, hy=t.y-y, hz=t.z-z;
+    e.puo=!!e.forma && g===e.originale && p.version===0;
+    var curva=telefono?.018:.02;      // include la corda del timpano, il giunto e il raggio della ghiera, anche al suo bordo esterno
+    for(var i=0,j=0,k=0;i<n;i++,j+=16,k+=7){
+      var a0=M[j], a1=M[j+1], a2=M[j+2], b0=M[j+4], b1=M[j+5], b2=M[j+6], c0=M[j+8], c1=M[j+9], c2=M[j+10];
+      b[k]=x*a0+y*b0+z*c0+M[j+12]; b[k+1]=x*a1+y*b1+z*c1+M[j+13]; b[k+2]=x*a2+y*b2+z*c2+M[j+14];
+      b[k+3]=hx*Math.abs(a0)+hy*Math.abs(b0)+hz*Math.abs(c0);
+      b[k+4]=hx*Math.abs(a1)+hy*Math.abs(b1)+hz*Math.abs(c1);
+      b[k+5]=hx*Math.abs(a2)+hy*Math.abs(b2)+hz*Math.abs(c2);
+      if(e.puo){ var xy=Math.max(a0*a0+a1*a1+a2*a2,b0*b0+b1*b1+b2*b2), zz=c0*c0+c1*c1+c2*c2;
+        b[k+6]=Math.sqrt(curva*curva*xy+.033*.033*zz); }      // curvatura e sporto della ghiera, dopo le scale effettive
+    }
+    e.matrici=m.instanceMatrix; e.versione=m.instanceMatrix.version; e.n=n; e.posizioni=p; e.versionePos=p.version; e.geo=g; e.scatto=-1; e.revisione++;
+    return true;
+  }
+  function dividi(e){
+    var b=e.limiti, s=e.stati, M=mondo.elements, P=proiezione.elements;
+    var latoX=(1+Math.abs(P[8]))/Math.abs(P[0]), latoY=(1+Math.abs(P[9]))/Math.abs(P[5]);
+    var focale=altezzaPrima*Math.abs(P[5])*.5*Math.hypot(1,latoX,latoY)*1.03;
+    var x0=M[12], y0=M[13], z0=M[14], zx=M[8], zy=M[9], zz=M[10], ax=Math.abs(zx), ay=Math.abs(zy), az=Math.abs(zz);
+    var vicino=0, lontano=0, cambia=false, entra=telefono?.66:ENTRA, resta=telefono?.79:RESTA;
+    for(var i=0,k=0;i<e.n;i++,k+=7){
+      var x=b[k], y=b[k+1], z=b[k+2], hx=b[k+3], hy=b[k+4], hz=b[k+5], dx=x-x0, dy=y-y0, dz=z-z0;
+      var moto=PASSO+GIRO*(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)+hx+hy+hz), prima=s[i], stato=prima&2, q;
+      for(q=0;q<42;q+=7){
+        if(piani[q]*x+piani[q+1]*y+piani[q+2]*z+piani[q+3]+piani[q+4]*hx+piani[q+5]*hy+piani[q+6]*hz<-moto-MARGINE) break;
+      }
+      if(q===42){
+        var fondo=-(zx*dx+zy*dy+zz*dz)-ax*hx-ay*hy-az*hz-moto-MARGINE;
+        stato=e.puo && b[k+6]*focale<(stato?resta:entra)*fondo?3:1;
+        if(stato===1) vicino++; else lontano++;
+      }
+      if(stato!==prima){ s[i]=stato; cambia=true; }
+    }
+    if(cambia) e.revisione++;
+    e.vicino=vicino; e.lontano=lontano; e.scatto=scatto;
+  }
+  function copia(e,leggera,solo,quante){
+    var m=e.m, colore=m.instanceColor, q=leggera?e.remota:e.intera, g=leggera?e.leggera:e.geo;
+    var prima=q?q.instanceMatrix.count:0, avevaTinta=!!(q && q.userData.capTinta), costo=colore?152:128;
+    var cap=quante>prima?Math.min(e.n,Math.max(quante,Math.ceil(prima*1.2))):prima, primaPeso=prima*(avevaTinta?152:128);
+    if(byte+cap*costo-primaPeso>TETTO) cap=Math.max(prima,quante);
+    if(byte+cap*costo-primaPeso>TETTO) return null;
+    if(!q || cap>prima || !!colore!==avevaTinta){
+      if(q){ scene.remove(q); q.dispose(); }      // le geometrie sono condivise, i soli buffer della copia si rilasciano
+      q=new THREE.InstancedMesh(g,m.material,cap); q.matrixAutoUpdate=false; q.frustumCulled=false; q.visible=false;
+      q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      if(colore) q.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3).setUsage(THREE.DynamicDrawUsage);
+      q.userData={copiaDi:m,capTinta:!!colore}; q.raycast=function(){}; scene.add(q);
+      byte+=cap*costo-primaPeso;
+      if(leggera) e.remota=q; else e.intera=q;
+    }
+    q.geometry=g; q.material=m.material; q.receiveShadow=m.receiveShadow; q.renderOrder=m.renderOrder; q.layers.mask=m.layers.mask;
+    var dati=q.userData, tinta=colore?colore.version:-1;
+    if(dati.revisione!==e.revisione || dati.colore!==colore || dati.tinta!==tinta || dati.solo!==solo){
+      var A=q.instanceMatrix.array, M=m.instanceMatrix.array, B=colore?q.instanceColor.array:null, C=colore?colore.array:null, s=e.stati;
+      var i,j=0,k,h;
+      for(i=0;i<e.n;i++){
+        if(!(s[i]&1) || (solo && s[i]!==solo)) continue;
+        for(k=i*16,h=0;h<16;h++) A[j*16+h]=M[k+h];
+        if(C){ k=i*3; h=j*3; B[h]=C[k]; B[h+1]=C[k+1]; B[h+2]=C[k+2]; }
+        j++;
+      }
+      q.count=j; q.instanceMatrix.updateRange.count=j*16; q.instanceMatrix.needsUpdate=true;
+      if(colore){ q.instanceColor.updateRange.count=j*3; q.instanceColor.needsUpdate=true; }
+      dati.revisione=e.revisione; dati.colore=colore; dati.tinta=tinta; dati.solo=solo;
+    }
+    return q;
+  }
+  function copri(o){ if(!o || !o.visible) return; o.visible=false; nascoste.push(o); if(o.castShadow) ombre.push(o); }
+  function avvia(){
+    attivo=true; RM.fluido.arcate=true;
+    var prima=scene.onBeforeRender, dopo=scene.onAfterRender, SM=renderer.shadowMap, om=SM.render;
+    scene.onBeforeRender=function(r,s,cam){
+      if(prima) prima.apply(this,arguments);
+      if(preparando || RM.fluido.arcate===false || !cam.isPerspectiveCamera || SM.type===THREE.VSMShadowMap || (RM.vertici && !RM.vertici.spento && !RM.vertici.fatto)) return;
+      var altezza=Math.max(renderer.domElement.height,RM.altoDisegno()), limite=telefono?1:4;      // sul telefono un disegno di margine per le altre maglie della scena
+      esatta(cam);
+      if(cameraNuova(cam,altezza)){
+        cameraPrima=cam; altezzaPrima=altezza; mondo.copy(cam.matrixWorld); proiezione.copy(cam.projectionMatrix); scatto++;
+        for(var f=0;f<6;f++){ var p=F.planes[f], a=p.normal, k=f*7;
+          piani[k]=a.x; piani[k+1]=a.y; piani[k+2]=a.z; piani[k+3]=p.constant; piani[k+4]=Math.abs(a.x); piani[k+5]=Math.abs(a.y); piani[k+6]=Math.abs(a.z); }
+      }
+      for(var i=0;i<gruppi.length;i++){
+        var e=gruppi[i], m=e.m, g=m.geometry, p0=g.attributes.position, cp=null, disegni=0, istanze=0, j, q;
+        if(!m.count || m.parent!==scene || !m.matrixWorld.equals(identita) || !m.layers.test(cam.layers) || !m.material.visible || !p0) continue;
+        if(m.visible){ if(m.frustumCulled && !F.intersectsObject(m)) continue; disegni=1; istanze=m.count; }
+        else{
+          cp=RM.riquadri.copie(m);
+          for(j=0;j<cp.length;j++){ q=cp[j]; if(!q || !q.visible || !q.count || q.frustumCulled && !F.intersectsObject(q)) continue;
+            disegni++; istanze+=q.count; }
+          if(!disegni) continue;
+        }
+        if(e.matrici!==m.instanceMatrix || e.versione!==m.instanceMatrix.version || e.n!==m.count || e.geo!==g || e.posizioni!==p0 || e.versionePos!==p0.version){ if(!leggi(e)) continue; }
+        if(e.scatto!==scatto) dividi(e);
+        var n=e.vicino, l=e.lontano, divisa=n>0&&l>0&&(disegni>=2||limite>0), lontana=l>0&&(!n||divisa);
+        if(lontana && !e.leggera) e.leggera=e.forma();
+        var intere=lontana?n:n+l, dis=(intere?1:0)+(lontana?1:0), tri=triangoli(g);
+        var costo=intere*tri+(lontana?l*triangoli(e.leggera):0), originale=istanze*tri;
+        if(costo>originale || (costo===originale && dis>=disegni) || dis-disegni>limite) continue;
+        var intera=intere?copia(e,false,lontana?1:0,intere):null, remota=lontana?copia(e,true,3,l):null;
+        if((intere&&!intera)||(lontana&&!remota)) continue;
+        limite-=Math.max(0,dis-disegni);
+        if(cp){ for(j=0;j<cp.length;j++) copri(cp[j]); } else copri(m);
+        if(intera){ intera.visible=true; aColori.push(intera); }
+        if(remota){ remota.visible=true; aColori.push(remota); }
+      }
+    };
+    SM.render=function(){
+      if(!ombre.length || (!SM.needsUpdate && !SM.autoUpdate)) return om.apply(this,arguments);
+      var i; for(i=0;i<ombre.length;i++) ombre[i].visible=true;
+      try{ return om.apply(this,arguments); } finally{ for(i=0;i<ombre.length;i++) ombre[i].visible=false; }
+    };
+    scene.onAfterRender=function(){
+      var i; for(i=0;i<aColori.length;i++) aColori[i].visible=false;
+      for(i=0;i<nascoste.length;i++) nascoste[i].visible=true;
+      aColori.length=nascoste.length=ombre.length=0;
+      if(dopo) dopo.apply(this,arguments);
+    };
+  }
+  return {aggiungi:function(maglie,forme,tel){
+    if(!attivo) avvia(); telefono=tel;
+    Object.keys(maglie).forEach(function(k){ var m=maglie[k]; gruppi.push({m:m,originale:m.geometry,forma:forme[k],revisione:0}); });
+  }};
+})();
 /* ---------- disegni vuoti e matrici ferme (28 novembre 2026, notte; l'utente: «rendere più fluido tutto dal cell mantenendo tutto quello che abbiamo fatto») ----------
    Sul banco da telefono un fotogramma faceva da 17 a 45 disegni che non disegnano nulla: maglie a istanze con zero istanze (i pacchi delle case di un tipo che in
    quell'anno non c'è, le figure ferme) e geometrie vuote. three le prepara lo stesso (programma, uniformi, attributi: per le maglie a istanze tutti, a ogni disegno) e
