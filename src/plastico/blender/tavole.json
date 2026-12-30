@@ -363,6 +363,50 @@
    "via",
    "ara0",
    "eugenio"
+  ],
+  "sondaggio": [
+   "val-sgBase",
+   "val-battaglia",
+   "poi-re0",
+   "nav-nave",
+   "rec-rogoP",
+   "cie-c443",
+   "cos-foro",
+   "art-citta",
+   "car-punica3",
+   "bar-reno_giorno",
+   "pan-tempio",
+   "mil-marcia",
+   "vlt-campo1",
+   "cas-soldati",
+   "sac-e410",
+   "pat-terre"
+  ],
+  "colosseo-moti": [
+   "arena_gl",
+   "arena_gl_q"
+  ],
+  "cielo-via": [
+   "cie-s251",
+   "cie-p542",
+   "cie-v536a",
+   "cie-v536b",
+   "cie-f589a",
+   "cie-f589b",
+   "cie-f716",
+   "cie-s251_v",
+   "cie-p542_v",
+   "cie-v536a_v",
+   "cie-v536b_v",
+   "cie-f589a_v",
+   "cie-f589b_v",
+   "cie-f716_v",
+   "cie-f791",
+   "cie-f791_v",
+   "cie-f791b",
+   "cie-f791b_v",
+   "cie-f844",
+   "cie-f844_v"
   ]
  },
  "famiglie": {
@@ -504,121 +548,159 @@
    "colosseo"
   ],
   "pubblico2": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "inaugurazione": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "inz": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "naum": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "tutto": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "oggi": [
-   "colosseo"
+   "colosseo",
+   "rudere7"
   ],
   "croce": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "sp0": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "sp1": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "sp2": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "scavi": [
-   "colosseo"
+   "colosseo",
+   "rudere7"
   ],
   "crl0": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "crl1": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "crl2": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "crl3": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "crollo": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "via0": [
-   "colosseo"
+   "colosseo",
+   "rudere7"
   ],
   "via1": [
-   "colosseo"
+   "colosseo",
+   "rudere7"
   ],
   "via2": [
-   "colosseo"
+   "colosseo",
+   "rudere7"
   ],
   "via3": [
-   "colosseo"
+   "colosseo",
+   "rudere7"
   ],
   "fulm0": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "fulmine": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "rez": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "abitato": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "abitv": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "cava2": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "cavab": [
    "colosseo"
   ],
   "frz0": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "frz1": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "frz2": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "frz3": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "frv": [
-   "colosseo"
+   "colosseo",
+   "rudere"
   ],
   "prosc1": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "prosc2": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "cant0": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "cant1": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "cant2": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "cant3": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "cant4": [
-   "colosseo"
+   "colosseo",
+   "usura"
   ],
   "arena_sf1": [
    "colosseo"
@@ -670,6 +752,139 @@
   ],
   "prova": [
    "milvio"
+  ],
+  "mur-alzato0": [
+   "mura"
+  ],
+  "mur-alzato1": [
+   "mura"
+  ],
+  "mur-appia0": [
+   "mura"
+  ],
+  "mur-appia1": [
+   "mura"
+  ],
+  "mur-appia2": [
+   "mura"
+  ],
+  "mur-breccia0": [
+   "mura"
+  ],
+  "mur-breccia1": [
+   "mura"
+  ],
+  "mur-castrense": [
+   "mura"
+  ],
+  "mur-cestio": [
+   "mura"
+  ],
+  "mur-leonine": [
+   "mura"
+  ],
+  "mur-papi": [
+   "mura"
+  ],
+  "mur-pinciana": [
+   "mura"
+  ],
+  "cos-mura": [
+   "bisanzio"
+  ],
+  "cos-crollo": [
+   "bisanzio"
+  ],
+  "cos-cantiere": [
+   "bisanzio"
+  ],
+  "cos-assedio": [
+   "bisanzio"
+  ],
+  "cos-neve": [
+   "bisanzio"
+  ],
+  "cos-peste": [
+   "bisanzio"
+  ],
+  "cos-fuoco": [
+   "bisanzio"
+  ],
+  "kos-g324": [
+   "citta"
+  ],
+  "kos-g330": [
+   "citta"
+  ],
+  "kos-g450": [
+   "citta"
+  ],
+  "kos-g532": [
+   "citta"
+  ],
+  "kos-g537": [
+   "citta"
+  ],
+  "kos-g626": [
+   "citta"
+  ],
+  "kos-g717a": [
+   "citta"
+  ],
+  "kos-g750": [
+   "citta"
+  ],
+  "kos-sofia": [
+   "citta"
+  ],
+  "kos-foro": [
+   "citta"
+  ],
+  "kos-nika": [
+   "citta"
+  ],
+  "arena_gl": [
+   "colosseo"
+  ],
+  "frt0": [
+   "colosseo",
+   "usura"
+  ],
+  "cie-s251": [
+   "cieb"
+  ],
+  "cie-v536a": [
+   "cieb"
+  ],
+  "cie-v536b": [
+   "cieb"
+  ],
+  "cie-p542": [
+   "cieb"
+  ],
+  "cie-f589a": [
+   "cieb",
+   "ciefiume"
+  ],
+  "cie-f589b": [
+   "cieb",
+   "ciefiume"
+  ],
+  "cie-f716": [
+   "cieb",
+   "ciefiume"
+  ],
+  "cie-f791": [
+   "mura",
+   "ciemura"
+  ],
+  "cie-f791b": [
+   "mura",
+   "ciemura"
+  ],
+  "cie-f844": [
+   "mura",
+   "ciemura"
   ]
  },
  "valori": {
@@ -712,26 +927,36 @@
   "q1": {
    "giro": 0.2,
    "dsole": "-.62,.46,.74",
-   "mattone": 1.9
+   "mattone": 1.9,
+   "erba": "34",
+   "erbalta": ".075",
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q1-oggetti.json"
   },
   "q4": {
    "giro": 0.32,
-   "strada": "7,14.6"
+   "strada": "7,14.6",
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q4-oggetti.json"
   },
   "q7": {
    "giro": 0.3,
-   "dsole": "-.60,.55,.64"
+   "dsole": "-.60,.55,.64",
+   "erba": "34",
+   "erbalta": ".075"
   },
   "domus": {
    "giro": 0.5,
    "dsole": "-.58,.66,.56",
    "piena": 0.7,
-   "vecchio": ".35"
+   "vecchio": ".35",
+   "erba": "40",
+   "erbalta": ".075"
   },
   "nerva": {
    "giro": 0.3,
    "dsole": "-.60,.50,.66",
-   "mattone": 1.9
+   "mattone": 1.9,
+   "erba": "16",
+   "conci": "1.5,.59,.014"
   },
   "termini": {
    "giro": 0,
@@ -746,11 +971,13 @@
   },
   "q9vicino": {
    "passo": 0.008,
-   "passo2": 0.006
+   "passo2": 0.006,
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q9-oggetti.json"
   },
   "q9terra": {
    "passo": 0.008,
-   "passo2": 0.006
+   "passo2": 0.006,
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q9-oggetti.json"
   },
   "q9piano": {
    "passo": 0.008,
@@ -790,10 +1017,16 @@
    "dsole": ".55,.55,.55",
    "piena": 0.9,
    "piazza": "1",
-   "conci": ".81,.42,.03",
+   "conci": "1.2,.6,.03",
    "vecchio": ".3",
    "satura": "1.15",
-   "oro": "1"
+   "oro": "1",
+   "asse": ".38",
+   "erba": "16",
+   "erbalta": ".09",
+   "corsi": ".13",
+   "giunto": ".04",
+   "lastre": "1.75,1.0"
   },
   "aula": {
    "dsole": ".42,.8,.5",
@@ -803,7 +1036,10 @@
    "rimbalzi": 8,
    "satura": "1.05",
    "espo": 0.8,
-   "giro": -0.3
+   "giro": -0.3,
+   "asse": "-.3",
+   "erba": "",
+   "conci": ""
   },
   "abbandono": {
    "vecchio": "1.1",
@@ -839,19 +1075,28 @@
    "rimbalzi": 8
   },
   "porte": {
-   "dsole": "-.55,.62,.6"
+   "dsole": "-.55,.62,.6",
+   "asse": "",
+   "erba": "",
+   "corsi": ".062"
   },
   "simmaco": {
    "dsole": ".62,.6,.55",
-   "persone": "simmaco,-1.10,0,.5,0;servo,1.42,0,-.42,-160"
+   "persone": "simmaco,-1.10,0,.5,0;servo,1.42,0,-.42,-160;vittoria,2.08,1.25,-1.05,-110,.5",
+   "mobili": 1,
+   "satura": "1.18"
   },
   "ambrogio": {
    "dsole": "-.62,.62,.55",
-   "persone": "ambrogio,1.10,0,.5,180;diacono,-1.5,0,-.38,-17"
+   "persone": "ambrogio,1.10,0,.5,180;diacono,-1.5,0,-.38,-17",
+   "mobili": 1,
+   "satura": "1.2"
   },
   "valentiniano": {
    "dsole": "-.5,.62,.62",
-   "persone": "valentiniano,0,.557,-1.42,-97;messo1,-1.72,0,.35,44;messo2,1.72,0,.35,136;guardia1,-1.62,0,-1.62,-84;guardia2,1.62,0,-1.62,-96"
+   "persone": "valentiniano,0,.557,-1.42,-97;messo1,-1.72,0,.35,44;messo2,2.12,0,.42,140;guardia1,-1.62,0,-1.62,-84;guardia2,1.5,0,-1.62,-96",
+   "trono": 1,
+   "mobili": 1
   },
   "colosseo": {
    "opera": "colosseo",
@@ -868,7 +1113,8 @@
    "vecchio": ".2",
    "toni": ".07",
    "gradini": "80",
-   "spezza": "1"
+   "spezza": "1",
+   "corsi": ".17"
   },
   "colosseo_q": {
    "largo": 1080,
@@ -895,16 +1141,15 @@
    "persone": "vittoria,0,3.86,-24,-90,1.28"
   },
   "eugenio": {
-   "persone": "vittoria,0,3.86,-24,-90,1.28;eugenio,-1.90,0,-17.20,-60,1.10;senatore1,0.20,0,-17.60,-113,1.03;senatore2,1.60,0,-18.60,-136,1.03;senatore3,2.60,0,-16.60,209,1.03;senatore3,-0.90,0,-19.20,-61,1.03;senatore1,4.20,0,-17.80,191,1.03;senatore2,-3.80,0,-18.40,-50,1.03;guardia2,-4.10,0,-16.40,-29,1.06",
-   "giro": 0
+   "persone": "vittoria,0,3.86,-24,-90,1.28",
+   "giro": 0,
+   "asse": ""
   },
   "naum": {
-   "vasca": "1",
-   "onde": ".6"
+   "onde": ".8"
   },
   "naum_q": {
-   "vasca": "1",
-   "onde": ".6"
+   "onde": ".8"
   },
   "acque": {
    "opera": "acque",
@@ -932,6 +1177,210 @@
    "persone": "massenzio,-1.72,.50,.15,-8,1.0,14;fuga2,-2.86,.50,-1.26,-3,0.98;fuga2,-2.92,.50,-0.06,12,1.02;fuga1,-2.64,.50,1.01,1,0.99;fuga1,-3.88,.50,-1.26,-8,1.03;fuga3,-3.62,.50,0.06,8,0.98;fuga2,-3.83,.50,1.13,6,1.02;fuga3,-4.60,.50,-1.27,3,1.01;fuga2,-4.75,.50,-0.12,-1,0.98;fuga1,-4.58,.50,1.19,1,0.99;fuga2,-5.64,.50,-1.13,11,1.02;fuga1,-5.80,.50,-0.05,3,1.00;fuga3,-5.94,.50,1.04,9,0.97;fuga1,-7.08,.50,-1.11,-6,1.00;fuga3,-6.91,.50,-0.07,14,0.98;fuga2,-6.93,.50,1.01,4,0.99;fuga3,-8.16,.50,-1.08,-5,1.00;fuga2,-7.94,.50,-0.14,-12,0.98;fuga1,-7.99,.50,1.12,-7,0.99;fuga3,1.35,-4.28,1.5,150,1,0;fuga3,3.0,-4.35,-3.4,60,1,0",
    "alti": "1.2",
    "tipi": "9:5"
+  },
+  "q9nuda": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q9-oggetti.json"
+  },
+  "q9chiusa": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q9-oggetti.json"
+  },
+  "q6chiusa": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q6-oggetti.json"
+  },
+  "q6aperta": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q6-oggetti.json"
+  },
+  "mura": {
+   "alberi": ".32",
+   "prati": ".9",
+   "foglia": "1.5",
+   "fogliame": "46",
+   "erba": "5",
+   "erbalta": ".15",
+   "vecchio": ".5",
+   "chiazze": ".35",
+   "terra": "fine",
+   "conci": "1.1,.55,.02",
+   "satura": "1.05",
+   "dsole": "-.55,.50,.66",
+   "corsi": ".12"
+  },
+  "mur-leonine": {
+   "erba": "",
+   "foglia": "3",
+   "fogliame": "14"
+  },
+  "mur-alzato0": {
+   "persone": "guardia1,14.70,6.18,8.94,64,0.97;guardia2,-2.91,6.18,-3.75,39,0.95;guardia1,-22.27,6.18,-17.08,-6,0.96"
+  },
+  "mur-alzato1": {
+   "persone": "guardia2,14.44,15.70,9.98,49,0.95;guardia1,-2.72,15.70,-3.50,69,0.97;guardia2,-23.14,15.70,-16.72,4,0.96;guardia1,1.51,6.16,0.14,164,0.96"
+  },
+  "mur-pinciana": {
+   "persone": "guardia1,-1.07,17.30,-0.27,-109,0.97;guardia2,3.08,17.30,1.19,-94,0.95;guardia1,-7.17,20.30,-0.73,-124,0.96;guardia2,6.38,20.30,4.16,-104,0.97;guardia1,13.22,15.78,3.40,-109,0.95;guardia2,-14.12,15.78,-6.27,-114,0.96;guardia1,20.76,15.78,6.07,-89,0.97"
+  },
+  "bisanzio": {
+   "giro": 0,
+   "dsole": "-.55,.50,.66",
+   "alberi": ".32",
+   "prati": ".9",
+   "foglia": "1.5",
+   "fogliame": "46",
+   "vecchio": ".4",
+   "chiazze": ".35",
+   "terra": "fine",
+   "conci": ".62,.27,.02",
+   "corsi": ".1",
+   "satura": "1.05",
+   "asse": ".8"
+  },
+  "cos-neve": {
+   "neve": "1",
+   "dsole": "-.62,.42,.62",
+   "sole": 3.6,
+   "csole": "1,.88,.74",
+   "cielo": 1.0,
+   "espo": 0.62,
+   "corsi": "",
+   "conci": "1.2,.6,.03",
+   "tegola": ".7,.8"
+  },
+  "cos-peste": {
+   "asse": ".42"
+  },
+  "cos-fuoco": {
+   "asse": ".36",
+   "mare": "1",
+   "corsi": ".14",
+   "conci": "1.0,.45,.03"
+  },
+  "citta": {
+   "giro": 0,
+   "dsole": "-.55,.50,.62",
+   "alberi": "0",
+   "prati": ".9",
+   "erba": "",
+   "vecchio": ".2",
+   "chiazze": ".06",
+   "terra": "fine",
+   "satura": "1.0",
+   "piatti": "7",
+   "ao": "7",
+   "mare": "2.2"
+  },
+  "kos-sofia": {
+   "piatti": "",
+   "tegola": ".62,.70",
+   "ao": "1.6",
+   "conci": "1.3,.6,.025",
+   "lastre": "1.8,1.1",
+   "piazza": "1",
+   "chiazze": ".3",
+   "mare": "1"
+  },
+  "kos-foro": {
+   "piatti": "",
+   "tegola": ".62,.70",
+   "ao": "1.6",
+   "conci": "1.3,.6,.025",
+   "lastre": "1.8,1.1",
+   "piazza": "1",
+   "chiazze": ".3",
+   "mare": "1"
+  },
+  "kos-nika": {
+   "piatti": "5",
+   "ao": "3",
+   "conci": "2.0,1.0,.04",
+   "chiazze": ".15"
+  },
+  "porte_v": {
+   "largo": 1200,
+   "alto": 1300
+  },
+  "rudere": {
+   "rovina": "1"
+  },
+  "rudere7": {
+   "rovina": ".7",
+   "erbacce": "10"
+  },
+  "usura": {
+   "sporca": ".25"
+  },
+  "cavab": {
+   "rovina": ".8",
+   "alberi": ".3",
+   "foglia": ".6",
+   "fogliame": "150",
+   "erba": "26",
+   "erbalta": ".11",
+   "chiazze": "1"
+  },
+  "frz3": {
+   "rovinano": "46,70,51,75"
+  },
+  "frv": {
+   "rovinano": "46,70,51,75"
+  },
+  "frz2": {
+   "rovinano": "46,70,51,75"
+  },
+  "oggi": {
+   "erbacce": "1.5"
+  },
+  "scavi": {
+   "erbacce": "1.5"
+  },
+  "cieb": {
+   "giro": 0.32,
+   "strada": "7,14.6",
+   "largo": 1350,
+   "alto": 900
+  },
+  "cieb_v": {
+   "largo": 900,
+   "alto": 1100
+  },
+  "ciefiume": {
+   "fiume": "1",
+   "onde": ".8",
+   "strada": ""
+  },
+  "cie-s251": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q4-oggetti.json"
+  },
+  "cie-v536a": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q4-oggetti.json",
+   "dsole": "-.16,.34,.93",
+   "sole": 6.6,
+   "csole": "1,.88,.70",
+   "piena": 0.9
+  },
+  "cie-v536b": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q4-oggetti.json",
+   "dsole": "-.16,.34,.93",
+   "sole": 0.3,
+   "csole": ".74,.84,1",
+   "piena": 1.5,
+   "cielo": 1.25,
+   "espo": 0.42
+  },
+  "ciemura": {
+   "fiume": "1",
+   "onde": ".8",
+   "largo": 1350,
+   "alto": 900
+  },
+  "ciemura_v": {
+   "largo": 900,
+   "alto": 1100
+  },
+  "cie-f844": {
+   "dsole": "-.80,.34,.50",
+   "csole": "1,.70,.42",
+   "sole": 5.0,
+   "espo": 0.62
   }
  },
  "opere": {
@@ -1012,6 +1461,25 @@
   "aq_ponteggi2": "acque",
   "aq_fine776": "acque",
   "aq_tombe": "acque",
-  "prova": "milvio"
+  "prova": "milvio",
+  "cos-mura": "cost2",
+  "cos-crollo": "cost2",
+  "cos-cantiere": "cost2",
+  "cos-assedio": "cost2",
+  "cos-neve": "cost2",
+  "cos-peste": "cost2",
+  "cos-fuoco": "cost2",
+  "kos-g324": "costantinopoli",
+  "kos-g330": "costantinopoli",
+  "kos-g450": "costantinopoli",
+  "kos-g532": "costantinopoli",
+  "kos-g537": "costantinopoli",
+  "kos-g626": "costantinopoli",
+  "kos-g717a": "costantinopoli",
+  "kos-g750": "costantinopoli",
+  "kos-sofia": "costantinopoli",
+  "kos-foro": "costantinopoli",
+  "kos-nika": "costantinopoli",
+  "arena_gl": "colosseo"
  }
 }

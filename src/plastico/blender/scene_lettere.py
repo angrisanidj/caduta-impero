@@ -7,7 +7,7 @@ def _tav(x0,y0,lx,ly,z):
 def _sedia(): vesti.mobile('sedile',(.56,.58,.09),(0,1.1,.462),(0,.02,.462)); vesti.mobile('schiena',(.50,.05,.62),(0,1.45,.84),(0,.275,.84))
 def _vista(b,polso=.02,piedi=.50,collo=.055,scalzo=.075):
     J=vesti.ossa(b); W=J['hand_l'][0]; E=J['lowerarm_l'][0]; t=(W-E).normalized(); nz=J['neck_01'][0].z
-    return lambda p: p.z>nz-collo and abs(p.x)<.14 or (Vector((abs(p.x),p.y,p.z))-W).dot(t)>-polso-.03 and abs(p.x)>.3 or scalzo<p.z<piedi
+    ny=J['neck_01'][0].y; return lambda p: p.z>nz-collo and abs(p.x)<.14 or p.z>nz-collo-.055 and (p.x*p.x+(p.y-ny)**2)**.5<.125 or (Vector((abs(p.x),p.y,p.z))-W).dot(t)>-polso-.03 and abs(p.x)>.3 or scalzo<p.z<piedi
 def _sotto(b,mat):      # veste di sotto aderente a busto, braccia e cosce: da ogni apertura si vede stoffa, mai il vuoto
     J=vesti.ossa(b); nz=J['neck_01'][0].z; o=vesti.aderente(b,'maniche',('lowerarm_l','lowerarm_r','upperarm_l','upperarm_r','clavicle_l','clavicle_r','spine_01','spine_02','spine_03','pelvis','thigh_l','thigh_r'),.007,lambda q:q.z<nz-.050 and (q.z>J['calf_l'][0].z+.08 or abs(q.x)>.3),.25); o.data.materials.append(mat); return o
 def simmaco(b,r,sv):      # in casa: tunica stretta sotto, colobio largo a mezze maniche con due strisce sopra
@@ -24,7 +24,7 @@ OCRA=(.43,.27,.095); SCURO=(.050,.038,.045); CINTO=(.30,.030,.024); CELESTE=(.10
 ROSSO=(.24,.035,.022); AZZURRO=(.055,.115,.17); BIGIO=(.36,.30,.22); ORLO=(.52,.33,.085); VIOLA=(.105,.018,.050)
 def _corta(b,nome,col,sv,orlo=.42,cinta=None,**k):      # tunica a maniche lunghe con cintura
     J=vesti.ossa(b); cz=J['pelvis'][0].z+.085 if cinta is None else cinta; p=.020 if sv else .0145; _sotto(b,vesti.panno('maniche '+nome,col,bande=k.get('polsi')))
-    t=vesti.tunica(b,nome,orlo=orlo,manica=.78,spalla=.092,polso=.080,passo=p,cinta=cz,gonfia=.014); t.data.materials.append(vesti.panno(nome,col,strisce=k.get('strisce'),tondi=k.get('tondi'),orlo=k.get('bordo'))); vesti.cintura(b,cz,k.get('cuoio',(.10,.045,.02))); return t,cz
+    t=vesti.tunica(b,nome,orlo=orlo,manica=k.get('manica',.78),spalla=.092,polso=k.get('polso',.080),passo=p,cinta=cz,gonfia=.014); t.data.materials.append(vesti.panno(nome,col,strisce=k.get('strisce'),tondi=k.get('tondi'),orlo=k.get('bordo'))); vesti.cintura(b,cz,k.get('cuoio',(.10,.045,.02))); return t,cz
 def _gambe(b,col): o=vesti.aderente(b,'gambali',('calf_l','calf_r','thigh_l','thigh_r'),.006,lambda q:.075<q.z<.70); o.data.materials.append(vesti.panno('gambali',col)); return o
 def _cade(t,b,cz,**k): vesti.stoffa(t,fermi=vesti.fermi_tunica(b,cz,dietro=k.pop('dietro',False),manica=.7),peso=.22,piega=.35,**k)
 def servo(b,r,sv):      # porta i rotoli sull'avambraccio sinistro

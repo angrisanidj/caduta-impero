@@ -34,6 +34,7 @@ Nota: le tavole `q8*` (domus col tramezzo, `tavolaTramezzo`, `case.js:327`) non 
 - Balcone di 0,9 m (Calza 1917: a Diana 90 cm), un solo esempio di Ostia.
 - Archetti e piattabande rossi (Calza 1923), solai di travi fitte (Vitruvio II 8, 17), quattro piani e forse un quinto (Aracoeli).
 - Crepa e puntello (Giovenale III 193-196); fuoco dal basso e terzo piano che fuma (III 197-202).
+- La fuga (30 dicembre 2026, chiesta dall'utente; testo latino riletto su thelatinlibrary.com, juvenal/3.shtml, vv. 198-202): «iam poscit aquam, iam frivola transfert Ucalegon, tabulata tibi iam tertia fumant: tu nescis; nam si gradibus trepidatur ab imis, ultimus ardebit quem tegula sola tuetur a pluvia». Dunque: chi chiede acqua e porta via le sue povere cose, l'allarme che parte dal fondo delle scale, chi sta sotto le tegole che non sa ancora niente. La paura è di notte (v. 198 «nocte metus»): nella tavola è giorno, per vederci. Quante persone, chi sono, da dove escono e i secchi alla fontana sono IPOTESI, detta nella fonte del quadro.
 
 **Ipotesi**
 - Scala fino alle tegole: dichiarata. Mezzanino abitato, forno a sinistra e osteria a destra in questa casa: schema.

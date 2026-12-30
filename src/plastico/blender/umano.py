@@ -24,14 +24,14 @@ def _co(b):      # posizioni a riposo, coi tratti applicati
     for m,s in acc: m.show_viewport=s
     return c
 def _sm(a,b,x): t=max(0.,min(1.,(x-a)/(b-a))); return t*t*(3-2*t)
-def zone(b,stempia=0.,chierica=0.):      # gruppi 'capelli', 'barba', 'baffi' dai punti del viso
+def zone(b,stempia=0.,chierica=0.,copricapo=0.):      # gruppi 'capelli', 'barba', 'baffi' dai punti del viso
     c=_co(b); co=_in(b,'body'); la=_in(b,'lips'); L=sum((c[i] for i in la),Vector())/len(la); ore=_in(b,'ears'); O=Vector((max(c[i].x for i in ore),sum(c[i].y for i in ore)/len(ore),sum(c[i].z for i in ore)/len(ore))); ca=[];ba=[];bf=[]; cima=max(c[i].z for i in co)
     sc=_in(b,'scalp',.2); te=_in(b,'head',.4)|_in(b,'neck_01',.4)
     for i in co&te:
         p=c[i]; x=abs(p.x); z=p.z-L.z; f=-(p.y-L.y)
         if i in la or i in ore: continue
         if i in sc:
-            fr=-(p.y-O.y); w=1.-stempia*_sm(.02,.09,fr)*_sm(cima-.10,cima-.02,p.z); w*=_sm(chierica-.007,chierica+.007,math.hypot(p.x,p.y-O.y-.012)) if chierica and p.z>cima-.075 else 1.; ca.append((i,max(0.,w)))
+            fr=-(p.y-O.y); w=1.-stempia*_sm(.02,.09,fr)*_sm(cima-.10,cima-.02,p.z); w*=_sm(chierica-.007,chierica+.007,math.hypot(p.x,p.y-O.y-.012)) if chierica and p.z>cima-.075 else 1.; w*=1.-_sm(cima-copricapo-.006,cima-copricapo+.006,p.z) if copricapo else 1.; ca.append((i,max(0.,w)))
         alto=.004+_sm(.028,O.x*.92,x)*.034; w=_sm(alto+.010,alto-.012,z)**1.4*_sm(-.080,-.045,z)*_sm(O.y-.004,O.y-.016,p.y)
         if x<.03 and z>-.004: w*=0
         if x<.017 and -.017<z<-.004: w*=.5
@@ -72,8 +72,8 @@ def pelle(b,tinta=(.62,.40,.27),quanta=.16,ruvida=.50,rughe=.35,lucido=.05):    
 CAPO={      # chioma, barba, baffi: lunghezze in metri
  'corti':dict(capelli=(2300,34,.024,dict(giu=.42,avanti=.30,alza=.30))), 'frangia':dict(capelli=(2200,34,.040,dict(giu=.62,avanti=.55,alza=.22))), 'lunghi':dict(capelli=(2300,34,.17,dict(giu=.95,avanti=-.10,alza=.14,crespo=.006,ciocca=.35)),sopra=(1900,32,.080,dict(giu=.16,avanti=.62,alza=.30,crespo=.005,ciocca=.32))) }
 def testa(b,o):
-    zone(b,o.get('stempia',0.),o.get('chierica',0.)); p=_matpelo(o['nome']+' peli',o.get('scuro',.85),o.get('rosso',.45),o.get('bianchi',.05)); q=_matpelo(o['nome']+' barba',o.get('scuro',.85)*.86,o.get('rosso',.45),o.get('bianchibarba',o.get('bianchi',.05)))
+    zone(b,o.get('stempia',0.),o.get('chierica',0.),o.get('copricapo',0.)); p=_matpelo(o['nome']+' peli',o.get('scuro',.85),o.get('rosso',.45),o.get('bianchi',.05)); q=_matpelo(o['nome']+' barba',o.get('scuro',.85)*.86,o.get('rosso',.45),o.get('bianchibarba',o.get('bianchi',.05)))
     n,f,l,k=CAPO[o.get('chioma','corti')]['capelli']; peli(b,'capelli',p,n,f,o.get('lchioma',l),seme=o.get('seme',1),**k)
-    if 'sopra' in CAPO[o.get('chioma','corti')]: n,f,l,k=CAPO[o['chioma']]['sopra']; peli(b,'capelli',p,n,f,l,seme=o.get('seme',1)+1,**k)      # la calotta: i capelli lunghi pettinati in giu' lasciavano nuda la cima; qui una frangia pettinata in avanti
+    if 'sopra' in CAPO[o.get('chioma','corti')]: n,f,l,k=CAPO[o['chioma']]['sopra']; k=dict(k,**o.get('ksopra',{})); peli(b,'capelli',p,n,f,o.get('lsopra',l),seme=o.get('seme',1)+1,**k)      # la calotta: i capelli lunghi pettinati in giu' lasciavano nuda la cima; qui una frangia pettinata in avanti
     if o.get('barba'): fo=o.get('folta',1.); peli(b,'barba',q,int(620*fo),24,o['barba'],giu=.70,avanti=.18,alza=.36,crespo=.0042,ciocca=.42,raggio=.00007,seme=12,caso=.45); peli(b,'baffi',q,int(150*fo),22,min(.012,o.get('baffi',o['barba'])),giu=.85,avanti=.05,alza=.28,crespo=.0016,raggio=.00007,seme=13)
     senza(b,'eyebrow'); ciglia(b,p); iride(b,o.get('iride',(.10,.045,.018)))

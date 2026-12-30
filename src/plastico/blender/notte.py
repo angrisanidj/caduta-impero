@@ -22,8 +22,9 @@ for n in nomi:
     aspetta(); v.pop('passo',0); v.pop('passo2',0); v.update(scala='.5' if PROVA else '1',campioni='20' if PROVA else str(v.get('campioni',64)),filo='9'); t=time.time()
     # dal 30 dicembre 2026 ogni resa prende il turno del semaforo: Blender (6 GB) e il browser di un'altra sessione insieme finivano sul disco
     for giro in range(4):
-        r=sp.run(['node','../../notte/semaforo.mjs','resa-'+n,'--',os.path.abspath(B),'--background','--factory-startup','--python','resa2.py','--',f'geo/{n}.json',f'geo/{n}.npz',f'{QUI}/{u}']+[f'{k}={x}' for k,x in v.items() if x not in ('',None)],capture_output=True,text=True,errors='replace')
+        r=sp.run(([] if os.environ.get('HO_IL_TURNO') else ['node','../../notte/semaforo.mjs','resa-'+n]+(['PRIMA=99'] if os.environ.get('PRECEDENZA') or os.path.exists('PRECEDENZA') else [])+['--'])+[os.path.abspath(B),'--background','--factory-startup','--python','resa2.py','--',f'geo/{n}.json',f'geo/{n}.npz',f'{QUI}/{u}']+[f'{k}={x}' for k,x in v.items() if x not in ('',None)],capture_output=True,text=True,errors='replace')
         if r.returncode!=3: break      # 3 = fila troppo lunga: si rimette in fila
     at=re.search(r'atteso (\d+) s',r.stdout); t+=int(at[1]) if at else 0
+    if os.path.exists(u) and not PROVA and op=='colosseo': os.remove(f'geo/{n}.npz')      # le 84 geometrie del Colosseo insieme riempirebbero il disco
     ok=os.path.exists(u); dice(n,'resa' if ok else 'RESA FALLITA',round(time.time()-t),'s','' if ok else (r.stdout+r.stderr)[-700:])
 dice('FINE',CHI)

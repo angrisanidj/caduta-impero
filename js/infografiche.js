@@ -1815,6 +1815,62 @@ var CURIA={ titolo:"La Curia nel tempo", sotto:"L'aula del Senato, dall'incendio
   fonte:"Le scene in tre dimensioni sono ricostruzioni: le misure della facciata vengono dal modello della città, mentre persone, volti, edifici vicini, impalcature e forma delle fiamme sono indicativi. Del portico davanti alla Curia di Augusto si segue l'ipotesi di Fatucci (2009). L'interno: tre file di gradini per lato, altare in fondo alla sala, pavimento a rosette e cornucopie, marmo sulle pareti (voci «Curia Julia», che cita Claridge, e «Altar of Victory» della Wikipedia inglese); la statua d'oro della Vittoria su un globo e i senatori che, entrando, vi bruciano incenso e versano vino sono in Erodiano (V 5, 7). Dopo la rimozione dell'altare le fonti non dicono che cosa accadde alla statua: qui resta al suo posto. Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono. L'incendio «di Carino», la ricostruzione di Diocleziano, le misure (25,20 per 17,61 metri), i contrafforti, il marmo e lo stucco della facciata, la scala, la porta di 5,90 metri, le tre finestre, l'abside di Onorio I e il trasferimento delle porte al Laterano a opera di Borromini vengono dalla voce «Curia Iulia» di Platner e Ashby (1929). L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non precisano quando. Dopo i Goti la Curia «rimase abbandonata» per Hülsen (Il Foro Romano, 1905) ed era ancora «sostanzialmente intatta» nel VI secolo per Augenti (1999). La facciata è uno schema: l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre sono scelte ricostruttive, come nel modello della città in 3D; le statue sul frontone non sono disegnate (le mostra solo un disegno del Cinquecento; sulle monete la Curia di Augusto ha in cima una Vittoria) e la croce è indicativa; l'incendio e il cantiere sono disegni; la Curia di prima del 283 è un contorno, con davanti il portico ricostruito da Fatucci (2009), che è un'ipotesi. L'altare raffigurato è generico. Le tre scene del 384 (Simmaco che scrive a Roma, Ambrogio che scrive a Milano, l'imperatore a corte) sono immaginate: le fonti danno solo le lettere; Valentiniano II, nato nel 371, aveva circa tredici anni (voce «Valentinian II» della Wikipedia inglese). La fotografia di oggi è di Jensens (6 luglio 2008, Wikimedia Commons, pubblico dominio). Le due immagini finali sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
 /* La Curia nel tempo, rifatta il 23 dicembre 2026 con tavole del plastico (src/plastico/curia.js): si parte dalla Curia di Augusto col suo portico (ipotesi di Fatucci 2009), poi
    l'incendio, il cantiere, l'aula con l'altare della Vittoria che va e viene, l'abbandono, la chiesa, le porte. La fine è quella di prima: le fotografie della città del 384 e del 700 */
+/* ---- LA GENTE CHE SI MUOVE sulle tavole rese in Blender (30 dicembre 2026; prima stava dentro «Come si abitava a Roma»): un solo motore per tutte le infografiche.
+   L'utente ha trovato in rete gente che correva, gente al rallentatore, chi stava dietro disegnato davanti, un'anfora a mezz'aria, persone dipinte ferme accanto a quelle vive, uno sul tetto: «Tutti questi errori segnateli, non possono ripetersi».
+   Regole: in una tavola con gente viva nessuno è dipinto, salvo chi dorme o sta seduto; i tempi vengono dal passo, mai a mano; l'ordine viene dalla profondità; ciò che si porta sta nella mano. Prove: src/collaudo/passo-gente.mjs e percorsi-case.mjs */
+var MOTORE_GENTE=(function(){ var HG=5.3, HP=3.1, PI=Math.PI, FIG='img/infografiche/case/gente.webp', FIG2='img/infografiche/case/gente2.webp';
+  function pr(v,x,y,z){ var c=Math.cos(v.a), s=Math.sin(v.a), X=x*c+z*s, Z=-x*s+z*c, E=v.el*Math.PI/180; return [.5+(X-v.cx)/v.w,.5-((y-v.y)*Math.cos(E)-(Z-v.cz)*Math.sin(E))/(v.w*(v.r||2/3))]; }
+  var GENTE_ALTO=[1,.93,.99,.65];
+  function ombraDi(cam){ var s=cam.so; if(!s) return null; var x=-s[0]/s[1], z=s[2]/s[1]*Math.sin(cam.el*Math.PI/180); return [r1(-Math.atan2(z,x)*180/Math.PI),r1(Math.hypot(z,x)/1.7*100)/100]; }
+  function Prj(q,cam,zr,ks){ var ppm=(q.p(1,0)[0]-q.p(0,0)[0])/cam.w; if(ks==null) ks=0; return {om:ombraDi(cam),k:ppm/80,ppm:ppm,sc:function(z){ return 1+(z-zr)*ks; },P:function(x,y,z){ var a=pr(cam,x,y,z); return q.p(a[0],a[1]); }}; }
+  /* 30 dicembre 2026, visto dall'utente: la gente per strada correva (fino a 6 metri al secondo). Qui ogni percorso si rifà al passo: chi si ferma arriva e riparte agli stessi istanti di prima, chi passa è già per strada
+     quando il quadro si apre, ognuno a un punto diverso del suo cammino. I luoghi non cambiano, solo i tempi. Prova: src/collaudo/passo-gente.mjs */
+  function alPasso(rotte){ var D=0; rotte.forEach(function(r){ if(r.s) D=Math.max(D,r.s[r.s.length-1][1]); });
+    return rotte.map(function(r,i){ var v=[1.32,1.22,1.27,1.3][r.t]*(1+((i*3)%5-2)*.035)/1000, lungo=function(q){ return q.length>6?Math.hypot(q[4]-q[2],q[5]-q[3]):0; }, s, du, a=-1, j, t, tot=0, o={};
+      for(j in r) o[j]=r[j];
+      if(r.p){ o.s=tappe(r,i,v); return o; }
+      s=r.s.map(function(q){ return q.slice(); });
+      if(!s.some(function(q){ return lungo(q)/(q[1]-q[0])>.00150; })) return r;
+      du=s.map(function(q,k){ if(q.length<7&&a<0) a=k; var d=Math.max(q[1]-q[0],lungo(q)/v); tot+=d; return d; });
+      t=a<0?D/2-tot*(r.qui!=null?r.qui:.12+.76*((i*.618+.35)%1)):s[a][0]; for(j=a-1;j>=0;j--) t-=du[j];
+      s.forEach(function(q,k){ q[0]=t; t+=du[k]; q[1]=t; });
+      o.s=s; return o; }); }
+  /* 30 dicembre 2026 (l'utente: «alcuni fermi altri in movimento», «alcuni si muovono a rallentatore»): i percorsi a tappe. p è la fila dei luoghi [x,z,y,verso,[colonne],millesimi]: con i soli primi tre si passa, con gli altri ci si ferma a fare qualcosa. I tempi vengono dal passo, mai a mano:
+     1,2-1,4 metri al secondo in piano, 0,6 sulle scale, il doppio per chi scappa (corre). gira: dall'ultimo luogo si torna al primo. inizio: millesimi già passati quando il quadro si apre. dal e al: quando la persona si vede (mai prima che il tetto o la facciata siano aperti) */
+  /* la scala dell'insula, un piano dopo l'altro (misure del plastico, insula in case.js): {scala:[da,a,lato]} con 0 la strada; lato scosta dal centro della rampa, così due che si incrociano non si toccano */
+  function rampe(da,a,q){ q=q||0; var S0=[[8.25+q,5.6,0],[8.25+q,3.4,0],[8.25+q,-.95,3.03],[8.25+q,-1.6-q,3.03],[6.85-q,-1.6-q,3.03],[6.85-q,-.95,3.2],[6.85-q,2,5.1],[6.7,4.08+q,HG]], L=[], k, giu=da>a, m=Math.min(da,a), M=Math.max(da,a);
+    for(k=m;k<M;k++) (k===0?S0:[[6.7,4.08+q,HG+(k-1)*HP],[8.5+q*.3,4.08+q,HG+(k-.5)*HP],[8.5+q*.3,2.55-q,HG+(k-.5)*HP],[6.8,2.55-q,HG+k*HP],[6.7,4.08+q,HG+k*HP]]).forEach(function(p,i){ if(!L.length||i) L.push(p); }); return giu?L.reverse():L; }
+  function distendi(P){ var L=[]; P.forEach(function(p){ if(p.scala) L=L.concat(rampe.apply(null,p.scala)); else L.push(p); }); return L; }
+  var VIA_CORSA=[2.7,2.45,2.85,2.3];
+  function tappe(r,i,v){ var s=[], P=distendi(r.p), t=-(r.inizio||0), k=0, n=P.length, fine=r.al||16000, a, b, d, dy, w, X, Z; if(r.corre) v=VIA_CORSA[r.t]*(1+((i*3)%5-2)*.03)/1000; if(r.v) v=r.v/1000;
+    for(;;){ a=P[k%n]; if(a[4]){ s.push([t,t+a[5],a[0],a[1],a[3],a[4],a[2]||0]); t+=a[5]; } if(!r.gira&&k===n-1||t>fine) break;
+      b=P[(k+1)%n]; X=b[0]-a[0]; Z=b[1]-a[1]; d=Math.hypot(X,Z); dy=(b[2]||0)-(a[2]||0); if(d>.01){ w=Math.abs(dy)>.25?(r.corre?1.25:.62)/1000:v; s.push([t,t+d/w,a[0],a[1],b[0],b[1],Math.abs(X)>=Math.abs(Z)*.8?(X>0?0:1):(Z<0?2:3),a[2]||0,b[2]||0]); t+=d/w; } k++; }
+    return s; }
+  /* le ombre stanno tutte sotto; le persone si ridisegnano da chi è più lontano a chi è più vicino (30 dicembre 2026, visto dall'utente: chi passava dietro finiva davanti). «giu» è quanto il piede sta in basso sullo schermo, a terra */
+  var COSE={anfora:0,cesto:1,secchio:2,fagotto:3};
+  function Folla(par,pj,rotte){ rotte=alPasso(rotte); var rad=par.ownerSVGElement||par; if(!rad.querySelector('#ig-ab-omb')) grad(el('defs',null,rad),'ig-ab-omb',[[0,'#2a2018',.5],[.45,'#2a2018',.34],[1,'#2a2018',0]],{cx:'22%',cy:'50%',r:'78%'}); var gO=el('g',null,par), G0=pj.scala?el('g',null,par):null, m0=pj.scala&&pj.scala(par,'a'), G1=pj.scala?el('g',null,par):null, m1=pj.scala&&pj.scala(par,'b'), G2=pj.scala?el('g',null,par):null, m2=pj.scala&&pj.scala(par,'c'), G3=pj.scala?el('g',null,par):null, m3=pj.scala&&pj.scala(par,'d'), gF=el('g',null,par), fila='', chiuso=null;
+    function strato(f){ return pj.strato?pj.strato(f):!pj.scala||f.x<6.3||f.z>4.7||f.y<.1&&f.z>3.3?4:f.y<HG-.35?(f.x>7.5||f.y<3.3?0:1):f.z<3.3?2:3; }
+    function finestra(g,f){ var sv=el('svg',{overflow:'hidden',width:1,height:1},g); if(f) sv.style.filter=f; return sv; }
+    function foglio(sv,due){ return href(el('image',{x:0,y:0,width:1920,height:due?3128:2944,preserveAspectRatio:'none'},sv),due?FIG2:FIG); }
+    var F=rotte.map(function(r){ var lun=!r.y&&!r.su&&pj.om, om=el('ellipse',lun?{fill:'url(#ig-ab-omb)',cx:98,cy:0,rx:108,ry:10}:{fill:'rgba(70,45,25,.22)'},gO), gg=el('g',null,gF), sv=finestra(gg,r.f), c2=r.corre||r.s.some(function(q){ return q[5]&&q[5].some&&q[5].some(function(c){ return c>11; }); }), i1=foglio(sv), i2=c2?foglio(sv,true):null, cr=r.o==='croce'?el('g',null,gg):null, pp=r.o&&!cr?finestra(gg):null; if(pp) foglio(pp,true); if(cr){ el('path',{d:'M0 78V-186',stroke:'#7d5f2a','stroke-width':6,fill:'none'},cr); el('path',{d:'M0 -180V-262M-27 -230H27',stroke:'#d9a93c','stroke-width':10,fill:'none'},cr); }
+      return {r:r,om:om,lun:lun,sv:sv,i1:i1,i2:i2,due:null,pp:pp,cr:cr,gg:gg,giu:0,str:4}; });
+    function figura(r,dt){ var s=r.s, i, q, t0=Math.max(s[0][0],r.dal==null?-1e9:r.dal), t1=Math.min(s[s.length-1][1],r.al==null?1e9:r.al); if(dt<t0||dt>=t1) return null; for(i=0;i<s.length;i++) if(dt<s[i][1]) break; q=s[i]; var cam=!q[5]||!q[5].length, f=(dt-q[0])/(q[1]-q[0]), al=Math.min(1,(dt-t0)/(r.dal==null?700:450),(t1-dt)/(r.al==null&&r.p?300:700));
+      if(cam){ var x=lerp(q[2],q[4],f), z=lerp(q[3],q[5],f), sc=Math.abs((q[8]||0)-(q[7]||0))>.25, cic=(r.corre?sc?.95:2.35:sc?.62:1.45)*GENTE_ALTO[r.t], d=f*Math.hypot(q[4]-q[2],q[5]-q[3])+i*.7; return {x:x,z:z,y:lerp(q[7]||0,q[8]||0,f),dir:q[6],col:Math.floor(((d/cic)%1)*8)+(r.corre?12:0),al:al}; }
+      var cc=q[5]; return {x:q[2],z:q[3],y:q[6]||0,dir:q[4],col:cc[Math.floor((dt-q[0])/520)%cc.length],al:al}; }
+    /* la mano che porta: lo stesso conto delle pose del plastico (marcia e corsa in case.js), così la cosa segue il braccio */
+    function mano(dir,col,t){ var h=[1.72,1.6,1.7,1.12][t]/1.75, c=Math.cos((col%12)/8*2*PI), dx=dir===1?-1:1, cor=col>11, b=dir===1?-1:1, A, e, ap; if(cor){ A=24; e=62; ap=8; } else { A=(col%12)<8?4-21*c*b:8; e=22; ap=9; }
+      var ra=PI/180, av=.28*Math.sin(A*ra)+.31*Math.sin((A+e)*ra), gi=1.33-.28*Math.cos(A*ra)-.31*Math.cos((A+e)*ra); return dir<2?[dx*av*h*80,-gi*h*77.6]:[(dir===2?1:-1)*(.2+Math.sin(ap*ra)*.5)*h*80,-gi*h*77.6]; }
+    return {passo:function(T){ if(pj.apre&&chiuso!==T<pj.apre){ chiuso=T<pj.apre; [G0,m0,G1,m1,G2,m2,G3,m3].forEach(function(e){ if(e) e.style.display=chiuso?'none':''; }); }      // finché la facciata è chiusa non si vedono né la scala né chi la sale
+      F.forEach(function(o){ var f=figura(o.r,T);
+      if(!f){ o.gg.style.display='none'; o.om.style.display='none'; return; }
+      var y0=(o.r.y||0)+f.y, p=pj.P(f.x,y0,f.z), m=pj.sc(f.z)*pj.k, due=f.col>11, row=f.dir*4+o.r.t; o.giu=y0?pj.P(f.x,0,f.z)[1]:p[1]; o.str=strato(f); o.gg.style.display=''; o.om.style.display='';
+      if(o.i2&&due!==o.due){ o.due=due; o.i1.style.display=due?'none':''; o.i2.style.display=due?'':'none'; }
+      o.sv.setAttribute('x',r1(p[0]-80*m)); o.sv.setAttribute('y',r1(p[1]-160*m)); o.sv.setAttribute('width',r1(160*m)); o.sv.setAttribute('height',r1(184*m)); o.sv.setAttribute('viewBox',(f.col%12*160)+' '+(row*184)+' 160 184'); o.gg.style.opacity=f.al<1?r1(f.al*100)/100:1;
+      if(o.lun) o.om.setAttribute('transform','translate('+r1(p[0])+' '+r1(p[1]-2*m)+') rotate('+pj.om[0]+') scale('+r1(m*pj.om[1]*100)/100+' '+r1(m*100)/100+')'); else { o.om.setAttribute('cx',r1(p[0]+8*m)); o.om.setAttribute('cy',r1(p[1]-1*m)); o.om.setAttribute('rx',r1(34*m)); o.om.setAttribute('ry',r1(9*m)); } o.om.style.opacity=f.y>.05&&(o.lun||f.y%HP>.3)?0:f.al;
+      if(o.cr){ var mc=mano(f.dir,8,o.r.t); o.cr.setAttribute('transform','translate('+r1(p[0]+mc[0]*m)+' '+r1(p[1]+mc[1]*m)+') scale('+r1(m*1000)/1000+')'); }
+      if(o.pp){ var mn=mano(f.dir,f.col,o.r.t); o.pp.setAttribute('x',r1(p[0]+(mn[0]-80)*m)); o.pp.setAttribute('y',r1(p[1]+(mn[1]-92)*m)); o.pp.setAttribute('width',r1(160*m)); o.pp.setAttribute('height',r1(184*m)); o.pp.setAttribute('viewBox',(COSE[o.r.o]*160)+' 2944 160 184'); } });
+      var ord=F.map(function(o,i){ return i; }).sort(function(i,j){ return F[i].str-F[j].str||F[i].giu-F[j].giu||i-j; }), k=ord.map(function(i){ return i+'.'+F[i].str; }).join(); if(k!==fila){ fila=k; ord.forEach(function(i){ [G0,G1,G2,G3,gF][F[i].str].appendChild(F[i].gg); }); } }}; }
+  return {pr:pr,GENTE_ALTO:GENTE_ALTO,Prj:Prj,ombraDi:ombraDi,alPasso:alPasso,Folla:Folla,HG:HG,HP:HP}; })();
 function disegnaCuria(svg,S,W,H){
   var oriz=W/H>=1.15, basso=oriz&&H<420, sm=basso||!oriz, defs=el('defs',null,svg), fasi=CURIA.fasi, i, j;
   var T=[900,7000,11800,16800,23400,30600,37400,42600,47600,60000,67600,73600,80600,86600,92800], tFin=T[14]+6400;
@@ -1841,7 +1897,7 @@ function disegnaCuria(svg,S,W,H){
     [0,quadroPl(sc,D+'prima.webp',SB,ex,ey,.05)], [T[1],quadroPl(sc,D+'incendio.webp',SB,ex,basso?.36:.5,.05)], [T[2],quadroPl(sc,D+'cantiere0.webp',SB,oriz?.45:.4,basso?.6:.5,0)], [T[2]+2300,quadroPl(sc,D+'cantiere1.webp',SB,oriz?.45:.4,basso?.5:.5,0)],
     [T[3],quadroPl(sc,D+'nuova.webp',SB,.42,basso?.52:.5,0)], [T[4],quadroPl(sc,D+'altare.webp',SB,.52,.52,.03)], [T[4]+2700,quadroPl(sc,D+'via.webp',SB,.52,.52,.03)], [T[5],quadroPl(sc,D+'ara0.webp',sOrd.box,.5,basso?.42:.5,.03)],
     [T[6],quadroPl(sc,D+'ara1.webp',SB,.5,basso?.42:.5,.03)], [T[7]+500,quadroPl(sc,D+'ara0.webp',SB,.5,basso?.42:.5,.03)], [T[8],quadroPl(sc,D+'simmaco.webp',sSim.box,.47,.55,.03)], [T[8]+4100,quadroPl(sc,D+'ambrogio.webp',sAmb.box,.53,.55,.03)], [T[8]+8200,quadroPl(sc,D+'valentiniano.webp',sVal.box,.5,.5,.03)], [T[9],quadroPl(sc,D+'eugenio.webp',SB,.47,basso?.68:.5,.03)],
-    [T[10],quadroPl(sc,D+'abbandono.webp',sDov.box,.42,basso?.52:.5,.05)], [T[11],quadroPl(sc,D+'chiesa.webp',sTre.box,.42,basso?.44:.535,0)], [T[12],intera('porte.webp',['#DCD0B6','#DCD0B6',.72])], [T[13],oggi()]];
+    [T[10],quadroPl(sc,D+'abbandono.webp',sDov.box,.42,basso?.52:.5,.05)], [T[11],quadroPl(sc,D+'chiesa.webp',sTre.box,.42,basso?.44:.535,0)], [T[12],oriz?intera('porte.webp',['#DCD0B6','#DCD0B6',.72]):quadroPl2(sc,D+'porte_v.webp',SB,.5,.95,0,1200,1300)], [T[13],oggi()]];
   var bag=el('ellipse',{'class':'ig-cu-bag',fill:'url(#ig-cu-bag)'},L[1][1].g), pB=L[1][1].p(.42,.42); [['cx',pB[0]],['cy',pB[1]],['rx',W*.5],['ry',SB[3]*.6]].forEach(function(q){ bag.setAttribute(q[0],r1(q[1])); });
   /* chi si muove davanti alla Curia (24 dicembre 2026): senatori che entrano ed escono, operai e il carico della capra, lo stucco che si stacca, la gente che va in chiesa. Numeri, vesti e percorsi: schema */
   function vita(q,voci){ var a=q.p(0,0), b=q.p(1,1); return vitaTavola(q.z,a[0],a[1],b[0]-a[0],b[1]-a[1],false,voci); }
@@ -1868,7 +1924,7 @@ function disegnaCuria(svg,S,W,H){
   var F=[['stucco a finti blocchi','sx',.40,.40],['lastre di marmo','sx',.34,.78],['contrafforte','sx',.165,.5],['tre finestre','dx',.545,.55],['porta di bronzo','dx',.485,.78],['scala','dx',.655,.85]].map(function(q){ return [fumetto(svg,SB,q[0],q[1]),fr(4,q[2],q[3])]; });
   /* la misura della fronte, sul cantiere finito; la direzione delle porte */
   var gM=el('g',{'class':'ig-f ig-cu-misura'},L[3][1].z), m1=L[3][1].p(.312,.985), m2=L[3][1].p(.665,.945), yM=Math.min(m1[1],SB[3]-12)-4; el('path',{d:'M'+r1(m1[0])+' '+r1(yM)+' L'+r1(m2[0])+' '+r1(yM)+' M'+r1(m1[0])+' '+r1(yM-6)+' v12 M'+r1(m2[0])+' '+r1(yM-6)+' v12'},gM); tx(gM,(m1[0]+m2[0])/2,yM-7,'ig-cb-et scuro vis','fronte: 24,4 m','middle');
-  var q1=L[16][1], pv=q1.p(.74,.24), gV=el('g',{'class':'ig-f'},svg), rV=el('rect',{rx:8,'class':'ig-v-targa'},gV), tV=tx(gV,0,0,'ig-cu-titolo','verso San Giovanni in Laterano','middle'); tV.style.fontSize=(sm?13:16)+'px'; var wV=largo(tV)+(sm?46:58), xV=basso?W-wV-10:clamp(pv[0]-wV/2,10,W-wV-10), yV=basso?10:Math.max(10+hT+10,pv[1]-16), hV=sm?28:36; [['x',xV],['y',yV],['width',wV],['height',hV]].forEach(function(q){ rV.setAttribute(q[0],r1(q[1])); }); tV.setAttribute('x',r1(xV+wV/2-(sm?11:14))); tV.setAttribute('y',r1(yV+hV*.66)); el('path',{d:'M'+r1(xV+wV-(sm?30:38))+' '+r1(yV+hV/2)+' h'+(sm?16:22)+' m-6 -5 l6 5 l-6 5','class':'ig-cu-fr'},gV);
+  var q1=L[16][1], pv=q1.p(.74,oriz?.24:.40), gV=el('g',{'class':'ig-f'},svg), rV=el('rect',{rx:8,'class':'ig-v-targa'},gV), tV=tx(gV,0,0,'ig-cu-titolo','verso San Giovanni in Laterano','middle'); tV.style.fontSize=(sm?13:16)+'px'; var wV=largo(tV)+(sm?46:58), xV=basso?W-wV-10:clamp(pv[0]-wV/2,10,W-wV-10), yV=basso?10:Math.max(10+hT+10,pv[1]-16), hV=sm?28:36; [['x',xV],['y',yV],['width',wV],['height',hV]].forEach(function(q){ rV.setAttribute(q[0],r1(q[1])); }); tV.setAttribute('x',r1(xV+wV/2-(sm?11:14))); tV.setAttribute('y',r1(yV+hV*.66)); el('path',{d:'M'+r1(xV+wV-(sm?30:38))+' '+r1(yV+hV/2)+' h'+(sm?16:22)+' m-6 -5 l6 5 l-6 5','class':'ig-cu-fr'},gV);
   /* l'abside di Onorio I in una piccola pianta: Platner e Ashby, «Curia Iulia», p. 145: «who added the apse»; aula di 25,20 x 17,61 m. Dove stesse e quanto fosse grande la voce non lo dice: è uno schema, e la pianta lo scrive */
   var aw=basso?86:oriz?122:98, ak=(aw-36)/17.61, ax=sTre.box[2]-aw-10, ay=sTre.box[3]-(52+30.2*ak)-(basso?6:12), gAb=el('g',{'class':'ig-c-pianta'},svg), apx=ax+18, apy=ay+24+5*ak, amx=apx+17.61*ak/2;
   el('rect',{x:r1(ax),y:r1(ay),width:r1(aw),height:r1(24+30.2*ak+28),rx:8,'class':'ig-c-pianta-f'},gAb); tx(gAb,ax+aw/2,ay+15,'ig-c-pianta-t','pianta','middle');
@@ -7651,7 +7707,7 @@ var COLOSSEO={
   sotto:'La valle prima dei giochi e dopo l’ultima caccia',      // A 1–3, SCHEDE.colosseo
   invito:'Guarda i sedici quadri',      // COLOSSEO.quadri
   schema:'Veduta schematica della valle · Da sud',      // MONUMENTI.colosseo
-  fonte:'Svetonio (Tito 7, Domiziano 4), Marziale (Spettacoli 24), Cassio Dione (LXVI 25 e LXXVIII 25), Teodoreto (Storia ecclesiastica V 26) e Cassiodoro (Variae V 42). Lanciani, Colagrossi, Alföldy, Platner e Ashby, Beste e Rea, G. Ville, Rea (1993), Panella (Lexicon Topographicum, Meta Sudans), Parco archeologico del Colosseo, Dizionario Biografico degli Italiani, Ministero della Cultura e Sovrintendenza Capitolina (via dell’Impero, scavi dei fori). Le tavole sono schemi in 3D e le scene animate sono figurine: la forma del terreno, i colori, gli alberi, le persone, le navi, i ripari, le macerie e le strade sono indicativi; la forma dell’edificio segue le sue misure. A nord, ai piedi dell’Oppio, correva un lungo portico di mattoni (G. Schingo, in Rota Colisei, 2002): qui non è disegnato. La valle di oggi segue la pianta di OpenStreetMap e sette fotografie dal drone di Kasa Fue (Wikimedia Commons, 2021). Quali volte e quali gradinate restassero in piedi dopo i crolli non è documentato: è uno schema, uguale in tutte le tavole. Le misure del fondo della valle (circa 310 per 240 metri) sono approssimate. La data del crollo del lato sud è incerta (847, 1349 o un processo lungo), come quella dell’ultimo combattimento fra gladiatori.',      // A 1–4, B 5–11, SCHEDE.colosseo, dossier colosseo-pubblico-palco §§2–3
+  fonte:'Svetonio (Tito 7, Domiziano 4), Marziale (Spettacoli 24), Cassio Dione (LXVI 25 e LXXVIII 25), Teodoreto (Storia ecclesiastica V 26) e Cassiodoro (Variae V 42). Lanciani, Colagrossi, Alföldy, Platner e Ashby, Beste e Rea, G. Ville, Rea (1993), Panella (Lexicon Topographicum, Meta Sudans), Parco archeologico del Colosseo, Dizionario Biografico degli Italiani, Ministero della Cultura e Sovrintendenza Capitolina (via dell’Impero, scavi dei fori). Le immagini sono ricostruzioni calcolate al computer con Blender, con superfici fotografiche di Poly Haven (CC0): non sono fotografie. La forma dell’edificio segue le sue misure. La forma del terreno, i colori, gli alberi, le case attorno, i poderi, le persone, le navi, i ripari, le macerie e le strade sono indicativi; le statue negli archi sono figure generiche. Le vesti del pubblico seguono le regole che Svetonio attribuisce ad Augusto (Augusto 44), un secolo prima del Colosseo: cittadini in toga davanti, vesti scure e donne in alto. A nord, ai piedi dell’Oppio, correva un lungo portico di mattoni (G. Schingo, in Rota Colisei, 2002): qui non è disegnato. La valle di oggi segue la pianta di OpenStreetMap e sette fotografie dal drone di Kasa Fue (Wikimedia Commons, 2021). Quali volte e quali gradinate restassero in piedi dopo i crolli non è documentato: è uno schema, uguale in tutte le tavole. Le misure del fondo della valle (circa 310 per 240 metri) sono approssimate. La data del crollo del lato sud è incerta (847, 1349 o un processo lungo), come quella dell’ultimo combattimento fra gladiatori.',      // A 1–4, B 5–11, SCHEDE.colosseo, dossier colosseo-pubblico-palco §§2–3
   foto:{src:'img/infografiche/colosseo-oggi.jpg',sotto:'Fotografia · Da sud',autore:'Aeroshot.it',licenza:'CC BY-SA 4.0',
     alt:'Il Colosseo dall’alto, da sud: davanti il lato più basso, in fondo l’anello esterno intero, a destra lo sperone di mattoni.',
     pagina:'https://commons.wikimedia.org/wiki/File:Foto_aerea_del_Colosseo.jpg'},
@@ -7664,9 +7720,9 @@ var COLOSSEO={
     ['Il pubblico','Chi siede vicino all’arena?','I posti seguono il rango: i senatori sul podio, poi i cavalieri, il popolo, le donne sul legno sotto il portico e circa 5.000 persone in piedi sul suo tetto.','Le sedute stimate sono circa 45.000. La divisione viene dalle regole di Augusto; per Beste e Rea la plebe sedeva sul legno. Il palco imperiale era a nord per alcuni studiosi, a sud per altri.',12,[['pubblico2',.5,.5,0]],null,'pubblico'],      // SCHEDE.colosseo, Hülsen in Platner e Ashby, Beste e Rea 2022, dossier §§2–3 e colosseo-pubblico-palco §§3-4, SCHEDE.colosso 128
     ['217–223','Il fulmine e i restauri','Nel 217 un fulmine incendia la parte alta: per Cassio Dione non la spengono né gli acquedotti né un temporale violento. Elagabalo e Alessandro Severo restaurano, e nel 222-223 i giochi tornano.','Non conosciamo l’estensione esatta dei danni. Impalcature e gru sono uno schema.',13,[['fulm0',.5,.5,0],['fulmine',.5,.5,0,.34],['rez',.5,.5,0,.55]],null,[['fulmine',0,.55,0],['cantiere',.55,1,2]]],      // SCHEDE.colosseo, voce 217, dossier §§2.1 e 2.2, Cassio Dione LXXVIII 25; dossier colosseo-pubblico-palco §2.1 (Beste e Rea, pp. 6-7; Platner e Ashby, Girolamo)
     ['Dal 96 al 315','Che cosa c’era fuori','Accanto all’anfiteatro: la Meta Sudans, la fontana finita sotto Domiziano; il Colosso del Sole, portato qui da Adriano; l’arco di Costantino.','Il nome «Colosseo» viene dalla statua, alta circa 35 metri, e compare solo verso l’anno 1000. Adriano la spostò senza smontarla, dice la Historia Augusta, con ventiquattro elefanti. L’aspetto della statua, la slitta, gli elefanti, le persone e le case sono uno schema.',13,null,null,'fuori'],      // SCHEDE.colosso, metasudans, arcocostantino; Historia Augusta, Adriano 19, 12 («elephantos viginti quattuor», letto il 25 dicembre 2026)
-    ['V secolo','I gladiatori e il monaco','Un murmillone combatte contro un reziario. Secondo Teodoreto il monaco Telemaco scende nello stadio per separare due gladiatori, e il pubblico lo lapida. Allora Onorio proibisce i combattimenti.','Teodoreto non dà l’anno (il 404 è una data moderna) e dice «stadio», non Colosseo. Per G. Ville i gladiatori finiscono fra il 434 e il 438. Coppia, armi e gesto del monaco sono immaginati.',17,[['arena_gl',.5,.5,0]],null,[['glad',0,.441,0],['tele',.441,1,0]]],      // Beste e Rea; dossier §2 (gladiatori fino al 434-438); scene-21.md §Colosseo; Teodoreto, Storia ecclesiastica V 26 (traduzione inglese del 1892); Ville 1960; Beste e Rea; iscrizione di Lampadio (terremoto del 443)
+    ['V secolo','I gladiatori e il monaco','Un reziario, con la rete e il tridente, affronta un avversario con l’elmo chiuso e lo scudo lungo. Secondo Teodoreto il monaco Telemaco scende nello stadio per separare due gladiatori, e il pubblico lo lapida. Allora Onorio proibisce i combattimenti.','Teodoreto non dà l’anno (il 404 è una data moderna) e dice «stadio», non Colosseo. Per G. Ville i gladiatori finiscono fra il 434 e il 438. Le armi seguono il mosaico Borghese; volti, coppia e gesto del monaco sono immaginati.',17,[['arena_gl',.5,.5,0]],null,[['glad',0,.441,0],['tele',.441,1,0]]],      // Beste e Rea; dossier §2 (gladiatori fino al 434-438); scene-21.md §Colosseo; Teodoreto, Storia ecclesiastica V 26 (traduzione inglese del 1892); Ville 1960; Beste e Rea; iscrizione di Lampadio (terremoto del 443)
     ['523','Le ultime cacce documentate','Senza gladiatori restano le cacce: uno salta la belva con un legno, un altro gira al riparo di una porta a quattro lati, un terzo sta dietro un muro di canne.','Cassiodoro (Variae V 42) descrive le cacce sotto Teodorico. Quanti fossero gli spettatori non si sa. Specie, vesti e misure sono uno schema.',10,[['arena_sf1',.5,.5,0]],null,'cacce'],      // TAPPE 493, EVENTI.teodorico493, SCHEDE.colosseo 523, Cassiodoro, Variae V 42
-    ['VI–IX secolo','Si abita al Colosseo','Dove sono state tolte le lastre di travertino sorgono ripari, stalle e recinti. Almeno dal IX secolo qui si abita stabilmente. L’anello esterno è ancora in piedi: 80 arcate.','I ripari e la loro posizione sono indicativi, come la terra e l’erba nell’arena.',11,[['abitato',.5,.74,1.1],['abitv',.5,.5,0,.3]],'arcate0','abita'],      // SCHEDE.colosseo, voci fine del VI secolo e VI–IX secolo, scavi del Parco
+    ['VI–IX secolo','Si abita al Colosseo','Dove sono state tolte le lastre di travertino sorgono ripari, stalle e recinti. Almeno dal IX secolo qui si abita stabilmente. L’anello esterno è ancora in piedi: 80 arcate.','I ripari e la loro posizione sono indicativi, come l’erba nell’arena e gli orti attorno.',11,[['abitato',.5,.74,1.1],['abitv',.5,.5,0,.3]],'arcate0','abita'],      // SCHEDE.colosseo, voci fine del VI secolo e VI–IX secolo, scavi del Parco
     ['847 e 1349','Cade il lato sud','Il lato sud non cadde in un giorno: i crolli iniziano già fra il VI e il VII secolo. Alla fine restano in piedi 33 arcate su 80, quelle a nord.','Beste e Rea pensano al terremoto dell’847; la data tradizionale è il 1349, ma la lettera di Petrarca non nomina il Colosseo. Nel 1993 Rea pensava invece a uno smontaggio ordinato, a più riprese, prima del XII secolo. La data resta incerta.',10,[['crl0',.5,.55,0],['crl1',.5,.55,0,.29],['crl2',.5,.55,0,.36],['crl3',.5,.55,0,.43],['crollo',.5,.55,0,.5]],'arcate1','crollo'],      // B 6, 11, Colagrossi pp. 163–164, SCHEDE.colosseo, TAPPE 852, EVENTI.leonina852; Beste e Rea (33 arcate su 80)
     ['1130','La fortezza dei Frangipane','Dal 1130 circa il Colosseo è una fortezza dei Frangipane. Murano undici arcate sui due piani bassi, alzano una torre accanto all’ingresso est e un camminamento di legno per le guardie in cima al lato sud.','Dal plastico del Parco archeologico del Colosseo (consulenza di Rossella Rea e Alessandro Delfino). Le date vanno dalla fine dell’XI secolo al 1133. Un documento del 1244 parla di un palazzo esterno, forse la torre. Misure, colori, strada e persone sono uno schema.',14,[['frz0',.5,.5,0],['frz1',.5,.5,0,.12],['frz2',.5,.5,0,.27],['frz3',.5,.5,0,.41],['frv',.5,.5,0,.56]],null,[['forte',0,.56,0],['guardie',.56,1,4]]],      // dossier ricerca-26.md §1: scheda del Parco letta, plastico guardato, Rea 1993 pp. 85-86; Colagrossi pp. 149-154
     ['1362–1703','La cava','Per secoli il Colosseo è una cava di travertino. Nel 1452 un solo appaltatore ne porta via 2.522 carri in nove mesi.','Gru, attrezzi, vesti e carri sono uno schema.',11,[['cava2',.5,.5,0],['cavab',.5,.5,0,.1]],'arcate','cava'],      // B 7, Colagrossi pp. 221–222, Lanciani p. 375
@@ -8537,7 +8593,7 @@ var ABITARE={
   sotto:'Dove dormiva chi viveva a Roma?',      // 00.S1 · M idea
   invito:'Guarda le case in undici quadri',      // 00.I1 · M idea e quadri 1–10
   schema:'Figure, arredi, colori e pavimenti schematici',      // 00.D1 · M avvertenze grafiche, quadri 2–9
-  fonte:'Le immagini sono ricostruzioni calcolate al computer con Blender, con superfici fotografiche di Poly Haven (CC0): non sono fotografie. L’ordine delle stanze viene da Vitruvio e dalle case di Pompei; misure, colori, arredi, carri, macchie sui muri, vetri e imposte alle finestre, persone sono ipotesi. Notitia e Curiosum, totali finali. Sommando le regioni della Notitia si ottengono 44.300 insulae e 1.681 domus. Platner e Ashby, Storey (solo il riassunto).',      // 01.F1, 01.F2, 01.F3 · A48 / A33–50, somme verificate / A53 e A144
+  fonte:'Le immagini sono ricostruzioni calcolate al computer con Blender, con superfici fotografiche di Poly Haven (CC0): non sono fotografie. L’ordine delle stanze viene da Vitruvio e dalle case di Pompei; misure, colori, arredi, banchi e fontane di strada, carri, macchie sui muri, vetri e imposte alle finestre, persone sono ipotesi. Notitia e Curiosum, totali finali. Sommando le regioni della Notitia si ottengono 44.300 insulae e 1.681 domus. Platner e Ashby, Storey (solo il riassunto).',      // 01.F1, 01.F2, 01.F3 · A48 / A33–50, somme verificate / A53 e A144
   quadri:[
     {durata:10,
         epoca:'IV secolo',      // 01.E1 · A27–29
@@ -8585,7 +8641,7 @@ var ABITARE={
         titolo:'Quanto costa abitarci?',      // 05.T1 · A67, Giovenale III 223–225
         corpo:'Un amico di Gellio dice che le case di Roma rendono molto, ma bruciano spesso. Con un anno d’affitto a Roma, scherza Giovenale, a Frosinone si compra una casa.',      // 05.C1, 05.C2 · A68, Gellio XV 1, 2–3 / A67, Giovenale III 223–225
         nota:'Giovenale scrive: «Il tuo terzo piano già fuma, e tu non lo sai».',      // 05.N1 · A135, traduzione del fascicolo, Giovenale III 199–200
-        fonte:'Gellio, XV, 1, 2–3. Giovenale, Satira III, 193–202 e 223–225.',      // 05.F1, 05.F2 · A68 / A63–64 e A67
+        fonte:'Gellio, XV, 1, 2–3. Giovenale, Satira III, 193–202 e 223–225: c’è chi chiede acqua e chi porta via le sue cose. Quanti scappano, e da dove, è un’ipotesi.',      // 05.F1, 05.F2 · A68 / A63–64 e A67
       nomi:[
           'Puntello',      // 05.L1 · A63
           'Crepa'      // 05.L2 · A63
@@ -8619,7 +8675,7 @@ var ABITARE={
         titolo:'Che cosa resta della domus?',
         corpo:'Davanti alla stazione Termini c’era una grande casa con le sue terme. Verso il 500 le terme si spengono e la parte ricca viene riempita di terra. Si vive ancora solo nelle stanze più piccole, forse quelle dei servi.',      // Meneghini 1999, pp. 172-175
         nota:'Altrove si continua a rinnovare la casa. Sull’Aventino, all’inizio del VII secolo, si rifà il pavimento di una domus.',      // 08.N1, 08.N2 · A168, Augenti, p. 105
-        fonte:'Roberto Meneghini, «Edilizia pubblica e privata nella Roma altomedievale», 1999, pp. 171–175 e pianta a fig. 1, ridisegnata: altezza dei muri, colori, arredi e persone sono ipotesi. Giulia Peresso, pp. 57–58; Andrea Augenti, p. 105. Pianta di oggi: © OpenStreetMap contributors; lungo la facciata il punto della casa è approssimativo.',
+        fonte:'Roberto Meneghini, «Edilizia pubblica e privata nella Roma altomedievale», 1999, pp. 171–175 e pianta a fig. 1, ridisegnata: altezza dei muri, colori, arredi, carro, legna e persone sono ipotesi. Giulia Peresso, pp. 57–58; Andrea Augenti, p. 105. Pianta di oggi: © OpenStreetMap contributors; lungo la facciata il punto della casa è approssimativo.',
         fasi:['Oggi','II–IV secolo','Verso il 500','VI secolo'],
       nomi:['La casa','Le terme','Riempita di terra','Un muro nuovo','Qui si vive ancora','Forse una stalla','Facciata della stazione di oggi']},
     {durata:15,
@@ -8655,11 +8711,12 @@ var ABITARE={
    Le tavole sono schemi: le stanze seguono la pianta (Vitruvio VI 3 e 5, Smith, case di Pompei); colori, arredi e persone sono ipotesi. VS sono le inquadrature di case.js: la camera e' ortogonale,
    quindi un punto del mondo (x,y,z) cade nel punto dell'immagine che pr() calcola, e i cartellini restano agganciati ai luoghi. */
 function disegnaAbitare(svg,S,W,H){
+  var pr=MOTORE_GENTE.pr, GENTE_ALTO=MOTORE_GENTE.GENTE_ALTO, Prj=MOTORE_GENTE.Prj, ombraDi=MOTORE_GENTE.ombraDi, Folla=MOTORE_GENTE.Folla;      // il motore della gente è comune (vedi MOTORE_GENTE)
   var Q=ABITARE.quadri, D=el('defs',{},svg), vino='#782236', oro='#b9813c', verde='#346661', avorio='#fff4d7', i, j;
   var oriz=W/H>=1.15, basso=oriz&&H<420, sm=basso||!oriz, strip=basso?18:oriz?30:25, SB=[0,0,W,H-strip], yF=SB[3];
   var VS={dom:{cx:1,cz:-1,w:62,el:50,y:2.2,a:.5}, ins:{cx:8,cz:0,w:41,el:13,y:9.2,a:.28}, tet:{cx:1.6,cz:0,w:25,el:14,y:14.9,a:.28}, fuo:{cx:4,cz:0,w:45,el:13,y:8.8,a:.28}, alt:{cx:0,cz:0,w:52,el:7,y:9.6,a:.32},
     gra:{cx:2,cz:-2,w:86,el:38,y:2,a:.3}, cnt:{cx:1,cz:-1,w:74,el:22,y:5.5,a:.2}, tra:{cx:5,cz:-5.5,w:40,el:46,y:2,a:.5}, ner:{cx:3,cz:-1,w:46,el:30,y:3.4,a:.38}, con:{cx:8,cz:-3,w:74,el:32,y:5,a:.28}};
-  function pr(v,x,y,z){ var c=Math.cos(v.a), s=Math.sin(v.a), X=x*c+z*s, Z=-x*s+z*c, E=v.el*Math.PI/180; return [.5+(X-v.cx)/v.w,.5-((y-v.y)*Math.cos(E)-(Z-v.cz)*Math.sin(E))/(v.w*(v.r||2/3))]; }
+
   var cp=el('clipPath',{id:'ig-ab-clip'},D); el('rect',{x:0,y:0,width:W,height:r1(SB[3]),rx:5},cp);
   var sc=el('g',{'clip-path':'url(#ig-ab-clip)'},svg), IM='case/';
   function gruppo(p,tr){ return el('g',tr?{transform:tr}:{},p); }
@@ -8702,33 +8759,114 @@ function disegnaAbitare(svg,S,W,H){
         for(var n in o.sol||{}){ var u=o.sol[n]; L[n].g.style.display=u>=1?'none':''; L[n].z.setAttribute('transform','translate(0 '+r1(-u*SB[3]*.3)+')'); L[n].g.style.opacity=r1((1-lisc((u-.3)/.7))*100)/100; }
         for(var m in o.op||{}) L[m].g.style.opacity=r1(o.op[m]*100)/100; }}; }
   /* la vita dentro le tavole: persone ritagliate che camminano, fumo, acqua, colombe, secchio. Con «riduci movimento» non si crea niente */
-  var GENTE_ALTO=[1,.93,.99,.65];
+
   /* il sole delle tavole rese in Blender: da qui le ombre dei passanti */ C1.so=[-.62,.46,.74]; CQ.so=[-.62,.38,.80]; C3.so=[-.62,.38,.80]; C4.so=[-.62,.38,.80]; C5.so=[-.62,.38,.80]; C6.so=[-.58,.66,.56]; C7.so=[-.60,.55,.64]; C9.so=[-.60,.50,.66];
-  function ombraDi(cam){ var s=cam.so; if(!s) return null; var x=-s[0]/s[1], z=s[2]/s[1]*Math.sin(cam.el*Math.PI/180); return [r1(-Math.atan2(z,x)*180/Math.PI),r1(Math.hypot(z,x)/1.7*100)/100]; }
-  function Prj(q,cam,zr,ks){ var ppm=(q.p(1,0)[0]-q.p(0,0)[0])/cam.w; if(ks==null) ks=.03; return {om:ombraDi(cam),k:ppm/80,ppm:ppm,sc:function(z){ return 1+(z-zr)*ks; },P:function(x,y,z){ var a=pr(cam,x,y,z); return q.p(a[0],a[1]); }}; }
-  /* 30 dicembre 2026, visto dall'utente: la gente per strada correva (fino a 6 metri al secondo). Qui ogni percorso si rifà al passo: chi si ferma arriva e riparte agli stessi istanti di prima, chi passa è già per strada
-     quando il quadro si apre, ognuno a un punto diverso del suo cammino. I luoghi non cambiano, solo i tempi. Prova: src/collaudo/passo-gente.mjs */
-  function alPasso(rotte){ var D=0; rotte.forEach(function(r){ D=Math.max(D,r.s[r.s.length-1][1]); });
-    return rotte.map(function(r,i){ var v=[1.32,1.22,1.27,1.3][r.t]*(1+((i*3)%5-2)*.035)/1000, lungo=function(q){ return q.length>6?Math.hypot(q[4]-q[2],q[5]-q[3]):0; }, s=r.s.map(function(q){ return q.slice(); }), du, a=-1, j, t, tot=0, o={};
-      if(!s.some(function(q){ return lungo(q)/(q[1]-q[0])>.00150; })) return r;
-      du=s.map(function(q,k){ if(q.length<7&&a<0) a=k; var d=Math.max(q[1]-q[0],lungo(q)/v); tot+=d; return d; });
-      t=a<0?D/2-tot*(r.qui!=null?r.qui:.12+.76*((i*.618+.35)%1)):s[a][0]; for(j=a-1;j>=0;j--) t-=du[j];
-      s.forEach(function(q,k){ q[0]=t; t+=du[k]; q[1]=t; });
-      for(j in r) o[j]=r[j]; o.s=s; return o; }); }
-  function Folla(par,pj,rotte){ rotte=alPasso(rotte);
-    var F=rotte.map(function(r){ var lun=!r.y&&pj.om, om=el('ellipse',lun?{fill:'url(#ig-ab-omb)',cx:98,cy:0,rx:108,ry:10}:{fill:'rgba(70,45,25,.22)'},par), sv=el('svg',{overflow:'hidden',width:1,height:1},par), im=el('image',{x:0,y:0,width:1920,height:2944,preserveAspectRatio:'none'},sv), pp=r.o?el('g',null,par):null; href(im,FIG); if(r.f) sv.style.filter=r.f;
-      if(pp){ if(r.o==='secchio'){forma(pp,'M-12 0H12L9 19H-9Z','#986340','#684029',2);forma(pp,'M-12 0Q0 -24 12 0M-10 12H10','none','#624a3a',2);} else if(r.o==='cesto'){ el('ellipse',{cx:0,cy:0,rx:13,ry:8,fill:'#a47a46'},pp); el('path',{d:'M-11 -2 Q0 -22 11 -2',fill:'none',stroke:'#7a5533','stroke-width':2.2},pp); } else { el('ellipse',{cx:0,cy:0,rx:9,ry:15,fill:'#b9733f'},pp); el('rect',{x:-3.5,y:-23,width:7,height:9,fill:'#a8693f'},pp); } }
-      return {r:r,om:om,lun:lun,sv:sv,pp:pp}; });
-    function figura(r,dt){ var s=r.s, i, q, t0=s[0][0], t1=s[s.length-1][1]; if(dt<t0||dt>=t1) return null; for(i=0;i<s.length;i++) if(dt<s[i][1]) break; q=s[i]; var cam=q.length>6, f=(dt-q[0])/(q[1]-q[0]), al=par===SC[4].gb?1:Math.min(1,(dt-t0)/700,(t1-dt)/700);
-      if(cam){ var x=lerp(q[2],q[4],f), z=lerp(q[3],q[5],f), cic=1.45*GENTE_ALTO[r.t], d=f*Math.hypot(q[4]-q[2],q[5]-q[3])+i*.7; return {x:x,z:z,dir:q[6],col:Math.floor(((d/cic)%1)*8),al:al}; }
-      var cc=q[5]; return {x:q[2],z:q[3],dir:q[4],col:cc[Math.floor((dt-q[0])/520)%cc.length],al:al}; }
-    return {passo:function(T){ F.forEach(function(o){ var f=figura(o.r,T);
-      if(!f){ o.sv.style.display='none'; o.om.style.display='none'; if(o.pp) o.pp.style.display='none'; return; }
-      var p=pj.P(f.x,o.r.y||0,f.z), m=pj.sc(f.z)*pj.k, row=f.dir*4+o.r.t; o.sv.style.display=''; o.om.style.display='';
-      o.sv.setAttribute('x',r1(p[0]-80*m)); o.sv.setAttribute('y',r1(p[1]-160*m)); o.sv.setAttribute('width',r1(160*m)); o.sv.setAttribute('height',r1(184*m)); o.sv.setAttribute('viewBox',(f.col*160)+' '+(row*184)+' 160 184'); o.sv.style.opacity=f.al<1?r1(f.al*100)/100:1;
-      if(o.lun) o.om.setAttribute('transform','translate('+r1(p[0])+' '+r1(p[1]-2*m)+') rotate('+pj.om[0]+') scale('+r1(m*pj.om[1]*100)/100+' '+r1(m*100)/100+')'); else { o.om.setAttribute('cx',r1(p[0]+8*m)); o.om.setAttribute('cy',r1(p[1]-1*m)); o.om.setAttribute('rx',r1(34*m)); o.om.setAttribute('ry',r1(9*m)); } o.om.style.opacity=f.al;
-      if(o.pp){ var d=f.dir===1?-1:1, bob=Math.sin(f.col/8*6.283*2)*1.4; o.pp.style.display=''; o.pp.style.opacity=f.al;
-        o.pp.setAttribute('transform',o.r.o==='secchio'||o.r.o==='cesto'?'translate('+r1(p[0]+d*20*m)+' '+r1(p[1]-62*m+bob*m)+') scale('+r1(m*100)/100+')':'translate('+r1(p[0]-d*8*m)+' '+r1(p[1]-148*m+bob*m)+') rotate('+(d*16)+') scale('+r1(m*100)/100+')'); } }); }}; }
+
+
+  /* chi si vede in ogni quadro. s: percorsi a tempi ([da,a,x0,z0,x1,z1,verso] cammina; [da,a,x,z,verso,[colonne]] sta fermo); p: percorsi a tappe (vedi tappe); verso 0 destra, 1 sinistra, 2 via da chi guarda, 3 verso chi guarda; colonne 0-7 passi, 8 fermo, 9 parla, 10 paga, 11 riceve, 20 grida, 21 indica in alto, 22 e 23 lavora.
+     y piano, t tipo, f tinta della veste, o cosa portata. Nell'incendio (q5) la scena è quella di Giovenale, Satira III, 198-202: chi chiede acqua, chi porta via le sue cose, chi all'ultimo piano non sa ancora niente. Prove: src/collaudo/passo-gente.mjs e percorsi-case.mjs */
+  var GENTE={
+   q1:[{t:0,f:'sepia(.3)',qui:.87,s:[[0,12000,-30,17.2,31,17.6,0]]},{t:1,f:'saturate(.75) brightness(.8)',qui:.84,s:[[1500,14000,32,18.2,-28,18,1]]},{t:2,o:'cesto',f:'saturate(1.2) brightness(.86)',qui:.81,s:[[3000,16000,-31,19.2,30,19,0]]},{t:0,f:'brightness(.88)',qui:.16,s:[[0,6000,20,16.8,-2,17,1],[6000,8000,-2,17,-2,16.8,2],[8000,14000,-2,16.8,-26,17,1]]},{t:3,qui:.6,s:[[4000,14000,-20,18.6,18,18.8,0]]},{t:1,o:'anfora',f:'saturate(.55) sepia(.2) brightness(.86)',qui:.7,s:[[2000,16000,28,20.2,-26,20,1]]},
+    {t:0,f:'brightness(.9)',gira:true,p:[[17,10,0,0,[9,8,8,9,9,8],16000]]},
+    {t:1,gira:true,p:[[18.3,10.2,0,1,[8,8,9,9,8,8],16000]]}],
+   q2:[
+      {t:0,f:'sepia(.35)',s:[[0,4000,-15,9.6,-6.4,8.3,0],[4000,4900,-6.4,8.3,-5.6,6.4,2],[4900,6300,-5.6,6.4,2,[9,8,9,9]],[6300,7700,-5.6,6.4,2,[10,10,10]],[7700,9100,-5.6,6.4,2,[11,11]],[9100,10000,-5.6,6.4,-6.4,8.3,3],[10000,15000,-6.4,8.3,-15,9.6,1]]},
+      {t:1,f:'hue-rotate(-12deg) saturate(.6) brightness(.92)',s:[[0,6800,16,10.2,6,9,1],[6800,7600,6,9,1.4,6.4,2],[7600,9000,1.4,6.4,2,[9,8,9]],[9000,10400,1.4,6.4,2,[10,10,10]],[10400,11800,1.4,6.4,2,[11,11]],[11800,15000,1.4,6.4,-2,8.9,1]]},
+      {t:3,f:'sepia(.35)',s:[[0,6800,17.4,10.5,7.1,9.3,1],[6800,7600,7.1,9.3,2.4,7.6,1],[7600,11800,2.4,7.6,1,[8,8,9,8]],[11800,15000,2.4,7.6,-.8,9.2,1]]},
+      {t:2,o:'cesto',f:'brightness(.8)',qui:.16,s:[[1200,15000,-15,11,16,10.7,0]]},
+      {t:0,f:'brightness(.86) sepia(.2)',qui:.6,s:[[0,14500,17,9.9,-14,10.1,1]]},
+      {t:1,o:'anfora',f:'saturate(.55) sepia(.2) brightness(.86)',qui:.26,s:[[2800,15000,-14,11.9,14,11.6,0]]},
+      {t:0,qui:.2,s:[[5200,15000,17,10.7,-12,10.9,1]]},
+      {t:2,f:'sepia(.5) brightness(.86)',qui:.14,s:[[6000,15000,17.8,10.8,-10.4,11,1]]},
+      {t:3,f:'brightness(.85)',qui:.77,s:[[7600,15000,-14,8.95,12,9.2,0]]},
+    {y:HG,t:1,f:'saturate(.75) brightness(.85)',dal:2100,inizio:800,gira:true,p:[[-3.2,1.45,0,2,[22,23],3640],[-5.8,2.3,0,1,[22,23],2080]]},
+    {y:HG,t:2,o:'cesto',dal:2100,inizio:2500,gira:true,p:[[4.9,3.6,0,1,[8,9],1560],[1.3,3.6,0,3,[8,9,9],1560]]},
+    {y:HG,t:3,dal:2100,gira:true,p:[[2.2,2.2,0,0,[8,9],1040],[5.2,2.2,0,1,[9,8],1040]]},
+    {y:HG+HP,t:0,f:'sepia(.25)',dal:2100,inizio:1200,gira:true,p:[[-5.2,3,0,0,[9,8,9],2600],[-2.3,3,0,1,[8,9],1560]]},
+    {y:HG+HP,t:1,f:'brightness(.9)',dal:2100,gira:true,p:[[3.5,1.75,0,2,[22,23],3640],[1.3,1.75,0,2,[22,23],2080]]},
+    {y:HG+2*HP,t:3,dal:2100,inizio:600,gira:true,p:[[-5.9,2.9,0,0,[8,9],1040],[-2,2.9,0,1,[9,8],1040]]},
+    {y:HG+2*HP,t:2,f:'brightness(.85)',dal:2100,inizio:1700,gira:true,p:[[3.6,1.75,0,2,[22,23],3120],[5.3,2.7,0,0,[8,9],1040],[1.4,2.9,0,3,[8,9],1560]]},
+    {y:HG+3*HP,t:1,f:'saturate(.55) sepia(.2) brightness(.86)',dal:2100,inizio:500,gira:true,p:[[-3.8,3.6,0,1,[22,23],2600],[-2.1,2.4,0,2,[22,23],2080]]},
+    {y:HG+3*HP,t:0,f:'sepia(.3)',dal:2100,inizio:1500,gira:true,p:[[2,2.8,0,3,[8,9],1560],[5,2.8,0,1,[8,9],1560]]},
+    {t:2,o:'anfora',dal:2500,inizio:3600,p:[[13,8.6],{scala:[0,4,.3]}]},
+    {t:1,f:'saturate(.75) brightness(.8)',dal:2500,inizio:2600,p:[{scala:[3,0,-.3]},[6.6,7.4],[-14,8.4]]}],
+   q3:[{y:HG+HP,t:0,f:'sepia(.25)',inizio:1200,gira:true,p:[[-5.2,3,0,0,[9,8,9],2600],[-2.3,3,0,1,[8,9],1560]]},
+    {y:HG+HP,t:1,f:'brightness(.9)',gira:true,p:[[3.5,1.75,0,2,[22,23],3640],[1.3,1.75,0,2,[22,23],2080]]},
+    {y:HG+2*HP,t:3,inizio:600,gira:true,p:[[-5.9,2.9,0,0,[8,9],1040],[-2,2.9,0,1,[9,8],1040]]},
+    {y:HG+2*HP,t:2,f:'brightness(.85)',inizio:1700,gira:true,p:[[3.6,1.75,0,2,[22,23],3120],[5.3,2.7,0,0,[8,9],1040],[1.4,2.9,0,3,[8,9],1560]]},
+    {y:HG+3*HP,t:1,f:'saturate(.55) sepia(.2) brightness(.86)',inizio:500,gira:true,p:[[-3.8,3.6,0,1,[22,23],2600],[-2.1,2.4,0,2,[22,23],2080]]},
+    {y:HG+3*HP,t:0,f:'sepia(.3)',inizio:1500,gira:true,p:[[2,2.8,0,3,[8,9],1560],[5,2.8,0,1,[8,9],1560]]},
+    {t:2,o:'anfora',inizio:1200,p:[{scala:[1,4,.3]}]},
+    {t:1,f:'saturate(.75) brightness(.8)',inizio:600,p:[{scala:[4,1,-.3]}]}],
+   q4:[{t:0,f:'sepia(.3)',s:[[0,5200,-19,8.6,-9.5,7.2,0],[5200,5900,-9.5,7.2,-8.6,6.75,2],[5900,7400,-8.6,6.75,2,[9,8,10,9]],[7400,9000,-8.6,6.75,2,[11,11,8]],[9000,15000,-8.6,6.75,6,8.8,0]]},{t:1,f:'saturate(.75) brightness(.8)',s:[[0,8200,19,9.4,9.2,7.4,1],[8200,9000,9.2,7.4,7.9,6.75,2],[9000,10600,7.9,6.75,2,[9,10,8]],[10600,12200,7.9,6.75,2,[11,11]],[12200,15000,7.9,6.75,-6,9,1]]},{t:2,o:'cesto',f:'brightness(.8)',qui:.34,s:[[1500,15000,-19,9.8,20,9.6,0]]},{t:3,f:'sepia(.35)',qui:.22,s:[[4000,15000,18,8.5,-16,8.2,1]]},{t:0,f:'brightness(.86)',qui:.18,s:[[0,15000,21,9.2,-12,9.4,1]]},{t:1,o:'anfora',f:'saturate(.55) sepia(.2) brightness(.86)',qui:.52,s:[[3500,15000,-18,10.2,18,10.3,0]]}],
+   q5:[{y:HG+3*HP,t:0,f:'sepia(.3)',inizio:900,gira:true,p:[[2,2.8,0,3,[8,9],1560],[5,2.8,0,1,[8,9],1560]]},
+    {y:HG+3*HP,t:1,f:'saturate(.55) sepia(.2) brightness(.86)',inizio:500,gira:true,p:[[3.6,1.45,0,2,[22,23],3640],[.9,1.7,0,2,[22,23],2080]]},
+    {t:0,corre:true,inizio:4300,p:[{scala:[1,0]},[10.4,7.4],[34,8.6]]},
+    {t:2,corre:true,o:'fagotto',f:'brightness(.85)',inizio:6800,p:[{scala:[3,0]},[10,8.4],[34,10]]},
+    {t:1,corre:true,inizio:1500,p:[{scala:[2,0]},[10.4,8],[34,9.4]]},
+    {t:3,corre:true,inizio:600,p:[{scala:[2,0]},[10,8],[34,9.6]]},
+    {t:1,corre:true,f:'saturate(.75) brightness(.8)',inizio:-1900,p:[{scala:[3,0]},[10.4,8],[34,9.4]]},
+    {t:2,corre:true,f:'brightness(.8)',o:'cesto',inizio:-5200,p:[{scala:[2,0]},[8.5,6.2],[10.4,8],[34,9.4]]},
+    {y:HG+HP,t:2,corre:true,f:'brightness(.8)',o:'cesto',p:[[3.6,1.6,0,2,[22,23],2600],[1.6,2.4,0,0,[20],780],[5.3,2.4],[5.35,1.3]]},
+    {y:HG,t:1,corre:true,f:'saturate(.55) sepia(.2) brightness(.86)',p:[[4.4,3.4,0,3,[20,21],2080],[1.4,2.4,0,2,[22,23],1560],[5.3,2.4],[5.35,1.3]]},
+    {y:HG,t:0,corre:true,f:'sepia(.25)',p:[[-4.6,3.8,0,3,[20,20,21],3120],[-1.7,2.2]]},
+    {t:2,corre:true,p:[[-4.1,2.2,0,3,[20],1040],[-4.1,6.2],[-26,8.2]]},
+    {t:1,corre:true,o:'fagotto',f:'brightness(.9)',p:[[4.1,3,0,2,[22,23],2080],[4.1,6.4],[-26,9.6]]},
+    {t:0,f:'sepia(.35)',p:[[13.6,9.4,0,1,[21,21,8,21,21,21],16000]]},
+    {t:1,p:[[15.2,10.6,0,1,[20,20,21,8],16000]]},
+    {t:2,o:'secchio',corre:true,f:'brightness(.92)',inizio:900,gira:true,p:[[13.4,3.4,0,2,[22,23],1560],[10.2,11],[-1.6,11.2,0,2,[20,20],1040],[10.2,11.2]]},
+    {t:0,o:'secchio',corre:true,f:'brightness(.86)',inizio:6100,gira:true,p:[[14.8,3.6,0,2,[22,23],1560],[11,12.2],[-4.4,12.4,0,2,[20,20],1040],[11,12.4]]}],
+   q6:[{t:0,f:'sepia(.15)',s:[[0,17000,-17,22.7,7.2,22.9,0]]},{t:1,f:'hue-rotate(20deg) saturate(.7) brightness(.95)',s:[[0,17000,21,23.8,-3,23.6,1]]},{t:2,o:'cesto',s:[[0,17000,16,21.8,-7.6,22,1]]},{dal:5100,t:0,f:'sepia(.3)',s:[[8400,12800,-7.4,1.5,7.2,1.5,0],[12800,17000,7.2,1.5,-6,1.5,1]]},{dal:5100,t:1,f:'hue-rotate(-12deg) saturate(.6) brightness(.92)',s:[[8800,17000,7,-12.5,-6.5,-12.5,1]]},{dal:5100,t:2,o:'cesto',f:'brightness(.8)',s:[[9500,12600,-6.6,7.9,-6.6,2.6,2],[12600,17000,-6.6,2.6,-6.6,7.9,3]]},{dal:5100,t:3,s:[[10000,14000,6.6,2.6,6.6,7.6,3],[14000,17000,6.6,7.6,6.6,3.2,2]]},
+    {t:1,dal:5100,gira:true,p:[[-6.4,-9.7,0,2,[22,23],3120],[-1.5,-9.7,0,2,[22,23],2600]]},
+    {t:2,dal:5100,f:'brightness(.85)',gira:true,p:[[-5.4,13.7,0,2,[22,23],2600],[-7.1,13.7,0,0,[9,8],1560]]}],
+   q7:[{t:0,f:'sepia(.25)',s:[[0,9000,-27,13.4,-14.2,13.5,0],[9000,17000,-14.2,13.5,-27,13.4,1]]},{t:1,f:'hue-rotate(-12deg) saturate(.6) brightness(.92)',s:[[0,8000,-12.4,-7.6,-21.6,-7.6,1],[8000,16000,-21.6,-7.6,-12.4,-7.6,0]]},{t:2,o:'cesto',s:[[2000,17000,3,17.4,24,17.5,0]]},{t:3,s:[[500,9500,-4,14.2,10,14.4,0]]},{t:1,f:'sepia(.55) brightness(.92)',s:[[3000,10000,20,6.8,6,6.6,1]]},
+    {t:0,f:'sepia(.3)',gira:true,p:[[12.3,12.8,0,1,[9,8,8,9,9,8],16000]]},
+    {t:0,f:'brightness(.88)',gira:true,p:[[11,12.6,0,0,[8,8,9,9,8,8],16000]]},
+    {t:3,gira:true,p:[[23.6,10.8,0,1,[8,9],1040],[19.8,10.6,0,0,[9,8],1040]]}],
+   q9:[{t:1,f:'sepia(.55) brightness(.92)',s:[[0,3600,-3.4,-2.6,5.4,-.9,0],[3600,5200,5.4,-.9,0,[8,9,8]],[5200,9000,5.4,-.9,-3.4,-2.6,1]]},{t:0,f:'sepia(.35)',s:[[0,12000,44,6.4,27,2.5,1]]},{t:3,s:[[1200,5200,26.4,2.5,30.9,3,0],[5200,9000,30.9,3,34.6,6,0]]},
+    {t:2,o:'anfora',inizio:700,gira:true,p:[[20.6,-15.2,0,0,[22,23],2080],[20.4,-11.9,0,3,[8,9],1040]]},
+    {t:2,gira:true,p:[[13.7,-12.7,0,0,[22,23],4160],[15.4,-12.7,0,0,[22,23],3120]]},
+    {t:2,f:'brightness(.85)',inizio:1100,gira:true,p:[[35.9,14.65,0,1,[23,22],3640],[33.4,14.65,0,1,[22,23],3120]]},
+    {t:2,f:'saturate(.7)',inizio:400,gira:true,p:[[40.4,9.3,0,3,[8,9],2600],[42.8,9.3,0,3,[9,8],2080]]},
+    {t:2,f:'sepia(.25)',gira:true,p:[[37.2,-1.7,0,2,[22,23,22,23,8],16000]]},
+    {y:2.88,t:2,dal:2700,al:9900,inizio:600,gira:true,p:[[28.2,-10.3,0,0,[8,9,9],2600],[30.4,-9.2,0,1,[8,9],1560]]},
+    {y:2.88,t:3,dal:2700,al:9900,gira:true,p:[[31.4,-10.8,0,1,[9,8],1040],[28.4,-12.4,0,0,[8,9],1040]]},
+    {y:2.88,t:1,dal:2700,al:9900,gira:true,p:[[27.4,-18.3,0,2,[22,23],3640],[29.6,-18.3,0,2,[22,23],2600]]},
+    {t:1,dal:11700,gira:true,p:[[25.35,-4.5,0,2,[22,23],2600],[25.8,-3.6],[28.2,-3.6],[28.8,-5.4,0,0,[8,9],1040],[28.2,-3.6],[25.8,-3.6]]},
+    {t:2,dal:11700,o:'cesto',gira:true,p:[[29.4,-13.8,0,3,[8,9],1560],[29.4,-9.2,0,2,[22,23],1560]]}],
+   b1:[{t:0,f:'sepia(.3)',qui:.36,s:[[0,9000,-11,7.4,9,7.6,0],[9000,17000,9,7.6,20,6.8,0]]},{t:2,o:'cesto',f:'brightness(.8)',qui:.3,s:[[1500,15000,20,8.0,-10,8.6,1]]},{t:3,s:[[3000,9000,13.4,4,20,5.4,0],[9000,15000,20,5.4,13.4,4,1]]}],
+   b2:[{t:0,f:'sepia(.25)',gira:true,p:[[-.75,16.2,0,0,[9,8,8,9,9,8],16000]]},{t:1,f:'hue-rotate(-12deg) saturate(.6) brightness(.92)',gira:true,p:[[.55,16.2,0,1,[8,8,9,9,8,8],16000]]}],      // davanti alla porta: più in là la casa è appoggiata sul foglio e la gente camminerebbe nel vuoto
+   b3:[{t:1,f:'sepia(.55) brightness(.92)',s:[[2500,9000,-6.4,10.6,5.4,11.4,0],[9000,15000,5.4,11.4,-6.4,10.6,1]]}],
+   /* la casa di piazza dei Cinquecento (30 dicembre 2026: prima le persone erano dipinte ferme nelle tavole tm1-tm3): t1 la casa e le terme, t2 chi porta la terra e chi vive ancora nella casa piccola (y: sulla terra gettata, alta come nel plastico), t3 il ricovero. Quante sono e che cosa fanno è uno schema */
+   t1:[{t:0,f:'sepia(.15)',dal:5000,al:11250,gira:true,p:[[-4.67,-10.15,0,0,[9,8,8,9,9,8],16000]]},
+    {t:1,dal:5000,al:11250,gira:true,p:[[-3.31,-10.37,0,1,[8,9,9,8,8,9],16000]]},
+    {t:2,o:'cesto',dal:5000,al:11250,inizio:600,gira:true,p:[[-0.16,-10.69,0,1,[8,9],1560],[2.44,-11.13,0,2,[22,23],1560]]},
+    {t:1,f:'sepia(.55) brightness(.92)',dal:5000,al:11250,gira:true,p:[[2.06,-19.71,0,0,[8,9],1040],[3.58,-18.51,0,3,[9,8],1040]]},
+    {t:2,o:'anfora',f:'brightness(.85)',dal:5000,al:11250,inizio:300,gira:true,p:[[8.09,-4.45,0,2,[22,23],1040],[9.28,-2.77,0,3,[8,9],1040]]},
+    {t:1,f:'hue-rotate(-12deg) saturate(.6) brightness(.92)',dal:5000,al:11250,gira:true,p:[[12.3,-7.9,0,3,[9,8,9],16000]]},
+    {t:0,dal:5000,al:11250,inizio:1400,gira:true,p:[[-12.76,-1.36,0,0,[8,9],1040],[2.71,-3.75,0,1,[8,9],1040]]},
+    {t:2,f:'sepia(.25)',dal:5000,al:11250,gira:true,p:[[-9.93,-0.38,0,0,[9,8,8,9,8,9],16000]]},
+    {t:0,f:'saturate(.7) brightness(.95)',dal:5000,al:11250,gira:true,p:[[-8.63,-0.54,0,1,[8,9,9,8,9,8],16000]]},
+    {t:0,f:'brightness(.9)',dal:5000,al:11250,inizio:900,gira:true,p:[[-5.81,6.13,0,0,[8,9],1560],[-1.57,7.87,0,3,[9,8],1040]]},
+    {t:2,o:'cesto',f:'saturate(.7)',dal:5000,al:11250,gira:true,p:[[-12.11,13.19,0,0,[8,9],1040],[-9.72,16.12,0,3,[8,9],1040]]},
+    {t:0,f:'sepia(.3)',dal:5000,al:11250,gira:true,p:[[11.56,19.49,0,0,[8,9,9,8,8,9],16000]]},
+    {t:0,f:'brightness(.88)',dal:5000,al:11250,gira:true,p:[[12.87,19.33,0,1,[9,8,8,9,9,8],16000]]},
+    {t:2,o:'cesto',f:'brightness(.8)',dal:5000,al:11250,inizio:5200,p:[[-20.03,-2.99],[-21.44,16.56]]},
+    {t:1,f:'saturate(.55) sepia(.2) brightness(.86)',dal:5000,al:11250,inizio:1500,p:[[-20.9,16.56],[-19.06,-1.36]]}],
+   t2:[{t:2,y:1.7,su:true,o:'cesto',dal:11250,al:15650,inizio:700,gira:true,p:[[-5.62,-24.63,-0.43,3,[8,9],780],[-5.53,-23.7,-0.43],[-5.44,-22.77,-0.19],[-5.34,-21.84,-0.17],[-5.25,-20.91,-0.36],[-5.15,-19.98,0.07],[-5.06,-19.05,0.13,0,[22,23],1560],[-5.15,-19.98,0.07],[-5.25,-20.91,-0.36],[-5.34,-21.84,-0.17],[-5.44,-22.77,-0.19],[-5.53,-23.7,-0.43]]},
+    {t:2,y:1.7,su:true,f:'sepia(.3)',dal:11250,al:15650,gira:true,p:[[-3.82,-16.23,-0.39,1,[22,23,22,23],16000]]},
+    {t:2,y:1.7,su:true,f:'brightness(.85)',dal:11250,al:15650,gira:true,p:[[2.45,-18.7,-0.44,1,[23,22,23,22],16000]]},
+    {t:2,y:1.7,su:true,o:'cesto',f:'saturate(.7)',dal:11250,al:15650,inizio:1500,gira:true,p:[[-0.59,-18.93,-0.27,2,[22,23],1040],[-0.44,-17.92,0.24],[-0.29,-16.91,-0.06],[-0.13,-15.9,-0.24],[0.02,-14.89,-0.36],[0.17,-13.88,-0.23,3,[8,9],780],[0.02,-14.89,-0.36],[-0.13,-15.9,-0.24],[-0.29,-16.91,-0.06],[-0.44,-17.92,0.24]]},
+    {t:1,f:'sepia(.55) brightness(.92)',dal:11250,al:15650,gira:true,p:[[9.17,-2.77,0,0,[9,8,9],2080],[8.2,-4.61,0,2,[22,23],2080]]},
+    {t:2,f:'brightness(.85)',dal:11250,al:15650,inizio:400,gira:true,p:[[12.87,-0.71,0,0,[8,9],2080],[14.71,0.38,0,3,[9,8],1560]]},
+    {t:1,o:'anfora',f:'hue-rotate(-12deg) saturate(.6) brightness(.92)',dal:11250,al:15650,inizio:800,gira:true,p:[[15.26,3.75,0,2,[22,23],1040],[16.67,4.94,0,3,[8,9],1040]]},
+    {t:3,dal:11250,al:15650,gira:true,p:[[9.61,1.47,0,0,[8,9],1040],[11.02,2.77,0,1,[9,8],1040]]}],
+   t3:[{t:2,o:'cesto',f:'brightness(.85)',dal:15700,al:30000,gira:true,p:[[15.58,24.59,0,1,[22,23,22,23,8],16000]]},
+    {t:2,f:'sepia(.35)',dal:15700,al:30000,inizio:500,gira:true,p:[[10.48,19.38,0,0,[8,9],1560],[14.39,18.51,0,1,[9,8],1560]]}]
+  };
+  /* i pezzi della tavola che stanno davanti a chi è sulla scala (scale-strati.py: la profondità vera del plastico, istante per istante): «a» e «b» coprono le due metà della rampa che sale dalla strada, «c» le rampe in fondo, «d» quelle di facciata; chi sta più indietro è coperto anche dai ritagli dopo */
+  var SCALE_TAGLIO={q2:[.596875,.746875],q3:[.6475,.875],q5:[.525,.646875],q2_v:[.6925926,.9358025],q3_v:[.728395,1],q5_v:[.7049383,.8876543]};
+  function davanti(nome,q){ var t=SCALE_TAGLIO[nome+sfx], a=q.p(t[0],0), b=q.p(t[1],1); return function(par,quale){ return href(el('image',{x:r1(a[0]),y:r1(a[1]),width:r1(b[0]-a[0]),height:r1(b[1]-a[1]),preserveAspectRatio:'none'},par),'img/infografiche/case/scala'+nome.slice(1)+quale+sfx+'.webp'); }; }
   function Acqua(par,pj,x,y,z,r){ var g=el('g',null,par), an=[], dr=[], j; for(j=0;j<3;j++) an.push(el('ellipse',{fill:'none',stroke:'#eaf5f3','stroke-width':1.3},g)); for(j=0;j<5;j++) dr.push(el('circle',{fill:'#dff0ee'},g));
     return {passo:function(T){ var c=pj.P(x,y,z), R=r*pj.ppm; an.forEach(function(e,j2){ var f=((T/2400)+j2/3)%1; e.setAttribute('cx',r1(c[0])); e.setAttribute('cy',r1(c[1])); e.setAttribute('rx',r1(R*(.2+.7*f))); e.setAttribute('ry',r1(R*(.2+.7*f)*.26)); e.style.opacity=r1((1-f)*.75*100)/100; });
       dr.forEach(function(e,j2){ var f=((T/950)+j2/5)%1, o=pj.P(x+(j2-2)*.16*f,y+1.15+.95*Math.sin(f*Math.PI)-1.1*f,z); e.setAttribute('cx',r1(o[0])); e.setAttribute('cy',r1(o[1])); e.setAttribute('r',r1(Math.max(1.1,.05*pj.ppm))); e.style.opacity=r1((1-f*.5)*100)/100; }); }}; }
@@ -8756,31 +8894,20 @@ function disegnaAbitare(svg,S,W,H){
         sv.setAttribute('x',r1(p[0]-80*kS)); sv.setAttribute('y',r1(p[1]-160*kS)); sv.setAttribute('width',r1(160*kS)); sv.setAttribute('height',r1(h*kS)); sv.setAttribute('viewBox',(col*160)+' '+(row*184)+' 160 '+h); sv.style.opacity=al<1?r1(al*100)/100:1;
         om.setAttribute('cx',r1(p[0]+8*kS)); om.setAttribute('cy',r1(p[1]-1*kS)); om.setAttribute('rx',r1(34*kS)); om.setAttribute('ry',r1(9*kS)); om.style.opacity=al; }}; }
     /* i percorsi: [da,a,x0,z0,x1,z1,direzione] cammina; [da,a,x,z,direzione,[colonne]] sta (0 verso destra, 1 sinistra, 2 verso la bottega, 3 verso chi guarda); t tipo, f tinta della veste, o oggetto portato */
-    var ROTTE=[
-      {t:0,f:'sepia(.35)',s:[[0,4000,-15,9.6,-6.4,8.3,0],[4000,4900,-6.4,8.3,-5.6,6.4,2],[4900,6300,-5.6,6.4,2,[9,8,9,9]],[6300,7700,-5.6,6.4,2,[10,10,10]],[7700,9100,-5.6,6.4,2,[11,11]],[9100,10000,-5.6,6.4,-3.2,8.2,0],[10000,15000,-3.2,8.2,6.5,9.7,0]]},
-      {t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,6800,16,10.2,6,9,1],[6800,7600,6,9,1.4,6.4,2],[7600,9000,1.4,6.4,2,[9,8,9]],[9000,10400,1.4,6.4,2,[10,10,10]],[10400,11800,1.4,6.4,2,[11,11]],[11800,15000,1.4,6.4,-2,8.9,1]]},
-      {t:3,f:'hue-rotate(20deg) saturate(.8)',s:[[0,6800,17.4,10.5,7.1,9.3,1],[6800,7600,7.1,9.3,2.4,7.6,1],[7600,11800,2.4,7.6,1,[8]],[11800,15000,2.4,7.6,-.8,9.2,1]]},
-      {t:2,o:'cesto',f:'hue-rotate(25deg) saturate(.62)',qui:.16,s:[[1200,15000,-15,11,16,10.7,0]]},
-      {t:0,f:'brightness(.86) sepia(.2)',qui:.6,s:[[0,14500,17,9.9,-14,10.1,1]]},
-      {t:1,o:'anfora',f:'saturate(.42) brightness(.9)',qui:.26,s:[[2800,15000,-14,11.9,14,11.6,0]]},
-      {t:0,qui:.2,s:[[5200,15000,17,10.7,-12,10.9,1]]},
-      {t:2,f:'sepia(.5) brightness(.86)',qui:.14,s:[[6000,15000,17.8,10.8,-10.4,11,1]]},
-      {t:3,f:'hue-rotate(-25deg) saturate(.62)',qui:.77,s:[[7600,15000,-14,9.1,12,9.5,0]]}];
     var VCLI=[[[4900,6300,9],[6300,7700,10],[7700,9100,11]],[[7600,9000,9],[9000,10400,10],[10400,11800,11]]];
-    var vend=[sagoma(gV,2,true),sagoma(gV,0,true)], vpos=[[-6.7,3.2],[.2,3.2]];
+    var vend=[sagoma(gV,2,true),sagoma(gV,0,true)], vpos=[[-6.42,3.2],[.62,3.2]];      // 30 dicembre 2026, visto dall'utente («metà sul muro»): stavano a cavallo del pilastro
     function colV(i,T){ var w=VCLI[i], k; for(k=0;k<3;k++) if(T>=w[k][0]&&T<w[k][1]) return w[k][2]; return Math.floor(T/1900+i)%3===0?9:8; }
-    var pjQ={om:ombraDi(CQ),k:kS,sc:function(z){ return 1+(z-8)*.03; },P:function(x,y,z){ return punto(CQ,x,y,z,qA); }}, fl=POCO?null:Folla(gP,pjQ,ROTTE);
-    var fl2=POCO?null:Folla(gP,pjQ,[{y:HG,t:0,f:'sepia(.3)',s:[[2200,15000,-5.9,2.6,3,[9]]]},{y:HG,t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[3000,15000,4.5,2.8,3,[9]]]},{y:HG+HP,t:1,f:'sepia(.55) brightness(.92)',s:[[3600,15000,-3.4,2.6,3,[8]]]},{y:HG+2*HP,t:0,f:'sepia(.25)',s:[[4200,15000,1.6,2.6,3,[9]]]},{y:HG+3*HP,t:3,s:[[4800,15000,-2.6,2.6,3,[8]]]}]);
-    var fonte=POCO?null:Acqua(gs,{ppm:kS*80,P:function(x,y,z){ return punto(CQ,x,y,z,qA); }},14.6,.78,.4,1.4);
+    var pjQ={om:ombraDi(CQ),k:kS,sc:function(){ return 1; },apre:2500,scala:davanti('q2',qA),P:function(x,y,z){ return punto(CQ,x,y,z,qA); }}, fl=Folla(gP,pjQ,GENTE.q2);      // anche nella versione ferma: nelle tavole non c'è più nessuno dipinto
+    var fonte=Acqua(gs,{ppm:kS*80,P:function(x,y,z){ return punto(CQ,x,y,z,qA); }},14.6,.78,.4,1.4);
     function eticZ(t,l,x,y,z,da){ var a=pr(CQ,x,y,z), p=qA.p(a[0],a[1]), uf=POCO?0:.5, sf=lerp(1,sZ,uf), cx=lerp(C0[0],B0[0],uf), cy=lerp(C0[1],B0[1],uf), f=fum(svg,t,l); f._q=[(cx+sf*(p[0]-C0[0]))/SB[2],(cy+sf*(p[1]-C0[1]))/SB[3]]; f.metti(f._q); f._da=da; return f; }
     var et=[etic(Q[1].nomi[0],'sx',qA,CQ,-5.2,11.6,1,3000,7300),etic(Q[1].nomi[3],'dx',qA,CQ,vq?7.7:8.5,HG+HP*(vq?3.3:1.42),4.1,3700,7300),etic(Q[1].nomi[4],'dx',qA,CQ,14.6,1,.4,vq?1e9:4400,7300),
-      eticZ(Q[1].nomi[1],'sx',-3.9,2.95,1.2,9600),eticZ(Q[1].nomi[2],'sx',-6.9,.6,4.65,10400)]; et[3]._sotto=true; et[3].metti(et[3]._q); if(vq||basso){ et[4]._dy=vq?16:14; et[4].metti(et[4]._q); } if(vq) fuori(et[1],1,.2);      // sul telefono «Scala» sta sul tetto, fuori dalle rampe; «Cortile» si toglie, perché lì il cortile resta fuori dal disegno
+      eticZ(Q[1].nomi[1],'sx',-3.9,2.95,1.2,9600),vq?eticZ(Q[1].nomi[2],'dx',3.1,.95,2.1,10400):eticZ(Q[1].nomi[2],'sx',-6.9,.6,4.65,10400)]; et[3]._sotto=true; et[3].metti(et[3]._q); if(basso){ et[4]._dy=14; et[4].metti(et[4]._q); } if(vq) fuori(et[1],1,.2);      // sul telefono «Scala» sta sul tetto, fuori dalle rampe; «Cortile» si toglie, perché lì il cortile resta fuori dal disegno
     return {g:g,et:et,mostra:function(on){ if(on!==cur){ cur=on; g.setAttribute('display',on?'':'none'); } },
       passo:function(dt){ var T=POCO?9000:dt, u1=POCO?1:lisc((T-800)/1700), u2=POCO?0:.5*lisc((T-7400)/2600), s=lerp(1,sZ,u2), Pc=[lerp(C0[0],B0[0],u2),lerp(C0[1],B0[1],u2)];
         var tf='translate('+Pc[0].toFixed(2)+' '+Pc[1].toFixed(2)+') scale('+s.toFixed(5)+') translate('+(-C0[0]).toFixed(2)+' '+(-C0[1]).toFixed(2)+')'; gb.setAttribute('transform',tf); gs.setAttribute('transform',tf);
         qF.g.style.display=u1>=1?'none':''; qF.z.setAttribute('transform','translate(0 '+r1(-u1*SB[3]*.34)+')'); qF.g.style.opacity=r1((1-lisc((u1-.35)/.65))*100)/100;
         qZ.g.style.opacity=r1(lisc((u2-.7)/.3)*100)/100; qA.g.style.opacity=u2>=1?0:1;
-        if(fl){ fl.passo(T); fl2.passo(T); fonte.passo(T); }
+        fl.passo(T); fonte.passo(T);
         vend.forEach(function(v,i){ v.mostra(vpos[i][0],vpos[i][1],3,POCO?8:colV(i,T),1); }); }};
   })();
   /* quadro 10: le tre case intere, ciascuna nel suo riquadro: due sopra e una sotto. Le tavole sono ritagliate da 1400x800 (TG: angolo e misura del ritaglio), cosi' le persone camminano coi piedi a terra */
@@ -8792,22 +8919,23 @@ function disegnaAbitare(svg,S,W,H){
     var av=SB[3]-top-2*lab-gap-6, wm=(W-2*marg-gap)/2, h1=Math.min(wm/1.52,av*.53), h2=Math.min(av-h1,(W-2*marg)/2.05), w3=Math.min(W-2*marg,h2*2.05+24), y2=top+h1+lab+gap, giu=Math.max(0,(SB[3]-6-(y2+h2+lab))/2);
     [[marg,top+giu*.6,wm,h1],[marg+wm+gap,top+giu*.6,wm,h1],[(W-w3)/2,y2+giu,w3,h2]].forEach(function(R,i){ var t=TG[i], gr=el('g',{'class':'ig-f'},g), cp=el('clipPath',{id:'ig-ab-box'+i},D);
       el('rect',{x:r1(R[0]),y:r1(R[1]),width:r1(R[2]),height:r1(R[3]),rx:9},cp); el('rect',{x:r1(R[0]),y:r1(R[1]),width:r1(R[2]),height:r1(R[3]),rx:9,fill:'#fdfbf5',stroke:'#c4a98f','stroke-width':1.5},gr);
-      var gi=el('g',{'clip-path':'url(#ig-ab-box'+i+')'},gr), k=Math.min((R[2]-10)/t[2],(R[3]-8)/t[3]), wi=t[2]*k, hi=t[3]*k, X=R[0]+(R[2]-wi)/2, Y=R[1]+(R[3]-hi)/2;
+      var gi=el('g',{'clip-path':'url(#ig-ab-box'+i+')'},gr), ris=sm&&i===0?16:0, k=Math.min((R[2]-10-ris)/t[2],(R[3]-8)/t[3]), wi=t[2]*k, hi=t[3]*k, X=R[0]+ris+(R[2]-ris-wi)/2, Y=R[1]+(R[3]-hi)/2;
       href(el('image',{x:r1(X),y:r1(Y),width:r1(wi),height:r1(hi),preserveAspectRatio:'none'},gi),'img/infografiche/case/'+NOMI10[i]+'.webp');
-      if(!POCO){ var pj=Prj({p:function(fx,fy){ return [X+(fx*1400-t[0])*k,Y+(fy*800-t[1])*k]; }},Object.assign({so:[-.60,.50,.66]},CAM[i]),0), SM=[[.45,.14],[.5,.4],[.5,.12]][i]; if(i<2) vita.push(FumoPx(gi,X+SM[0]*wi,Y+SM[1]*hi,5*pj.ppm,.8*pj.ppm,4200+i*700));
-        var hb=10*Math.cos(CAM[i].el*Math.PI/180)*pj.ppm, bx0=R[0]+11, by1=R[1]+R[3]-8, mm=el('g',null,gr); el('path',{d:'M'+r1(bx0)+' '+r1(by1)+'V'+r1(by1-hb)+'M'+r1(bx0-4)+' '+r1(by1)+'H'+r1(bx0+4)+'M'+r1(bx0-4)+' '+r1(by1-hb)+'H'+r1(bx0+4),fill:'none',stroke:'#fdfbf5','stroke-width':4.5,'stroke-linecap':'round'},mm); el('path',{d:'M'+r1(bx0)+' '+r1(by1)+'V'+r1(by1-hb)+'M'+r1(bx0-4)+' '+r1(by1)+'H'+r1(bx0+4)+'M'+r1(bx0-4)+' '+r1(by1-hb)+'H'+r1(bx0+4),fill:'none',stroke:'#6b4330','stroke-width':1.8,'stroke-linecap':'round'},mm); var mt=tx(mm,bx0+8,by1-hb/2+4,'ig-ab-etichetta','10 m','start'); mt.style.fontSize=(corpo-.5)+'px'; mt.style.paintOrder='stroke'; mt.style.stroke='#fdfbf5'; mt.style.strokeWidth='3px';
-        if(i===0){ vita.push(Folla(gi,pj,[{t:0,f:'sepia(.3)',qui:.36,s:[[0,9000,-11,7.4,9,7.6,0],[9000,17000,9,7.6,20,6.8,0]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',qui:.3,s:[[1500,15000,20,7.2,-10,7.9,1]]},{t:3,s:[[3000,9000,13.4,4,20,5.4,0],[9000,15000,20,5.4,13.4,4,1]]}])); }
-        else if(i===1){ vita.push(Folla(gi,pj,[{t:0,f:'sepia(.25)',qui:.4,s:[[1200,12000,-14,17,2,17.1,0],[12000,17000,2,17.1,13,17,0]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',qui:.32,s:[[2500,16000,14,17,-13,17.05,1]]}])); }
-        else { vita.push(Folla(gi,pj,[{t:1,f:'sepia(.55) brightness(.92)',s:[[2500,9000,-6.4,10.6,5.4,11.4,0],[9000,15000,5.4,11.4,-6.4,10.6,1]]}])); } }
+      { var pj=Prj({p:function(fx,fy){ return [X+(fx*1400-t[0])*k,Y+(fy*800-t[1])*k]; }},Object.assign({so:[-.60,.50,.66]},CAM[i]),0), SM=[[.45,.14],[.5,.4],[.5,.12]][i]; if(i<2&&!POCO) vita.push(FumoPx(gi,X+SM[0]*wi,Y+SM[1]*hi,5*pj.ppm,.8*pj.ppm,4200+i*700));
+        var hb=10*Math.cos(CAM[i].el*Math.PI/180)*pj.ppm, bx0=R[0]+11, by1=R[1]+R[3]-8, mm=el('g',null,gr); el('path',{d:'M'+r1(bx0)+' '+r1(by1)+'V'+r1(by1-hb)+'M'+r1(bx0-4)+' '+r1(by1)+'H'+r1(bx0+4)+'M'+r1(bx0-4)+' '+r1(by1-hb)+'H'+r1(bx0+4),fill:'none',stroke:'#fdfbf5','stroke-width':4.5,'stroke-linecap':'round'},mm); el('path',{d:'M'+r1(bx0)+' '+r1(by1)+'V'+r1(by1-hb)+'M'+r1(bx0-4)+' '+r1(by1)+'H'+r1(bx0+4)+'M'+r1(bx0-4)+' '+r1(by1-hb)+'H'+r1(bx0+4),fill:'none',stroke:'#6b4330','stroke-width':1.8,'stroke-linecap':'round'},mm); var mt=tx(mm,i===1&&sm?bx0+8:bx0-5,i===1&&sm?by1-1:by1-hb-7,'ig-ab-etichetta','10 m','start'); mt.style.fontSize=(corpo-.5)+'px'; mt.style.paintOrder='stroke'; mt.style.stroke='#fdfbf5'; mt.style.strokeWidth='3px';
+        if(i===0){ vita.push(Folla(gi,pj,GENTE.b1)); }
+        else if(i===1){ vita.push(Folla(gi,pj,GENTE.b2)); }
+        else { vita.push(Folla(gi,pj,GENTE.b3)); } }
       var e=tx(gr,R[0]+R[2]/2,R[1]+R[3]+lab*.74,'ig-ab-etichetta',Q[9].nomi[i],'middle'); e.style.fontSize=corpo+'px'; bx.push(gr); });
     return {g:g,mostra:function(on){ if(on!==cur){ cur=on; g.setAttribute('display',on?'':'none'); } },passo:function(dt){ bx.forEach(function(b,i){ cls(b,'vis',POCO||dt>=300+i*1100); }); vita.forEach(function(v){ v.passo(dt); }); }};
   })();
   /* quadro 8 (25 dicembre 2026): la casa di piazza dei Cinquecento. Prima la pianta di oggi, che gira e si avvicina fino a combaciare con lo scavo; poi la stessa casa in tre momenti (src/plastico/case-b.js, camere uguali a CT) */
   var Q8=(function(){
-    var g=el('g',{display:'none'},sc), cur=-1, K=18.42, AN=38.1*Math.PI/180, F0=[119.4,80], dim=vq?[900,1125]:[1600,1066], CT=vq?{cx:0,cz:0,w:43,el:54,y:0,a:0,r:1125/900}:{cx:-8,cz:0,w:76,el:54,y:0,a:0,r:1066/1600};
+    var g=el('g',{display:'none'},sc), cur=-1, K=18.42, AN=38.1*Math.PI/180, F0=[119.4,80], dim=vq?[900,1125]:[1600,1066], CT=vq?{cx:0,cz:0,w:43,el:54,y:0,a:0,r:1125/900,so:[-.58,.66,.52]}:{cx:-8,cz:0,w:76,el:54,y:0,a:0,r:1066/1600,so:[-.58,.66,.52]};
     var TM=[1,2,3].map(function(n){ var q=quadroPl2(g,'case/tm'+n+sfx+'.webp',SB,vq?.58:.56,.5,0,dim[0],dim[1]); q.g.classList.remove('ig-f'); q.g.style.opacity=0; return q; });
     function pt(x,y,z){ var a=pr(CT,x,y,z); return TM[0].p(a[0],a[1]); }
     var ppm=(TM[0].p(1,0)[0]-TM[0].p(0,0)[0])/CT.w, sq=Math.sin(54*Math.PI/180), xF=(883-535)/K, CF=[0,0];
+    var g8=el('g',null,g), pj8={om:ombraDi(CT),k:ppm8()/80,ppm:ppm8(),sc:function(){ return 1; },P:pt}, vivi=[GENTE.t1,GENTE.t2,GENTE.t3].map(function(t){ return Folla(el('g',null,g8),pj8,t); }); function ppm8(){ return (TM[0].p(1,0)[0]-TM[0].p(0,0)[0])/CT.w; }
     /* la facciata di oggi sopra lo scavo */
     var fa=pt(xF,.1,-46), fb=pt(xF,.1,46), lf=el('g',null,g); lf.style.opacity=0; [['#FFF8E8',6],['#A32A20',2.6]].forEach(function(q){ el('path',{d:'M'+xy(fa)+'L'+xy(fb),fill:'none',stroke:q[0],'stroke-width':q[1],'stroke-dasharray':q[1]>4?'none':'14 7'},lf); });
     /* da punti della figura di Meneghini a metri sulla pianta di oggi: la verticale della figura è la facciata della stazione, che guarda a 38 gradi */
@@ -8825,27 +8953,31 @@ function disegnaAbitare(svg,S,W,H){
     var A=POCO?0:6600, B=11000, C=15400, et=POCO?[et8(N7[2],'dx',480,300,0,null,1.8),et8(N7[4],'dx',745,560,0),et8(N7[1],'sx',465,770,0)]:[et8(N7[0],'dx',455,370,A,B-200,.1),et8(N7[1],'sx',465,770,A+500,B-200,.1),et8(N7[6],'dx',883,vq?1010:930,A+1300,B-200,.1),et8(N7[2],'dx',480,300,B+700,C-200,1.8),et8(N7[3],'sx',678,500,B+1500,C-200,2.6),et8(N7[4],'dx',745,650,B+2300,C-200,.1),et8(N7[5],'sx',775,1088,C+900,null,.8)];
     if(vq&&!POCO) fuori(et[4],-1,.37);      // «Un muro nuovo» sul telefono: al bordo, sotto «Riempita di terra»
     return {g:g,et:et,fase:function(dt){ return POCO?2:dt<4600?0:dt<B?1:dt<C?2:3; },mostra:function(on){ if(on!==cur){ cur=on; g.setAttribute('display',on?'':'none'); } },
-      passo:function(dt){ var u=POCO?1:lisc((dt-3100)/1700), v=POCO?1:lisc((dt-4750)/650), o=[v,POCO?1:lisc((dt-B)/800),POCO?0:lisc((dt-C)/800)]; gm.style.display=v>=1?'none':''; gm.style.opacity=v<=0?1:Math.round((1-v)*200)/200; if(v<1){ var s=Math.exp(lerp(Math.log(s0),Math.log(ppm),u)); gm.setAttribute('transform','translate('+r1(lerp(hc[0],ZE[0],u))+' '+r1(lerp(hc[1],ZE[1],u))+') scale(1 '+lerp(1,sq,u).toFixed(4)+') rotate('+(-38.1*u).toFixed(2)+') scale('+s.toFixed(4)+') translate('+r1(-HC[0])+' '+r1(-HC[1])+')'); gc.style.opacity=dt<1500?r1((.75+.25*Math.sin(dt/160))*100)/100:1; }
+      passo:function(dt){ vivi.forEach(function(f){ f.passo(POCO?13000:dt); }); var u=POCO?1:lisc((dt-3100)/1700), v=POCO?1:lisc((dt-4750)/650), o=[v,POCO?1:lisc((dt-B)/800),POCO?0:lisc((dt-C)/800)]; gm.style.display=v>=1?'none':''; gm.style.opacity=v<=0?1:Math.round((1-v)*200)/200; if(v<1){ var s=Math.exp(lerp(Math.log(s0),Math.log(ppm),u)); gm.setAttribute('transform','translate('+r1(lerp(hc[0],ZE[0],u))+' '+r1(lerp(hc[1],ZE[1],u))+') scale(1 '+lerp(1,sq,u).toFixed(4)+') rotate('+(-38.1*u).toFixed(2)+') scale('+s.toFixed(4)+') translate('+r1(-HC[0])+' '+r1(-HC[1])+')'); gc.style.opacity=dt<1500?r1((.75+.25*Math.sin(dt/160))*100)/100:1; }
         TM.forEach(function(q,k){ q.g.style.opacity=k===0?1:Math.max(.01,Math.round(o[k]*200)/200); q.g.style.display=(k===0||o[k]>0||dt>[0,B,C][k]-2500)&&!(k<2&&o[k+1]>=1)?'':'none'; }); lf.style.opacity=POCO?1:r1(lisc((dt-4900)/900)*100)/100; cls(gl,'vis',!POCO&&dt<3200); cls(gh,'vis',!POCO&&dt<3200); cls(gz,'vis',!POCO&&dt>=3300&&dt<4700); }};
   })();
   var SC=[scena(['q1'],null,C1), null, scena(['q3aperta','q3tegole'],null,C3), scena(['q4'],null,C4), scena(['q5'],null,C5), scena(['q6aperta','q6chiusa','q6tetti'],'q6atrio',C6,C6Z), scena(['q7'],null,C7), null, scena(['q9nuda','q9chiusa','q9tetti'],'q9vicino',C9,C9Z)];
   /* quadro 9 (25 dicembre 2026): da vicino si alza anche il piano di sopra e si vede il pianterreno col focolare */
   var Q9T=POCO?null:tavQ('q9terra',SC[8].g), Q9P=POCO?null:tavQ('q9piano',SC[8].g); SC[8].g.appendChild(SC[8].gu); if(Q9T){ Q9T.g.style.display='none'; Q9P.g.style.display='none'; }
   function piano9(u){ if(!Q9T) return; var on=u>0; Q9T.g.style.display=on?'':'none'; Q9P.g.style.display=on&&u<1?'':'none'; if(!on) return; Q9P.z.setAttribute('transform','translate(0 '+r1(-u*SB[3]*.34)+')'); Q9P.g.style.opacity=r1((1-lisc((u-.35)/.65))*100)/100; }
+  /* i due limiti di legge (30 dicembre 2026, l'utente: «Queste due righe tratteggiate falle vedere meglio»): linee piene col bordo, alte quanto dice la legge (20,72 e 17,76 metri: 70 e 60 piedi), che si tracciano quando compare il loro cartellino */
+  var LIMITI=(function(){ var q=SC[3].q0, m=(q.p(1,0)[0]-q.p(0,0)[0])/C4.w, sp=Math.max(basso?3.4:4.4,.23*m), g=gruppo(SC[3].g), L=[[20.72,'#c4124a',2100],[17.76,'#f2a20c',5100]].map(function(o){ var a=pr(C4,-19.4,o[0],5.95), b=pr(C4,vq?15.6:19.4,o[0],5.95), pa=q.p(a[0],a[1]), pb=q.p(b[0],b[1]), d='M'+r1(pa[0])+' '+r1(pa[1])+'L'+r1(pb[0])+' '+r1(pb[1]), lu=Math.hypot(pb[0]-pa[0],pb[1]-pa[1])+2;
+      return {t:o[2],lu:lu,e:[['#2a1710',5,.75],['#fff6e0',2.8,1],[o[1],0,1]].map(function(k){ return el('path',{d:d,fill:'none',stroke:k[0],'stroke-width':r1(sp+k[1]),'stroke-opacity':k[2],'stroke-dasharray':r1(lu)},g); })}; });
+    return {passo:function(t){ L.forEach(function(o){ var u=POCO?1:lisc((t-o.t)/900); o.e.forEach(function(e){ e.setAttribute('stroke-dashoffset',r1(o.lu*(1-u))); e.style.display=u>0?'':'none'; }); }); }}; })();
   /* la vita nelle altre tavole */
   var VV=[];
-  if(!POCO){
-    var j1=Prj(SC[0].q0,C1,12), j3=Prj(SC[2].q0,C3,0), j4=Prj(SC[3].q0,C4,8), j5=Prj(SC[4].q0,C5,8), j7=Prj(SC[6].q0,C7,0), j9=Prj(SC[8].q0,C9,6,0);
-    var f1=Folla(SC[0].gb,j1,[{t:0,f:'sepia(.3)',qui:.87,s:[[0,12000,-30,17.2,31,17.6,0]]},{t:1,f:'hue-rotate(-30deg) saturate(.62)',qui:.84,s:[[1500,14000,32,18.2,-28,18,1]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',qui:.81,s:[[3000,16000,-31,19.2,30,19,0]]},{t:0,f:'brightness(.88)',qui:.16,s:[[0,6000,20,16.8,-2,17,1],[6000,8000,-2,17,-2,16.8,2],[8000,14000,-2,16.8,-26,17,1]]},{t:3,qui:.6,s:[[4000,14000,-20,18.6,18,18.8,0]]},{t:1,o:'anfora',f:'saturate(.42) brightness(.9)',qui:.7,s:[[2000,16000,28,20.2,-26,20,1]]}]);
-    var f4=Folla(SC[3].gb,j4,[{t:0,f:'sepia(.3)',s:[[0,5200,-19,8.6,-9.5,7.2,0],[5200,5900,-9.5,7.2,-8.6,6.5,2],[5900,7400,-8.6,6.5,2,[9,8,10,9]],[7400,9000,-8.6,6.5,2,[11,11,8]],[9000,15000,-8.6,6.5,6,8.8,0]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,8200,19,9.4,9.2,7.4,1],[8200,9000,9.2,7.4,7.9,6.5,2],[9000,10600,7.9,6.5,2,[9,10,8]],[10600,12200,7.9,6.5,2,[11,11]],[12200,15000,7.9,6.5,-6,9,1]]},{t:2,o:'cesto',f:'hue-rotate(25deg) saturate(.62)',qui:.34,s:[[1500,15000,-19,9.8,20,9.6,0]]},{t:3,f:'hue-rotate(20deg) saturate(.8)',qui:.22,s:[[4000,15000,18,8.5,-16,8.2,1]]},{t:0,f:'brightness(.86)',qui:.18,s:[[0,15000,21,9.2,-12,9.4,1]]},{t:1,o:'anfora',f:'saturate(.42) brightness(.9)',qui:.52,s:[[3500,15000,-18,10.2,18,10.3,0]]}]);
-    var f5=Folla(SC[4].gb,j5,[{t:0,o:'secchio',qui:.38,s:[[0,13000,-24,9.8,28,10.4,0]]},{t:1,qui:.16,s:[[0,13000,34,10.6,-25,10.2,1]]},{t:2,o:'secchio',qui:.85,s:[[0,13000,-32,11.4,24,11.2,0]]},{t:0,y:TOP-HP,s:[[0,14000,2.1,2.7,0,[8,9,8]]]}]);
-    var f9=Folla(SC[8].gu,j9,[{t:1,f:'sepia(.55) brightness(.92)',s:[[0,3600,-3.4,-2.6,5.4,-.9,0],[3600,5200,5.4,-.9,0,[8,9,8]],[5200,9000,5.4,-.9,-3.4,-2.6,1]]},{t:0,f:'sepia(.35)',s:[[0,12000,44,6.4,27,2.5,1]]},{t:3,s:[[1200,5200,26.4,2.5,30.9,3,0],[5200,9000,30.9,3,34.6,6,0]]}]);
-    var f7=Folla(SC[6].gb,j7,[{t:0,f:'sepia(.25)',s:[[0,9000,-27,9.8,-7.5,9.8,0],[9000,17000,-7.5,9.8,-27,9.8,1]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,8000,-12.4,-7.6,-21.6,-7.6,1],[8000,16000,-21.6,-7.6,-12.4,-7.6,0]]},{t:2,o:'cesto',s:[[2000,17000,3,17.4,24,17.5,0]]},{t:3,s:[[500,9500,-4,14.2,10,14.4,0]]},{t:1,f:'sepia(.55) brightness(.92)',s:[[3000,10000,20,6.8,6,6.6,1]]}]);
+  {
+    var j1=Prj(SC[0].q0,C1,12), j3=Object.assign(Prj(SC[2].q0,C3,0),{scala:davanti('q3',SC[2].q0)}), j4=Prj(SC[3].q0,C4,8), j5=Object.assign(Prj(SC[4].q0,C5,8),{scala:davanti('q5',SC[4].q0)}), j7=Prj(SC[6].q0,C7,0), j9=Prj(SC[8].q0,C9,6,0);
+    var f1=Folla(SC[0].gb,j1,GENTE.q1);
+    var f4=Folla(SC[3].gb,j4,GENTE.q4);
+    var f5=Folla(SC[4].gb,j5,GENTE.q5);
+    var f9=Folla(SC[8].gu,j9,GENTE.q9);
+    var f7=Folla(SC[6].gb,j7,GENTE.q7);
     var a2=Acqua(SC[6].gb,j7,-17,.86,-1,2.9), a3=Acqua(SC[6].gb,j7,16,.86,15,1.5);
     var cl=Colombe(SC[2].gb,j3,[[-4.5,TOP+2.72,-.5],[-1.5,TOP+2.92,.6],[1.8,TOP+2.82,-.2],[4.6,TOP+2.72,.4]],3.4,7.5), sc9=Secchio(SC[8].gu,j9,22.2,2.75,-15.6);
     /* 25 dicembre 2026 (l'utente: «gli omini che passano tra i muri»): ognuno resta nella sua stanza, fra il muro di sinistra o il tramezzo (x -1) e il parapetto (x 6), davanti ai mobili. I percorsi di tutti i quadri si provano con src/collaudo/percorsi-case.mjs */
-    var f3=Folla(SC[2].gb,j3,[{y:TOP-HP,t:0,f:'sepia(.3)',s:[[1800,6200,-3.1,2.9,-1.7,2.9,0],[6200,12000,-1.7,2.9,-3.1,2.9,1]]},{y:TOP-HP,t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[2400,7200,5,2.7,.7,2.7,1],[7200,12000,.7,2.7,5,2.7,0]]},{y:TOP-2*HP,t:0,f:'sepia(.25)',s:[[2000,6800,-5.9,2.7,-1.9,2.7,0],[6800,12000,-1.9,2.7,-5.9,2.7,1]]},{y:TOP-3*HP,t:2,o:'cesto',s:[[2800,7400,.7,2.7,5,2.7,0],[7400,12000,5,2.7,.7,2.7,1]]}]);
-    var j6=Prj(SC[5].q0,C6,0), f6=Folla(SC[5].gu,j6,[{t:0,f:'sepia(.3)',s:[[8400,12800,-7.4,1.5,7.2,1.5,0],[12800,17000,7.2,1.5,-6,1.5,1]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[8800,17000,7,-12.5,-6.5,-12.5,1]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',s:[[9500,12600,-6.6,7.9,-6.6,2.6,2],[12600,17000,-6.6,2.6,-6.6,7.9,3]]},{t:3,s:[[10000,14000,6.6,2.6,6.6,7.6,3],[14000,17000,6.6,7.6,6.6,3.2,2]]}]);
+    var f3=Folla(SC[2].gb.insertBefore(el('g',null,SC[2].gb),SC[2].L.q3tegole.g),j3,GENTE.q3);      // sotto le tegole, che si aprono; le colombe restano sopra
+    var j6=Prj(SC[5].q0,C6,0), f6=Folla(SC[5].gu,j6,GENTE.q6);
     VV[0]=f1; VV[2]={passo:function(T){ cl.passo(T); f3.passo(T); }}; VV[5]=f6; VV[3]=f4; VV[4]=f5; VV[6]={passo:function(T){ f7.passo(T); a2.passo(T); a3.passo(T); }}; VV[8]={passo:function(T){ f9.passo(T); sc9.passo(T); }};
   }
   var ET=[[],[],[],[],[],[],[],[],[],[]];
@@ -8860,9 +8992,9 @@ function disegnaAbitare(svg,S,W,H){
   ET[6]=[etic(Q[6].nomi[0],'sx',SC[6].q0,C7,-17,4.9,-1,2300),etic(Q[6].nomi[1],'dx',SC[6].q0,C7,18,11,-5,4600)];
   ET[7]=Q8.et;
   var tv9=POCO?SC[8].L.q9nuda:SC[8].qz, cm9=POCO?C9:C9Z;
-  ET[8]=[etic(Q[8].nomi[0],'dx',SC[8].L.q9nuda,C9,30.4,7.8,-8,POCO?1e9:900,2600),etic(Q[8].nomi[2],'sx',SC[8].L.q9nuda,C9,22.2,2.6,-15.6,3400,POCO?null:6800),etic(Q[8].nomi[5],'dx',SC[8].L.q9nuda,C9,27.4,2.4,14,4400,POCO?null:6800),
+  ET[8]=[etic(Q[8].nomi[0],'dx',SC[8].L.q9nuda,C9,30.4,7.8,-8,POCO?1e9:500,2000),etic(Q[8].nomi[2],'sx',SC[8].L.q9nuda,C9,22.2,2.6,-15.6,3400,POCO?null:6800),etic(Q[8].nomi[5],'dx',SC[8].L.q9nuda,C9,27.4,2.4,14,4400,POCO?null:6800),
     etic(Q[8].nomi[1],'dx',tv9,cm9,31.6,3.7,-17.6,8800,POCO?null:11000),etic(Q[8].nomi[3],'sx',tv9,cm9,20.9,1.6,-4.4,9600),etic(Q[8].nomi[4],'sx',tv9,cm9,23.97,.7,-3.7,POCO?1e9:13200)];
-  [[1,vq?.19:.1],[-1,.3],[1,.72],[1,.16],[-1,.62],[-1,.8]].forEach(function(o,i){ fuori(ET[8][i],o[0],o[1]); });
+  [[1,vq?.19:.1],[-1,.3],[1,vq?.6:.72],[1,.16],[-1,.62],[-1,.8]].forEach(function(o,i){ fuori(ET[8][i],o[0],o[1]); });
   ET[9]=[];
   /* i due numeri in cartigli, sul terreno davanti a ciascun tipo di casa */
   var gN=el('g',{'class':'ig-f'},svg), cw=Math.min(W*(oriz?.2:.3),basso?150:200), ch=Math.max(50,cw*(oriz?.42:.4));
@@ -8873,7 +9005,6 @@ function disegnaAbitare(svg,S,W,H){
   var gP=el('g',{'class':'ig-f ig-ab-pioggia'},sc), gocce=[], dz=SC[5].qz, R=0, rnd=function(){ R=(R*1664525+1013904223)>>>0; return R/4294967296; }; R=7;
   if(!POCO) for(i=0;i<70;i++){ var gx=-5+rnd()*10, gz=2.2+rnd()*5.4, a=pr(C6Z,gx,8.5,gz), b=pr(C6Z,gx,.35,gz), pa=dz.p(a[0],a[1]), pb=dz.p(b[0],b[1]); gocce.push({l:el('line',{},gP),ax:pa[0],ay:pa[1],bx:pb[0],by:pb[1],ph:rnd(),v:.0011+rnd()*.0006}); }
   /* il bagliore del forno acceso nel quadro dell'incendio */
-  grad(D,'ig-ab-omb',[[0,'#2a2018',.5],[.45,'#2a2018',.34],[1,'#2a2018',0]],{cx:'22%',cy:'50%',r:'78%'});
   var fg=grad(D,'ig-ab-bag',[[0,'#FFC060',.55],[.5,'#FF8A34',.22],[1,'#FF7A2A',0]],{cx:'50%',cy:'50%',r:'50%'}), bag=el('ellipse',{'class':'ig-cu-bag',fill:'url(#ig-ab-bag)'},SC[4].g), pB=SC[4].q0.p.apply(null,pr(C5,-6.2,1.4,-3));
   [['cx',pB[0]],['cy',pB[1]],['rx',W*.06],['ry',SB[3]*.09]].forEach(function(q){ bag.setAttribute(q[0],r1(q[1])); });
   /* Casa del Menandro, I 10, 4 (25 dicembre 2026, l'utente: «ricostruisci anche l'interno di una Domus»): tre tavole in prospettiva ad altezza d'occhi lungo lo stesso asse (src/plastico/domus.js). Ognuna si avvicina di poco al punto di fuga e sfuma nella seguente. Misure e ipotesi in src/testi/dossier/domus-menandro.md. */
@@ -8931,7 +9062,7 @@ function disegnaAbitare(svg,S,W,H){
     if(attuale!==k){ attuale=k; scrivi(tA,q.epoca); scrivi(tS,q.titolo); rT.setAttribute('width',r1(Math.max(largo(tA),largo(tS))+24)); scrivi(sotto,q.schema||(k===0?'':ABITARE.schema)); nota.textContent=q.nota; fonte.lastChild.nodeValue=q.fonte||ABITARE.fonte; svg.setAttribute('aria-label',[q.epoca,q.titolo,q.nomi.join(', '),q.nota].join('. ')); }
     cls(gN,'vis',k===0&&dt>=1200);
     SC.forEach(function(sn,i2){ if(sn) sn.mostra(i2===k); });
-    if(k===0) SC[0].passo({}); else if(k===2) SC[2].passo({sol:{q3tegole:POCO?1:lisc((dt-1000)/2200)}}); else if(k===3) SC[3].passo({}); else if(k===4) SC[4].passo({}); else if(k===6) SC[6].passo({});
+    if(k===0) SC[0].passo({}); else if(k===2) SC[2].passo({sol:{q3tegole:POCO?1:lisc((dt-1000)/2200)}}); else if(k===3){ SC[3].passo({}); LIMITI.passo(dt); } else if(k===4) SC[4].passo({}); else if(k===6) SC[6].passo({});
     else if(k===5){ var u1=POCO?1:lisc((dt-2700)/2350); SC[5].passo({alfa:1,sol:{q6tetti:u1},op:{q6chiusa:1-u1},zoom:POCO?0:lisc((dt-8550)/2400)}); }
     else if(k===8){ var u4=POCO?1:lisc((dt-800)/2000); SC[8].passo({sol:{q9tetti:u4},op:{q9chiusa:1-u4},zoom:POCO?0:lisc((dt-6800)/2200)}); piano9(POCO?0:lisc((dt-9900)/2000)); }
     tutteEt.forEach(function(f){ var k2=ET[k].indexOf(f), on=k2>=0&&dt>=f._da&&(f._fino==null||dt<f._fino); cls(f,'vis',on); });

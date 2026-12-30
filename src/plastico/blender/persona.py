@@ -9,7 +9,7 @@ try:
     ps=[(m,m.show_viewport) for m in b.modifiers if m.type in('PARTICLE_SYSTEM','SUBSURF')]; [setattr(m,'show_viewport',False) for m,_ in ps]
     F=PE[nome](b,r,SV); print('VESTE %.1f'%(time.time()-t),flush=True)
     if len(F['stoffe'])>1:      # la veste di sotto urta solo il corpo (e il mobilio): il mantello, scendendo con le braccia, le arrotolava la gonna in vita
-        k=bpy.data.collections.new('urti della veste'); bpy.context.scene.collection.children.link(k); [k.objects.link(x) for x in bpy.data.objects if x not in F['stoffe'] and any(m.type=='COLLISION' for m in x.modifiers)]
+        k=bpy.data.collections.new('urti della veste'); bpy.context.scene.collection.children.link(k); [k.objects.link(x) for x in bpy.data.objects if x not in F['stoffe'] and not x.get('solo_manto') and any(m.type=='COLLISION' for m in x.modifiers)]
         for x in F['stoffe'][:-1]: next(m for m in x.modifiers if m.type=='CLOTH').collision_settings.collection=k
     vesti.cuoci(F['fine'],t); print('CADUTA %.1f'%(time.time()-t),flush=True)
     for x in F['stoffe']: vesti.ferma(x,F.get('spesso',.0025),1)
@@ -20,9 +20,12 @@ try:
         if cu and ci: vesti.ferma(ci,0,0); vesti.sotto_manto(ci,F['stoffe'][-1],cu,sotto=.004)      # anche la cintura non buca il manto
     bpy.context.scene.frame_set(F['fine']); [setattr(m,'show_viewport',s) for m,s in ps]
     if F.get('cose'): F['cose']()
-    if len(F['stoffe'])>1 and F.get('sotto',True) and cu:      # corazza e strisce di cuoio restano sotto il mantello
+    cu=next((x for x in bpy.data.objects if x.name.startswith(b.name+'.urto')),None)
+    if F.get('sotto',True) and cu:      # corazza e strisce di cuoio restano sotto il mantello
         for x in [x for x in bpy.data.objects if x.type=='MESH' and x.name.split('.')[0] in ('corazza','squame','striscia','borchia')]:
-            Mx=x.matrix_world.copy(); vesti.ferma(x,0,0); x.data.transform(Mx); vesti.sotto_manto(x,F['stoffe'][-1],cu,vicino=.055,sotto=.007)
+            Mx=x.matrix_world.copy(); vesti.ferma(x,0,0); x.data.transform(Mx); x.matrix_world.identity()
+            if len(F['stoffe'])>1: vesti.sotto_manto(x,F['stoffe'][-1],cu,vicino=.055,sotto=.007)
+            if x.name.split('.')[0] in ('corazza','squame'): vesti.sotto_manto(F['stoffe'][0],x,cu,vicino=.03,sotto=.006)      # e la tunica non buca la corazza (30 dicembre 2026, fuga3)
     for x in list(bpy.data.objects):
         if 'urto' in x.name or (x.field and x.field.type!='NONE'): bpy.data.objects.remove(x)      # via anche il vento: spianava capelli, barba e sopracciglia
     vesti.scopri(b,F['vista']); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'pronte/{nome}.blend')); print('PRONTA %.1f'%(time.time()-t),flush=True)

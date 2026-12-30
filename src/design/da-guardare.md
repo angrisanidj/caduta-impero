@@ -2923,3 +2923,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: se il luogo si riconosce anche in piccolo; il 410 di notte; il 589 e il 791, dallo stesso punto; il velo di `roma.html` quando si entra da queste tappe sul telefono.
 - **Da sapere**: 271, 274, 546 e 756 tengono la veduta della città intera: da vicino il fatto raccontato non si riconosce.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 346: «Come si abitava a Roma», le persone (voce 64)
+
+- **Che cosa guardare**: quadro 2 (la facciata si apre: gente nelle stanze, sulle scale, ai banchi), quadro 3 (chi dorme sotto le tegole), quadro 4 (le due linee dei limiti di legge), quadro 5 (la fuga dall'incendio), quadro 6 (la domus: nessuno sul tetto), quadro 9 (la casa di Termini, viva nelle sue tre fasi), quadro 10 (Foro di Nerva, orto, pozzo, piano di sopra).
+- **Da sapere**: chi dorme è l'unico fermo; persone, vesti e percorsi sono uno schema.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

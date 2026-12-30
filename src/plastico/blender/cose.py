@@ -18,6 +18,17 @@ def tubo(r,a,b,ra,rb,mat,n=24,nome='tubo'):
     a,b=Vector(a),Vector(b); d=b-a; bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=n,radius1=ra,radius2=rb,depth=d.length,matrix=Matrix.Translation((a+b)/2)@d.to_track_quat('Z','Y').to_matrix().to_4x4()); o=_me(nome,bm,mat,r,False); o.data.shade_auto_smooth(angle=.7) if hasattr(o.data,'shade_auto_smooth') else None; 
     for f in o.data.polygons: f.use_smooth=len(f.vertices)==4
     return o
+def fune(r,K,ra,mat,nome='fune'):      # corda a tre capi ritorti, un pezzo solo lungo la spezzata K (30 dicembre 2026: prima erano tubetti in fila e sembrava una canna)
+    K=[Vector(k) for k in K]; P=[K[0]]
+    for a,b in zip(K,K[1:]):
+        l=(b-a).length; m=max(1,int(l/(ra*.55))); P+=[a+(b-a)*(i/m) for i in range(1,m+1)]
+    n=18; bm=bmesh.new(); A=[]; s=0.; t=(P[1]-P[0]).normalized(); u=t.orthogonal().normalized()
+    for i,p in enumerate(P):
+        d=(P[min(len(P)-1,i+1)]-P[max(0,i-1)]).normalized(); u=(u-d*u.dot(d)).normalized(); v=d.cross(u); s+=(p-P[i-1]).length if i else 0.; g=s/(ra*7.)*2*math.pi
+        A.append([bm.verts.new(p+(u*math.cos(j*2*math.pi/n)+v*math.sin(j*2*math.pi/n))*ra*(.86+.20*abs(math.cos(1.5*(j*2*math.pi/n-g/1.5))))) for j in range(n)])
+    for a,b in zip(A,A[1:]):
+        for j in range(n): bm.faces.new((a[j],a[(j+1)%n],b[(j+1)%n],b[j]))
+    bm.faces.new(A[0][::-1]); bm.faces.new(A[-1]); return _me(nome,bm,mat,r)
 def rotolo(r,a,b,ra=.022,sigillo=True):      # foglio di papiro arrotolato: spirale con lo spessore del foglio
     a,b=Vector(a),Vector(b); d=(b-a).normalized(); u=d.orthogonal().normalized(); v=d.cross(u); bm=bmesh.new(); n=150; A=[]
     for k in range(n+1): f=k/n; g=f*2*math.pi*3.2; q=ra*(.62+.38*f); A.append((bm.verts.new(a+(u*math.cos(g)+v*math.sin(g))*q),bm.verts.new(b+(u*math.cos(g)+v*math.sin(g))*q)))

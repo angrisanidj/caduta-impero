@@ -187,7 +187,10 @@ def panno(nome,col,strisce=None,xs=(.060,.098),tondi=None,bande=None,orlo=None,r
     n1=_n(t,'ShaderNodeTexNoise',Scale=5.,Detail=4.); L(a.outputs['Vector'],n1.inputs['Vector']); n2=_n(t,'ShaderNodeTexNoise',Scale=260.,Detail=2.); L(a.outputs['Vector'],n2.inputs['Vector']); hs=_n(t,'ShaderNodeHueSaturation',Color=(*col,1)); r=_n(t,'ShaderNodeMapRange',**{'From Min':.3,'From Max':.7,'To Min':1-vario,'To Max':1+vario}); L(n1.outputs[0],r.inputs[0]); L(r.outputs[0],hs.inputs['Value']); C=hs.outputs[0]
     def sopra(C,f,k): x=_n(t,'ShaderNodeMix',_data_type='RGBA'); x.inputs[7].default_value=(*k,1); L(f,x.inputs[0]); L(C,x.inputs[6]); return x.outputs[2]
     if strisce: C=sopra(C,fra(X,*xs),strisce)
-    for lo,hi in (bande[1] if bande else []): C=sopra(C,fra(X,lo,hi),bande[0])
+    for q_ in (bande[1] if bande else []):      # un terzo numero = quota minima: le maniche si', l'orlo largo della veste no
+        f_=fra(X,q_[0],q_[1])
+        if len(q_)>2: k_=_n(t,'ShaderNodeMath',_operation='MULTIPLY'); L(f_,k_.inputs[0]); L(fra(Z,q_[2],9.),k_.inputs[1]); f_=k_.outputs[0]
+        C=sopra(C,f_,bande[0])
     if orlo: C=sopra(C,fra(Z,orlo[1],orlo[2]),orlo[0])
     for x0,z0,ra in (tondi[1] if tondi else []):
         cb=_n(t,'ShaderNodeCombineXYZ'); L(X,cb.inputs[0]); L(Z,cb.inputs[2]); d=_n(t,'ShaderNodeVectorMath',_operation='DISTANCE'); L(cb.outputs[0],d.inputs[0]); d.inputs[1].default_value=(x0,0,z0); C=sopra(C,fra(d.outputs['Value'],-1,ra),tondi[0]); C=sopra(C,fra(d.outputs['Value'],ra*.74,ra*.84),col); C=sopra(C,fra(d.outputs['Value'],-1,ra*.24),col)

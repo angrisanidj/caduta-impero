@@ -10,5 +10,8 @@ Le forme nascono ancora dal plastico (`../case.js`, `../case-b.js`, `../domus.js
 4. `persona.py` con `posa.py`, `vesti.py`, `cose.py`, `umano.py`, `togato.py`, `gente.py`, `scene_*.py`: le persone di MakeHuman (`scene_domus.py`: la schiava con l'anfora, il padrone in toga, il servo).
 5. `ritocchi.py`, poi `monta.py tutte`: dalle png finite alle webp della pagina (le tre del quadro 10 sono ritagliate coi numeri di `TG` in `js/infografiche.js`).
 6. `foto-case.mjs`: fotografa gli undici quadri a cinque misure, dal semaforo.
+7. Dal 31 dicembre 2026 (voce 64) nelle tavole delle case non ci sono persone, salvo chi dorme: chi si vede sta nella tabella `GENTE` di `js/infografiche.js`. `gente2-foglio.py` compone il secondo foglio di figure (`gente2.webp`). Chi rifà una tavola dell'insula, o cambia un percorso sulle scale, rifà i ritagli che stanno davanti: `scale-punti.mjs`, `fondo-scala.py <tavola> <quadro>`, `scale-strati.py scrivi` (gli istanti sbagliati devono essere 0). `libero.py <tavola> <y> <x0,x1,z0,z1>` dice dove una persona in piedi si vede tutta.
+8. Usati da `resa2.py`: `erba3d.py` (erba a ciuffi), `oggetti3d.py` (cocci, vimini, legno), `rovina3d.py` (muri rotti). `toppa.py <tavola> <x,y,w,h>` rende di nuovo un solo riquadro di una tavola.
+9. `foglio-ritaglio.py`: affianca gli stessi istanti di un quadro, per guardarli secondo per secondo.
 
 Che cosa è ipotesi sta nel fascicolo `src/testi/dossier/case-blender.md` e nelle note dell'infografica.
