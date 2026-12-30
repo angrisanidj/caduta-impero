@@ -8705,7 +8705,16 @@ function disegnaAbitare(svg,S,W,H){
   /* il sole delle tavole rese in Blender: da qui le ombre dei passanti */ C1.so=[-.62,.46,.74]; CQ.so=[-.62,.38,.80]; C3.so=[-.62,.38,.80]; C4.so=[-.62,.38,.80]; C5.so=[-.62,.38,.80]; C6.so=[-.58,.66,.56]; C7.so=[-.60,.55,.64]; C9.so=[-.60,.50,.66];
   function ombraDi(cam){ var s=cam.so; if(!s) return null; var x=-s[0]/s[1], z=s[2]/s[1]*Math.sin(cam.el*Math.PI/180); return [r1(-Math.atan2(z,x)*180/Math.PI),r1(Math.hypot(z,x)/1.7*100)/100]; }
   function Prj(q,cam,zr,ks){ var ppm=(q.p(1,0)[0]-q.p(0,0)[0])/cam.w; if(ks==null) ks=.03; return {om:ombraDi(cam),k:ppm/80,ppm:ppm,sc:function(z){ return 1+(z-zr)*ks; },P:function(x,y,z){ var a=pr(cam,x,y,z); return q.p(a[0],a[1]); }}; }
-  function Folla(par,pj,rotte){
+  /* 30 dicembre 2026, visto dall'utente: la gente per strada correva (fino a 6 metri al secondo). Qui ogni percorso si rifà al passo: chi si ferma arriva e riparte agli stessi istanti di prima, chi passa è già per strada
+     quando il quadro si apre, ognuno a un punto diverso del suo cammino. I luoghi non cambiano, solo i tempi. Prova: src/collaudo/passo-gente.mjs */
+  function alPasso(rotte){ var D=0; rotte.forEach(function(r){ D=Math.max(D,r.s[r.s.length-1][1]); });
+    return rotte.map(function(r,i){ var v=[1.32,1.22,1.27,1.3][r.t]*(1+((i*3)%5-2)*.035)/1000, lungo=function(q){ return q.length>6?Math.hypot(q[4]-q[2],q[5]-q[3]):0; }, s=r.s.map(function(q){ return q.slice(); }), du, a=-1, j, t, tot=0, o={};
+      if(!s.some(function(q){ return lungo(q)/(q[1]-q[0])>.00150; })) return r;
+      du=s.map(function(q,k){ if(q.length<7&&a<0) a=k; var d=Math.max(q[1]-q[0],lungo(q)/v); tot+=d; return d; });
+      t=a<0?D/2-tot*(r.qui!=null?r.qui:.12+.76*((i*.618+.35)%1)):s[a][0]; for(j=a-1;j>=0;j--) t-=du[j];
+      s.forEach(function(q,k){ q[0]=t; t+=du[k]; q[1]=t; });
+      for(j in r) o[j]=r[j]; o.s=s; return o; }); }
+  function Folla(par,pj,rotte){ rotte=alPasso(rotte);
     var F=rotte.map(function(r){ var lun=!r.y&&pj.om, om=el('ellipse',lun?{fill:'url(#ig-ab-omb)',cx:98,cy:0,rx:108,ry:10}:{fill:'rgba(70,45,25,.22)'},par), sv=el('svg',{overflow:'hidden',width:1,height:1},par), im=el('image',{x:0,y:0,width:1920,height:2944,preserveAspectRatio:'none'},sv), pp=r.o?el('g',null,par):null; href(im,FIG); if(r.f) sv.style.filter=r.f;
       if(pp){ if(r.o==='secchio'){forma(pp,'M-12 0H12L9 19H-9Z','#986340','#684029',2);forma(pp,'M-12 0Q0 -24 12 0M-10 12H10','none','#624a3a',2);} else if(r.o==='cesto'){ el('ellipse',{cx:0,cy:0,rx:13,ry:8,fill:'#a47a46'},pp); el('path',{d:'M-11 -2 Q0 -22 11 -2',fill:'none',stroke:'#7a5533','stroke-width':2.2},pp); } else { el('ellipse',{cx:0,cy:0,rx:9,ry:15,fill:'#b9733f'},pp); el('rect',{x:-3.5,y:-23,width:7,height:9,fill:'#a8693f'},pp); } }
       return {r:r,om:om,lun:lun,sv:sv,pp:pp}; });
@@ -8750,12 +8759,12 @@ function disegnaAbitare(svg,S,W,H){
       {t:0,f:'sepia(.35)',s:[[0,4000,-15,9.6,-6.4,8.3,0],[4000,4900,-6.4,8.3,-5.6,6.4,2],[4900,6300,-5.6,6.4,2,[9,8,9,9]],[6300,7700,-5.6,6.4,2,[10,10,10]],[7700,9100,-5.6,6.4,2,[11,11]],[9100,10000,-5.6,6.4,-3.2,8.2,0],[10000,15000,-3.2,8.2,6.5,9.7,0]]},
       {t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,6800,16,10.2,6,9,1],[6800,7600,6,9,1.4,6.4,2],[7600,9000,1.4,6.4,2,[9,8,9]],[9000,10400,1.4,6.4,2,[10,10,10]],[10400,11800,1.4,6.4,2,[11,11]],[11800,15000,1.4,6.4,-2,8.9,1]]},
       {t:3,f:'hue-rotate(20deg) saturate(.8)',s:[[0,6800,17.4,10.5,7.1,9.3,1],[6800,7600,7.1,9.3,2.4,7.6,1],[7600,11800,2.4,7.6,1,[8]],[11800,15000,2.4,7.6,-.8,9.2,1]]},
-      {t:2,o:'cesto',f:'hue-rotate(25deg) saturate(.62)',s:[[1200,15000,-15,11,16,10.7,0]]},
-      {t:0,f:'brightness(.86) sepia(.2)',s:[[0,14500,17,9.9,-14,10.1,1]]},
-      {t:1,o:'anfora',f:'saturate(.42) brightness(.9)',s:[[2800,15000,-14,11.9,14,11.6,0]]},
-      {t:0,s:[[5200,15000,17,10.7,-12,10.9,1]]},
-      {t:2,f:'sepia(.5) brightness(.86)',s:[[6000,15000,17.8,10.8,-10.4,11,1]]},
-      {t:3,f:'hue-rotate(-25deg) saturate(.62)',s:[[7600,15000,-14,9.1,12,9.5,0]]}];
+      {t:2,o:'cesto',f:'hue-rotate(25deg) saturate(.62)',qui:.16,s:[[1200,15000,-15,11,16,10.7,0]]},
+      {t:0,f:'brightness(.86) sepia(.2)',qui:.6,s:[[0,14500,17,9.9,-14,10.1,1]]},
+      {t:1,o:'anfora',f:'saturate(.42) brightness(.9)',qui:.26,s:[[2800,15000,-14,11.9,14,11.6,0]]},
+      {t:0,qui:.2,s:[[5200,15000,17,10.7,-12,10.9,1]]},
+      {t:2,f:'sepia(.5) brightness(.86)',qui:.14,s:[[6000,15000,17.8,10.8,-10.4,11,1]]},
+      {t:3,f:'hue-rotate(-25deg) saturate(.62)',qui:.77,s:[[7600,15000,-14,9.1,12,9.5,0]]}];
     var VCLI=[[[4900,6300,9],[6300,7700,10],[7700,9100,11]],[[7600,9000,9],[9000,10400,10],[10400,11800,11]]];
     var vend=[sagoma(gV,2,true),sagoma(gV,0,true)], vpos=[[-6.7,3.2],[.2,3.2]];
     function colV(i,T){ var w=VCLI[i], k; for(k=0;k<3;k++) if(T>=w[k][0]&&T<w[k][1]) return w[k][2]; return Math.floor(T/1900+i)%3===0?9:8; }
@@ -8786,8 +8795,8 @@ function disegnaAbitare(svg,S,W,H){
       href(el('image',{x:r1(X),y:r1(Y),width:r1(wi),height:r1(hi),preserveAspectRatio:'none'},gi),'img/infografiche/case/'+NOMI10[i]+'.webp');
       if(!POCO){ var pj=Prj({p:function(fx,fy){ return [X+(fx*1400-t[0])*k,Y+(fy*800-t[1])*k]; }},Object.assign({so:[-.60,.50,.66]},CAM[i]),0), SM=[[.45,.14],[.5,.4],[.5,.12]][i]; if(i<2) vita.push(FumoPx(gi,X+SM[0]*wi,Y+SM[1]*hi,5*pj.ppm,.8*pj.ppm,4200+i*700));
         var hb=10*Math.cos(CAM[i].el*Math.PI/180)*pj.ppm, bx0=R[0]+11, by1=R[1]+R[3]-8, mm=el('g',null,gr); el('path',{d:'M'+r1(bx0)+' '+r1(by1)+'V'+r1(by1-hb)+'M'+r1(bx0-4)+' '+r1(by1)+'H'+r1(bx0+4)+'M'+r1(bx0-4)+' '+r1(by1-hb)+'H'+r1(bx0+4),fill:'none',stroke:'#fdfbf5','stroke-width':4.5,'stroke-linecap':'round'},mm); el('path',{d:'M'+r1(bx0)+' '+r1(by1)+'V'+r1(by1-hb)+'M'+r1(bx0-4)+' '+r1(by1)+'H'+r1(bx0+4)+'M'+r1(bx0-4)+' '+r1(by1-hb)+'H'+r1(bx0+4),fill:'none',stroke:'#6b4330','stroke-width':1.8,'stroke-linecap':'round'},mm); var mt=tx(mm,bx0+8,by1-hb/2+4,'ig-ab-etichetta','10 m','start'); mt.style.fontSize=(corpo-.5)+'px'; mt.style.paintOrder='stroke'; mt.style.stroke='#fdfbf5'; mt.style.strokeWidth='3px';
-        if(i===0){ vita.push(Folla(gi,pj,[{t:0,f:'sepia(.3)',s:[[0,9000,-11,7.4,9,7.6,0],[9000,17000,9,7.6,20,6.8,0]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',s:[[1500,15000,20,7.2,-10,7.9,1]]},{t:3,s:[[3000,9000,13.4,4,20,5.4,0],[9000,15000,20,5.4,13.4,4,1]]}])); }
-        else if(i===1){ vita.push(Folla(gi,pj,[{t:0,f:'sepia(.25)',s:[[1200,12000,-14,17,2,17.1,0],[12000,17000,2,17.1,13,17,0]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[2500,16000,14,17,-13,17.05,1]]}])); }
+        if(i===0){ vita.push(Folla(gi,pj,[{t:0,f:'sepia(.3)',qui:.36,s:[[0,9000,-11,7.4,9,7.6,0],[9000,17000,9,7.6,20,6.8,0]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',qui:.3,s:[[1500,15000,20,7.2,-10,7.9,1]]},{t:3,s:[[3000,9000,13.4,4,20,5.4,0],[9000,15000,20,5.4,13.4,4,1]]}])); }
+        else if(i===1){ vita.push(Folla(gi,pj,[{t:0,f:'sepia(.25)',qui:.4,s:[[1200,12000,-14,17,2,17.1,0],[12000,17000,2,17.1,13,17,0]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',qui:.32,s:[[2500,16000,14,17,-13,17.05,1]]}])); }
         else { vita.push(Folla(gi,pj,[{t:1,f:'sepia(.55) brightness(.92)',s:[[2500,9000,-6.4,10.6,5.4,11.4,0],[9000,15000,5.4,11.4,-6.4,10.6,1]]}])); } }
       var e=tx(gr,R[0]+R[2]/2,R[1]+R[3]+lab*.74,'ig-ab-etichetta',Q[9].nomi[i],'middle'); e.style.fontSize=corpo+'px'; bx.push(gr); });
     return {g:g,mostra:function(on){ if(on!==cur){ cur=on; g.setAttribute('display',on?'':'none'); } },passo:function(dt){ bx.forEach(function(b,i){ cls(b,'vis',POCO||dt>=300+i*1100); }); vita.forEach(function(v){ v.passo(dt); }); }};
@@ -8826,9 +8835,9 @@ function disegnaAbitare(svg,S,W,H){
   var VV=[];
   if(!POCO){
     var j1=Prj(SC[0].q0,C1,12), j3=Prj(SC[2].q0,C3,0), j4=Prj(SC[3].q0,C4,8), j5=Prj(SC[4].q0,C5,8), j7=Prj(SC[6].q0,C7,0), j9=Prj(SC[8].q0,C9,6,0);
-    var f1=Folla(SC[0].gb,j1,[{t:0,f:'sepia(.3)',s:[[0,12000,-30,17.2,31,17.6,0]]},{t:1,f:'hue-rotate(-30deg) saturate(.62)',s:[[1500,14000,32,18.2,-28,18,1]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',s:[[3000,16000,-31,19.2,30,19,0]]},{t:0,f:'brightness(.88)',s:[[0,6000,20,16.8,-2,17,1],[6000,8000,-2,17,-2,16.8,2],[8000,14000,-2,16.8,-26,17,1]]},{t:3,s:[[4000,14000,-20,18.6,18,18.8,0]]},{t:1,o:'anfora',f:'saturate(.42) brightness(.9)',s:[[2000,16000,28,20.2,-26,20,1]]}]);
-    var f4=Folla(SC[3].gb,j4,[{t:0,f:'sepia(.3)',s:[[0,5200,-19,8.6,-9.5,7.2,0],[5200,5900,-9.5,7.2,-8.6,6.5,2],[5900,7400,-8.6,6.5,2,[9,8,10,9]],[7400,9000,-8.6,6.5,2,[11,11,8]],[9000,15000,-8.6,6.5,6,8.8,0]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,8200,19,9.4,9.2,7.4,1],[8200,9000,9.2,7.4,7.9,6.5,2],[9000,10600,7.9,6.5,2,[9,10,8]],[10600,12200,7.9,6.5,2,[11,11]],[12200,15000,7.9,6.5,-6,9,1]]},{t:2,o:'cesto',f:'hue-rotate(25deg) saturate(.62)',s:[[1500,15000,-19,9.8,20,9.6,0]]},{t:3,f:'hue-rotate(20deg) saturate(.8)',s:[[4000,15000,18,8.5,-16,8.2,1]]},{t:0,f:'brightness(.86)',s:[[0,15000,21,9.2,-12,9.4,1]]},{t:1,o:'anfora',f:'saturate(.42) brightness(.9)',s:[[3500,15000,-18,10.2,18,10.3,0]]}]);
-    var f5=Folla(SC[4].gb,j5,[{t:0,o:'secchio',s:[[0,13000,-24,9.8,28,10.4,0]]},{t:1,s:[[0,13000,34,10.6,-25,10.2,1]]},{t:2,o:'secchio',s:[[0,13000,-32,11.4,24,11.2,0]]},{t:0,y:TOP-HP,s:[[0,14000,2.1,2.7,0,[8,9,8]]]}]);
+    var f1=Folla(SC[0].gb,j1,[{t:0,f:'sepia(.3)',qui:.87,s:[[0,12000,-30,17.2,31,17.6,0]]},{t:1,f:'hue-rotate(-30deg) saturate(.62)',qui:.84,s:[[1500,14000,32,18.2,-28,18,1]]},{t:2,o:'cesto',f:'hue-rotate(20deg) saturate(.62)',qui:.81,s:[[3000,16000,-31,19.2,30,19,0]]},{t:0,f:'brightness(.88)',qui:.16,s:[[0,6000,20,16.8,-2,17,1],[6000,8000,-2,17,-2,16.8,2],[8000,14000,-2,16.8,-26,17,1]]},{t:3,qui:.6,s:[[4000,14000,-20,18.6,18,18.8,0]]},{t:1,o:'anfora',f:'saturate(.42) brightness(.9)',qui:.7,s:[[2000,16000,28,20.2,-26,20,1]]}]);
+    var f4=Folla(SC[3].gb,j4,[{t:0,f:'sepia(.3)',s:[[0,5200,-19,8.6,-9.5,7.2,0],[5200,5900,-9.5,7.2,-8.6,6.5,2],[5900,7400,-8.6,6.5,2,[9,8,10,9]],[7400,9000,-8.6,6.5,2,[11,11,8]],[9000,15000,-8.6,6.5,6,8.8,0]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,8200,19,9.4,9.2,7.4,1],[8200,9000,9.2,7.4,7.9,6.5,2],[9000,10600,7.9,6.5,2,[9,10,8]],[10600,12200,7.9,6.5,2,[11,11]],[12200,15000,7.9,6.5,-6,9,1]]},{t:2,o:'cesto',f:'hue-rotate(25deg) saturate(.62)',qui:.34,s:[[1500,15000,-19,9.8,20,9.6,0]]},{t:3,f:'hue-rotate(20deg) saturate(.8)',qui:.22,s:[[4000,15000,18,8.5,-16,8.2,1]]},{t:0,f:'brightness(.86)',qui:.18,s:[[0,15000,21,9.2,-12,9.4,1]]},{t:1,o:'anfora',f:'saturate(.42) brightness(.9)',qui:.52,s:[[3500,15000,-18,10.2,18,10.3,0]]}]);
+    var f5=Folla(SC[4].gb,j5,[{t:0,o:'secchio',qui:.38,s:[[0,13000,-24,9.8,28,10.4,0]]},{t:1,qui:.16,s:[[0,13000,34,10.6,-25,10.2,1]]},{t:2,o:'secchio',qui:.85,s:[[0,13000,-32,11.4,24,11.2,0]]},{t:0,y:TOP-HP,s:[[0,14000,2.1,2.7,0,[8,9,8]]]}]);
     var f9=Folla(SC[8].gu,j9,[{t:1,f:'sepia(.55) brightness(.92)',s:[[0,3600,-3.4,-2.6,5.4,-.9,0],[3600,5200,5.4,-.9,0,[8,9,8]],[5200,9000,5.4,-.9,-3.4,-2.6,1]]},{t:0,f:'sepia(.35)',s:[[0,12000,44,6.4,27,2.5,1]]},{t:3,s:[[1200,5200,26.4,2.5,30.9,3,0],[5200,9000,30.9,3,34.6,6,0]]}]);
     var f7=Folla(SC[6].gb,j7,[{t:0,f:'sepia(.25)',s:[[0,9000,-27,9.8,-7.5,9.8,0],[9000,17000,-7.5,9.8,-27,9.8,1]]},{t:1,f:'hue-rotate(-34deg) saturate(.62)',s:[[0,8000,-12.4,-7.6,-21.6,-7.6,1],[8000,16000,-21.6,-7.6,-12.4,-7.6,0]]},{t:2,o:'cesto',s:[[2000,17000,3,17.4,24,17.5,0]]},{t:3,s:[[500,9500,-4,14.2,10,14.4,0]]},{t:1,f:'sepia(.55) brightness(.92)',s:[[3000,10000,20,6.8,6,6.6,1]]}]);
     var a2=Acqua(SC[6].gb,j7,-17,.86,-1,2.9), a3=Acqua(SC[6].gb,j7,16,.86,15,1.5);

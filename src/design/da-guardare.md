@@ -2895,6 +2895,6 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 ## Scheda 344: «Come si abitava a Roma» in Blender (voce 62)
 
-- **Che cosa guardare**: tutti gli undici quadri, sul PC e sul telefono; l'incendio (quadro 5: fiamme, fumo, bagliore nelle stanze); la visita alla Casa del Menandro (tre soste, tre persone); il tetto che si apre e si chiude; le due case del Foro di Nerva.
+- **Che cosa guardare**: tutti gli undici quadri, sul PC e sul telefono; l'incendio (quadro 5: fiamme, fumo, bagliore nelle stanze); la visita alla Casa del Menandro (tre soste, tre persone); il tetto che si apre e si chiude; le due case del Foro di Nerva. La gente per strada: deve camminare, non correre, soprattutto quando si apre l'insula (quadro 2) e nel quadro 1.
 - **Da sapere**: due giudici ciechi hanno preferito la nuova 43 volte su 44 (media da 5,36 a 6,66); restano deboli le persone piccole, gli interni un po' scuri dell'insula e la pianta sotto la stazione Termini; tetti di Nerva, imposte, vesti e volti sono ipotesi dette in pagina.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
