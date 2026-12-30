@@ -2188,3 +2188,4 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1972 | CARTA, battaglie dell'Adda (490) e di Decimum (533): il punto è indicativo; per l'Adda l'Anonimo Valesiano dice solo «sul fiume Adda». |
 | 1973 | ROMA IN 3D, avviso in pagina: «crolli delle piene: nessuna casa a -45.86 -121.49» e «-45.53 -120.67»: due case che la piena dovrebbe far crollare non ci sono più in quel punto. Innocuo, da ripulire quando si tocca `js/eventi.js`. |
 | 1974 | ACQUEDOTTI ALLEGGERITI, guadagno sul telefono vero non misurato: sul PC i triangoli calano ma i tempi sono pari. Da misurare con `?misura=1` su un iPhone, accesi e con `RM.fluido.arcate=false` (voce 65). |
+| 1980 | PAGINA, finestra di 1000x700: in sei tappe (394, 409, 418, 429, 451, 552) le ultime righe della scena finiscono sotto la barra, fino a 72 punti; si leggono scorrendo. Prima, a quella misura, 19 scene uscivano dal loro spazio e sette coprivano Roma (voce 67). |

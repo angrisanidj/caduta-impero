@@ -237,3 +237,8 @@ Dal 30 dicembre 2026 il tetto in vigore sta solo nella riga «TETTO IN VIGORE» 
 - Dalla riga del 29 dicembre 2026 (versione 20261229-0802): TETTO: dal 29 dicembre, ore 16, TOLTO fino a giovedì 31 dicembre alle 12 (l'utente: «togli il tetto»); extra zero, quindi niente lavori nuovi oltre il 97%.
 - Dalla riga del 28 dicembre 2026, pomeriggio (versione 20261228-1501): TETTO DEL 28 DICEMBRE, l'utente: «Si oggi 65% di limite»; poi si chiede; extra zero.
 - Dalla regola sui subagenti («Una cosa ma buona alla volta», in «Regole dell'utente»): DAL 18 DICEMBRE 2026 (l'utente: «Al massimo 2 subagenti alla volta e tetto 35%»)
+
+Righe tolte dallo «Stato» il 30 dicembre 2026, sera, parola per parola:
+
+- 28 dicembre 2026, pomeriggio. Versione 20261228-1501 (voce (53), riserve fino a 1927, scheda 335): cespugli, edera e rocchi sospesi corretti al tempio di Giove Capitolino e altrove; voto del tempio da 4 a 6 (due giudici; che cosa manca per il 7: riserva 1927). REGOLA: un monumento che cambia forma con gli anni si controlla in ogni fase con la sonda `src/prove/notte/rov7/sospese.js`.
+- 28 dicembre 2026, ore 12:30. Versione 20261228-1229 (voce (52), riserve fino a 1925, scheda 334): barra del tempo nuova su computer e barre di scorrimento color bronzo; la città non cambia. Il primo zip dell'altro agente NON è entrato: non accorcia l'ingresso nella Roma in 3D (misure in `src/prove/ottim/m28/RITORNO-ZIP.md`).

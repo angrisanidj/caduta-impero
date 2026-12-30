@@ -269,3 +269,7 @@ body.impero-grande #impero.riquadro :is(#legendaMappa,#legendaPopoli)>span.lunga
 #testo{touch-action:pan-y pinch-zoom}
 /* 843: le voci dei fratelli sono tre, la terza prende tutta la riga */
 @media (min-width:901px){#zone4 .vb:nth-child(3):nth-last-child(2){grid-column:1/-1}}
+/* 30 dicembre 2026, l'utente: «Forse conviene tenere l'anteprima di Roma sopra e la scritta sotto?». Sul computer la colonna di destra comincia con Roma, sempre alla stessa altezza e grande uguale; sotto titolo e testo. Se le parole sono di più la tappa si allunga (misuraTesto in js/racconto.js), non le copre */
+@media (min-width:901px) and (min-height:481px),(orientation:landscape) and (min-height:481px){#tappa{height:auto;min-height:calc(var(--lc)*.64 + 78px);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"im ro" "im ti" "im te"}#tappa.con-zone{height:auto;min-height:calc(var(--lc)*.64 + 78px + 178px)}#roma{height:calc((var(--lc)*.64 + 78px)*.42)}#tit,#impero{align-self:start}#legTutta{grid-area:te}.leg-aperta #tappa{height:calc(var(--lc)*.64 + 78px);min-height:0}}
+@media (min-width:901px) and (min-height:481px) and (max-height:680px){#tit h2{font-size:clamp(1.5rem,2.15vw,1.72rem)}#roma{height:calc((var(--lc)*.64 + 78px)*.39)}}      /* schermi bassi (1280x599): titolo e Roma un poco più piccoli, così «Chiudi la scena» resta sopra la barra */
+@media (min-width:1500px) and (min-height:850px){#roma{height:calc((var(--lc)*.64 + 78px)*.5)}}

@@ -2910,3 +2910,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: `roma.html` nel 300 e nell'800, gli acquedotti da lontano e poi da vicino (porta Maggiore, trofei di Mario, Claudia, Vergine): gli archi non devono cambiare forma mentre ci si avvicina; ponte Aurelio (oggi ponte Sisto) prima e dopo il 772; i banchi del mercato. Nella storia, il 429: sei passi, dal Reno a Ippona.
 - **Da provare su un iPhone vero**: se muovendosi vicino agli acquedotti la scena è più fluida (riserva 1974).
 - **NON PROVATI**: telefoni veri, Safari, Firefox.
+
+## Scheda 349: Roma in cima nella colonna di destra (voce 67)
+
+- **Che cosa è cambiato**: sul computer la veduta di Roma sta in cima alla colonna, sempre nello stesso posto e della stessa grandezza; sotto ci sono titolo e testo. Sul telefono non cambia niente.
+- **Che cosa guardare**: scorrere le tappe con «Avanti» e vedere se Roma resta ferma; il 394, il 409 e il 429 con la scena aperta; l'852 con la legenda aperta; una finestra bassa.
+- **NON PROVATI**: Safari, Firefox, un iPad vero.
