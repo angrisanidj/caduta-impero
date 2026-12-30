@@ -1,0 +1,1017 @@
+{
+ "gruppi": {
+  "insula": [
+   "q2aperta",
+   "q2aperta_v",
+   "q2facciata",
+   "q2facciata_v",
+   "q2bottega",
+   "q2bottega_v",
+   "q3aperta",
+   "q3aperta_v",
+   "q3tegole",
+   "q3tegole_v"
+  ],
+  "altre": [
+   "q1",
+   "q1_v",
+   "q4",
+   "q4_v",
+   "q6chiusa",
+   "q6chiusa_v",
+   "q6aperta",
+   "q6aperta_v",
+   "q6tetti",
+   "q6tetti_v",
+   "q6atrio",
+   "q6atrio_v",
+   "q7",
+   "q7_v"
+  ],
+  "tardi": [
+   "tm1",
+   "tm1_v",
+   "tm2",
+   "tm2_v",
+   "tm3",
+   "tm3_v",
+   "q9nuda",
+   "q9nuda_v",
+   "q9chiusa",
+   "q9chiusa_v",
+   "q9tetti",
+   "q9tetti_v",
+   "q9vicino",
+   "q9vicino_v",
+   "q9terra",
+   "q9terra_v",
+   "q9piano",
+   "q9piano_v",
+   "q10insula_r",
+   "q10domus_r",
+   "q10nerva_r"
+  ],
+  "menandro": [
+   "dm1",
+   "dm1_v",
+   "dm2",
+   "dm2_v",
+   "dm3",
+   "dm3_v",
+   "q2aperta",
+   "q2aperta_v",
+   "q2bottega",
+   "q2bottega_v",
+   "q3aperta",
+   "q3aperta_v",
+   "q9vicino",
+   "q9vicino_v",
+   "q9nuda",
+   "q9nuda_v",
+   "tm1",
+   "tm1_v"
+  ],
+  "incendio": [
+   "q5",
+   "q5_v"
+  ],
+  "curia": [
+   "prima",
+   "incendio",
+   "cantiere0",
+   "cantiere1",
+   "nuova",
+   "altare",
+   "via",
+   "ara1",
+   "ara0",
+   "simmaco",
+   "ambrogio",
+   "valentiniano",
+   "eugenio",
+   "abbandono",
+   "chiesa",
+   "porte"
+  ],
+  "colosseo": [
+   "valle2",
+   "valle2_q",
+   "reggia",
+   "reggia_q",
+   "reggiab",
+   "reggiab_q",
+   "pubblico2",
+   "pubblico2_q",
+   "inaugurazione",
+   "inaugurazione_v",
+   "inz",
+   "inz_q",
+   "naum",
+   "naum_q",
+   "tutto",
+   "tutto_q",
+   "oggi",
+   "oggi_q",
+   "croce",
+   "croce_v",
+   "sp0",
+   "sp0_q",
+   "sp1",
+   "sp1_q",
+   "sp2",
+   "sp2_q",
+   "scavi",
+   "scavi_v",
+   "crl0",
+   "crl0_q",
+   "crl1",
+   "crl1_q",
+   "crl2",
+   "crl2_q",
+   "crl3",
+   "crl3_q",
+   "crollo",
+   "crollo_q",
+   "via0",
+   "via0_q",
+   "via1",
+   "via1_q",
+   "via2",
+   "via2_q",
+   "via3",
+   "via3_q",
+   "fulm0",
+   "fulm0_q",
+   "fulmine",
+   "fulmine_q",
+   "rez",
+   "rez_q",
+   "abitato",
+   "abitato_q",
+   "abitv",
+   "abitv_q",
+   "cava2",
+   "cava2_q",
+   "cavab",
+   "cavab_q",
+   "frz0",
+   "frz0_q",
+   "frz1",
+   "frz1_q",
+   "frz2",
+   "frz2_q",
+   "frz3",
+   "frz3_q",
+   "frv",
+   "frv_q",
+   "prosc1",
+   "prosc1_q",
+   "prosc2",
+   "prosc2_q",
+   "cant0",
+   "cant0_q",
+   "cant1",
+   "cant1_q",
+   "cant2",
+   "cant2_q",
+   "cant3",
+   "cant3_q",
+   "cant4",
+   "cant4_q",
+   "arena_sf1",
+   "arena_sf1_q",
+   "fuori0",
+   "fuori0_q"
+  ],
+  "colosseo-notte": [
+   "valle2",
+   "valle2_q",
+   "reggia",
+   "reggia_q",
+   "reggiab",
+   "reggiab_q",
+   "pubblico2",
+   "pubblico2_q",
+   "inaugurazione",
+   "inaugurazione_v",
+   "inz",
+   "inz_q",
+   "naum",
+   "naum_q",
+   "tutto",
+   "tutto_q",
+   "oggi",
+   "oggi_q",
+   "croce",
+   "croce_v",
+   "sp0",
+   "sp0_q",
+   "sp1",
+   "sp1_q",
+   "sp2",
+   "sp2_q",
+   "scavi",
+   "scavi_v",
+   "crl0",
+   "crl0_q",
+   "crl1",
+   "crl1_q",
+   "crl2",
+   "crl2_q",
+   "crl3",
+   "crl3_q",
+   "crollo",
+   "crollo_q",
+   "via0",
+   "via0_q",
+   "via1",
+   "via1_q",
+   "via2",
+   "via2_q",
+   "via3",
+   "via3_q",
+   "fulm0",
+   "fulm0_q",
+   "fulmine",
+   "fulmine_q",
+   "rez",
+   "rez_q",
+   "abitato",
+   "abitato_q",
+   "abitv",
+   "abitv_q",
+   "cava2",
+   "cava2_q",
+   "cavab",
+   "cavab_q",
+   "frz0",
+   "frz0_q",
+   "frz1",
+   "frz1_q",
+   "frz2",
+   "frz2_q",
+   "frz3",
+   "frz3_q",
+   "frv",
+   "frv_q",
+   "prosc1",
+   "prosc1_q",
+   "prosc2",
+   "prosc2_q",
+   "cant0",
+   "cant0_q",
+   "cant1",
+   "cant1_q",
+   "cant2",
+   "cant2_q",
+   "cant3",
+   "cant3_q",
+   "cant4",
+   "cant4_q"
+  ],
+  "acque": [
+   "aq_taglio",
+   "aq_taglio_v",
+   "aq_a",
+   "aq_a_v",
+   "aq_a493",
+   "aq_a493_v",
+   "aq_campo",
+   "aq_campo_v",
+   "aq_terme",
+   "aq_terme_v",
+   "aq_gianicolo",
+   "aq_gianicolo_v",
+   "aq_barche",
+   "aq_barche_v",
+   "aq_partenza",
+   "aq_partenza_v",
+   "aq_rovina554",
+   "aq_rovina554_v",
+   "aq_rovina602",
+   "aq_rovina602_v",
+   "aq_ponteggi",
+   "aq_ponteggi_v",
+   "aq_ponteggi2",
+   "aq_ponteggi2_v",
+   "aq_fine776",
+   "aq_fine776_v",
+   "aq_tombe",
+   "aq_tombe_v"
+  ],
+  "milvio": [
+   "prova"
+  ],
+  "curia-notte": [
+   "prima",
+   "incendio",
+   "cantiere0",
+   "cantiere1",
+   "nuova",
+   "altare",
+   "via",
+   "ara1",
+   "ara0",
+   "abbandono",
+   "chiesa",
+   "porte"
+  ],
+  "curia-persone": [
+   "simmaco",
+   "ambrogio",
+   "valentiniano",
+   "eugenio"
+  ],
+  "menandro-gente": [
+   "dm1",
+   "q9terra",
+   "q9terra_v",
+   "q10nerva_r",
+   "q4",
+   "q4_v",
+   "dm1_v",
+   "dm2",
+   "dm2_v",
+   "dm3",
+   "dm3_v"
+  ],
+  "rifatte": [
+   "q2aperta",
+   "q2aperta_v",
+   "q2bottega",
+   "q2bottega_v",
+   "q3aperta",
+   "q3aperta_v",
+   "q9vicino",
+   "q9vicino_v",
+   "q9nuda",
+   "q9nuda_v",
+   "tm1",
+   "tm1_v"
+  ],
+  "menandro-bis": [
+   "dm3",
+   "dm2",
+   "dm1",
+   "dm1_v",
+   "dm2_v",
+   "dm3_v"
+  ],
+  "aula-rifatte": [
+   "ara1",
+   "altare",
+   "via",
+   "ara0",
+   "eugenio"
+  ]
+ },
+ "famiglie": {
+  "q2aperta": [
+   "insula"
+  ],
+  "q2facciata": [
+   "insula"
+  ],
+  "q2bottega": [
+   "insula"
+  ],
+  "q3aperta": [
+   "insula"
+  ],
+  "q3tegole": [
+   "insula"
+  ],
+  "q5": [
+   "insula"
+  ],
+  "q6chiusa": [
+   "domus"
+  ],
+  "q6aperta": [
+   "domus"
+  ],
+  "q6tetti": [
+   "domus"
+  ],
+  "q6atrio": [
+   "domus"
+  ],
+  "q9nuda": [
+   "nerva"
+  ],
+  "q9chiusa": [
+   "nerva"
+  ],
+  "q9tetti": [
+   "nerva"
+  ],
+  "q9vicino": [
+   "nerva"
+  ],
+  "q9terra": [
+   "nerva"
+  ],
+  "q9piano": [
+   "nerva"
+  ],
+  "tm1": [
+   "termini"
+  ],
+  "tm2": [
+   "termini"
+  ],
+  "tm3": [
+   "termini"
+  ],
+  "q10insula_r": [
+   "scatole"
+  ],
+  "q10domus_r": [
+   "scatole"
+  ],
+  "q10nerva_r": [
+   "scatole"
+  ],
+  "dm1": [
+   "menandro"
+  ],
+  "dm2": [
+   "menandro"
+  ],
+  "dm3": [
+   "menandro"
+  ],
+  "prima": [
+   "curia"
+  ],
+  "incendio": [
+   "curia"
+  ],
+  "cantiere0": [
+   "curia"
+  ],
+  "cantiere1": [
+   "curia"
+  ],
+  "nuova": [
+   "curia"
+  ],
+  "altare": [
+   "curia",
+   "aula"
+  ],
+  "via": [
+   "curia",
+   "aula"
+  ],
+  "ara1": [
+   "curia",
+   "aula"
+  ],
+  "ara0": [
+   "curia",
+   "aula"
+  ],
+  "eugenio": [
+   "curia",
+   "aula"
+  ],
+  "abbandono": [
+   "curia"
+  ],
+  "chiesa": [
+   "curia"
+  ],
+  "porte": [
+   "curia"
+  ],
+  "simmaco": [
+   "lettere"
+  ],
+  "ambrogio": [
+   "lettere"
+  ],
+  "valentiniano": [
+   "lettere"
+  ],
+  "valle2": [
+   "colosseo"
+  ],
+  "reggia": [
+   "colosseo"
+  ],
+  "reggiab": [
+   "colosseo"
+  ],
+  "pubblico2": [
+   "colosseo"
+  ],
+  "inaugurazione": [
+   "colosseo"
+  ],
+  "inz": [
+   "colosseo"
+  ],
+  "naum": [
+   "colosseo"
+  ],
+  "tutto": [
+   "colosseo"
+  ],
+  "oggi": [
+   "colosseo"
+  ],
+  "croce": [
+   "colosseo"
+  ],
+  "sp0": [
+   "colosseo"
+  ],
+  "sp1": [
+   "colosseo"
+  ],
+  "sp2": [
+   "colosseo"
+  ],
+  "scavi": [
+   "colosseo"
+  ],
+  "crl0": [
+   "colosseo"
+  ],
+  "crl1": [
+   "colosseo"
+  ],
+  "crl2": [
+   "colosseo"
+  ],
+  "crl3": [
+   "colosseo"
+  ],
+  "crollo": [
+   "colosseo"
+  ],
+  "via0": [
+   "colosseo"
+  ],
+  "via1": [
+   "colosseo"
+  ],
+  "via2": [
+   "colosseo"
+  ],
+  "via3": [
+   "colosseo"
+  ],
+  "fulm0": [
+   "colosseo"
+  ],
+  "fulmine": [
+   "colosseo"
+  ],
+  "rez": [
+   "colosseo"
+  ],
+  "abitato": [
+   "colosseo"
+  ],
+  "abitv": [
+   "colosseo"
+  ],
+  "cava2": [
+   "colosseo"
+  ],
+  "cavab": [
+   "colosseo"
+  ],
+  "frz0": [
+   "colosseo"
+  ],
+  "frz1": [
+   "colosseo"
+  ],
+  "frz2": [
+   "colosseo"
+  ],
+  "frz3": [
+   "colosseo"
+  ],
+  "frv": [
+   "colosseo"
+  ],
+  "prosc1": [
+   "colosseo"
+  ],
+  "prosc2": [
+   "colosseo"
+  ],
+  "cant0": [
+   "colosseo"
+  ],
+  "cant1": [
+   "colosseo"
+  ],
+  "cant2": [
+   "colosseo"
+  ],
+  "cant3": [
+   "colosseo"
+  ],
+  "cant4": [
+   "colosseo"
+  ],
+  "arena_sf1": [
+   "colosseo"
+  ],
+  "fuori0": [
+   "colosseo"
+  ],
+  "aq_taglio": [
+   "acque"
+  ],
+  "aq_a": [
+   "acque"
+  ],
+  "aq_a493": [
+   "acque"
+  ],
+  "aq_campo": [
+   "acque"
+  ],
+  "aq_terme": [
+   "acque"
+  ],
+  "aq_gianicolo": [
+   "acque"
+  ],
+  "aq_barche": [
+   "acque"
+  ],
+  "aq_partenza": [
+   "acque"
+  ],
+  "aq_rovina554": [
+   "acque"
+  ],
+  "aq_rovina602": [
+   "acque"
+  ],
+  "aq_ponteggi": [
+   "acque"
+  ],
+  "aq_ponteggi2": [
+   "acque"
+  ],
+  "aq_fine776": [
+   "acque"
+  ],
+  "aq_tombe": [
+   "acque"
+  ],
+  "prova": [
+   "milvio"
+  ]
+ },
+ "valori": {
+  "base": {
+   "espo": 0.68,
+   "dsole": "-.62,.38,.80",
+   "sole": 5.8,
+   "csole": "1,.79,.52",
+   "piena": 1.35,
+   "cielo": 0.85,
+   "campioni": 64
+  },
+  "insula": {
+   "giro": 0.28,
+   "strada": "5.9,13.0",
+   "stanze": "-5,7.5,2,64;-5,10.6,2,64;-5,13.7,2,64;-5,16.8,2,50;1,7.5,2,84;1,10.6,2,84;1,13.7,2,84;1,16.8,2,66;-5,4.4,2.2,70;1,4.4,2.2,70;-5,2.3,2.6,34;1,2.3,2.6,40",
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q2-oggetti.json",
+   "largostanze": 1.1
+  },
+  "q5": {
+   "oggetti": "C:/Progetti/caduta-impero/src/prove/strumenti-3d/lavoro/geo/q5-oggetti.json",
+   "fuliggine": "-4.4,13.9,-1.3,2.9;-4.2,14.5,1.2,2.9;-4.6,11.5,1.4,2.3;-6.7,13.4,2,1.25;-1.3,13.6,2,1.7;-4.4,14.7,4.9,2.5,.55"
+  },
+  "q2facciata": {
+   "oggetti": "",
+   "stanze": ""
+  },
+  "q3tegole": {
+   "oggetti": "",
+   "stanze": ""
+  },
+  "q2bottega": {
+   "passo": 0.006,
+   "passo2": 0.0045
+  },
+  "q3aperta": {
+   "passo": 0.009,
+   "passo2": 0.006
+  },
+  "q1": {
+   "giro": 0.2,
+   "dsole": "-.62,.46,.74",
+   "mattone": 1.9
+  },
+  "q4": {
+   "giro": 0.32,
+   "strada": "7,14.6"
+  },
+  "q7": {
+   "giro": 0.3,
+   "dsole": "-.60,.55,.64"
+  },
+  "domus": {
+   "giro": 0.5,
+   "dsole": "-.58,.66,.56",
+   "piena": 0.7,
+   "vecchio": ".35"
+  },
+  "nerva": {
+   "giro": 0.3,
+   "dsole": "-.60,.50,.66",
+   "mattone": 1.9
+  },
+  "termini": {
+   "giro": 0,
+   "dsole": "-.58,.66,.52",
+   "piena": 0.7,
+   "vasca": "1",
+   "cotto": ".98,.70,.60"
+  },
+  "scatole": {
+   "giro": 0.38,
+   "dsole": "-.60,.50,.66"
+  },
+  "q9vicino": {
+   "passo": 0.008,
+   "passo2": 0.006
+  },
+  "q9terra": {
+   "passo": 0.008,
+   "passo2": 0.006
+  },
+  "q9piano": {
+   "passo": 0.008,
+   "passo2": 0.006
+  },
+  "menandro": {
+   "opera": "domus",
+   "giro": 0,
+   "passo": 0.005,
+   "passo2": 0.004,
+   "dsole": "",
+   "piena": 1.9,
+   "cielo": 2.0,
+   "espo": 1.25,
+   "rimbalzi": 10,
+   "foglia": 0.22,
+   "fogliame": 2600,
+   "disordine": 0.6,
+   "fondo": "min",
+   "vecchio": ".3",
+   "terra": "fine",
+   "satura": "1.35",
+   "persone": "ancella,-2.05,0,-10.3,-41.3,.97;padrone,1.55,0,-13.3,-127.2,.98;servo2,-.75,0,-19.9,37.2,.97"
+  },
+  "dm1": {
+   "stanze": "0,3.3,-1.4,60;-1.8,3.6,-4.6,190;1.8,3.6,-4.6,190;0,3.6,-9,120;0,3.6,-14.2,80"
+  },
+  "dm2": {
+   "stanze": "-1.6,3.7,-5.2,120;1.6,3.7,-5.2,120;-1.6,3.6,-9,60;1.8,3.6,-9,60;0,3.6,-13.9,70;0,3.1,-18.4,50"
+  },
+  "dm3": {
+   "stanze": "-2.5,3.2,-15.6,70;2.5,3.2,-15.6,70;0,3.2,-16.4,40"
+  },
+  "curia": {
+   "opera": "curia",
+   "giro": 0,
+   "dsole": ".55,.55,.55",
+   "piena": 0.9,
+   "piazza": "1",
+   "conci": ".81,.42,.03",
+   "vecchio": ".3",
+   "satura": "1.15",
+   "oro": "1"
+  },
+  "aula": {
+   "dsole": ".42,.8,.5",
+   "sole": 4.6,
+   "piena": 0.55,
+   "cielo": 0.62,
+   "rimbalzi": 8,
+   "satura": "1.05",
+   "espo": 0.8,
+   "giro": -0.3
+  },
+  "abbandono": {
+   "vecchio": "1.1",
+   "dsole": "-.74,.30,.60",
+   "csole": "1,.66,.38",
+   "cielo": 0.7
+  },
+  "chiesa": {
+   "vecchio": ".6"
+  },
+  "incendio": {
+   "dsole": "-.3,.5,-.5",
+   "sole": 0.8,
+   "csole": ".45,.55,.95",
+   "piena": 0.16,
+   "cielo": 0.24,
+   "espo": 1.0,
+   "vecchio": ".3",
+   "lumi": "-3,27,-9,5200;3,27.5,-13,5200;-5.5,14,2.6,420;0,14,2.6,420;5.5,14,2.6,420;-7,12.5,5.5,520;7,12.5,5.5,520;0,5,9,420"
+  },
+  "lettere": {
+   "opera": "lettere",
+   "giro": 0,
+   "dsole": "-.55,.62,.62",
+   "sole": 4.2,
+   "piena": 0.7,
+   "cielo": 0.75,
+   "vecchio": ".2",
+   "satura": "1.05",
+   "oro": "1",
+   "passo": 0.005,
+   "passo2": 0.004,
+   "rimbalzi": 8
+  },
+  "porte": {
+   "dsole": "-.55,.62,.6"
+  },
+  "simmaco": {
+   "dsole": ".62,.6,.55",
+   "persone": "simmaco,-1.10,0,.5,0;servo,1.42,0,-.42,-160"
+  },
+  "ambrogio": {
+   "dsole": "-.62,.62,.55",
+   "persone": "ambrogio,1.10,0,.5,180;diacono,-1.5,0,-.38,-17"
+  },
+  "valentiniano": {
+   "dsole": "-.5,.62,.62",
+   "persone": "valentiniano,0,.557,-1.42,-97;messo1,-1.72,0,.35,44;messo2,1.72,0,.35,136;guardia1,-1.62,0,-1.62,-84;guardia2,1.62,0,-1.62,-96"
+  },
+  "colosseo": {
+   "opera": "colosseo",
+   "giro": 0,
+   "dsole": "-.62,.62,.46",
+   "largo": 1350,
+   "alto": 900,
+   "tipi": "10:5",
+   "alberi": "1.2",
+   "chiazze": ".10",
+   "conci0": "2.4,1.2,.03",
+   "foglia": "2.2",
+   "fogliame": "40",
+   "vecchio": ".2",
+   "toni": ".07",
+   "gradini": "80",
+   "spezza": "1"
+  },
+  "colosseo_q": {
+   "largo": 1080,
+   "alto": 940
+  },
+  "colosseo_v": {
+   "largo": 810,
+   "alto": 1080
+  },
+  "fuori0": {
+   "largo": 1800,
+   "alto": 1200
+  },
+  "altare": {
+   "persone": "vittoria,0,3.86,-24,-90,1.28"
+  },
+  "via": {
+   "persone": "vittoria,0,3.86,-24,-90,1.28"
+  },
+  "ara1": {
+   "persone": "vittoria,0,3.86,-24,-90,1.28"
+  },
+  "ara0": {
+   "persone": "vittoria,0,3.86,-24,-90,1.28"
+  },
+  "eugenio": {
+   "persone": "vittoria,0,3.86,-24,-90,1.28;eugenio,-1.90,0,-17.20,-60,1.10;senatore1,0.20,0,-17.60,-113,1.03;senatore2,1.60,0,-18.60,-136,1.03;senatore3,2.60,0,-16.60,209,1.03;senatore3,-0.90,0,-19.20,-61,1.03;senatore1,4.20,0,-17.80,191,1.03;senatore2,-3.80,0,-18.40,-50,1.03;guardia2,-4.10,0,-16.40,-29,1.06",
+   "giro": 0
+  },
+  "naum": {
+   "vasca": "1",
+   "onde": ".6"
+  },
+  "naum_q": {
+   "vasca": "1",
+   "onde": ".6"
+  },
+  "acque": {
+   "opera": "acque",
+   "giro": 0,
+   "dsole": "-.62,.62,.50",
+   "alberi": ".07",
+   "chiazze": ".35",
+   "foglia": "2.0",
+   "fogliame": "40",
+   "vecchio": ".35",
+   "tipi": "10:5",
+   "onde": ".12",
+   "getto": "1",
+   "prati": ".86"
+  },
+  "milvio": {
+   "opera": "milvio",
+   "giro": 0,
+   "dsole": "-.55,.60,.62",
+   "chiazze": ".35",
+   "foglia": "1.6",
+   "fogliame": "40",
+   "prati": ".86",
+   "fiume": "1",
+   "persone": "massenzio,-1.72,.50,.15,-8,1.0,14;fuga2,-2.86,.50,-1.26,-3,0.98;fuga2,-2.92,.50,-0.06,12,1.02;fuga1,-2.64,.50,1.01,1,0.99;fuga1,-3.88,.50,-1.26,-8,1.03;fuga3,-3.62,.50,0.06,8,0.98;fuga2,-3.83,.50,1.13,6,1.02;fuga3,-4.60,.50,-1.27,3,1.01;fuga2,-4.75,.50,-0.12,-1,0.98;fuga1,-4.58,.50,1.19,1,0.99;fuga2,-5.64,.50,-1.13,11,1.02;fuga1,-5.80,.50,-0.05,3,1.00;fuga3,-5.94,.50,1.04,9,0.97;fuga1,-7.08,.50,-1.11,-6,1.00;fuga3,-6.91,.50,-0.07,14,0.98;fuga2,-6.93,.50,1.01,4,0.99;fuga3,-8.16,.50,-1.08,-5,1.00;fuga2,-7.94,.50,-0.14,-12,0.98;fuga1,-7.99,.50,1.12,-7,0.99;fuga3,1.35,-4.28,1.5,150,1,0;fuga3,3.0,-4.35,-3.4,60,1,0",
+   "alti": "1.2",
+   "tipi": "9:5"
+  }
+ },
+ "opere": {
+  "prima": "curia",
+  "incendio": "curia",
+  "cantiere0": "curia",
+  "cantiere1": "curia",
+  "nuova": "curia",
+  "altare": "curia",
+  "via": "curia",
+  "vuoto": "curia",
+  "ara1": "curia",
+  "ara0": "curia",
+  "lettere": "curia",
+  "lettere_v": "curia",
+  "eugenio": "curia",
+  "abbandono": "curia",
+  "chiesa": "curia",
+  "porte": "curia",
+  "simmaco": "lettere",
+  "ambrogio": "lettere",
+  "valentiniano": "lettere",
+  "valle2": "colosseo",
+  "reggia": "colosseo",
+  "reggiab": "colosseo",
+  "pubblico2": "colosseo",
+  "inaugurazione": "colosseo",
+  "inz": "colosseo",
+  "naum": "colosseo",
+  "tutto": "colosseo",
+  "oggi": "colosseo",
+  "croce": "colosseo",
+  "sp0": "colosseo",
+  "sp1": "colosseo",
+  "sp2": "colosseo",
+  "scavi": "colosseo",
+  "crl0": "colosseo",
+  "crl1": "colosseo",
+  "crl2": "colosseo",
+  "crl3": "colosseo",
+  "crollo": "colosseo",
+  "via0": "colosseo",
+  "via1": "colosseo",
+  "via2": "colosseo",
+  "via3": "colosseo",
+  "fulm0": "colosseo",
+  "fulmine": "colosseo",
+  "rez": "colosseo",
+  "abitato": "colosseo",
+  "abitv": "colosseo",
+  "cava2": "colosseo",
+  "cavab": "colosseo",
+  "frz0": "colosseo",
+  "frz1": "colosseo",
+  "frz2": "colosseo",
+  "frz3": "colosseo",
+  "frv": "colosseo",
+  "prosc1": "colosseo",
+  "prosc2": "colosseo",
+  "cant0": "colosseo",
+  "cant1": "colosseo",
+  "cant2": "colosseo",
+  "cant3": "colosseo",
+  "cant4": "colosseo",
+  "arena_sf1": "colosseo",
+  "fuori0": "colosseo",
+  "aq_taglio": "acque",
+  "aq_a": "acque",
+  "aq_a493": "acque",
+  "aq_campo": "acque",
+  "aq_terme": "acque",
+  "aq_gianicolo": "acque",
+  "aq_barche": "acque",
+  "aq_partenza": "acque",
+  "aq_rovina554": "acque",
+  "aq_rovina602": "acque",
+  "aq_ponteggi": "acque",
+  "aq_ponteggi2": "acque",
+  "aq_fine776": "acque",
+  "aq_tombe": "acque",
+  "prova": "milvio"
+ }
+}

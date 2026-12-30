@@ -2892,3 +2892,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: porta Appia nel 420 e nell'800 (arco, tondi, cornici, finestre), porta Latina, porta Prenestina e porta Tiburtina nell'800; dal telefono gli archi, che prima erano fori lisci.
 - **Da sapere**: cornici, davanzali, conci e tondi sono uno schema (lo dice la scheda delle mura); i tondi sembrano ancora un po' sassi (riserva 1958); a porta Aurelia il prato copre il piede dell'ingresso, come prima (riserva 1957).
 - **NON PROVATI**: telefoni veri, Safari, Firefox.
+
+## Scheda 344: «Come si abitava a Roma» in Blender (voce 62)
+
+- **Che cosa guardare**: tutti gli undici quadri, sul PC e sul telefono; l'incendio (quadro 5: fiamme, fumo, bagliore nelle stanze); la visita alla Casa del Menandro (tre soste, tre persone); il tetto che si apre e si chiude; le due case del Foro di Nerva.
+- **Da sapere**: due giudici ciechi hanno preferito la nuova 43 volte su 44 (media da 5,36 a 6,66); restano deboli le persone piccole, gli interni un po' scuri dell'insula e la pianta sotto la stazione Termini; tetti di Nerva, imposte, vesti e volti sono ipotesi dette in pagina.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
