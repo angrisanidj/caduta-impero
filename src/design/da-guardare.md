@@ -2916,3 +2916,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa è cambiato**: sul computer la veduta di Roma sta in cima alla colonna, sempre nello stesso posto e della stessa grandezza; sotto ci sono titolo e testo. Sul telefono non cambia niente.
 - **Che cosa guardare**: scorrere le tappe con «Avanti» e vedere se Roma resta ferma; il 394, il 409 e il 429 con la scena aperta; l'852 con la legenda aperta; una finestra bassa.
 - **NON PROVATI**: Safari, Firefox, un iPad vero.
+
+## Scheda 350: vedute di Roma tappa per tappa (voce 68)
+
+- **Che cosa è cambiato**: in tredici tappe l'immagine di Roma mostra il luogo del racconto, col nome sotto, anche sul telefono: 312, 330, 357, 410 (di notte), 455, 472, 537, 589, 609, 630, 791, 800, 801. In fondo alla pagina, l'elenco delle fonti ha nove voci in più. Nella tappa dell'852 la battaglia di Ostia dell'849 non è più una vittoria: una tempesta la interrompe, come racconta il Liber Pontificalis.
+- **Che cosa guardare**: se il luogo si riconosce anche in piccolo; il 410 di notte; il 589 e il 791, dallo stesso punto; il velo di `roma.html` quando si entra da queste tappe sul telefono.
+- **Da sapere**: 271, 274, 546 e 756 tengono la veduta della città intera: da vicino il fatto raccontato non si riconosce.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

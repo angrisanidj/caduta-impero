@@ -17,6 +17,7 @@ Come è fatta, che cosa genera che cosa, che cosa rifare quando cambia qualcosa.
 
 - Se cambia un monumento 3D si rifà la sua figura: `immagini-fresche.py controlla`, `foto-monumenti.mjs`, `immagini.py`, `immagini-fresche.py firma` (in `src/prove/ottim/altro/mix-2/`).
 - Dopo `js/dati.js` o i monumenti: `node src/collaudo/leggera.mjs`; dopo la città anche le vedute (`src/roma/vedute.mjs`, `vedute.py`). Le vedute si guardano: se il regolatore della qualità scende durante gli scatti escono sfocate (è successo il 27 dicembre dal 472 in poi).
+- Quindici tappe hanno una veduta loro (voce 68): il luogo sta in due tabelle, `ALTROVE` in `src/roma/vedute.mjs` (dove guarda la camera) e `LUOGO` in `js/racconto.js` (il nome sotto l'immagine, al più diciassette lettere). Chi aggiunge un anno in una lo aggiunge nell'altra. Il primo scatto di una serie può uscire a vuoto: si mette un anno in più davanti e lo si butta.
 - Le regole di stile della pagina si fermano alla finestra delle infografiche (`:not(:where(.ig-finestra *))`): una regola nuova su `p`, `h2`, `button`, `svg` deve fare lo stesso.
 - «Oggi» si scrive solo sotto una fotografia di oggi.
 - La barra del tempo ha due vesti: quella del telefono e delle finestre piccole, e quella da computer (`largo`, almeno 1000x560; blocco in fondo a `css/racconto.css`). Chi la tocca riprova 390x800, 812x375, 1000, 1280 e 1920, e la barra di `roma.html`, che deve restare uguale nei colori e nei rombi.
