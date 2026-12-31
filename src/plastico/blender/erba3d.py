@@ -14,7 +14,7 @@ def materia(col):
     m=bpy.data.materials.new('erba3d'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); N=nt.nodes.new; L=nt.links.new
     us=N('ShaderNodeOutputMaterial'); vc=N('ShaderNodeVertexColor'); vc.layer_name='Col'; oi=N('ShaderNodeObjectInfo'); ra=N('ShaderNodeValToRGB'); e=ra.color_ramp.elements; e[0].position=0; e[0].color=(*[float(q) for q in col*np.array([.80,.92,.66])],1); e[1].position=1; e[1].color=(*[float(q) for q in col*np.array([1.75,1.28,.95])],1); me=e.new(.62); me.color=(*[float(q) for q in col*np.array([1.08,1.10,.72])],1); L(oi.outputs['Random'],ra.inputs[0])
     mi=N('ShaderNodeVectorMath'); mi.operation='MULTIPLY'; L(ra.outputs[0],mi.inputs[0]); L(vc.outputs[0],mi.inputs[1]); d=N('ShaderNodeBsdfDiffuse'); t=N('ShaderNodeBsdfTranslucent'); L(mi.outputs[0],d.inputs[0]); L(mi.outputs[0],t.inputs[0]); s=N('ShaderNodeMixShader'); s.inputs[0].default_value=.32; L(d.outputs[0],s.inputs[1]); L(t.outputs[0],s.inputs[2]); L(s.outputs[0],us.inputs[0]); return m
-def semina(prato,altri,col,dens,rng,dice,alt=.17,limite=140000,vista=None):
+def semina(prato,altri,col,dens,rng,dice,alt=.17,limite=140000,vista=None,largo=.10):
     e1=prato[:,1]-prato[:,0]; e2=prato[:,2]-prato[:,0]; A=np.linalg.norm(np.cross(e1,e2),axis=1)/2; AT=A.sum(); resto=int(AT*dens*1.6); PZ=[]; presi=0      # a mandate: la densita' vale per il prato che si vede, non per tutto il terreno fino all'orizzonte (30 dicembre, prima prova: ciuffi radi)
     while resto>0 and presi<limite*2.2:
         n=min(resto,400000); resto-=n; k=rng.choice(len(prato),n,p=A/AT); r1=np.sqrt(rng.random(n))[:,None]; r2=rng.random(n)[:,None]; P=prato[k,0]*(1-r1)+prato[k,1]*r1*(1-r2)+prato[k,2]*r1*r2
@@ -25,8 +25,8 @@ def semina(prato,altri,col,dens,rng,dice,alt=.17,limite=140000,vista=None):
     for q in P:
         v=Vector(q); z=noise.noise(v*.16)*.6+noise.noise(v*.55)*.4
         if rng.random()>.70+1.0*z: continue
-        if T.ray_cast(v+Vector((0,0,-.03)),su,3.)[0] is not None: continue
-        w=T.find_nearest(v+Vector((0,0,.08)),.10)
+        if T.ray_cast(v+Vector((0,0,-.03 if largo>=.1 else .006)),su,3.)[0] is not None: continue
+        w=T.find_nearest(v+Vector((0,0,.08)),largo)
         if w[0] is not None: continue
         buoni.append((q[0],q[1],q[2],.72+.75*max(0,z+.35)))
         if len(buoni)>=limite: break

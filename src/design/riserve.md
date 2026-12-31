@@ -2195,3 +2195,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1965 | CASE, visi: a grandezza di quadro i visi restano generici; le pose dei piedi girano a otto passi per falcata e nelle svolte scattano. |
 | 1966 | CASE, arredi e strade: che cosa c'era stanza per stanza, banchi, carri, fontana di strada e posizione delle merci sono uno schema; nel cortile delle case del Foro di Nerva carro, legna e ceste sono ipotesi (attestati i solchi dei carri nella strada, non il carro). |
 | 1967 | CASE, quadro 8: portico, forma delle cupole e loro rivestimento sono uno schema (le fonti dicono solo che le grandi case avevano fontane e terme). |
+| 1975 | CURIA, aula: il posto delle nicchie dei muri lunghi, le misure dei quadri del pavimento e la larghezza della corsia sono presi a occhio dalle fotografie dell'edificio, non da un rilievo; seggi, tende e lampade sono uno schema. |
+| 1976 | CURIA, incendio del 283: nessuna fonte descrive il crollo; travi cadute, macerie, punti delle fiamme e gente che accorre sono una ricostruzione. |
+| 1977 | CURIA, scena del 1660: le fonti dicono dove finirono i battenti, non come furono caricati; carro, buoi, attrezzi, numero degli operai e casa accanto sono ipotesi, dette in pagina. |
+| 1978 | CURIA, persone: numero, vesti, posti e percorsi di chi sta davanti e dentro sono uno schema; i volti di Simmaco, Ambrogio, Eugenio e Valentiniano non sono ritratti. |
+| 1979 | CURIA, le due stanze delle lettere: muri, pavimenti, finestre e vista fuori sono di fantasia; l'armadio di Ambrogio viene da un mosaico di Ravenna di circa cinquant'anni dopo. |

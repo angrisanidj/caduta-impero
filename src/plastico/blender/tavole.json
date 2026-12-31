@@ -81,6 +81,7 @@
    "cantiere0",
    "cantiere1",
    "nuova",
+   "fronte",
    "altare",
    "via",
    "ara1",
@@ -379,6 +380,9 @@
    "mil-marcia",
    "vlt-campo1",
    "cas-soldati",
+   "cas-paga",
+   "cas-terra",
+   "cas-tasse",
    "sac-e410",
    "pat-terre"
   ],
@@ -407,6 +411,68 @@
    "cie-f791b_v",
    "cie-f844",
    "cie-f844_v"
+  ],
+  "cristo": [
+   "cri-n303a",
+   "cri-n303b",
+   "cri-n303a_v",
+   "cri-n303b_v",
+   "cri-n593",
+   "cri-n593_v",
+   "cri-n391a",
+   "cri-n391a_v",
+   "cri-n391b",
+   "cri-n391b_v",
+   "cri-n380",
+   "cri-n380_v"
+  ],
+  "soldi": [
+   "cas-terra",
+   "cas-tasse",
+   "cas-paga",
+   "cas-soldati"
+  ],
+  "soldi-cassa": [
+   "cas-m00",
+   "cas-m01",
+   "cas-m02",
+   "cas-m03",
+   "cas-m04",
+   "cas-m05",
+   "cas-m06",
+   "cas-m07",
+   "cas-m08",
+   "cas-m09",
+   "cas-m10",
+   "cas-m11",
+   "cas-m12",
+   "cas-m13",
+   "cas-m14",
+   "cas-m15",
+   "cas-m16",
+   "cas-m17",
+   "cas-m18",
+   "cas-m19",
+   "cas-m20",
+   "cas-m21",
+   "cas-m22",
+   "cas-m23"
+  ],
+  "schiere": [
+   "sch-romani",
+   "sch-goti",
+   "sch-oro",
+   "sch-arancio",
+   "sch-bianchi",
+   "sch-verdi",
+   "sch-viola",
+   "fol-alamanni",
+   "fol-burgundi",
+   "fol-longobardi",
+   "fol-sassoni",
+   "fol-svevi",
+   "fol-unni",
+   "fol-civili"
   ]
  },
  "famiglie": {
@@ -498,6 +564,9 @@
    "curia"
   ],
   "nuova": [
+   "curia"
+  ],
+  "fronte": [
    "curia"
   ],
   "altare": [
@@ -885,6 +954,159 @@
   "cie-f844": [
    "mura",
    "ciemura"
+  ],
+  "cri-n303a": [
+   "mura",
+   "cristo",
+   "alba303"
+  ],
+  "cri-n303b": [
+   "mura",
+   "cristo"
+  ],
+  "cri-n593": [
+   "mura",
+   "cristo"
+  ],
+  "cri-n391a": [
+   "mura",
+   "cristo"
+  ],
+  "cri-n391b": [
+   "mura",
+   "cristo"
+  ],
+  "cri-n380": [
+   "mura",
+   "cristo"
+  ],
+  "cas-terra": [
+   "mura",
+   "soldi_campo"
+  ],
+  "cas-soldati": [
+   "mura",
+   "soldi_campo"
+  ],
+  "cas-tasse": [
+   "soldi_aula"
+  ],
+  "cas-paga": [
+   "soldi_aula"
+  ],
+  "cas-m00": [
+   "soldi_cassa"
+  ],
+  "cas-m01": [
+   "soldi_cassa"
+  ],
+  "cas-m02": [
+   "soldi_cassa"
+  ],
+  "cas-m03": [
+   "soldi_cassa"
+  ],
+  "cas-m04": [
+   "soldi_cassa"
+  ],
+  "cas-m05": [
+   "soldi_cassa"
+  ],
+  "cas-m06": [
+   "soldi_cassa"
+  ],
+  "cas-m07": [
+   "soldi_cassa"
+  ],
+  "cas-m08": [
+   "soldi_cassa"
+  ],
+  "cas-m09": [
+   "soldi_cassa"
+  ],
+  "cas-m10": [
+   "soldi_cassa"
+  ],
+  "cas-m11": [
+   "soldi_cassa"
+  ],
+  "cas-m12": [
+   "soldi_cassa"
+  ],
+  "cas-m13": [
+   "soldi_cassa"
+  ],
+  "cas-m14": [
+   "soldi_cassa"
+  ],
+  "cas-m15": [
+   "soldi_cassa"
+  ],
+  "cas-m16": [
+   "soldi_cassa"
+  ],
+  "cas-m17": [
+   "soldi_cassa"
+  ],
+  "cas-m18": [
+   "soldi_cassa"
+  ],
+  "cas-m19": [
+   "soldi_cassa"
+  ],
+  "cas-m20": [
+   "soldi_cassa"
+  ],
+  "cas-m21": [
+   "soldi_cassa"
+  ],
+  "cas-m22": [
+   "soldi_cassa"
+  ],
+  "cas-m23": [
+   "soldi_cassa"
+  ],
+  "sch-romani": [
+   "schiere"
+  ],
+  "sch-goti": [
+   "schiere"
+  ],
+  "sch-arancio": [
+   "schiere"
+  ],
+  "sch-bianchi": [
+   "schiere"
+  ],
+  "sch-verdi": [
+   "schiere"
+  ],
+  "sch-viola": [
+   "schiere"
+  ],
+  "fol-alamanni": [
+   "schiere"
+  ],
+  "fol-burgundi": [
+   "schiere"
+  ],
+  "fol-longobardi": [
+   "schiere"
+  ],
+  "fol-sassoni": [
+   "schiere"
+  ],
+  "fol-svevi": [
+   "schiere"
+  ],
+  "fol-unni": [
+   "schiere"
+  ],
+  "fol-civili": [
+   "schiere"
+  ],
+  "sch-oro": [
+   "schiere"
   ]
  },
  "valori": {
@@ -1012,6 +1234,7 @@
    "stanze": "-2.5,3.2,-15.6,70;2.5,3.2,-15.6,70;0,3.2,-16.4,40"
   },
   "curia": {
+   "buiomin": ".18",
    "opera": "curia",
    "giro": 0,
    "dsole": ".55,.55,.55",
@@ -1029,6 +1252,7 @@
    "lastre": "1.75,1.0"
   },
   "aula": {
+   "buiomin": ".18",
    "dsole": ".42,.8,.5",
    "sole": 4.6,
    "piena": 0.55,
@@ -1045,10 +1269,16 @@
    "vecchio": "1.1",
    "dsole": "-.74,.30,.60",
    "csole": "1,.66,.38",
-   "cielo": 0.7
+   "cielo": 0.7,
+   "sporca": ".55",
+   "erba": "110",
+   "erbalta": ".24",
+   "erbalargo": ".05",
+   "prati": ".86"
   },
   "chiesa": {
-   "vecchio": ".6"
+   "vecchio": ".6",
+   "sporca": ".30"
   },
   "incendio": {
    "dsole": "-.3,.5,-.5",
@@ -1077,8 +1307,11 @@
   "porte": {
    "dsole": "-.55,.62,.6",
    "asse": "",
-   "erba": "",
-   "corsi": ".062"
+   "erba": "120",
+   "corsi": ".062",
+   "erbalta": ".15",
+   "erbalargo": ".05",
+   "prati": ".86"
   },
   "simmaco": {
    "dsole": ".62,.6,.55",
@@ -1087,6 +1320,8 @@
    "satura": "1.18"
   },
   "ambrogio": {
+   "foglia": ".5",
+   "fogliame": "260",
    "dsole": "-.62,.62,.55",
    "persone": "ambrogio,1.10,0,.5,180;diacono,-1.5,0,-.38,-17",
    "mobili": 1,
@@ -1129,10 +1364,12 @@
    "alto": 1200
   },
   "altare": {
-   "persone": "vittoria,0,3.86,-24,-90,1.28"
+   "persone": "vittoria,0,3.86,-24,-90,1.28",
+   "lontani": "1"
   },
   "via": {
-   "persone": "vittoria,0,3.86,-24,-90,1.28"
+   "persone": "vittoria,0,3.86,-24,-90,1.28",
+   "lontani": "1"
   },
   "ara1": {
    "persone": "vittoria,0,3.86,-24,-90,1.28"
@@ -1208,7 +1445,9 @@
   "mur-leonine": {
    "erba": "",
    "foglia": "3",
-   "fogliame": "14"
+   "fogliame": "14",
+   "fiume": "1",
+   "onde": ".8"
   },
   "mur-alzato0": {
    "persone": "guardia1,14.70,6.18,8.94,64,0.97;guardia2,-2.91,6.18,-3.75,39,0.95;guardia1,-22.27,6.18,-17.08,-6,0.96"
@@ -1343,8 +1582,8 @@
    "alto": 1100
   },
   "ciefiume": {
-   "fiume": "1",
-   "onde": ".8",
+   "fiume": "piena",
+   "onde": "1",
    "strada": ""
   },
   "cie-s251": {
@@ -1367,8 +1606,8 @@
    "espo": 0.42
   },
   "ciemura": {
-   "fiume": "1",
-   "onde": ".8",
+   "fiume": "piena",
+   "onde": "1",
    "largo": 1350,
    "alto": 900
   },
@@ -1381,6 +1620,72 @@
    "csole": "1,.70,.42",
    "sole": 5.0,
    "espo": 0.62
+  },
+  "cristo": {
+   "largo": 1500,
+   "alto": 1000
+  },
+  "alba303": {
+   "dsole": "-.80,.24,.50",
+   "csole": "1,.66,.40",
+   "sole": 4.6,
+   "cielo": 0.75
+  },
+  "soldi_aula": {
+   "giro": -0.62,
+   "asse": "-.62",
+   "dsole": "-.55,.72,.60",
+   "sole": 4.6,
+   "piena": 0.8,
+   "cielo": 0.75,
+   "vecchio": ".25",
+   "chiazze": ".5",
+   "satura": "1.05",
+   "rimbalzi": 8,
+   "conci": "",
+   "largo": 1800,
+   "alto": 1200
+  },
+  "soldi_campo": {
+   "dsole": "-.62,.55,.60",
+   "sole": 5.6,
+   "piena": 1.15,
+   "largo": 1800,
+   "alto": 1200,
+   "erba": "14",
+   "erbalta": ".10"
+  },
+  "cas-paga": {
+   "giro": 0.62,
+   "asse": ".62"
+  },
+  "soldi_cassa": {
+   "giro": 0.42,
+   "asse": ".42",
+   "dsole": "-.62,.75,.62",
+   "sole": 4.4,
+   "piena": 1.1,
+   "cielo": 0.9,
+   "vecchio": ".2",
+   "satura": "1.05",
+   "rimbalzi": 6,
+   "campioni": 48,
+   "largo": 720,
+   "alto": 640
+  },
+  "schiere": {
+   "dsole": "-.62,.70,.50",
+   "sole": 5.0,
+   "piena": 1.5,
+   "cielo": 1.0,
+   "campioni": 110,
+   "satura": "1.05",
+   "largo": 1152,
+   "alto": 816
+  },
+  "fol-civili": {
+   "largo": 768,
+   "alto": 2208
   }
  },
  "opere": {
@@ -1389,6 +1694,7 @@
   "cantiere0": "curia",
   "cantiere1": "curia",
   "nuova": "curia",
+  "fronte": "curia",
   "altare": "curia",
   "via": "curia",
   "vuoto": "curia",

@@ -2,11 +2,11 @@
 # Salta cio' che e' gia' fatto; prima di ogni resa aspetta che sparisca PAUSA; si ferma se trova il file FERMA. Le scelte per tavola stanno in tavole.json.
 import sys, os, json, re, time, subprocess as sp
 QUI=os.path.dirname(os.path.abspath(__file__)).replace('\\','/'); os.chdir(QUI); T=json.load(open('tavole.json',encoding='utf8')); CHI=sys.argv[1]; PROVA='prova' in sys.argv[2:]; B='../blender/blender-4.5.18-windows-x64/blender.exe'; SITO='C:/Progetti/caduta-impero/src/prove/ottim/case31/sito'
-nomi=T['gruppi'].get(CHI) or CHI.split(','); FUORI='uscite/prove' if PROVA else 'uscite/finali'; os.makedirs(FUORI,exist_ok=True); os.makedirs('geo',exist_ok=True)
+nomi=(None if os.environ.get('SOLA') else T['gruppi'].get(CHI)) or CHI.split(','); FUORI='uscite/prove' if PROVA else 'uscite/finali'; os.makedirs(FUORI,exist_ok=True); os.makedirs('geo',exist_ok=True)
 def dice(*a): print(time.strftime('%H:%M:%S'),*a,flush=True)
 def aspetta():
     d=False
-    while os.path.exists('PAUSA') or (os.path.exists('MIA') and not PROVA) or (os.path.exists('MIE-RESE') and not PROVA and not os.environ.get('SONO_MIA')):      # MIA: la fila intera cede il posto a una prova mia
+    while os.path.exists('PAUSA') or (os.path.exists('MIA') and not PROVA and not os.environ.get('OLTRE_MIA')) or (os.path.exists('MIE-RESE') and not PROVA and not os.environ.get('SONO_MIA')):      # MIA: la fila intera cede il posto a una prova mia
        
         if not d: dice('PAUSA: aspetto'); d=True
         time.sleep(5)
@@ -26,5 +26,5 @@ for n in nomi:
         if r.returncode!=3: break      # 3 = fila troppo lunga: si rimette in fila
     at=re.search(r'atteso (\d+) s',r.stdout); t+=int(at[1]) if at else 0
     if os.path.exists(u) and not PROVA and op=='colosseo': os.remove(f'geo/{n}.npz')      # le 84 geometrie del Colosseo insieme riempirebbero il disco
-    ok=os.path.exists(u); dice(n,'resa' if ok else 'RESA FALLITA',round(time.time()-t),'s','' if ok else (r.stdout+r.stderr)[-700:])
+    ok=os.path.exists(u); dice(n,'resa' if ok else 'RESA FALLITA',round(time.time()-t),'s','' if ok else (r.stdout+r.stderr)[-1800:])
 dice('FINE',CHI)

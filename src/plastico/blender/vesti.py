@@ -254,9 +254,12 @@ def fermi_toga(o):      # il giro alto (spalla sinistra, petto, sotto il braccio
     n=o['giro']; alti={tuple(round(x,5) for x in o.data.vertices[i].co):(.95 if i<n else .55) for i in range(2*n)}
     return lambda p: alti.get(tuple(round(x,5) for x in p),0.)
 def balteo(b,o,mat,r,rx=.030,ry=.052):      # il fascio di pieghe arrotolato lungo l'orlo alto della toga: segue il giro come e' caduto
-    n=o['giro']; e=o.evaluated_get(_agg()); m=e.to_mesh(); K=[o.matrix_world@m.vertices[i].co for i in range(n)]; G=[o.matrix_world@m.vertices[i+2*n].co for i in range(n)]; e.to_mesh_clear(); K=[(K[i-2]+K[i-1]+K[i]+K[(i+1)%n]+K[(i+2)%n])/5 for i in range(n)]; c0=sum(K,Vector())/n; bm=bmesh.new(); A=[]; ns=30
+    n=o['giro']; e=o.evaluated_get(_agg()); m=e.to_mesh(); K=[o.matrix_world@m.vertices[i].co for i in range(n)]; G=[o.matrix_world@m.vertices[i+2*n].co for i in range(n)]; e.to_mesh_clear(); K=[sum((K[(i+k)%n] for k in range(-4,5)),Vector())/9 for i in range(n)]; G=[sum((G[(i+k)%n] for k in range(-4,5)),Vector())/9 for i in range(n)]; c0=sum(K,Vector())/n; bm=bmesh.new(); A=[]; ns=30
+    TA=[(K[(i+1)%n]-K[i-1]).normalized() for i in range(n)]; GI=[]      # la direzione del rotolo si media lungo il giro: seguendo ogni piega della toga faceva gli scalini (31 dicembre 2026)
+    for i in range(n): g=G[i]-K[i]; GI.append((g-TA[i]*g.dot(TA[i])).normalized())
+    for _ in range(3): GI=[sum((GI[(i+k)%n] for k in range(-7,8)),Vector()).normalized() for i in range(n)]
     for i in range(n):
-        t=(K[(i+1)%n]-K[i-1]).normalized(); giu=(G[i]-K[i]); giu=(giu-t*giu.dot(t)).normalized(); fu=t.cross(giu); fu=fu if fu.dot(K[i]-c0)>0 else -fu; A.append([]); tw=i*.055
+        t=TA[i]; giu=GI[i]; giu=(giu-t*giu.dot(t)).normalized(); fu=t.cross(giu); fu=fu if fu.dot(K[i]-c0)>0 else -fu; A.append([]); tw=i*.055
         for j in range(ns): a=2*math.pi*j/ns; p=1+.17*math.sin(5*a+tw*3+.8*math.sin(i*.11)); A[-1].append(bm.verts.new(K[i]+giu*(.030+ry*p*math.sin(a))+fu*(.010+rx*p*math.cos(a))))
     for i in range(n):
         for j in range(ns): bm.faces.new((A[i][j],A[i][(j+1)%ns],A[(i+1)%n][(j+1)%ns],A[(i+1)%n][j]))

@@ -38,8 +38,12 @@ def drappo(b,r,tunica,mat,orlo=.12,passo=.012,seme=3,pende=.36,fondo=.052,alto=.
     for _ in range(3): X=(np.roll(R,1,1)+R*2+np.roll(R,-1,1))/4; X[1:-1]=(X[:-2]+2*X[1:-1]+X[2:])/4; R=np.maximum(X,H-.004)
     lento=np.clip((R-H)/.10,0,1); f=np.linspace(0,1,m+1)[:,None]; tt=np.broadcast_to(t[None],R.shape); ff=np.broadcast_to(f,R.shape)
     o1=_onde(seme,tt,ff,3,.5); o2=_onde(seme+1,tt,ff,5,.8); o3=_onde(seme+2,tt,ff,4,.6)
+    die=_sm(-.05,.40,np.sin(tt)); caso=np.random.default_rng(seme+90); va=caso.uniform(.12,1.,97); forza=lambda p,k: va[np.floor(p).astype(int)%k]      # la schiena (31 dicembre 2026): prima quindici coste tutte uguali, a conchiglia
     A=_piega(ff*15+o1*1.5+1.1*np.cos(tt-.3)+.5*np.sin(2*tt))*(1-_sm(.30,.62,ff))*(.75+.35*o2)*alto*1.5      # in alto: pieghe lungo l'orlo, dalla spalla al fianco
     lun=2*math.pi*np.maximum(R,.18)/.105; Bf=_piega(tt/(2*math.pi)*15+o1*1.1+(1-ff)*2.4*np.sin(tt+.9))*_sm(.22,.75,ff)*(.70+.45*o3)*fondo*(.55+.6*lento)      # in basso: pieghe che cadono
+    L_=np.minimum(tt,2*math.pi-tt)*.20+.05; V_=ff*(z0(0)-orlo)+.02; ra_=np.hypot(L_,V_); ph=np.arctan2(V_,L_)/(math.pi/2)*8+o1*.9+o2*.35; p2=ph*2.3+o2*1.4+.4      # a ventaglio dalla spalla sinistra: dritte sotto la spalla, oblique verso il fianco destro, ognuna col suo spessore
+    As=(_piega(ph)*forza(ph,97)+.32*_piega(p2)*forza(p2+31,97))*_sm(.06,.42,ra_)*(1-_sm(.60,.95,ff))*(.80+.25*o3)*alto*1.75; A=np.maximum(A,0)*(1-die)+np.maximum(As,0)*die
+    pb=tt/(2*math.pi)*15+o1*1.1+(1-ff)*2.4*np.sin(tt+.9); Bs=_piega(pb)*forza(pb,15)*_sm(.42,.90,ff)*(.70+.45*o3)*fondo*(.45+.5*lento); Bf=np.maximum(Bf,0)*(1-die)+np.maximum(Bs,0)*die
     ga=np.exp(-((ff-.36-.10*np.cos(tt+.9))/.10)**2)*np.clip(-np.sin(tt),0,1)*.028      # il seno: il lembo che gonfia davanti
     fo=np.maximum(A,0)+np.maximum(Bf,0)+ga; fo[0]*=.3; R=R+fo; X=cx+R*np.cos(tt); Y=cy+R*np.sin(tt); xb=cx+(R-fo*.7)*np.cos(tt); Z=z0(xb)*(1-ff)+(orlo+.012*np.sin(3*tt+1)+.35*np.maximum(Bf,0))*ff
     me=bpy.data.meshes.new(nome); F=[(h*n+i,h*n+(i+1)%n,(h+1)*n+(i+1)%n,(h+1)*n+i) for h in range(m) for i in range(n)]; me.from_pydata([tuple(p) for p in np.stack([X,Y,Z],-1).reshape(-1,3)],[],F); me.validate(); o=bpy.data.objects.new(nome,me); bpy.context.scene.collection.objects.link(o); vesti._riposo(o); me.shade_smooth(); me.materials.append(mat); o['giro']=n

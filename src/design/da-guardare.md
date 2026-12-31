@@ -2937,3 +2937,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Testi**: nella scena dell'800 l'acclamazione dice da quale fonte viene; «aRoma» corretto nella scheda delle terme di Costantino.
 - **Da sapere**: Ctesifonte e Samarra sono fuori dalla carta e stanno sul bordo destro. Le strade fra una città e l'altra sono schemi; quella dei Goti dall'Epiro alle Alpi e quella del ritorno di Attila non le racconta nessuna fonte.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 348: «La Curia», immagini nuove (voce 66)
+
+- **Che cosa guardare**: quadro dell'incendio (le fiamme sul tetto rotto), i due quadri del cantiere (chi lavora sui ponti), l'aula coi senatori seduti e l'altare della Vittoria, le due lettere (Simmaco e Ambrogio), la scena del 1660 (i battenti di bronzo sul carro), il Foro che si svuota, la chiesa e l'ultimo quadro (il 384 sulla fotografia di oggi, col cursore da trascinare).
+- **Da sapere**: persone, percorsi, stanze delle lettere e modo di caricare i battenti sono ipotesi, dette nel piede dell'infografica.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

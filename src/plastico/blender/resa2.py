@@ -187,7 +187,7 @@ def fai(nome,masc,mat): dice(nome,int(masc.sum())); oggetto(nome,p[masc],c[masc]
 suolo=(t==1)&su&(cen[:,2]<.2); c2=c.copy(); PIAZZA=O.get('piazza')      # piazza=1: lastre di travertino al posto dei basoli
 if not PIAZZA: c2[suolo]=np.array([.225,.205,.178])      # basoli di lava grigia
 c=c2
-buio=(into0:=((t==0)|(t==7)))&(cc.max(1)<.13)&(area>.18)&(np.abs(fn[:,2])<.2); c[buio]*=.38
+buio=(into0:=((t==0)|(t==7)))&(cc.max(1)<.13)&(area>float(O.get('buiomin',.03)))&(np.abs(fn[:,2])<.2); c[buio]*=.38
 fai('suolo',suolo,mate('suolo',None,1,conci=tuple(map(float,O.get('lastre','2.4,1.2').split(',')))+(float(O.get('giunto','.018')),True),bump=.03,ruvido=.6,sporco=float(O.get('sporcop','.9')),bordo=0) if PIAZZA else mate('suolo',None,1,basoli=True,bump=.05,ruvido=.62,sporco=.75,bordo=0))
 fai('pietra',(t==1)&~suolo,mate('pietra',None,1,conci=tuple(map(float,O['conci'].split(',')))+(False,),bump=.03,sporco=.6,bordo=.03,ruvido=.8) if O.get('conci') else mate('pietra','large_sandstone_blocks_01',3.,forza=.55,bump=.02,sporco=.7,bordo=.03))
 c[t==2]*=np.array([.92,.98,.86])
@@ -210,7 +210,8 @@ mx=c.max(2,keepdims=True); mn=c.min(2,keepdims=True); st=(mx-mn)/np.maximum(mx,1
 grande=(area>.35)|(t==10)      # 10 = intonaco di un muro forato: anche i triangoli piccoli
 picc=((t==0)|(t==7))&(area<=.35); mx=c.max(2,keepdims=True); mn=c.min(2,keepdims=True); st=(mx-mn)/np.maximum(mx,1e-6); fred=(c[...,2:3]>c[...,0:1]*.9); tetto_=np.where(fred,.34,.66); k_=np.where(st>tetto_,tetto_/np.maximum(st,1e-6),1.); k_=np.where(picc[:,None,None],k_,1.); me_l=c.mean(2,keepdims=True); c=me_l+(c-me_l)*k_; c=np.where((picc&(c.mean((1,2))>.02))[:,None,None]&fred,c*.86,c)      # blu e verdi spenti (guado, robbia, ruggine), niente colori da plastica
 into=((t==0)|(t==7)|(t==10))      # 8 = marmo levigato, 9 = bronzo
-if (t==8).any(): fai('marmo',t==8,mate('marmo',None,1,ruvido=.30,sporco=.45,bordo=.012,marmo=True,satura=float(O.get('satura',1.1))))
+if (t==8).any(): fai('pelo',t==14,mate('pelo',None,1,bump=.0,ruvido=.82,sporco=.12,bordo=0))      # buoi e cavalli
+fai('marmo',t==8,mate('marmo',None,1,ruvido=.30,sporco=.45,bordo=.012,marmo=True,satura=float(O.get('satura',1.1))))
 if (t==12).any():      # segni del disegno (linee di misura): colore pieno, senza ombre
     ms=bpy.data.materials.new('segni'); ms.use_nodes=True; n_=ms.node_tree; n_.nodes.clear(); o_=n_.nodes.new('ShaderNodeOutputMaterial'); e_=n_.nodes.new('ShaderNodeEmission'); k_=n_.nodes.new('ShaderNodeVertexColor'); k_.layer_name='Col'; n_.links.new(k_.outputs[0],e_.inputs[0]); e_.inputs[1].default_value=1.25; n_.links.new(e_.outputs[0],o_.inputs[0]); fai('segni',t==12,ms)
 if (t==13).any():      # dipinti a pennello (dipingi.py) sul muro: ogni riquadro sono due triangoli di fila, il colore pieno dice quale file
@@ -255,6 +256,9 @@ if O.get('mare'):      # il mare: il colore delle onde e della schiuma viene dal
 if O.get('fiume'):      # il Tevere: acqua torbida verde e bruna, increspature allungate lungo la corrente (z del plastico)
     po=nodo(nt,'ShaderNodeNewGeometry').outputs['Position']; f1=nodo(nt,'ShaderNodeTexNoise',ing={'Vector':nodo(nt,'ShaderNodeVectorMath',operation='MULTIPLY',ing={0:po,1:(1.5,.55,1.)}).outputs[0],'Scale':1.,'Detail':6.,'Roughness':.62,'Distortion':.8}).outputs[0]; f2=nodo(nt,'ShaderNodeTexNoise',ing={'Vector':nodo(nt,'ShaderNodeVectorMath',operation='MULTIPLY',ing={0:po,1:(7.,3.6,1.)}).outputs[0],'Scale':1.,'Detail':4.,'Distortion':.6}).outputs[0]
     so_=nodo(nt,'ShaderNodeMath',operation='MULTIPLY_ADD',ing={0:f1,1:3.2,2:f2}).outputs[0]; bf=nodo(nt,'ShaderNodeBump',ing={'Distance':.085,'Strength':1.,'Height':so_}); cf=nodo(nt,'ShaderNodeMix',data_type='RGBA',ing={0:nodo(nt,'ShaderNodeMapRange',ing={0:f1,1:.35,2:.68,3:0.,4:1.}).outputs[0]}); cf.inputs[6].default_value=(.040,.046,.022,1); cf.inputs[7].default_value=(.098,.088,.046,1); nt.links.new(cf.outputs[2],b.inputs['Base Color']); nt.links.new(bf.outputs[0],b.inputs['Normal']); b.inputs['Roughness'].default_value=.09
+    if O.get('fiume')=='piena':      # acqua ferma e torbida di una piena: specchio lento, giallo bruno, col cielo e le case riflessi (31 dicembre 2026; prima sembrava ghiaia)
+        g1=nodo(nt,'ShaderNodeTexNoise',ing={'Vector':nodo(nt,'ShaderNodeVectorMath',operation='MULTIPLY',ing={0:po,1:(.55,.95,1.)}).outputs[0],'Scale':1.,'Detail':3.,'Roughness':.5,'Distortion':.9}).outputs[0]; g2=nodo(nt,'ShaderNodeTexNoise',ing={'Vector':nodo(nt,'ShaderNodeVectorMath',operation='MULTIPLY',ing={0:po,1:(2.2,3.8,1.)}).outputs[0],'Scale':1.,'Detail':2.,'Distortion':.5}).outputs[0]; g3=nodo(nt,'ShaderNodeTexNoise',ing={'Vector':po,'Scale':.045,'Detail':5.,'Roughness':.6,'Distortion':1.2}).outputs[0]
+        ha=nodo(nt,'ShaderNodeMath',operation='MULTIPLY_ADD',ing={0:g1,1:2.6,2:g2}).outputs[0]; bp=nodo(nt,'ShaderNodeBump',ing={'Distance':.020*float(O.get('onde',1)),'Strength':1.,'Height':ha}); cp=nodo(nt,'ShaderNodeMix',data_type='RGBA',ing={0:nodo(nt,'ShaderNodeMapRange',ing={0:g3,1:.36,2:.66,3:0.,4:1.}).outputs[0]}); cp.inputs[6].default_value=(.092,.074,.040,1); cp.inputs[7].default_value=(.150,.118,.066,1); nt.links.new(cp.outputs[2],b.inputs['Base Color']); nt.links.new(bp.outputs[0],b.inputs['Normal']); b.inputs['Roughness'].default_value=.045
 if O.get('getto'):      # acqua che cade: dove la superficie e' ripida diventa bianca, a fili, bucata; quella in piano resta acqua, piu' chiara
     ge=nodo(nt,'ShaderNodeNewGeometry'); nz_=nodo(nt,'ShaderNodeMath',operation='ABSOLUTE',ing={0:nodo(nt,'ShaderNodeSeparateXYZ',ing={0:ge.outputs['True Normal']}).outputs[2]}).outputs[0]; rip=nodo(nt,'ShaderNodeMapRange',interpolation_type='SMOOTHSTEP',ing={0:nz_,1:.70,2:.985,3:1.,4:0.}).outputs[0]
     def rmp(x,a_,b_,c_,d_): return nodo(nt,'ShaderNodeMapRange',interpolation_type='SMOOTHSTEP',ing={0:x,1:a_,2:b_,3:c_,4:d_}).outputs[0]
@@ -337,7 +341,7 @@ if O.get('erba') and prato_.any():      # erba vera a ciuffi (erba3d.py), solo d
     def in_vista(q): return (np.abs((q[:,0]-V['cx'])/V['w'])<.53)&(np.abs(((q[:,2]-V.get('y',0))*math.cos(e_)+(q[:,1]+V.get('cz',0))*math.sin(e_))/(V['w']*H/L))<.55)
     lp=p[prato_].reshape(-1,3); b0,b1=lp.min(0)-.3,lp.max(0)+.3; vi_=~prato_&~foglie&(cen[:,0]>b0[0]-8)&(cen[:,0]<b1[0]+8)&(cen[:,1]>b0[1]-8)&(cen[:,1]<b1[1]+8)&(cen[:,2]<b1[2]+6); so_=.003
     while (vi_&(area>so_)).sum()>500000: so_*=1.6      # l'albero delle distanze costa memoria
-    erba3d.semina(p[prato_],p[vi_&(area>so_)],cc[prato_].mean(0)*np.array([.80,.72,.62]),float(O['erba']),np.random.default_rng(11),dice,alt=float(O.get('erbalta',.17)),vista=in_vista)
+    erba3d.semina(p[prato_],p[vi_&(area>so_)],cc[prato_].mean(0)*np.array([.80,.72,.62]),float(O['erba']),np.random.default_rng(11),dice,alt=float(O.get('erbalta',.17)),vista=in_vista,largo=float(O.get('erbalargo',.10)))
 # ---- foglie: al posto delle palline, foglie sparse sulla loro buccia e dentro
 if foglie.any():
     fp=p[foglie]; fc=cc[foglie]; fa=area[foglie]; pr=fa/fa.sum(); fg_=float(O.get('foglia',1)); nf=int(min(900000,fa.sum()*float(O.get('fogliame',70)))); k=rng.choice(len(fp),nf,p=pr); r1=np.sqrt(rng.random(nf))[:,None]; r2=rng.random(nf)[:,None]; pp=fp[k,0]*(1-r1)+fp[k,1]*r1*(1-r2)+fp[k,2]*r1*r2; pp=pp+rng.normal(0,.10*fg_,(nf,3)); dn=fn[foglie][k]+rng.normal(0,.7,(nf,3)); dn/=np.linalg.norm(dn,axis=1)[:,None]; ax=np.cross(dn,rng.normal(0,1,(nf,3))); ax/=np.linalg.norm(ax,axis=1)[:,None]; bx=np.cross(dn,ax); s=(rng.uniform(.05,.10,nf)*fg_)[:,None]
@@ -395,31 +399,45 @@ if PV: cam.type='PERSP'; cam.angle=math.radians(PV['fov']); cam.shift_y=(PV['ori
 ce=Vector((V['cx'],-V['cz'],yy)); oc.location=ce+Vector((0,-math.cos(EL),math.sin(EL)))*DI; oc.rotation_euler=(math.pi/2-EL,0,0)
 if PV: oc.location=(PV['x'],-PV['z'],PV['y']); oc.rotation_euler=(math.pi/2,0,0)
 if V.get('fov') and V.get('da'):      # vista prospettica da un punto a un altro (scene da vicino): fov verticale, come three.js
-    cam.type='PERSP'; cam.sensor_fit='VERTICAL' if L>H else 'HORIZONTAL'; cam.angle=math.radians(V['fov']) if L>H else 2*math.atan(math.tan(math.radians(V['fov'])/2)*L/H); cam.clip_start=.05; d_,a_=Vector(giro(*V['da'])),Vector(giro(*V['a'])); oc.location=d_; oc.rotation_euler=(a_-d_).to_track_quat('-Z','Y').to_euler()
+    cam.type='PERSP'; cam.sensor_fit='VERTICAL' if L>H else 'HORIZONTAL'; cam.angle=math.radians(V['fov']) if L>H else 2*math.atan(math.tan(math.radians(V['fov'])/2)*L/H); cam.clip_start=.05; cam.shift_x=V.get('sx',0); cam.shift_y=V.get('sy',0); d_,a_=Vector(giro(*V['da'])),Vector(giro(*V['a'])); oc.location=d_; oc.rotation_euler=(a_-d_).to_track_quat('-Z','Y').to_euler()
     if O.get('fuoco'): cam.dof.use_dof=True; cam.dof.focus_distance=(a_-d_).length+float(O.get('fuoco')); cam.dof.aperture_fstop=float(O.get('diaframma',2.8))
+def sgira(q): q=q.split(','); x_,z_=float(q[1]),float(q[3]); q[1]='%.4f'%(x_*math.cos(RI)-z_*math.sin(RI)); q[3]='%.4f'%(x_*math.sin(RI)+z_*math.cos(RI)); q[4]='%.2f'%(float(q[4])-math.degrees(RI)); return ','.join(q)      # posti gia' girati dall'esportatore: si riportano a prima del giro, che piu' sotto vale per tutti
+if RI and J['opzioni'].get('girati'): J['opzioni']['persone']=';'.join(sgira(q) for q in (J['opzioni'].get('persone') or '').split(';') if q)
 O['persone']=';'.join(q for q in (O.get('persone',''),J['opzioni'].get('persone') or '') if q)      # i posti segnati dal plastico (aula della Curia)
 if O.get('persone') or J['opzioni'].get('statue'): sc.frame_set(120)      # le persone sono in posa dalla fine della loro animazione
+PXU=1.75*L/V['w'] if not PV and not V.get('fov') else float(V.get('pxu',9999))      # quanti pixel e' alta una persona: sotto i 260 la chioma fitta (tre milioni di segmenti a testa) non si vede e riempie la memoria (31 dicembre 2026: «via» da 13 a 4 GB)
+def leggera(obs):
+    lo=LONT or PXU<260
+    for ob in obs:
+        if ob is None or ob.type!='MESH' or not lo: continue
+        for md_ in ob.modifiers:
+            if md_.type=='SUBSURF' and (LONT or PXU<200): md_.render_levels=0
+        for ps_ in ob.particle_systems:
+            h_=ps_.settings; n_=h_.rendered_child_count; m_=max(5,min(n_,int(n_*max(.12,min(1.,PXU/900.))))); h_.render_step=min(h_.render_step,3)
+            if m_<n_: h_.rendered_child_count=m_; h_.root_radius*=(n_/m_)**.5; h_.tip_radius*=(n_/m_)**.5
 import collections; QP=collections.Counter(q.split(',')[0] for q in O.get('persone','').split(';') if q); COP={}; LONT=sum(QP.values())>1500 or O.get('lontani')      # folle: corpi senza la suddivisione fine, che da lontano non si vede e non sta in memoria      # chi compare piu' volte si carica una volta sola e si ripete come copia leggera
 for q in [q.split(',') for q in O.get('persone','').split(';') if q]:
     if QP[q[0]]<2 and q[0][:1]+q[0][2:3]!='p_': continue      # la compagnia (po_, pm_, pr_, pb_...) si ripete sempre: la tinta delle vesti sta sulla copia
     if q[0] not in COP:
         with bpy.data.libraries.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','umani','pronte',q[0]+'.blend'),link=False) as (da_,a__): a__.objects=da_.objects
         COP[q[0]]=bpy.data.collections.new('P '+q[0]); [COP[q[0]].objects.link(ob) for ob in a__.objects if ob is not None and ob.type in('MESH','ARMATURE','EMPTY','CURVE')]
-        if LONT: [setattr(md_,'render_levels',0) for ob in a__.objects if ob is not None and ob.type=='MESH' for md_ in ob.modifiers if md_.type=='SUBSURF']
+        leggera(a__.objects)
         dice('persona',q[0],QP[q[0]],'copie')
     po=bpy.data.objects.new('copia '+q[0],None); po.instance_type='COLLECTION'; po.instance_collection=COP[q[0]]; sc.collection.objects.link(po); po.location=giro(*map(float,q[1:4])); po.rotation_euler=(math.radians(float(q[6])) if len(q)>6 else 0,0,math.radians(float(q[4])+90)+RI); po.scale=(float(q[5]) if len(q)>5 else 1.,)*3
+    if len(q)>7: po.rotation_mode='YXZ'; po.rotation_euler[1]=math.radians(float(q[7]))
     if len(q)>9:
-        po.rotation_mode='YXZ'; po.rotation_euler[1]=math.radians(float(q[7]))
         for ti_,c_ in (('T',q[8]),('M',q[9])): po['tinta'+ti_]=[float(v_) for v_ in c_.split('/')]+[1.]; po['si'+ti_]=1.
 for q in [q.split(',') for q in O.get('persone','').split(';') if q]:      # persone vere (umani/pronte): nome,x,y,z,ry in gradi,scala
     if QP[q[0]]>1 or q[0][:1]+q[0][2:3]=='p_': continue
     with bpy.data.libraries.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','umani','pronte',q[0]+'.blend'),link=False) as (da_,a__): a__.objects=da_.objects
+    leggera(a__.objects)
     po=bpy.data.objects.new('posto '+q[0],None); sc.collection.objects.link(po)
     for ob in a__.objects:
         if ob is None or ob.type not in('MESH','ARMATURE','EMPTY','CURVE'): continue
         sc.collection.objects.link(ob)
         if ob.parent is None: ob.parent=po
     po.location=giro(*map(float,q[1:4])); po.rotation_euler=(math.radians(float(q[6])) if len(q)>6 else 0,0,math.radians(float(q[4])+90)+RI); po.scale=(float(q[5]) if len(q)>5 else 1.,)*3; dice('persona',q[0],len(a__.objects))
+    if len(q)>7: po.rotation_mode='YXZ'; po.rotation_euler[1]=math.radians(float(q[7]))
 if J['opzioni'].get('statue'):      # statue di bronzo dorato nelle nicchie: un corpo vero, tutto dello stesso metallo, con la patina negli incavi
     ms_=mate('statua',None,1,bump=.006,ruvido=.36,sporco=1.,bordo=0,metallo=.9); bs_=[q for q in ms_.node_tree.nodes if q.type=='BSDF_PRINCIPLED'][0]; vc_=[q for q in ms_.node_tree.nodes if q.type=='VERTEX_COLOR'][0]; rg_=nodo(ms_.node_tree,'ShaderNodeRGB'); rg_.outputs[0].default_value=(.62,.40,.115,1); [ms_.node_tree.links.new(rg_.outputs[0],l_.to_socket) for l_ in list(vc_.outputs[0].links)]
     for q in [q.split(',') for q in J['opzioni']['statue'].split(';') if q]:
