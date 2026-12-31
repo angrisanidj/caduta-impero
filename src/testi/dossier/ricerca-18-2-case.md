@@ -14,7 +14,7 @@ Licenze: `solo-studio/` (3a-3g, 4a-4e, 5a-5d) MAI in pagina. Libere: 1a-1e schem
 | Facciate di Ostia non intonacate, archi rossi | Calza 1923, nello strato di testo | giusto, con le sue parole: d'intonaco «su queste fronti in laterizio non ce n'è mai traccia» e gli edifici, «almeno nella grandissima maggioranza», non dovevano essere intonacati; sugli archi di porte e finestre tracce di «color rosso minio»; la cortina è «di mattone talvolta giallo talvolta rosso marrone»; per Roma cita l'emiciclo dei Mercati di Traiano, non intonacato in facciata |
 | Finestre a terra sulla strada alte circa 2 m; ai piani davanzali normali | Calza 1923 | giusto |
 | Case del Foro di Nerva: 10,30 x 19 m, quattro archi, scala esterna | Peresso 2016, già letta il 27 novembre (`src/testi/vita-roma-fonti.md`), e le due piante con la scala, guardate | giusto |
-| Muri della casa porticata in piedi fino a circa 2,60 m | Guidobaldi 2014 | NON riletto (la pagina chiede una verifica anti-robot). Dubbio nostro: nella fotografia 5b sopra gli archi c'è ancora circa un metro e mezzo di muratura; dalle distanze fra i pilastri la chiave degli archi viene a 2,0-2,2 m e la cima del muro a circa 3,5. Gli archi restano comunque sotto i 2,60 m |
+| Muri della casa porticata in piedi fino a circa 2,60 m | Guidobaldi 2014, § 12 | LETTO il 31 dicembre 2026 (PDF dell'utente): i 2,60 metri sono ciò che restava in piedi quando, all'inizio dell'XI secolo, la casa fu smantellata e ridotta a usi più modesti. NON sono l'altezza della casa del IX secolo, che era più alta e non è detta. Dubbio nostro di prima: nella fotografia 5b sopra gli archi c'è ancora circa un metro e mezzo di muratura; dalle distanze fra i pilastri la chiave degli archi viene a 2,0-2,2 m e la cima del muro a circa 3,5. Gli archi restano comunque sotto i 2,60 m |
 | Michielin (botteghe e finestre), Becatti e Packer (domus tarde) | non riletti | di seconda mano |
 
 ## 2. Le case del Foro di Nerva: posto e misure
@@ -59,7 +59,7 @@ Resta ipotesi, da dire in pagina: tetti e altezze del piano alto, quota esatta d
 - Germano di San Stanislao 1894: https://archive.org/details/lacasacelimonta00stangoog
 - G. Peresso 2016, tesi, Roma Tre: http://hdl.handle.net/2307/40682
 - R. Santangeli Valenzani 1999 e R. Meneghini: `src/testi/dossier/case-altomedievali.md`
-- F. Guidobaldi 2014 (non riletto): https://journals.openedition.org/mefrm/2223
+- F. Guidobaldi 2014 (letto il 31 dicembre 2026; note in `cammino-pellegrino.md`): https://journals.openedition.org/mefrm/2223
 - Resti: OpenStreetMap, vie 995413528 e 995413673 (ODbL)
 
 Facoltativi, solo se l'utente li ha: Priester 2002; Packer, *BullCom* 81; Santangeli Valenzani 2011; Meneghini e Santangeli Valenzani 2004 (altezze e tetto delle case del Foro di Nerva).

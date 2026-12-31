@@ -13,7 +13,7 @@ var NUCLEO=[RM.col(0xa89a84),RM.col(0x9c8d77),RM.col(0xb3a58f),RM.col(0x968a78)]
 function tel(){ return !!(RM.piccolo||RM.telDef); }
 /* il corpo di un muro rotto. P0, P1: i capi dell'asse; th: spessore; y0: piede; alt(u): altezza della cima lungo il muro (u da 0 a L);
    o: seme, col (cortina), perdita (0-1: quanta cortina manca), sotto(u) (per il muro sopra un arco: da dove comincia), chiusi [true,true] (le testate), pietra (true: conci, senza nucleo: solo spigoli consumati), passo (larghezza delle colonne) */
-function corpo0(B,P0,P1,th,y0,alt,o,T){ var stretto=o.stretto||0;
+function corpo0(B,P0,P1,th,y0,alt,o,T){ var DRITTO=o.dritto, stretto=o.stretto||0;
   var dx=P1[0]-P0[0], dz=P1[1]-P0[1], L=Math.hypot(dx,dz); if(L<.015) return; var ux=dx/L, uz=dz/L, s=o.seme||1;
   var passo=o.passo||(T?.07:.034), n=Math.max(2,Math.round(L/passo)), m=Math.max(2,Math.round(th/(T?.09:.042))), i, j, k, W=n+1, ph=o.pietra?(T?.12:.06):T?.11:.044;
   if(m>4) m=4; if(n>120) n=120, W=n+1;
@@ -44,7 +44,7 @@ function corpo0(B,P0,P1,th,y0,alt,o,T){ var stretto=o.stretto||0;
     var IY={}; Y.forEach(function(v,j){ IY[v.toFixed(6)]=j; });
     function misto(q,j){ if(T||pietra||q<=0||q>=N||j<=0||j>=R) return false; var a=M[q][j-1], b=M[q][j], c=M[q+1][j-1], d=M[q+1][j]; return !(a===b&&b===c&&c===d); }
     function vicino(q,j){ return misto(q,j)||misto(q,j-1)||misto(q,j+1); }
-    function mosso(q,y){ var j=IY[y.toFixed(6)], d=nodi[q]; if(j===undefined||d.sp||y>=d.c-.004||y<=d.b+.004||!misto(q,j)) return null; var w=(h2(q*7+j*13+cap*5,s+81)-.5)*.86, o=nodi[w>0?q+1:q-1], e=Math.abs(w), g=(h2(q*11+j*5+cap*3,s+82)-.5)*.8; return [(o.u-d.u)*e,(o.v-d.v)*e,Math.max(d.b,Math.min(d.c-.002,y+g*(g>0?Y[j+1]-Y[j]:Y[j]-Y[j-1])))]; }
+    function mosso(q,y){ if(DRITTO) return null; var j=IY[y.toFixed(6)], d=nodi[q]; if(j===undefined||d.sp||y>=d.c-.004||y<=d.b+.004||!misto(q,j)) return null; var w=(h2(q*7+j*13+cap*5,s+81)-.5)*.86, o=nodi[w>0?q+1:q-1], e=Math.abs(w), g=(h2(q*11+j*5+cap*3,s+82)-.5)*.8; return [(o.u-d.u)*e,(o.v-d.v)*e,Math.max(d.b,Math.min(d.c-.002,y+g*(g>0?Y[j+1]-Y[j]:Y[j]-Y[j-1])))]; }
     function nodo(q,y,liv){ var mo=mosso(q,y), d=nodi[q], yy=mo?mo[2]:Math.max(d.b,Math.min(d.c,y)), e=(liv?rientro(d.sp?(d.a?9.7:3.1)+(d.k?4.3:0):S[q]+cap*5.1,yy,d.c,d.sp):0)+stretto; return P(d.u+(mo?mo[0]:0)+d.nu*e,d.v+(mo?mo[1]:0)+d.nv*e/th,yy); }
     function quad(a,b,c,d,cl){ var va=Math.hypot(a[0]-d[0],a[1]-d[1],a[2]-d[2])>1e-5, vb=Math.hypot(b[0]-c[0],b[1]-c[1],b[2]-c[2])>1e-5; if(!va&&!vb) return; if(gira){ var t=a; a=b; b=t; t=d; d=c; c=t; t=va; va=vb; vb=t; }
       if(va&&vb) B.quad(a,b,c,d,cl); else if(va) B.tri(a,b,d,cl); else B.tri(a,b,c,cl); }

@@ -466,7 +466,7 @@ var IDX_VITA=RM.scene.children.length;      // tutto ciò che è stato messo in 
 var ray=new THREE.Raycaster(), GIU=new THREE.Vector3(0,-1,0), ORIG=new THREE.Vector3(), ost=null, ostAnno=-1e9;
 function ostacoli(anno){      // i monumenti visibili di quell'anno, con la loro scatola in pianta
   if(ost && Math.abs(anno-ostAnno)<1) return ost; ostAnno=anno; ost=[];
-  for(var k=0;k<IDX_VITA;k++){ var c=RM.scene.children[k], g=c.userData.gruppo; if(!c.visible||!c.isMesh||c.isInstancedMesh||g==='suolo'||g==='strade'||g==='vita'||!c.geometry) continue;
+  for(var k=0;k<IDX_VITA;k++){ var c=RM.scene.children[k], g=c.userData.gruppo; if(c.userData.mon==='settecolonne'||!c.visible||!c.isMesh||c.isInstancedMesh||g==='suolo'||g==='strade'||g==='vita'||!c.geometry) continue;
     if(!c.userData.scatolaVita){ if(!c.geometry.boundingBox) c.geometry.computeBoundingBox(); c.updateMatrixWorld(true); c.userData.scatolaVita=c.geometry.boundingBox.clone().applyMatrix4(c.matrixWorld); }
     var b=c.userData.scatolaVita; if(b.max.x-b.min.x>150 && b.max.z-b.min.z>150) continue;      // le maglie che coprono mezza città (acquedotti): le arcate si provano da RM.campateAcquedotti
     ost.push(c); }
@@ -1368,7 +1368,10 @@ function rondeSpente(){ lumiR.forEach(function(m){ m.visible=false; }); aloneR.v
 var OX=-450, OZ=-700, OC=2, ONX=450, ONZ=700, occ=new Uint8Array(ONX*ONZ), occN=0, occFirma='', occT=0, mT=new THREE.Matrix4(), vT=new THREE.Vector3(), bT=new THREE.Box3();
 function segna(x,z,r){ var i0=Math.max(0,Math.floor((x-r-OX)/OC)), i1=Math.min(ONX-1,Math.floor((x+r-OX)/OC)), k0=Math.max(0,Math.floor((z-r-OZ)/OC)), k1=Math.min(ONZ-1,Math.floor((z+r-OZ)/OC)), i, k;
   for(k=k0;k<=k1;k++) for(i=i0;i<=i1;i++) occ[k*ONX+i]=1; occN++; }
-function occupato(x,z){ if(!occN) return false; var i=Math.floor((x-OX)/OC), k=Math.floor((z-OZ)/OC); return i>=0&&k>=0&&i<ONX&&k<ONZ&&occ[k*ONX+i]===1; }
+/* Le basi delle sette colonne onorarie (js/monumenti.js, 30 dicembre 2026): nessuno ci passa attraverso, né nelle botteghe addossate dal 510. */
+function inBase(x,z){ var B=RM.basiPiene; if(!B || annoOra<308 || Math.abs(x+1.94)>4 || Math.abs(z-2.84)>2.2) return false;
+  for(var i=0;i<B.length;i++){ var dx=x-B[i][0], dz=z-B[i][1], lx=dx*.9098+dz*.4151, lz=-dx*.4151+dz*.9098; if(Math.abs(lx)<.29 && lz<.29 && lz>(annoOra<510?-.29:-.47)) return true; } return false; }
+function occupato(x,z){ if(inBase(x,z)) return true; if(!occN) return false; var i=Math.floor((x-OX)/OC), k=Math.floor((z-OZ)/OC); return i>=0&&k>=0&&i<ONX&&k<ONZ&&occ[k*ONX+i]===1; }
 function segnaOggetto(o){ if(!o.visible) return;
   var g=o.geometry, P=g&&g.attributes&&g.attributes.position, j, st;
   if(P && (o.isMesh||o.isLine)){

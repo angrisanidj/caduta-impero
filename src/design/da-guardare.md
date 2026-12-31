@@ -2954,3 +2954,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - **Che cosa guardare**: aprire il 357 o l'800 sul telefono: sotto il titolo c'è una striscia scura con miniatura, nome, durata e bottone; si tocca e l'infografica parte. Le tappe senza infografica (per esempio il 301) non hanno la striscia. Nell'elenco delle tappe c'è il segno «Infografica».
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 354: sette colonne, colonna di Foca e porta Maggiore (voce 72)
+
+- **Sette colonne**: Roma in 3D, 357, davanti alla basilica Giulia: sette colonne in fila su basi rivestite di marmo, con le statue in cima; nel 552 le basi sono di mattoni nudi con due botteghe; nell'800 ne restano in piedi poche. Toccarne una: si apre la scheda.
+- **Colonna di Foca**: c'è già nel 357, senza la statua di Foca e senza gradini; dal 608 ha tutti e due.
+- **Porta Maggiore**: da fuori nel 300 e nel 420 (torre in mezzo, due cortine, finestrelle ad arco); nell'800 il passaggio di sinistra è murato. Dalla città si passa sotto l'arco di Claudio. Dire se le torri ai capi sembrano troppo alte.
+- **Porta Aurelia**, nell'800: la via entra nel fornice senza gradino d'erba.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

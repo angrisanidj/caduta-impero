@@ -4557,3 +4557,10 @@ SCHEMA, senza fonte: le altezze (circa 14 m al centro senza le statue, 8 ai lati
 - Gradinata: Lanciani 1881, p. 262: larga quanto lo spazio fra le colonne d'angolo, il gradino più alto a 4,46 m dalle basi, rappezzata quando l'edificio era già chiesa.
 - IPOTESI, detta in scheda: lo stucco a finti blocchi sul tamburo in età imperiale. Nessun resto misurato lo prova; il confronto è con terme, Curia e basilica di Massenzio. Anni della caduta (500 a zone, 700 il mattone a vista): scelta nostra.
 - NON A POSTO: sulla stessa pianta di OpenStreetMap il centro vero è a (-70,16; -67,44) e l'asse punta circa 4,5 gradi a ovest del nord; nel modello la rotonda sta a (-70; -68), circa 6 m più a nord, e guarda il nord esatto. Non spostata: ne dipendono piazza, terme di Agrippa, vie e case.
+
+## Porta Maggiore (31 dicembre 2026, voce 72)
+
+- Porta Maggiore (Prenestina e Labicana), 30 dicembre 2026. Posto: l'arco vero (scena 247,86; 11,91, impronta OpenStreetMap way 998191655). Pianta: Richmond 1930, fig. 40, p. 207 (pp. 205-216), controllata con OSM (tomba way 585473524, resti way 585473523). Scheda completa, scarti e buchi in `src/testi/dossier/porta-maggiore.md`. Vedute guardate: Gell 1820, Rossini 1829, Vasi 1747, immagine dell'utente del lato città.
+- Fase 271 e 309: cortine e torre di mezzo di mattone, semicircolare attorno alla tomba di Eurisace; torri semicircolari ai capi (ipotesi di Richmond).
+- Fase 402: cortine di travertino (quattro e cinque finestrelle ad arco, iscrizione sotto quelle della Labicana), torre di mezzo in cassa di pietra, torri quadrate ai capi (Richmond e Platner e Ashby: di Onorio; Todd: probabilmente IV secolo), passaggi rivestiti dentro i fornici di Claudio.
+- Fase 537: Labicana murata (data e muro sono un'ipotesi; di certo chiusa nel 966).

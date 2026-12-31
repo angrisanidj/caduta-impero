@@ -253,3 +253,7 @@ Riga tolta dallo «Stato» il 31 dicembre 2026, parola per parola:
 Riga tolta dallo «Stato» il 31 dicembre 2026, parola per parola:
 
 - 30 dicembre 2026, mattina. Versione 20261230-0748 (voce (61), riserve fino a 1959, scheda 343): porte delle mura con ghiere, cornici, davanzali e tondi (voti ciechi da 5,05 e 5,25 a 5,62 e 5,52, peso pari). REGOLE: chi cambia una porta in `js/mura.js` cambia anche la sua sagoma (`…Sagoma`), da cui vengono pianta e urti; `visible` di una maglia riceve sempre un sì o un no (`!!`): con 0 o `undefined` three r128 la disegna. IN LAVORAZIONE: sette colonne e Foca, terzo giro (`src/prove/ottim/foro32`), infografiche in Blender (sessione dedicata). Prossimi numeri: voce (62), riserva 1960, scheda 344.
+
+Riga tolta dallo «Stato» il 31 dicembre 2026, parola per parola:
+
+- 30 dicembre 2026, mattina. Versione 20261230-0932 (voce (62) con l'aggiunta sulla gente al passo, riserve fino a 1963, scheda 344): «Come si abitava a Roma» rifatta in Blender (voti ciechi da 5,36 a 6,66, la nuova preferita 43 volte su 44; l'8 non è raggiunto). REGOLE: chi cambia una forma in `src/plastico/case*.js` o `domus.js` rifà la tavola in Blender (`src/plastico/blender/LEGGIMI.md`); una tavola con persone si confronta sempre, affiancata, con quella in rete; Blender e browser non girano insieme (6,8 GB di memoria): ogni resa passa dal semaforo. IN LAVORAZIONE in Blender: Curia, incoronazione, Colosseo, acquedotti. Prossimi numeri: voce (63), riserva 1970, scheda 345.

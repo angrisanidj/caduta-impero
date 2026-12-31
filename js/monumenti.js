@@ -3841,6 +3841,215 @@ function tribunaAugusto(B){ var X=.65, Z=1.15, H=.37, k, N=14, f=function(q){ re
   [1,-1].forEach(function(q){ transenna(B,X-.012,q*(Z-.012),X-.012,q*.27,H,7); transenna(B,-X+.02,q*(Z-.012),X-.03,q*(Z-.012),H,9); });      // varco di 5 m al centro della fronte
   for(k=0;k<N;k++){ var a=f(1-k/N).map(function(p){ return [p[0]-X,p[1]*(1-.35*k/N)]; }), b=f(1-(k+1)/N).map(function(p){ return [p[0]-X,p[1]*(1-.35*(k+1)/N)]; }), y=H*k/N+(k===1?.007:0), y1=H*(k+1)/N+(k===0?.007:0);
     B.striscia(b,y1,a,y1,P.travertino,false).striscia(a,y1,a,y,P.travertino,false); } }      // la scalinata curva di dietro (l'emiciclo): forma e numero dei gradini sono schema
+/* Le sette colonne onorarie davanti alla basilica Giulia (30 dicembre 2026; fascicolo src/testi/dossier/street-view-basilica-giulia.md, «CHE COSA USARE PER COSTRUIRE»). Basi di mattoni di 4,34 m per 3,78
+   (Gorski e Packer 2015, p. 409), in tutto circa 16,5 m (Digitales Forum Romanum, ricostruzione); posti A-G dai contorni di OpenStreetMap (A e B) e col passo di 11,6 m (calcolo). Fusto A di pavonazzetto,
+   gli altri di granito rosso (ipotesi di Gorski e Packer). Marmi delle basi (come sui Rostri), secondo zoccolo, statue, baracche, altezze dei pezzi rotti e rocchi: SCHEMA, detto in scheda.
+   SC_FASE: 0 intere (308-509), 1 basi spogliate con baracche (dal 510), 2 senza statue (dal 663), 3 solo la A in piedi (dal 750: anno nostro). */
+var SC_POSTI=[[1.23,4.27],[.17,3.79],[-.88,3.32],[-1.94,2.84],[-2.99,2.36],[-4.05,1.88],[-5.10,1.40]], SC_X=-1.94, SC_Z=2.84, SC_RY=-.428, SC_FASE=0, SC_LEGNO=RM.col(0x7a6248);
+function scFaccia(B,x,k,fn){ B.dentro(x,0,0,k*PI/2,fn); }      // le quattro facce di una base: fn disegna sul piano z=+.217
+var SC_BUCO=RM.col(0x4f3d30), SC_NUCLEO=RM.col(0x8a7c69), SC_MALTA=RM.col(0xd2c8b2), SC_MALTA2=RM.col(0xc4b9a2), SC_TERRA=RM.col(0x7a6a55);
+function scFori(B,x,y,alto){ for(var k=0;k<4;k++) scFaccia(B,x,k,function(B){ var i; if(alto>.215) for(i=-2;i<=2;i++) if((i+k*3+7)%3) B.scatola(.008,.008,.012,i*.074+((i*7+k*5)%3-1)*.011,y+.183+((i*5+k)%3)*.008,.214,SC_BUCO); if(k!==1 && alto>.09) B.scatola(.009,.012,.012,.11-(k%2)*.19,y+.055+(k%3)*.014,.214,SC_BUCO); }); }      // i fori dei perni del marmo: piccoli e sparsi (grandi e neri sembravano finestrelle)
+function scPezzo(B,x,y,z,rx,ry,rz,col,r){ var g=new THREE.IcosahedronGeometry(1,0), p=g.attributes.position, i, m={};      // una scheggia irregolare, affondata per un terzo
+  for(i=0;i<p.count;i++){ var key=p.getX(i).toFixed(2)+p.getY(i).toFixed(2)+p.getZ(i).toFixed(2), q=m[key]||(m[key]=.65+r()*.6); p.setXYZ(i,p.getX(i)*q*rx,p.getY(i)*q*ry,p.getZ(i)*q*rz); }
+  g.computeVertexNormals(); g.rotateY(r()*6.3).translate(x,y+ry*.45,z); B.geo(g,col); }
+/* La muratura di una base senza marmo (30 dicembre 2026, terzo giro): il modo dei muri rotti di tutta la città (RM.rovine.corpo, js/rovine.js): paramento di mattoni sottile fuori, nucleo di malta e scaglie dentro,
+   rottura a gradini lungo i filari. Quattro muri di 85 cm attorno a un nucleo più basso. hf(lx,lz): l'altezza in quel punto della pianta (schema nostro). */
+function scNodi(L,alt){ var U=[0], i, k, N=130, prec=alt(0), ult=0; for(i=1;i<=N;i++){ var u=L*i/N, h=alt(u); if(Math.abs(h-prec)>.001){ var lo=u-L/N, hi=u; for(k=0;k<8;k++){ var m=(lo+hi)/2; if(Math.abs(alt(m)-prec)>.001) hi=m; else lo=m; }      // il salto trovato al decimo di millimetro: se no restava una faccia obliqua
+      if(lo-.0006>ult+.0008) U.push(lo-.0006); if(hi+.0006<L-.001){ U.push(hi+.0006); ult=hi+.0006; } prec=h; } else if(u-ult>.062 && L-u>.02){ U.push(u); ult=u; } } if(U.length>1&&L-ult<.002) U.pop(); U.push(L); return U; }
+function scMuro(B,x,p0,p1,th,y0,hf,o){ var L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]), alt=function(u){ var t=u/L; return hf(p0[0]+(p1[0]-p0[0])*t, p0[1]+(p1[1]-p0[1])*t); }, q={}, k; for(k in o) q[k]=o[k]; q.U=scNodi(L,alt);
+  RM.rovine.corpo(B,[x+p0[0],p0[1]],[x+p1[0],p1[1]],th,y0,alt,q); }
+/* il solido leggero di una base: una griglia di celle, ognuna a un filare intero; fuori la cortina, sopra il nucleo, i salti verticali (mai facce oblique). lv(u,v): l'altezza della cella. Schema nostro */
+function scGriglia(B,x,a,h,lv,seme,GX,GZ){ var h2=RM.rovine.h2, N=RM.rovine.NUCLEO, TN=RM.rovine.TIPO, y0=a-.004, G=RM.telDef?[-h,-h+.065,0,h-.065,h]:[-h,-h+.048,-h+.105,-.02,h-.11,h-.05,h], i, k, P=[], Y=[], lt=B.lt;
+  GX=GX||G; GZ=GZ||G; var n=GX.length-1, m=GZ.length-1;
+  for(i=0;i<=n;i++){ P.push([]); for(k=0;k<=m;k++){ var du=(i>0&&i<n)?(h2(i*7+k,seme+1)-.5)*.03:0, dv=(k>0&&k<m)?(h2(i+k*11,seme+2)-.5)*.03:0; P[i].push([x+GX[i]+du,GZ[k]+dv]); } }
+  for(i=0;i<n;i++){ Y.push([]); for(k=0;k<m;k++){ var c=[(P[i][k][0]+P[i+1][k+1][0])/2-x,(P[i][k][1]+P[i+1][k+1][1])/2]; Y[i].push(a+Math.max(.012,lv(c[0],c[1],i===0||k===0||i===n-1||k===m-1,i*m+k))); } }
+  function q4(p,q,yb,yt,nx,nz,col){ var A=[p[0],yb,p[1]], Bq=[q[0],yb,q[1]], C=[q[0],yt,q[1]], D=[p[0],yt,p[1]]; var ex=q[0]-p[0], ez=q[1]-p[1]; if(-ez*nx+ex*nz>0) B.quad(A,Bq,C,D,col); else B.quad(Bq,A,D,C,col); }
+  for(i=0;i<n;i++) for(k=0;k<m;k++){ var y=Y[i][k];
+    B.lt=TN; B.quad([P[i][k][0],y,P[i][k][1]],[P[i][k+1][0],y,P[i][k+1][1]],[P[i+1][k+1][0],y,P[i+1][k+1][1]],[P[i+1][k][0],y,P[i+1][k][1]],N[Math.floor(h2(i*5+k,seme+3)*4)]); B.lt=lt;
+    if(i===0) q4(P[0][k],P[0][k+1],y0,y,-1,0,SC_MATTONE); if(i===n-1) q4(P[n][k],P[n][k+1],y0,y,1,0,SC_MATTONE);
+    if(k===0) q4(P[i][0],P[i+1][0],y0,y,0,-1,SC_MATTONE); if(k===m-1) q4(P[i][m],P[i+1][m],y0,y,0,1,SC_MATTONE);
+    B.lt=TN; if(i<n-1 && Math.abs(Y[i+1][k]-y)>1e-4) q4(P[i+1][k],P[i+1][k+1],Math.min(y,Y[i+1][k]),Math.max(y,Y[i+1][k]),y>Y[i+1][k]?1:-1,0,N[1]);
+    if(k<m-1 && Math.abs(Y[i][k+1]-y)>1e-4) q4(P[i][k+1],P[i+1][k+1],Math.min(y,Y[i][k+1]),Math.max(y,Y[i][k+1]),0,y>Y[i][k+1]?1:-1,N[3]); B.lt=lt; } }
+/* lo sporco al piede delle basi spogliate: chiazze basse, rilevate di 4 cm */
+function scSporco(B,x,a,r){ for(var k=0;k<4;k++) scFaccia(B,x,k,function(B){ var j; for(j=0;j<(RM.telDef?2:4);j++){ var w=.05+.09*r(), hh=.014+.034*r(), px=-.19+w/2+(.38-w)*r(); B.scatola(w,hh,.006+j*.0004,px,a-.006,.2185,SC_SPORCO); } }); }
+function scMuratura(B,x,a,hf,seme,perdita){ var h=.217, t=.05, hi=h-t, y0=a-.004, q=function(u,v){ return hf(u,v)+.004; };
+  [[[-h,-h+t/2],[h,-h+t/2]],[[h,h-t/2],[-h,h-t/2]],[[-h+t/2,hi],[-h+t/2,-hi]],[[h-t/2,-hi],[h-t/2,hi]]].forEach(function(m,k){ scMuro(B,x,m[0],m[1],t,y0,q,{seme:seme+k*7,col:SC_MATTONE,perdita:perdita,liscio:true,dritto:true}); });
+  var liv=function(u,v){ var e=.025; return Math.min(hf(u,v),hf(u-e,v),hf(u+e,v),hf(u,v-e),hf(u,v+e)); };      // il nucleo segue la pianta cella per cella: mai un vassoio
+  var w=hi+.012; scGriglia(B,x,a,w,function(u,v){ return Math.floor(liv(u,v)/.0696+.3)*.0696-.008; },seme+31,[-w,-.3*w,.42*w,w],[-w,-.36*w,.3*w,w]);      // celle larghe e due filari per gradino: pochi ripiani di calcestruzzo, non una pila di cubi
+  for(var j=0;j<(RM.telDef?6:12);j++){ var h2=RM.rovine.h2, u=(h2(j,seme)-.5)*2*(hi-.03), v=(h2(j+40,seme)-.5)*2*(hi-.03), w=.024+.034*h2(j+80,seme); RM.rovine.masso(B,x+u,a+Math.max(.012,liv(u,v))-.012,v,w,w*.55,w*.8,h2(j+120,seme)*6.3,seme+j,j%3?SC_NUCLEO:SC_MATTONE); } }      // scaglie sul nucleo: non un piano liscio
+/* la pianta di una base rotta dell'800: l'altezza cala a gradoni verso un angolo (angoli: [sx, sz, raggio, quota in fondo]) o verso un fianco (lati: ['x'|'z', segno, profondità, quota in fondo]); SCHEMA */
+function scPianta(H,angoli,lati,seme){ var gr=.0348, h2=RM.rovine.h2; return function(lx,lz){ var v=H+(h2(Math.floor((lx+.22)/.11),Math.floor((lz+.22)/.11)+seme)-.5)*.06*Math.min(1,H/.12);
+    angoli.forEach(function(q){ var m=Math.abs(lx-q[0]*.217)+Math.abs(lz-q[1]*.217); if(m<q[2]) v=Math.min(v,q[3]+Math.floor(m/(q[2]/3))*(H-q[3])/3); });
+    lati.forEach(function(q){ var d=.217-q[1]*(q[0]==='x'?lx:lz); if(d<q[2]) v=Math.min(v,q[3]+Math.floor(d/(q[2]/3))*(H-q[3])/3); });
+    return Math.max(gr,Math.round(v/gr)*gr)+.001; }; }
+var SC_ROTTE=[null,      // H, angoli, fianchi, macerie ai piedi [faccia, dove lungo la faccia, grandezza]
+  [.296,[[-1,-1,.32,.07]],[['x',1,.14,.15]],[[0,-.09,.55],[1,.04,.4]]],
+  [.122,[[1,-1,.36,.035],[1,1,.2,.035]],[],[[1,-.08,.45]]],
+  [.07,[],[['z',-1,.2,.035]],[[0,.07,.35],[3,-.03,.3]]],
+  [.262,[[1,1,.34,.07],[-1,1,.2,.14]],[],[[2,.03,.3],[0,.11,.4]]],
+  [.15,[],[['x',-1,.27,.035]],[[3,.02,.55]]],
+  [.105,[[-1,-1,.3,.035]],[['z',1,.13,.07]],[[0,-.1,.45]]]];
+function scMacerie(B,x,a,i,r){ (SC_ROTTE[i][3]).forEach(function(q,k){ var f=q[0], d=q[1], g=q[2], j;      // faccia 0: verso la piazza, 1: est, 2: verso la via, 3: ovest
+    for(j=0;j<3;j++){ var lungo=d+(j-1)*.085+(r()-.5)*.04, fuori=.243+(j===1?.03:0)+r()*.035, w=(.045+.055*g*r())*(j===1?1.25:1), hh=.022+.04*g*r();      // pezzi di muratura caduti, piccoli e irregolari, appoggiati a terra
+      var px=f===0||f===2?x+lungo:x+(f===1?fuori:-fuori), pz=f===0?-fuori:f===2?fuori:lungo;
+      RM.rovine.masso(B,px,a+.004,pz,w,hh,w*(.6+.4*r()),r()*6.3,40+i*9+k*3+j,SC_MATTONE); } });
+  for(var k=0;k<10;k++){ var lato=(k*3+i)%4, t=(r()-.5)*.44, d=.232+r()*r()*.13, ms=.008+r()*r()*.022;      // schegge sciolte
+    scPezzo(B,x+(lato<2?t:(lato===2?d:-d)),a-.006,lato<2?(lato?d:-d):t,ms,ms*.5,ms*.8,k%3===0?SC_NUCLEO:k%3===1?SC_SCURO:SC_MATTONE,r); } }
+/* la base A dopo lo spoglio: lo zoccolo e metà delle lastre, consumate (Gorski e Packer: «quasi tutte» le basi senza marmo; quale ne tenga e quanto è schema) */
+function scAvanzi(B,x,a,tarda){ var M1=P.marmo.clone().multiplyScalar(.86), M2=P.marmo.clone().multiplyScalar(.76);
+  B.scatola(.47,.08,.47,x,a-.03,0,M2);
+  if(!tarda){ [[2,[[[-.214,0],[-.112,0],[-.112,.222],[-.214,.292]],[[-.108,0],[-.01,0],[-.01,.116],[-.108,.172]],[[-.006,0],[.072,0],[.018,.062],[-.006,.066]]]],[1,[[[-.214,0],[-.092,0],[-.092,.114],[-.214,.198]],[[.012,0],[.21,0],[.21,.078],[.012,.17]]]]].forEach(function(F){ scFaccia(B,x,F[0],function(B){ F[1].forEach(function(Q,i){ scPiastra(B,Q.map(function(p){ return [Math.max(-.204,Math.min(.204,p[0])),a+.05+p[1]]; }),.213,.018,i%2?M2:M1); }); }); }); }
+  else [[1,[[-.217,-.1,.13]]]].forEach(function(F){ scFaccia(B,x,F[0],function(B){ F[1].forEach(function(q,i){ var w=q[1]-q[0]-.004; B.scatola(w,q[2],.014,(q[0]+q[1])/2,a+.05,.224,i%2?M2:M1); B.scatola(w*.5,.024,.0135,q[0]+w*(i%2?.7:.3),a+.05+q[2],.224,i%2?M2:M1); }); }); });
+  if(!tarda) scFaccia(B,x,2,function(B){ B.scatola(.19,.036,.04,-.12,a+.342,.23,M1); }); }
+/* una lastra col colore per vertice, in nx per ny riquadri. T: la tinta, riga per riga dal basso */
+function scLastra(B,x0,x1,y0,y1,z,col,nx,ny,T){ var P=[], N=[], C=[], i, j; function v(i,j){ var t=T[j*(nx+1)+i]; P.push(x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny,z); N.push(0,0,1); C.push(col.r*t,col.g*t,col.b*t); }
+  for(j=0;j<ny;j++) for(i=0;i<nx;i++){ v(i,j); v(i+1,j); v(i+1,j+1); v(i,j); v(i+1,j+1); v(i,j+1); }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3)); g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(N),3)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3)); B.geo(g,col); }
+/* le basi col marmo: su ogni faccia una lastra di porfido incassata (cornice e, sul computer, una gola inclinata, più scura sotto il listello di sopra) e sotto una fascia di africano fra due listelli. La pietra
+   scura ha il tipo 0,48: una lastra sola, senza i giunti dei conci. Schema nostro */
+var SC_LASTRA=[1.06,1.27,.99,1.11, 1.21,1.04,1.16,.97, 1.0,1.09,1.32,1.05];
+function scBaseMarmo(B,x,a){ var k;
+  B.scatola(.47,.08,.47,x,a-.03,0,P.marmo).scatola(.434,.29,.434,x,a+.05,0,P.marmo).scatola(.452,.014,.452,x,a+.326,0,P.marmo).scatola(.472,.038,.472,x,a+.34,0,P.marmo);      // zoccolo, dado e cornice
+  for(k=0;k<4;k++) scFaccia(B,x,k,function(B){ var lt=B.lt, tel=RM.telDef, X=.145, Y0=a+.121, Y1=a+.269, Z=.232, z=.2195, d=.012, G=function(f){ return scTono(P.marmo,f); };
+    B.scatola(.334,.02,.022,0,a+.101,.221,P.marmo).scatola(.334,.02,.022,0,a+.271,.221,P.marmo).scatola(.022,.146,.022,-.156,a+.123,.221,P.marmo).scatola(.022,.146,.022,.156,a+.123,.221,P.marmo);
+    if(!tel) [[a+.056,a+.06,a+.064],[a+.094,a+.09,a+.086]].forEach(function(f){ var su=f[2]>f[0], M=P.marmo, F=function(x0,y0,z0,x1,y1,z1){ if(su) B.quad([-x0,y0,z0],[x0,y0,z0],[x1,y1,z1],[-x1,y1,z1],M); else B.quad([x0,y0,z0],[-x0,y0,z0],[-x1,y1,z1],[x1,y1,z1],M); };      // i due listelli della fascia: tre facce ciascuno, non scatole
+      F(.154,f[0],.214,.154,f[0],.227); F(.154,f[0],.227,.154,f[1],.227); F(.154,f[1],.227,.15,f[2],z); });
+    B.lt=.48; if(tel) scLastra(B,-X,X,Y0,Y1,z,SC_PORFIDO,1,1,[1.2,1.05,.82,.72]); else scLastra(B,-X,X,Y0,Y1,z,SC_PORFIDO,3,2,SC_LASTRA.map(function(t,i){ return SC_LASTRA[(i+k*5)%12]; }));
+    scLastra(B,-.15,.15,a+.062,a+.088,z+(k%2)*.0004,AFRICANO,1,1,[.9,1.06,1,1.12]);
+    if(!tel){ B.quad([-X,Y0,Z],[X,Y0,Z],[X-d,Y0+d,z],[-X+d,Y0+d,z],G(.95)).quad([X,Y1,Z],[-X,Y1,Z],[-X+d,Y1-d,z],[X-d,Y1-d,z],G(.42)).quad([-X,Y1,Z],[-X,Y0,Z],[-X+d,Y0+d,z],[-X+d,Y1-d,z],G(.6)).quad([X,Y0,Z],[X,Y1,Z],[X-d,Y1-d,z],[X-d,Y0+d,z],G(.72)); }
+    B.lt=lt; }); }
+var SC_PORFIDO=RM.col(0x58393f), SC_MATTONE=P.mattone, SC_SCURO=P.mattone.clone().multiplyScalar(.86), SC_ERBA=RM.col(0x6b6f3e), SC_SPORCO=P.mattone.clone().multiplyScalar(.62);      // il mattone delle rovine vicine (basiliche Giulia ed Emilia)
+/* Le basi spogliate del 552 e del 620 (31 dicembre 2026, quinto giro). Tolte le lastre di marmo restano il mattone e, a macchie, un velo consumato di malta: un colore per vertice che passa senza gradino
+   dall'uno all'altra (lo shader disegna i filari dove il colore è quello del mattone). Nessuna fonte descrive queste basi: malta, fori delle grappe e tinte sono uno SCHEMA dai muri romani spogliati (detto in
+   scheda). Numeri a caso suoi (RM.casuale 7001 e seguenti). */
+var SC_TINTA=[1.04,.93,1.11,.98,1.14,.95,1.07], SC_TONO=[1,.96,1.04,.93,1.02,.97,.92], SC_QUOTA=[.36,.31,.39,.3,.37,.33,.35], SC_CALOTTA=RM.col(0x948470);
+/* la soglia che lascia la malta sulla quota voluta della superficie: si campiona il rumore n(k,u,y) sulle quattro facce (dove lo shader smette i filari, t di circa .34, corrisponde a poco sotto la soglia) */
+function scSoglia(n,h,y0,y1,quota){ var V=[], k, i, j; for(k=0;k<4;k++) for(i=0;i<14;i++) for(j=0;j<14;j++) V.push(n(k,-h+2*h*(i+.5)/14,y0+(y1-y0)*(j+.5)/14)); V.sort(function(p,q){ return p-q; }); return V[Math.floor((1-quota)*V.length)]+.011; }
+/* rumore liscio: una griglia di 16 x 16 valori a caso, ripetuta e interpolata */
+function scRumore(q){ var V=[], i; for(i=0;i<256;i++) V.push(q()); return function(x,y){ var i=Math.floor(x), j=Math.floor(y), u=x-i, v=y-j, f=function(a,b){ return V[((b&15)<<4)|(a&15)]; }; u=u*u*(3-2*u); v=v*v*(3-2*v); return (f(i,j)*(1-u)+f(i+1,j)*u)*(1-v)+(f(i,j+1)*(1-u)+f(i+1,j+1)*u)*v; }; }
+/* la malta: grigio-bruna calda, k volte la luminosità del mattone accanto */
+function scMaltaColore(c,k){ var r=(.3*c.r+.59*c.g+.11*c.b)*k/.838; return new THREE.Color(r,r*.8,r*.6); }      // il blu sotto 0,62 del rosso: di più, lo shader la prende per travertino
+/* il mattone del dado, della stessa luminosità ma un poco più rosso: il numero di fila, che toglie i giunti alla malta, sbiadisce anche le tinte cariche negli anni d'abbandono (come ai fusti) */
+function scRossoMattone(c){ var r=(.3*c.r+.59*c.g+.11*c.b)/.675; return new THREE.Color(r,r*.575,r*.325); }
+/* triangoli con un colore e una normale per vertice {p, n, c}: una maglia sola di muratura. Il numero di fila 1 (come ai fusti) toglie allo shader i giunti dei conci dove il colore non è quello del mattone: la
+   malta non si divide in lastre; i filari di mattoni restano. Nessuna fila cade: le sette colonne non hanno crolli nello shader */
+function scVela(B,L){ var P=new Float32Array(L.length*9), N=new Float32Array(L.length*9), C=new Float32Array(L.length*9), n=0, fc=B.fc;
+  L.forEach(function(T){ T.forEach(function(v){ P.set(v.p,n); N.set(v.n,n); C.set(v.c,n); n+=3; }); });
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('normal',new THREE.BufferAttribute(N,3)); g.setAttribute('color',new THREE.BufferAttribute(C,3)); B.conScale=true; B.fc=1; B.geo(g,SC_MATTONE); B.fc=fc; }
+/* la faccia k di un solido quadrato di mezzo lato h come griglia: colonne nu, quote Y (le stesse sulle quattro facce). pos(i,j,u,y) sposta il vertice (u, quota, sporgenza d); tinta(u,y,i,j) dà colore e t */
+function scGrigliaFaccia(x,k,h,Y,nu,pos,tinta){ var c=Math.round(Math.cos(k*PI/2)), s=Math.round(Math.sin(k*PI/2)), nv=Y.length-1, G=[], i, j;
+  for(j=0;j<=nv;j++){ G.push([]); for(i=0;i<=nu;i++){ var o=pos(i,j,-h+2*h*i/nu,Y[j]), k1=tinta(o[0],o[1],i,j); G[j].push({u:o[0],y:o[1],d:o[2],c:k1.c,t:k1.t}); } }
+  for(j=0;j<=nv;j++) for(i=0;i<=nu;i++){ var v=G[j][i], du=0, dy=0; if(i>0&&i<nu&&j>0&&j<nv){ du=(G[j][i+1].d-G[j][i-1].d)/(G[j][i+1].u-G[j][i-1].u); dy=(G[j+1][i].d-G[j-1][i].d)/(G[j+1][i].y-G[j-1][i].y); }
+      var nx=-du, ny=-dy, l=Math.hypot(nx,ny,1), z=h+v.d; nx/=l; ny/=l; var nz=1/l; v.p=[x+v.u*c+z*s, v.y, -v.u*s+z*c]; v.n=[nx*c+nz*s, ny, -nx*s+nz*c]; }
+  return G; }
+function scMaglie(G,L,q){ for(var j=0;j<G.length-1;j++) for(var i=0;i<G[0].length-1;i++){ var a=G[j][i], b=G[j][i+1], c=G[j+1][i+1], d=G[j+1][i]; if(q()<.5) L.push([a,b,c],[a,c,d]); else L.push([a,b,d],[b,c,d]); } }      // la diagonale a caso: nessuna trama
+/* il dado spogliato: griglia di 11 x 9 quadri per faccia (6 x 5 sul telefono), spigoli smussati di 3-8 cm con poche sbrecciature, superficie mossa di 1-3 cm, sporco umido al piede */
+function scDado(B,x,a,q,i){ var h=.217, top=a+.3835, tel=RM.telDef, nu=tel?6:11, nv=tel?5:9, Y=[a-.004], C=[], T=[], F=[], k, j, m, L=[];
+  var N1=scRumore(q), N2=scRumore(q), col=scRossoMattone(scTono(SC_MATTONE,SC_TINTA[i])), malta=scMaltaColore(col,1.3*SC_TONO[i]);
+  for(j=1;j<nv;j++) Y.push(a+(top-a)*j/nv+(q()-.5)*.012); Y.push(top);
+  for(k=0;k<4;k++){ C.push(Y.map(function(){ return .003+q()*.004; })); var nb=1+Math.floor(q()*2.2); for(m=0;m<nb;m++){ j=1+Math.floor(q()*(nv-1)); C[k][j]=.011+q()*.012; } }      // C[k]: lo spigolo fra la faccia k e la k+1, quota per quota
+  for(k=0;k<4;k++){ T.push([0]); for(m=1;m<nu;m++) T[k].push(q()<.22?.008+q()*.014:q()*.003); T[k].push(0); }
+  function campo(k,u,y){ var p=u+k*1.93, hh=(y-a)/.38, n=.68*N1(p/.115+.3,y/.1+k*.7)+.32*N2(p/.055,y/.055+k*3.1);
+    n+=.17*(Math.min(1,hh)-.5)+.06*(1-(u/h)*(u/h))-.16*RM.sfuma(.155,.215,Math.abs(u))-.3*(1-RM.sfuma(.05,.3,hh));      // più malta in alto e verso il centro, quasi niente al piede e sugli spigoli
+    return n; }
+  var soglia=scSoglia(campo,h,a,top,SC_QUOTA[i]);
+  function macchia(k,u,y){ return RM.sfuma(soglia-.05,soglia+.05,campo(k,u,y)); }
+  function tinta(k,u,y,scuro){ var t=macchia(k,u,y), p=u+k*1.93, v=(1+.16*(N2(p/.07+5.5,y/.07+1.5)-.5))*(1-.34*(1-RM.sfuma(-.005,.085+.04*N1(p/.09,2.5),y-a)))*(scuro||1)*(1+.2*t*(N1(p/.043+9.5,y/.043+4.5)-.5));      // la malta ha più grana del mattone, che i filari li ha dallo shader
+    return {t:t, c:[(col.r+(malta.r-col.r)*t)*v,(col.g+(malta.g-col.g)*t)*v,(col.b+(malta.b-col.b)*t)*v]}; }
+  for(k=0;k<4;k++){ var fori=[], cola={};
+    [a+.135,a+.272].forEach(function(yr,riga){ [-.148,-.052,.05,.15].forEach(function(u0){ var u=u0+(q()-.5)*.046, y=yr+(q()-.5)*.028, w=.0032+q()*q()*.0034, hf=w*(1+q()*.5), cade=q(); if(cade>.83 || fori.length>6 || macchia(k,u,y)>.25) return;
+        fori.push([u,y,w,hf]); if(q()<.38){ var ci=Math.round((u+h)/(2*h)*nu), cj=1; while(cj<nv && Y[cj+1]<y-.012) cj++; cola[cj*100+ci]=.8; if(cj>1) cola[(cj-1)*100+ci]=.9; } }); });
+    F.push(scGrigliaFaccia(x,k,h,Y,nu,function(i,j,u,y){ var dentro=i>0&&i<nu&&j>0&&j<nv, d=0; if(dentro){ u+=(q()-.5)*.016; y+=(q()-.5)*.012; d=(q()<.5?-1:1)*(.0008+q()*.0022); }
+        if(i===0) u=-h+C[(k+3)%4][j]; if(i===nu) u=h-C[k][j]; if(j===nv) y-=T[k][i]; return [u,y,d]; }, function(u,y,i,j){ return tinta(k,u,y,cola[j*100+i]); }));
+    scMaglie(F[k],L,q);
+    scFaccia(B,x,k,function(B){ var lt=B.lt; B.lt=.48; fori.forEach(function(f){ var u=f[0], y=f[1], w=f[2], hf=f[3], z=0; F[k].forEach(function(R){ R.forEach(function(v){ if(Math.abs(v.u-u)<.045 && Math.abs(v.y-y)<.048) z=Math.max(z,v.d); }); }); z+=h+.0016; B.quad([u-w,y-hf,z],[u+w,y-hf*.8,z],[u+w*.85,y+hf,z],[u-w,y+hf*.85,z],SC_BUCO); }); B.lt=lt; }); }      // i fori delle grappe, sul mattone, in due file non allineate
+  for(k=0;k<4;k++){ var A=F[k], Z=F[(k+1)%4]; for(j=0;j<nv;j++) L.push([A[j][nu],Z[j][0],Z[j+1][0]],[A[j][nu],Z[j+1][0],A[j+1][nu]]); }      // lo smusso fra due facce
+  scVela(B,L);
+  var lt=B.lt, cim=[x,top,0]; B.lt=.48; for(k=0;k<4;k++){ for(m=0;m<nu;m++) B.tri(cim,F[k][nv][m].p,F[k][nv][m+1].p,SC_CALOTTA); B.tri(cim,F[k][nv][nu].p,F[(k+1)%4][nv][0].p,SC_CALOTTA); } B.lt=lt; }
+/* una piastra irregolare appoggiata alla faccia (piano z0, sporge di sp): poligono P in senso antiorario, anche con rientranze, col suo spessore sui bordi */
+function scPiastra(B,P,z0,sp,col){ var z=z0+sp, n=P.length, i; if(n<3) return;
+  THREE.ShapeUtils.triangulateShape(P.map(function(p){ return new THREE.Vector2(p[0],p[1]); }),[]).forEach(function(t){ var a=P[t[0]], b=P[t[1]], c=P[t[2]]; if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0){ var k=b; b=c; c=k; } B.tri([a[0],a[1],z],[b[0],b[1],z],[c[0],c[1],z],col); });
+  for(i=0;i<n;i++){ var p=P[i], q=P[(i+1)%n]; B.quad([p[0],p[1],z0],[q[0],q[1],z0],[q[0],q[1],z],[p[0],p[1],z],col); } }
+function scTono(c,k){ return c.clone().multiplyScalar(k); }
+function scSpoglia(B,x,a,i){ scDado(B,x,a,RM.casuale(7001+i*97),i); }
+/* il secondo zoccolo delle basi spogliate: stessa regola, meno malta */
+function scZoccoloSpoglio(B,x,y,i){ var q=RM.casuale(7501+i*89), col=scRossoMattone(scTono(SC_MATTONE,SC_TINTA[i]*.96)), malta=scMaltaColore(col,1.27*SC_TONO[i]), N1=scRumore(q), tel=RM.telDef, h=.135, nu=tel?4:6, nv=tel?2:3, Y=[], k, j, L=[];
+  B.scatola(.31,.024,.31,x,y,0,scTono(col,.9)).scatola(.305,.022,.305,x,y+.158,0,scTono(col,.9));
+  for(j=0;j<=nv;j++) Y.push(y+.024+.134*j/nv);
+  function campo(k,u,yy){ return N1((u+k*1.93)/.085+.3,(yy-y)/.075+k*.7)-.1*RM.sfuma(.095,.135,Math.abs(u)); }
+  var soglia=scSoglia(campo,h,y+.024,y+.158,SC_QUOTA[i]*.62);
+  for(k=0;k<4;k++) scMaglie(scGrigliaFaccia(x,k,h,Y,nu,function(i,j,u,y){ var d=0; if(i>0&&i<nu&&j>0&&j<nv){ u+=(q()-.5)*.016; y+=(q()-.5)*.012; d=(q()-.5)*.002; } return [u,y,d]; },
+      function(u,yy){ var t=RM.sfuma(soglia-.075,soglia+.075,campo(k,u,yy)), v=.92+q()*.14; return {t:t, c:[(col.r+(malta.r-col.r)*t)*v,(col.g+(malta.g-col.g)*t)*v,(col.b+(malta.b-col.b)*t)*v]}; }),L,q);
+  scVela(B,L); }
+/* lo zoccolo di marmo rimasto a pezzi (due basi): tronconi con le estremità rotte di sbieco, addossati al piede */
+function scZoccoloRotto(B,x,a,i){ var q=RM.casuale(7801+i*83), col=scTono(P.marmo,.82), y0=a-.02;
+  for(var k=0;k<4;k++) scFaccia(B,x,k,function(B){ (q()<.5?[[-.212+q()*.04,-.03+q()*.06],[.08+q()*.05,.212]]:[[-.212+q()*.12,.06+q()*.15]]).forEach(function(s){
+    var u0=s[0], u1=s[1], h0=a+.022+q()*.028, h1=a+.022+q()*.028, t0=(q()-.4)*.016, t1=(q()-.4)*.016, hm=a+.045+q()*.008, um=u0+(u1-u0)*(.3+q()*.4), zf=.236+q()*.003, zb=.214;
+    var A=[u0,y0,zf], Bm=[u1,y0,zf], C=[u1-t1,h1,zf], M=[um,hm,zf], Dd=[u0+t0,h0,zf], A2=[u0,y0,zb], B2=[u1,y0,zb], C2=[u1-t1,h1,zb], M2=[um,hm,zb], D2=[u0+t0,h0,zb];
+    B.tri(A,Bm,M,col).tri(Bm,C,M,col).tri(A,M,Dd,col).quad(Dd,M,M2,D2,col).quad(M,C,C2,M2,col).quad(Bm,B2,C2,C,col).quad(A2,A,Dd,D2,col); }); }); }
+/* un pezzo di cornice coricato: il profilo (gola, listello, becco) tirato per il lungo, le due estremità rotte di sbieco; poggia sullo spigolo di dietro e sul becco */
+function scCornice(B,L,col,q){ var S=[[-.03,0],[.022,0],[.026,.014],[.022,.022],[.031,.033],[.031,.046],[-.03,.046]], A=[], Z=[], n=S.length, i;
+  for(i=0;i<n;i++){ A.push([-L/2+(q()-.5)*.012,S[i][1],S[i][0]]); Z.push([L/2+(q()-.5)*.012,S[i][1],S[i][0]]); }
+  var ca=[-L/2-q()*.008,.022,-.004], cz=[L/2+q()*.008,.022,-.004];
+  for(i=0;i<n;i++){ var j=(i+1)%n; B.quad(A[i],Z[i],Z[j],A[j],col); B.tri(ca,A[i],A[j],col); B.tri(cz,Z[j],Z[i],col); } }
+/* davanti a ogni base qualche scheggia di marmo e un pezzo di cornice coricato, appoggiati a terra */
+function scCaduti(B,x,a,i){ var q=RM.casuale(8101+i*79), col=scTono(P.marmo,.86), bott=i===1||i===6, k;
+  var cx=bott?x+(i===1?.31:-.31):x+(q()-.5)*.28, cz=bott?-.08+q()*.1:-.3-q()*.07;
+  B.dentro(cx,a-.007,cz,(bott?PI/2:0)+(q()-.5)*.9,function(B){ scCornice(B,.1+q()*.06,col,q); });
+  for(k=0;k<4;k++){ var s=.01+q()*q()*.026, lato=q(); scPezzo(B,cx+(q()-.5)*.24,a-.008,bott?cz+(q()-.5)*.22:-.236-q()*.12,s,s*.4,s*.7,lato<.75?col:P.marmo,q); } }
+function scZoccolo(B,x,y,col,nudo){ B.scatola(.31,.024,.31,x,y,0,nudo?SC_SCURO:P.marmo).scatola(.27,.136,.27,x,y+.024,0,col).scatola(.305,.022,.305,x,y+.158,0,nudo?SC_SCURO:P.marmo); }      // il secondo zoccolo, 2,8 m di lato e 1,8 di altezza
+function scColonnaLeggera(B,x,y,h,r,fusto){ var ha=2.25*r, rc=r*.84, y1=y+h-ha, k, V=function(q){ return q.map(function(e){ return new THREE.Vector2(e[0],e[1]); }); }, lat=function(q,y0,c){ B.geo(new THREE.LatheGeometry(V(q),7).translate(x,y0,0),c); };      // telefono: la colonna si vede da 20 m in su
+  B.scatola(r*2.7,r*.32,r*2.7,x,y,0,P.marmo); lat([[r*1.33,0],[r*1.24,r*.3],[r,r*.68]],y+r*.32,P.marmo); lat([[r,0],[r*.95,(h-r-ha)*.66],[r*.88,h-r-ha]],y+r,fusto);
+  lat([[rc,0],[rc*1.05,ha*.5],[rc*1.45,ha*.87]],y1,P.marmo);
+  for(k=0;k<6;k++){ var an=k*PI/3, c=Math.cos(an), sn=Math.sin(an), w=r*.34; B.tri([x+c*rc*1.04-sn*w,y1,sn*rc*1.04+c*w],[x+c*rc*1.04+sn*w,y1,sn*rc*1.04-c*w],[x+c*rc*1.55,y1+ha*.62,sn*rc*1.55],P.marmo); }
+  B.scatola(r*2.45,ha*.13,r*2.45,x,y1+ha*.87,0,P.marmo); }
+function scStatuaLeggera(B,x,y){ B.geo(new THREE.LatheGeometry([[.0001,0],[.036,.006],[.028,.1],[.032,.15],[.01,.168]].map(function(e){ return new THREE.Vector2(e[0],e[1]); }),6).scale(1,1,.72).translate(x,y,0),P.bronzo); B.geo(new THREE.SphereGeometry(.015,6,4).translate(x,y+.182,0),P.bronzo); }
+function scColonna(B,x,y,i,statua){ var r=.0525, h=.885, col=i?GRANITO_R:RM.PIETRE.pavonazzetto;
+  if(RM.telDef) scColonnaLeggera(B,x,y,h,r,col); else colonnaCorinzia(B,x,y,0,h,r,col); if(!i) fustoScanalato(B,x,0,y+r,y+h-2.25*r,r*1.09,r*.95,col);
+  if(!statua) return;
+  B.cilindro(.034,.018,x,y+h,0,P.marmo,.03,RM.telDef?6:10); if(RM.telDef) scStatuaLeggera(B,x,y+h+.018); else uomo(B,x,y+h+.018,0,1.06,P.bronzo,PI); }
+function scBaracca(B,x,a,i){ var L=.22, q, N=RM.telDef?3:5, w=L/N, r=RM.casuale(540+i);      // una bottega bassa di legno a una falda contro la faccia verso la piazza (-z); la via resta dall'altra parte
+  for(q=0;q<N;q++){ var l=.13+r()*.04, m=-.214-l*.47; B.geo(new THREE.BoxGeometry(w-.008,.009,l).rotateX(-.28).rotateY((r()-.5)*.08).translate(x-L/2+(q+.5)*w,a+.17+(-.28-m)*-.29+(q%2)*.004,m),q%3?SC_LEGNO:RM.col(0x8d7c66)); }      // le assi del tetto, di lunghezze diverse
+  B.scatola(L+.02,.011,.012,x,a+.135,-.334,P.tronco); B.scatola(L,.01,.012,x,a+.17,-.235,P.tronco);
+  [-1,1].forEach(function(s){ B.cilindro(.007,.146,x+s*.1,a-.006,-.334,P.tronco,.006,6); });
+  var f=x+(i%2?.1:-.1); for(q=0;q<2;q++) B.scatola(.007,.09+r()*.03,.03,f,a-.006,-.245-q*.042,q%2?P.tronco:SC_LEGNO);      // un fianco di tavole con le fessure
+  B.scatola(.12,.009,.045,x,a+.06,-.31,SC_LEGNO); [-1,1].forEach(function(s){ B.scatola(.008,.066,.03,x+s*.05,a-.006,-.31,P.tronco); });      // il banco
+  var xm=x+(i%2?-.145:.145); for(q=0;q<4;q++) scPezzo(B,xm+(r()-.5)*.03,a+(q>2?.016:-.006),-.245-(q%3)*.035,.022,.018,.02,P.tufo,r); }      // un mucchio di pezzi di tufo
+function scRocchio(B,x,y,z,lungo,ry,r){ var n=RM.telDef?8:14, rg=.052, i, v=[], A=[], Z=[], testa=[];      // un pezzo di fusto coricato: le due estremità spezzate; la rottura ha un colore e una luce sola (a spicchi pareva una girandola)
+  for(i=0;i<n;i++){ var an=i/n*Math.PI*2, c=Math.cos(an)*rg, s=Math.sin(an)*rg; A.push([-lungo/2+(r()-.5)*.014,c,s]); Z.push([lungo/2+(r()-.5)*.014,c*.96,s*.96]); }
+  var ca=[-lungo/2+(r()-.5)*.008,0,0], cz=[lungo/2+(r()-.5)*.008,0,0];
+  function t(p,q,s,lato){ if(lato) testa.push([v.length/3,lato]); v.push(p[0],p[1],p[2],q[0],q[1],q[2],s[0],s[1],s[2]); }
+  for(i=0;i<n;i++){ var j=(i+1)%n; t(A[i],Z[j],Z[i]); t(A[i],A[j],Z[j]); t(ca,A[j],A[i],-1); t(cz,Z[i],Z[j],1); }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(v),3)); g.computeVertexNormals(); var nn=g.attributes.normal; testa.forEach(function(q){ for(var k=0;k<3;k++) nn.setXYZ(q[0]+k,q[1]*.94,.34,0); }); g.rotateY(ry).translate(x,y+rg*.72,z); B.geo(g,GRANITO_R); }
+RM.basiPiene=SC_POSTI;
+function setteColonne(B){ var a=RM.VIE_BASSE?.052:.1, c=Math.cos(SC_RY), s=Math.sin(SC_RY), f=SC_FASE, r=RM.casuale(308), i, k;
+  var X=SC_POSTI.map(function(p){ var dx=p[0]-SC_X, dz=p[1]-SC_Z; return dx*c-dz*s; });
+  for(i=0;i<7;i++){ var x=X[i], rotta=f===3&&i>0;
+    var spo=f===1||f===2;
+    if(f===0) scBaseMarmo(B,x,a);
+    else if(spo){ scSpoglia(B,x,a,i); if(!i) scAvanzi(B,x,a,false); else if(i===2||i===4) scZoccoloRotto(B,x,a,i); scCaduti(B,x,a,i); }      // la A tiene lo zoccolo e parte delle lastre, la C e la E lo zoccolo a pezzi
+    else if(!rotta){ /* spogliata: spigoli sbrecciati a gradini, l'impronta della malta; la A tiene ancora lo zoccolo e metà delle lastre */
+      var sb=[]; for(k=0;k<4;k++) sb.push([k&1?1:-1,k&2?1:-1,.07+.075*((i*5+k*3)%4)/3,.383-.0348*(1+(i+k*2)%3)]);
+      scGriglia(B,x,a,.217,(function(sb,i){ return function(lx,lz,orlo,j){ var v=.3835; if(!orlo) return v; sb.forEach(function(q){ var m=Math.abs(lx-q[0]*.217)+Math.abs(lz-q[1]*.217); if(m<q[2]) v=Math.min(v,q[3]+(.3835-q[3])*Math.floor(3*m/q[2])/3); }); var c=RM.rovine.h2(j+i*3,77); return v-(c<.2?.0232:c<.55?.0116:0); }; })(sb,i),600+i*13);      // spigoli sbrecciati a gradini
+      scSporco(B,x,a,r);
+      scFori(B,x,a,.378);
+      if(!i) scAvanzi(B,x,a,true); }
+    else { var R=SC_ROTTE[i]; scMuratura(B,x,a,scPianta(R[0],R[1],R[2],i*5),700+i*17,.24); scMacerie(B,x,a,i,r); }
+    if(!rotta){ if(spo) scZoccoloSpoglio(B,x,a+.378,i); else scZoccolo(B,x,a+.378,f===0?P.marmo:SC_MATTONE,f>0); scColonna(B,x,a+.558,i,f<2); }
+    if((f===1||f===2) && (i===1||i===6)) scBaracca(B,x,a,i); }      // due sole botteghe, lontane dal primo piano della veduta dalla piazza; nell'800 nessuna (le fonti le dicono per l'inizio del VI secolo)
+  if(f===3){      // nell'800: tre rocchi di granito rosso coricati, un capitello a terra
+    [[2,-.14,-.42,.25,.35],[3,.55,-.47,.16,-.5],[5,.1,-.46,.28,-.15]].forEach(function(q){ scRocchio(B,X[q[0]]+q[1],a-.008,q[2],q[3],q[4],r); });
+    B.dentro(X[2]+.45,a-.012,-.52,.5,function(B){ B.scatola(.13,.04,.13,0,0,0,P.marmo).cilindro(.052,.05,0,.04,0,P.marmo,.06,10); }); }
+  if(f===3) for(k=0;k<14;k++){ var bi=Math.floor(r()*7), xs=X[bi]+(r()-.5)*.6, zs=r()<.7?-.27-r()*r()*.3:.25+r()*.1, mm=.008+r()*r()*.028;
+    scPezzo(B,xs,a-.008,zs,mm,mm*.45,mm*.75,k%4?P.marmo:(k%8?GRANITO_R:SC_MATTONE),r); } }
+/* La colonna di Foca prima del 608: stesso posto e stesse altezze, sul quadrato di mattoni e sul dado di marmo, senza i gradini, la dedica e la statua di Smaragdo (Platner e Ashby: il basamento è
+   probabilmente del IV secolo e la colonna era già lì). */
+function focaColonna(B,prima){
+  if(!prima) for(var kF=0;kF<9;kF++) B.scatola(1.1-.054*kF,.0245,1.1-.054*kF,0,.0245*kF,0,kF%2?RM.col(0xb1a895):RM.col(0xaba18d));
+  else B.scatola(.62,.075,.62,0,0,0,SC_MATTONE).scatola(.54,.149,.54,0,.075,0,SC_MATTONE);
+  B.scatola(.44,.2,.44,0,.26,0,P.marmo).scatola(.52,.04,.52,0,.22,0,P.marmo).scatola(.5,.04,.5,0,.46,0,P.marmo).colonne(0,0,0,0,1,1.36,.0655,.5,P.marmo).scatola(.2,.096,.2,0,1.864,0,P.marmo);   // colonna «1.39 metres in diameter and 13.60 high» (Platner e Ashby, Columna Phocae)
+  fustoScanalato(B,0,0,.57,1.78,.0705,.0608,P.marmo); }      // 23 dicembre 2026: colonna corinzia scanalata su un dado di marmo bianco «cubical», su un quadrato di mattoni (en.wikipedia, Column of Phocas, letta); profili del dado schema
+var FOCA_PRIMA=false;
 function cinqueColonne(B,x,passo,y){ for(var k=-2;k<=2;k++){ var g=k===0, hp=g?.24:.19, h=g?.7:.62;
     B.scatola(.15,.03,.15,x,y,k*passo,P.marmo).scatola(.12,hp-.05,.12,x,y+.03,k*passo,P.marmo).scatola(.14,.02,.14,x,y+hp-.02,k*passo,P.marmo);
     colonnaCorinzia(B,x,y+hp,k*passo,h,.037,GRANITO_R); B.cilindro(.036,.025,x,y+hp+h,k*passo,P.marmo,.034,12); statuina(B,x,y+hp+h+.025,k*passo,PI/2,k+2); } }
@@ -7989,10 +8198,7 @@ var M=[
        muro dell'aula, due muri curvi chiudono gli angoli e lasciano in mezzo il passaggio. Il recinto è lungo circa 40,7 m nella pianta, 36 nel modello (lasciato: allungarlo verso
        nord lo porterebbe contro la via e la basilica di Massenzio). Altezza dei muri curvi: schema. */
  }},
- {id:'foca', nome:'Colonna dell\'imperatore Foca', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){
-    for(var kF=0;kF<9;kF++) B.scatola(1.1-.054*kF,.0245,1.1-.054*kF,0,.0245*kF,0,kF%2?RM.col(0xb1a895):RM.col(0xaba18d)); B.scatola(.44,.2,.44,0,.26,0,P.marmo).scatola(.52,.04,.52,0,.22,0,P.marmo).scatola(.5,.04,.5,0,.46,0,P.marmo).colonne(0,0,0,0,1,1.36,.0655,.5,P.marmo).scatola(.2,.096,.2,0,1.864,0,P.marmo);   // colonna «1.39 metres in diameter and 13.60 high», con «the statue of Phocas in gilt bronze» (Platner e Ashby, Columna Phocae)
-    fustoScanalato(B,0,0,.57,1.78,.0705,.0608,P.marmo);      // 23 dicembre 2026: colonna corinzia scanalata su un dado di marmo bianco «cubical», su un quadrato di mattoni (en.wikipedia, Column of Phocas, letta); profili del dado schema
- }},
+ {id:'foca', nome:'Colonna onoraria, poi di Foca', etichetta:'Colonna di Foca', etAnno:function(anno){ return anno<608?'Colonna onoraria':'Colonna di Foca'; }, x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){ focaColonna(B,FOCA_PRIMA); }},      // 30 dicembre 2026: c'era già prima del 608 (si veda focaColonna)
  /* La statua di Foca in bronzo dorato, a parte dal 25 novembre 2026: Foca è ucciso nel 610, ma quando la statua sia stata tolta non si sa; nel modello va via nel 663
     con Costante II («omnia quae erant in aere ad ornatum civitatis», Liber Pontificalis, vita di Vitaliano). Scelta dichiarata nella scheda. */
  {id:'focastatua', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){ uomo(B,0,1.96,0,1.76,P.oro,-PI/2); }},      // 23 dicembre 2026: prima un blocco
@@ -9416,11 +9622,13 @@ var M=[
  {id:'tettoulpiabr', x:-1.158,z:-27.917, ry:.7038, come:'forotraiano', zone:[], fa:function(B){ ulpiaTetto(B,'bronzo'); }},      // il tetto della basilica Ulpia: di bronzo fino al 663
  {id:'tettoulpia', x:-1.158,z:-27.917, ry:.7038, come:'forotraiano', zone:[], fa:function(B){ ulpiaTetto(B,'tavole'); }},      // poi le tavole nude, fino al 780
  {id:'tettoulpiarov', x:-1.158,z:-27.917, ry:.7038, come:'forotraiano', zone:[], fa:function(B){ ulpiaTetto(B,'squarcio'); }},      // e con lo squarcio, dal 780
+ {id:'settecolonne', nome:'Sette colonne onorarie', etichetta:'Sette colonne', x:SC_X,z:SC_Z, ry:SC_RY, come:'fori', zone:[], fa:function(B){ setteColonne(B); }},      // 30 dicembre 2026 (più sopra)
 ];
 D.MONUMENTI.atticoulpia=[[0,'uso'],[537,'abbandonato'],[663,'spogliato'],[780,'assente']]; D.MONUMENTI.atticoulpiarov=[[0,'assente'],[780,'spogliato'],[850,'cava']]; D.MONUMENTI.tettoulpiabr=[[0,'assente'],[537,'abbandonato'],[663,'assente']]; D.MONUMENTI.tettoulpia=[[0,'assente'],[663,'abbandonato'],[780,'assente']]; D.MONUMENTI.tettoulpiarov=[[0,'assente'],[780,'abbandonato']];      // dal 27 dicembre 2026 sera la voce ha anche la facciata e va dal suolo in cima, quindi ha lo stato del foro; prima: «abbandonato» e non «spogliato»: la voce ha solo l'attico, e lo spoglio dello shader (che cresce verso il piede) la macchiava tutta; i pezzi che mancano stanno nella geometria
 
 D.MONUMENTI.calcaratraiano=[[0,'assente'],[780,'uso']]; D.MONUMENTI.detrititraiano=[[0,'assente'],[780,'uso']];
 D.MONUMENTI.traianoequestre=[[0,'uso'],[663,'assente']];      // 25 dicembre 2026: la statua equestre di Traiano sparisce nel 663 (DEDUZIONE NOSTRA: Liber Pontificalis, Costante II toglie il bronzo che adornava la citta'; per questa statua non c'e' una fonte propria), resta il basamento      // vedi la voce calcaratraiano più sopra
+D.MONUMENTI.eurisace=[[0,'uso'],[271,'assente']];      // 30 dicembre 2026: dal 271 la tomba sta dentro la torre di mezzo di porta Maggiore (js/mura.js; Richmond 1930, pp. 207-208), che il modello disegna sopra di lei: nascosta, se no spuntava dai fianchi
 D.MONUMENTI.adrianoquadriga=[[0,'uso'],[600,'assente']]; D.MONUMENTI.adrianopavoni=[[0,'uso'],[663,'assente']];      // 25 dicembre 2026: quadriga e pavoni del Mausoleo di Adriano spariscono nel 663 (IPOTESI NOSTRA, detta nella scheda); stato qui, non in js/dati.js (come calcaratraiano)
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -10095,16 +10303,18 @@ RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: i
   /* nome e mezza larghezza della strada nel fornice (unità di 10 m): [x, z del punto, id, nome, mezza larghezza o 0 se non c'è strada] */
   var NOMI=[[-77.2,-211.3,'portaflaminia','Porta Flaminia',.22],      // 1 dicembre 2026: Flaminia .22 (prima .45): dal 402 un fornice solo di circa 4 m (Todd p. 61), come all'Appia
 [134.4,211.2,'portaappia','Porta Appia',.26],[-32.1,175.7,'portaostiense','Porta Ostiense',.24],
-    [-198,45.5,'portaaurelia','Porta Aurelia',.19],[207.7,-55.3,'portatiburtina','Porta Tiburtina',.23],[248.8,9.7,'portaprenestina','Porta Prenestina',.6],
+    [-198,45.5,'portaaurelia','Porta Aurelia',.19],[207.7,-55.3,'portatiburtina','Porta Tiburtina',.23],[247.86,11.91,'portaprenestina','Porta Prenestina',.17],
     [139.4,-178.7,'portanomentana','Porta Nomentana',.19],[-155.7,-97.8,'portasanpietro','Porta di San Pietro',.19],[141.9,179.1,'portalatina','Porta Latina',.19],
     [-94.3,95.9,'portaportuense','Porta Portuense',.45],[-145.8,3,'portasettimiana','Porta Settimiana',.16],[106.2,-202.7,'portasalaria','Porta Salaria',.19],
     [194.4,76.3,'portaasinaria','Porta Asinaria',.19],[25.5,-188.6,'portapinciana','Porta Pinciana',0],[110.5,113.1,'portametronia','Porta Metronia',0],
     [181.85,-123.15,'portachiusa','Porta Chiusa',0],[97.8,214,'portaardeatina','Porta Ardeatina',0],[-56.2,191,'portaostienseovest','Porta Ostiense Ovest',0],[103.8,213.73,'posterulacasali','Posterula di Vigna Casali',0]];      // giro 3: le tre porte senza strada
+  /* porta Maggiore (30 dicembre 2026): il centro e il verso sono quelli dell'arco di Claudio vero (impronta OpenStreetMap, way 998191655: capi (247,04; 13,31) e (248,41; 10,42)), non l'incrocio della via con la cinta */
+  posti.forEach(function(o){ if(Math.hypot(o.x-247.86,o.z-11.91)<3){ o.x=247.86; o.z=11.91; o.ang=Math.atan2(-(13.31-10.42),247.04-248.41); } });
   posti.forEach(function(o){ var best=null, bd=1e9; NOMI.forEach(function(n){ var d=Math.hypot(n[0]-o.x,n[1]-o.z); if(d<bd){ bd=d; best=n; } });
     if(best&&bd<8){ o.id=best[2]; o.nome=best[3]; o.luce=best[4]; } });
   RM.portePosti=posti;
-  posti.forEach(function(o){ if(o.luce&&!o.senzaStrada) RM.strozzature.push([o.x,o.z,2,o.luce].concat(o.id==='portaprenestina'||o.id==='portatiburtina'?[null,null,null,.2,o.luce]:[271,null,null,.2,9])); });      // 5 dicembre 2026 (giro 3 ter): la via passa piena sotto torri e mura; negli archi degli acquedotti (Prenestina, Tiburtina) si stringe sulla faccia      // la strada sta dentro i fornici; dal 4 dicembre 2026 solo dal 271, con le mura, salvo porta Maggiore e porta Tiburtina, che sono archi degli acquedotti più antichi delle mura
-  posti.forEach(function(o){ if(o.id!=='portaprenestina') return; var c=Math.cos(o.ang), s=Math.sin(o.ang), lx=-.45, lz=-1.15; RM.strozzature.push([o.x+lx*c+lz*s,o.z-lx*s+lz*c,.9,.23,402,null,null,.15,9]); });      // porta Maggiore: anche l'apertura della cortina di Onorio, 11,5 m fuori dagli archi (js/mura.js)
+  posti.forEach(function(o){ if(o.luce&&!o.senzaStrada&&o.id!=='portaprenestina') RM.strozzature.push([o.x,o.z,2,o.luce].concat(o.id==='portatiburtina'?[null,null,null,.2,o.luce]:[271,null,null,.2,9])); });      // 5 dicembre 2026 (giro 3 ter): la via passa piena sotto torri e mura; negli archi degli acquedotti (Tiburtina) si stringe sulla faccia      // la strada sta dentro i fornici; dal 4 dicembre 2026 solo dal 271, con le mura, salvo porta Tiburtina, che è un arco d'acquedotto più antico delle mura
+  posti.forEach(function(o){ if(o.id!=='portaprenestina') return; var c=Math.cos(o.ang), s=Math.sin(o.ang); [[-.71,0,2,.3,null,.2,.3],[-.9,-.66,.9,o.luce,270.6,.15,9]].forEach(function(q){ RM.strozzature.push([o.x+q[0]*c+q[1]*s,o.z-q[0]*s+q[1]*c,q[2],q[3],q[4],null,null,q[5],q[6]]); }); });      // porta Maggiore: la Prenestina nel fornice nord dell'arco (x -0,71) e nel vano della cortina (x -0,90, largo 3,6 m)
 })();
 RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
 /* 9 dicembre 2026 (riserva 863): il terreno sotto l'anfiteatro Castrense. Il terreno grezzo sotto l'anello sale di 3,3 m da sud-sud-ovest a nord-nord-est e la maglia del suolo lì ha
@@ -10528,7 +10738,7 @@ function suVia(o){ var bb=o.g.geometry.boundingBox, c=Math.cos(o.ry||0), s=Math.
    e le caserme fatte con horreum() il portale a -z); gli archi hanno 'giro' (si passa sotto da due parti, e le facce si raggiungono attorno); una lista: più ingressi, ognuno
    un lato o un punto [x, z] in coordinate del monumento */
 var INGRESSI={aulaleone:'giro', santamariacapitolio:'giro', torrepietro:null, colosseo:'giro', colosso:null, metasudans:null, porticooppio:null, circo:'giro', obelisco357:null, fori:null, castori:'scala', concordia:'scala', concordiastatue:null, vespasiano:'z+', divogiulio:'scala',
-  giulia:'giro', rostri:null, tabularium:null, mercatitraiano:'giro', foroaugusto:'scala', foronerva:'scala', forocesare:'scala', forotraiano:'scala', pace:'scala', paceaula:null, pacepronao:null, pacecolonne:null, pacevasche:null, pacespoglio:null, paceorti:null, paceangolo:null, romolo:'giro', marforio:null,
+  settecolonne:null, giulia:'giro', rostri:null, tabularium:null, mercatitraiano:'giro', foroaugusto:'scala', foronerva:'scala', forocesare:'scala', forotraiano:'scala', pace:'scala', paceaula:null, pacepronao:null, pacecolonne:null, pacevasche:null, pacespoglio:null, paceorti:null, paceangolo:null, romolo:'giro', marforio:null,
   regia:'giro', olitorio:'scala', saturno:'scala', colonnatraiana:null, antonino:'scala', arcoseveroforo:'giro', arcotiberio:'scala', arcoaugusto:'giro', vesta:'giro',
   emilia:'giro', emiliarovina:'giro', giove:'scala', palatino:null, domusflavia:'giro', domusaugustana:'giro', apollopalatino:'scala', settizodio:null, magnamater:'scala',
   tiberiana:'giro', pantheon:'scala', odeon:'giro', domiziano:'giro', traiano:null, tito:'scala', caracalla:'giro', diocleziano:'giro', massenzio:'scala', colossocostantino:null,
@@ -11180,6 +11390,19 @@ if(perId.emiliarovina) perId.emiliarovina.verdeLibero=function(p){ return p[2]<2
     if(RM.vertici) RM.vertici.registra(g); G[st]=g; });
   o.geoVerde=G[2]; o.verdeLibero=function(p){ return p[1]>.65 && Math.abs(p[0])<7.2 && Math.abs(p[2])<5; }; o.viteSi=function(){ return false; };      // il verde solo sul piano della terrazza e sulle cime dei muri delle celle, mai sulla scalinata (24-25 dicembre 2026)
   RM.moduli.push(function(anno){ var q=anno>=847?G[2]:anno>=630?G[1]:G[0]; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Le sette colonne in quattro geometrie e la colonna di Foca in due, nella stessa maglia (30 dicembre 2026). Anni: 510, «all'inizio del VI secolo» (Gorski e Packer p. 277); 663, i bronzi di Costante II; 750, scelta nostra. */
+(function(){ function altra(o,prepara,dopo){ var gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry), par=o.come?pianoCome(perId[o.come]):null;
+    prepara(); var B=new RM.Costruttore(); o.fa(B); dopo();
+    var g=RM.togliFondiDoppi(B.geometria(),o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+    if(RM.vertici) RM.vertici.registra(g); return g; }
+  function scambia(o,quale){ var viste=-1; RM.moduli.push(function(anno){ var g=quale(anno); if(o.g.geometry!==g){ o.g.geometry=g; if(RM.chiediOmbra) RM.chiediOmbra(); } }); }
+  var o=perId.settecolonne, f=perId.foca;
+  if(o&&o.g){ var G=[o.g.geometry]; [1,2,3].forEach(function(k){ G[k]=altra(o,function(){ SC_FASE=k; },function(){ SC_FASE=0; }); });
+    var AV=G[3].attributes.position.array;      // nell'800 poca edera e pochi cespugli, sulla muratura bassa (mai sulla colonna), come sulle altre rovine del Foro
+    o.viteSi=function(j){ return Math.max(AV[j+1],AV[j+4],AV[j+7])<.45; }; o.verdeLibero=function(p){ return p[1]<.42; }; o.verdi=[{g:G[3],da:750,a:1e9,k:.35,max:.14}];
+    scambia(o,function(a){ return G[a>=750?3:a>=663?2:a>=510?1:0]; }); }
+  if(f&&f.g){ var dopo=f.g.geometry, prima=altra(f,function(){ FOCA_PRIMA=true; },function(){ FOCA_PRIMA=false; }); scambia(f,function(a){ return a<608?prima:dopo; }); }
+})();
 RM.MONUMENTI=M.filter(function(o){ return o.nome; }).concat([{id:'mura', nome:'Mura Aureliane', x:106,z:-203, raggio:28, alto:2}, {id:'acquedotti', nome:'Acquedotti', note:{chiuso:'tagliati nel 537'}, x:249,z:12, raggio:30, alto:3},
   {id:'antoniniano', nome:'Acquedotto Antoniniano', note:{chiuso:'tagliato nel 537'}, x:120,z:200, raggio:26, alto:2}]);
 
@@ -11189,7 +11412,7 @@ RM.statoMonumento=function(id,anno){
   var st=D.MONUMENTI[id]||COMPARSA, i=0, k;
   for(k=0;k<st.length;k++) if(anno>=st[k][0]) i=k;
   var s0=anno<st[0][0]?'assente':st[i][1], prossimo=st[i+1];
-  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='adrianoquadriga'||id==='adrianopavoni'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='concordiastatue'||id==='ulpiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula'||id==='sessoriano'||id==='hortisessorianiviali'||id==='hortidomitiaeviali'||id==='domussessorio')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
+  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='adrianoquadriga'||id==='adrianopavoni'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='concordiastatue'||id==='ulpiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula'||id==='sessoriano'||id==='eurisace'||id==='hortisessorianiviali'||id==='hortidomitiaeviali'||id==='domussessorio')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
   var inizio=prossimo&&s0==='assente'&&D.CANTIERI&&D.CANTIERI[id];      // inizio dei lavori, dove la scheda lo dice (CANTIERI in js/dati.js)
   return {s0:s0, s1:prossimo?prossimo[1]:s0, t:prossimo?RM.sfuma(inizio||prossimo[0]-(brusco?.4:6),prossimo[0],anno):0};
 };
@@ -11253,6 +11476,7 @@ var CROLLI={
 };
 /* 26 dicembre 2026: Antonino, Ercole Vincitore e Portuno nell'800 stanno in piedi (i primi due lo sono ancora oggi): niente crolli né tetto che marcisce; i crolli di largo Argentina stanno nella sua geometria della rovina */
 CROLLI.antonino=CROLLI.ercolevincitore=CROLLI.portuno=CROLLI.argentina={zona:[0,0,-2,-1], peso:[0,0], muri:0};
+TETTO.settecolonne={k:0}; CROLLI.settecolonne={zona:[0,0,-2,-1], peso:[0,0], muri:0}; CURA.settecolonne=.15; MISURA_V.settecolonne=.3; MISURA_I.settecolonne=0; CURA.foca=.4;      // le rovine delle sette colonne stanno nella geometria (setteColonne): niente taglio dello shader
 TETTO.antonino={k:0}; TETTO.ercolevincitore={k:0}; TETTO.portuno={k:0};
 CURA.antonino=.35; CURA.ercolevincitore=.5; CURA.portuno=.7;
 /* La quota del taglio di rmCrollo (js/costruttore.js) rifatta qui, con le ottave fini al loro valore medio: serve a posare macerie e verde dove la cima è caduta davvero.
@@ -11275,7 +11499,7 @@ function grezza(id,anno){      // il degrado senza i ritorni in uso graduali (si
     if(q==='crollato') crollo=RM.sfuma(y-.4,y+.1,anno);      // terremoto: cede il tetto
     if(q==='cava'){ if(anno>=y-3 && da==null) da=y; scavo=RM.sfuma(y,y+200,anno); spoglio=Math.max(spoglio,.6*RM.sfuma(y,y+40,anno)); }   // smontato poco a poco, dall'alto: prima le coperture e i rivestimenti
   }
-  var d0=da==null?dc:(dc==null?da:Math.min(da,dc)), chiuso=d0==null?0:RM.sfuma(0,70,anno-d0), eta=da==null?0:anno-da, regge=da==null&&dc!=null;      // regge: abbandonato, la struttura resta in piedi
+  var d0=da==null?dc:(dc==null?da:Math.min(da,dc)), chiuso=d0==null?0:RM.sfuma(0,70,anno-d0), eta=da==null?0:anno-da, regge=da==null&&dc!=null; if(id==='settecolonne'&&anno<750) cura=0;      // regge: abbandonato, la struttura resta in piedi
   var ea=d0==null?0:anno-d0, mv=MISURA_V[id]==null?1:MISURA_V[id], mi=MISURA_I[id]==null?1:MISURA_I[id];      // anni d'abbandono: dal 27 novembre 2026 da qualunque stato che non sia l'uso (si veda VERDE_OVUNQUE)
   var tt=TETTO[id], et=(tt&&tt.da!=null)?(dk==null||anno<tt.da?0:anno-tt.da):(dk==null?0:anno-dk), t=(tt&&tt.k!=null?tt.k:1)*(.5*RM.sfuma(60,150,et)+1.1*RM.sfuma(150,250,et));      // il tetto di legno che nessuno ripara (giro 4c; si veda TETTO)
   return {t:t, v:d0==null?0:mv*(.25+.75*RM.sfuma(0,300,ea))*RM.sfuma(0,25,ea), i:d0==null?0:mi*(.25+.75*RM.sfuma(20,260,ea))*RM.sfuma(5,40,ea), r:(da==null?0:.15*RM.sfuma(20,120,eta)+.04*RM.sfuma(120,320,eta))+(regge?0:.07*spoglio)+.2*fuoco+.2*crollo+.1*scavo, s:spoglio,
@@ -11381,7 +11605,7 @@ RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, 
 RM.patinaTetto=function(id,anno){ return RM.patinaMon(id,anno,true); };      // terzo giro: la dose dei coppi, con la quota del tetto dei restauri (quarto valore di RESTAURI)
 /* Un edificio in costruzione non è l'edificio finito schiacciato: i muri salgono dal basso, a tratti (uCant nello shader, js/costruttore.js), dentro un ponteggio di legno.
    Che aspetto avesse ciascun cantiere non si sa: è uno schema, uguale per tutti. Restano fuori i monoliti alzati in un giorno e le cose che non si costruiscono (fango, tegole, mulini). */
-var SENZA_CANTIERE={dioclebronzi:1,rostricolonne:1,croce:1,andreapietro:1,dioscuri:1,curiastatue:1,concordiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1,varianodentro:1,varianofuori:1,hortisessorianisentieri:1,ludusmagnusterra:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1,domussessorio:1};      // domussessorio (Sessorio, punto 7): il ponteggio, 2 m fuori dalla scatola, entrerebbe nelle mura e nelle pile dell'acquedotto
+var SENZA_CANTIERE={settecolonne:1,dioclebronzi:1,rostricolonne:1,croce:1,andreapietro:1,dioscuri:1,curiastatue:1,concordiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1,varianodentro:1,varianofuori:1,hortisessorianisentieri:1,ludusmagnusterra:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1,domussessorio:1};      // domussessorio (Sessorio, punto 7): il ponteggio, 2 m fuori dalla scatola, entrerebbe nelle mura e nelle pile dell'acquedotto
 function ponteggio(o,t){
   if(!t||SENZA_PONTEGGI[o.id]||o.raggio>22){ if(o.pont) o.pont.visible=false; return; }
   if(!o.pont){
@@ -11416,7 +11640,7 @@ function statoUno(o,anno){
     else if(q.s1==='uso' && q.s0!=='uso' && q.s0!=='assente') o.mat.color.copy(TINTA[q.s0]);      // e non schiarisce nei sei anni prima, come faceva la sfumatura degli stati
     var cr=CROLLI[o.id]; if(cr){ var uz=o.mat.userData.u; uz.uCrZona.value.set(cr.zona[0],cr.zona[1],cr.zona[2],cr.zona[3]); uz.uCrPeso.value.set(cr.peso[0],cr.peso[1],(cr.base||0)*(rv.k||0),cr.muri==null?1:cr.muri); }
     if(o.id==='pompeo' && anno>=493){ var tPo=1-RM.sfuma(546,640,anno); o.mat.userData.u.uCrepe.value*=1-.45*tPo; o.mat.userData.u.uRovina.value*=1-.5*tPo; }      // restaurato sotto Teodorico (Cassiodoro, Variae IV 51: «roboranda», a spese del re): crepe e crolli arretrano; di quanto è una resa. Abbandonato dal 546 (25 novembre 2026): l'effetto del restauro svanisce in un secolo
-    if(o.etStato && o.div){ var tEt=o.etStato[q.t<.5?q.s0:q.s1]||o.etichetta||o.nome; if(o.div.textContent!==tEt){ o.div.textContent=tEt; o.lw=0; if(firmaEt) firmaEt[0]=NaN; } }      // 15 dicembre 2026 (riserva 1369): la scritta sulla scena che cambia con lo stato (etStato della voce: il circo Vaticano dice «sepolto» da abbandonato); azzerare la larghezza fa rimisurare il nome, e la firma delle scritte guastata le fa rimettere a posto
+    if((o.etStato||o.etAnno) && o.div){ var tEt=o.etAnno?o.etAnno(anno):o.etStato[q.t<.5?q.s0:q.s1]||o.etichetta||o.nome; if(o.div.textContent!==tEt){ o.div.textContent=tEt; o.lw=0; if(firmaEt) firmaEt[0]=NaN; } }      // 15 dicembre 2026 (riserva 1369): la scritta sulla scena che cambia con lo stato (etStato della voce: il circo Vaticano dice «sepolto» da abbandonato); azzerare la larghezza fa rimisurare il nome, e la firma delle scritte guastata le fa rimettere a posto
     if(o.vasca) o.vasca.visible=anno<537;      // ACQUA_FLAVIA
     if(o.id==='pantheon'){ o.mat.userData.u.uCoppi.value=0; o.mat.userData.u.uSpoglio.value=RM.sfuma(662.6,663.3,anno)*(1-RM.sfuma(734,736,anno)); o.mat.userData.u.uPiombo.value=RM.sfuma(734,736,anno); }   // la chiesa resta in uso: cambia solo il tetto. Bronzo tolto da Costante II (LP LXXVIII 3), piombo di Gregorio III (LP XCII 12)
     if(o.id==='giove') o.mat.userData.u.uSpoglio.value*=RM.sfuma(662.6,663.3,anno);      // 22 dicembre 2026: Genserico porta via metà del tetto (la falda di legno, fasiPerAnno); l'altra metà resta d'oro fino a Costante II, che nel 663 toglie i bronzi della città (LP LXXVIII 3, come al Pantheon; che ci fosse anche questo è una scelta)
@@ -11438,7 +11662,7 @@ function statoUno(o,anno){
   var MISURA_ALB={colosseo:.85, circo:1};      // 14 dicembre 2026: per queste due voci alberi, cespugli ed edera crescono come prima (0,85 e 1), mentre la coltre verde dello shader è più rada (MISURA_V 0,3 e 0,6): l'utente vedeva il Colosseo tardo «quasi tutto verde». Scelta di resa, nessuna fonte letta
   var MISURA=MISURA_V, QUANTI={servianetermini:16, servianeaventino:8, arce:5, portaviminale:14, diocleziano:400, caracalla:400, pompeo:220, sessoriano:160, massenzio:130, pantheon:50, minervamedica:35, foroboario:50, esquilino:50, metasudans:14, hortisallustiani:170, casasallustio:45, hortiacilii:110, hortimaecenatis:60, hortilamiani:55, hortiliciniani:55, hortiluculliani:60, hortispeiveteris:35, horticaesaris:55, varianofuori:140, varianodentro:40, sessoriopalazzo:40,
     colosseo:220, venere:30, traiano:190, termecostantino:90, termenerone:90, termeagrippa:80, mercatitraiano:80, marcello:100, tabularium:45, giulia:55, settizodio:45, augusto:70, sole:80, tempioclaudio:80, forotraiano:90, forocesare:55, foronerva:40, foroaugusto:70, odeon:45,
-    circo:110, fori:90, palatino:140, tiberiana:55, domusflavia:90, domusaugustana:120, domiziano:85, balbo:50, ottavia:50, pace:50, tito:60, saepta:50, ludusmagnus:35, emporio:55, emiliarovina:30, calderari:26, porticofilippo:8, atticoulpia:3, atticoulpiarov:12, detrititraiano:6, calcaratraiano:2};      // 27 novembre 2026: anche i monumenti chiusi, cavati, spogliati (VERDE_OVUNQUE), con la quantità a misura della mole      // horti: arbusti sulle aiuole e sui pezzi, a giardino lasciato      // MISURA: la stessa del verde nello shader (RM.rovina)
+    circo:110, fori:90, palatino:140, tiberiana:55, domusflavia:90, domusaugustana:120, domiziano:85, balbo:50, ottavia:50, pace:50, tito:60, saepta:50, ludusmagnus:35, emporio:55, emiliarovina:30, settecolonne:8, calderari:26, porticofilippo:8, atticoulpia:3, atticoulpiarov:12, detrititraiano:6, calcaratraiano:2};      // 27 novembre 2026: anche i monumenti chiusi, cavati, spogliati (VERDE_OVUNQUE), con la quantità a misura della mole      // horti: arbusti sulle aiuole e sui pezzi, a giardino lasciato      // MISURA: la stessa del verde nello shader (RM.rovina)
   var ruderi=M.filter(function(o){ var st=D.MONUMENTI[o.id]; return o.g&&st&&CURA[o.id]!==0&&(o.raggio==null||o.raggio>=1.5)&&st.some(function(q){ return q[1]!=='uso'&&q[1]!=='assente'; }); });      // dal 27 novembre 2026 ogni monumento uscito dall'uso, non solo gli «abbandonati» (VERDE_OVUNQUE); non le chiese tenute (CURA 0) né le cose piccole
   if(!ruderi.length) return;
   var tel=RM.piccolo, quota=tel?.35:1, cespi=[], viti=[], alberi=[], seme=7;

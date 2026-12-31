@@ -1928,3 +1928,19 @@ L'utente: «Cerca di far capire da subito quando in una pagina c'è una infograf
 - L'UTENTE, sulla prima foto: «Casomai senza striscie sotto o sopra l'immagine?». La miniatura ora è alta quanto la striscia, anche quando il titolo va su due righe.
 - PROVE: tutte le 59 tappe a 393x739, 360x640, 812x375, 1000x700, 1280x599, 1280x800, 1366x768 e 1920x1080: 28 strisce, alte da 58 a 93 punti, nessuna sotto la barra, nessun titolo tagliato, miniatura sempre alta quanto la striscia, pagina mai più larga dello schermo, nessun errore. Striscia toccata: l'infografica si apre (393x739, 1280x599, 1280x800). Le infografiche non sono cambiate.
 - NON PROVATI: telefoni veri, Safari, Firefox, lettori di schermo.
+
+### (72) 31 dicembre 2026, sera: le sette colonne del Foro, la colonna di Foca, porta Maggiore al posto vero
+
+Versione 20261231-1837. Tre giri chiusi insieme, uniti in `src/prove/ottim/unione70` (zero conflitti) e collaudati una volta sola.
+
+- SETTE COLONNE ONORARIE (voce nuova `settecolonne` di `M`): in fila davanti alla basilica Giulia, basi di mattoni di 4,34 metri di lato e 3,78 di altezza (Gorski e Packer 2015), cima a circa 16,5 metri (Digitales Forum Romanum). Dal 308; dal 510 basi spogliate del marmo e due botteghe addossate; dal 750 cadono. Voti ciechi (due giudici): dal vuoto di prima al giro 4 da 5,58 a 6,12; dal giro 4 al giro 5 da 5,57 a 5,98 (nuova preferita 14 volte su 20, vecchia 2, pari 4). Il 7 non è raggiunto.
+- COLONNA DI FOCA: esiste già dal 310 (Platner e Ashby, LSA-1313, Huelsen: più antica di Foca); nel 608 Smaragdo aggiunge i gradini, la dedica e la statua (voce `focastatua`, tolta dal 663).
+- PORTA MAGGIORE (Prenestina e Labicana): spostata sull'arco vero (scena 247,86; 11,91) e rifatta sulla pianta di Richmond 1930, fig. 40: di mattone nel 271 e nel 309, di travertino con le finestrelle ad arco dal 402, torre di mezzo in blocchi, Labicana murata dal 537. La tomba di Eurisace non si disegna dal 271 (sta dentro la torre). Nel generatore delle strade il campo `sost` toglie e mette punti (`src/roma/genera.mjs`). Fascicolo `src/testi/dossier/porta-maggiore.md`.
+- PORTE APPIA, FLAMINIA E AURELIA: tondi e tasselli rifatti; porta Aurelia sta su una soglia al livello della via (il prato non taglia più il fornice); muro interno diviso, il passaggio è libero.
+- Voti ciechi delle porte: da 5,16 a 5,93 e da 4,86 a 5,66 (22 coppie, due giudici: nuova preferita 35 volte su 44, pari 8, vecchia 1). ATTENZIONE: in molte coppie la porta di prima è fuori centro, perché stava nel posto sbagliato: una parte del guadagno viene dall'inquadratura.
+- REGOLA: la cinta davanti a un arco d'acquedotto fondo va tagliata con z0/z1 di almeno 4 metri, se no mura i fornici. REGOLA: la sorte delle campate va per posto (`SORTE0`): una via spostata vicino a una linea cambia la conta. REGOLA: la malta fra i conci si fa coi colori dei vertici su una maglia sola; a lastre staccate pare carta strappata.
+- Case a filo: tabella `indice` rifatta (54 chiavi, 497 case); firme 3405497813 (da «media» in su) e 3169304591 («telefono»).
+- Percorso del pellegrino: corretta la nota del Foro. Nel codice (f. 82v) «Forum romanum» sta solo sulla pagina di sinistra.
+- PROVE: collaudo completo sulla copia unita, nessuna classe peggiorata; 2.570 case; `gente` +1 nell'852; vista d'insieme: disegni da -1 a +2, triangoli da -2,9% a +0,8%, programmi uguali. Foto dalla via, dalla piazza e dall'alto nel 357, 552 e 620, anche da telefono, guardate; errori nella pagina 0. Nel Foro, da vicino, i triangoli in scena salgono fino a +3,4% sul computer (piazza, 620) e +1,1% sul telefono, i disegni fino a +6, i programmi del telefono da 93 a 94.
+- TEMPO DI APERTURA, tre coppie alternate (Edge senza finestra): prima 69,9 - 69,4 - 68,8 secondi, dopo 70,5 - 71,6 - 77,2. Circa 2 secondi in più su 69 (mediana), sempre a sfavore della versione nuova: scritto in `src/design/da-recuperare.md`.
+- NON PROVATO: telefono vero, Safari, Firefox.

@@ -167,17 +167,27 @@ var mura=(function(){
       B.dentro(x+Math.sin(a)*(r+.004),0,zc-Math.cos(a)*(r+.004),-a,function(C){ incasso(C,0,y,0,.07,.16,col,false); });
     }); });
   }
+  /* Il rivestimento di marmo dei bastioni di Onorio (30 dicembre 2026), dalla fotografia di porta San Sebastiano vista da fuori (Wikimedia Commons, «PortSSebastian(face externe).jpg», guardata da vicino):
+     zoccolo di travertino, qualche tassello mancante e, solo sul bastione di DESTRA guardando da fuori (x locale negativa), una quindicina di tondi di circa 20 cm, quasi piatti, sparsi senza griglia nella parte bassa.
+     I posti sono ricopiati a occhio dalla fotografia: u da sinistra a destra di chi guarda (frazione della larghezza, -0,5..0,5), y in unità. A porta Flaminia per analogia (le fonti dicono solo che i tondi c'erano). */
+  var TONDI=[[-.39,.72],[-.32,.59],[-.33,.45],[-.26,.49],[-.21,.47],[-.17,.6],[-.1,.52],[-.05,.66],[.07,.53],[.11,.5],[.12,.73],[.21,.6],[.28,.54],[.41,.72],[-.39,.43]];
+  var TASSELLI=[[1,-.36,.64,.026,.05],[1,.02,.47,.035,.04],[1,.27,.82,.022,.045],[-1,-.3,.78,.035,.04],[-1,.18,.56,.028,.05],[-1,.36,.98,.03,.04]];      // [bastione (1 di destra da fuori), u, y, larghezza, altezza]
+  function marmoConsumato(B,x,zc,w,dp,y0,o){
+    var zm=zc-dp/2-.01, c=o.zoc[0], lato=x<0?1:-1, k, i;      // zm: la faccia del marmo
+    B.scatola(w+.03,.42,dp+.03,x,0,zc,TRAV);      // lo zoccolo di travertino sporge 5 cm dal marmo
+    TASSELLI.forEach(function(q){ if(q[0]!==lato) return; var cx=x-q[1]*w, a=q[3]/2, y=q[2], z=zm-.004; var y1=y+q[4]*.7, y2=y+q[4]; B.quad([cx+a,y,z],[cx-a,y,z],[cx-a,y1,z],[cx+a,y1,z],c.clone().multiplyScalar(.92)).quad([cx+a,y1,z],[cx-a,y1,z],[cx-a,y2,z],[cx+a,y2,z],c.clone().multiplyScalar(.8)); });      // il fondo, e in alto la sua ombra
+    if(lato<0) return;
+    TONDI.forEach(function(q,j){ var bx=x-q[0]*w, by=q[1], r=.0093*(.9+.05*(j*7%5)), n=8, P0=[], P1=[];
+      for(k=0;k<n;k++){ var an=k*2*PI/n; P0.push([bx+r*Math.cos(an),by+r*Math.sin(an),zm+.001]); P1.push([bx+r*.78*Math.cos(an),by+r*.78*Math.sin(an),zm-.0045]); }
+      for(k=0;k<n;k++){ i=(k+1)%n; B.quad(P0[i],P0[k],P1[k],P1[i],c.clone().multiplyScalar(k>=4?.8:1)); }      // il fianco di sotto in ombra: se no un tondo così piatto non si legge
+      for(k=1;k<n-1;k++) B.tri(P1[0],P1[k+1],P1[k],c.clone().multiplyScalar(1.05)); });
+  }
   function quadra(B,x,w,dp,h,col,o){
     if(B.sagomaMura) return quadraSagoma(B,x,w,dp,h,col,o);
     o=o||{}; var zc=-.17-dp/2+.12, y0=o.zoc?o.zoc[1]:0, cf=col.clone().multiplyScalar(1.12);
     if(o.zoc){
       B.scatola(w+.02,y0,dp+.02,x,0,zc,o.zoc[0]);
-      if(o.bugne) for(var i=0;i<3;i++) for(var j=0;j<3;j++){
-        (function(i,j){ var q=i*3+j*5+(x>0?4:0), n=10, rg=.05*(.82+.09*(q*7%5)), sg=.034*(.8+.1*(q*3%5)), bx=x-w*.3+i*w*.3+((q*5%7)-3)*.004, by=.5+j*.25+((q*3%7)-3)*.004, zf=zc-dp/2, k, P0=[], P1=[], P2=[];      // le bugne: sbozzate, un poco diverse una dall'altra (schema)
-          for(k=0;k<n;k++){ var an=k*2*PI/n, e=1+.09*Math.sin(k*2.3+q); P0.push([bx+rg*e*Math.cos(an),by+rg*e*Math.sin(an),zf+.002]); P1.push([bx+rg*.86*e*Math.cos(an),by+rg*.86*e*Math.sin(an),zf-sg*.62]); P2.push([bx+rg*.45*Math.cos(an),by+rg*.45*Math.sin(an),zf-sg]); }
-          for(k=0;k<n;k++){ var m=(k+1)%n; B.quad(P0[m],P0[k],P1[k],P1[m],o.zoc[0]).quad(P1[m],P1[k],P2[k],P2[m],o.zoc[0]).tri(P2[m],P2[k],[bx,by,zf-sg*1.05],o.zoc[0]); }
-        })(i,j);
-      }
+      if(o.bugne) marmoConsumato(B,x,zc,w,dp,y0,o);
     }
     if(h>y0) B.scatola(w,h-y0,dp,x,y0,zc,col);
     cornice(B,x,zc,w,dp,h-.045,.049,.0135,cf);      // la cima 4 mm sopra il corpo: mai due facce nello stesso piano
@@ -236,6 +246,10 @@ var mura=(function(){
     }
     B.lt=tipo;
   }
+  function zoccoliSoglia(B,onorio,h){      // porta Aurelia: sotto i due piloni (il passaggio resta libero) e sotto le due torri; 10 cm più larghi del muro che portano
+    var w=onorio?.8:.75, dp=onorio?.5:.46, zc=-.17-dp/2+.12, col=onorio?TRAV:MAT;
+    [-1,1].forEach(function(k){ B.scatola(.31,h+.004,.47,k*.355,0,0,col); B.scatola(w+.02,h+.004,dp+.02,k*.85,0,zc,col); });
+  }
   /* La sagoma di riferimento mantiene la quota e gli attacchi della cinta. I rilievi della nuova maglia non entrano nel calcolo. */
   function merliSagoma(B,x0,x1,y,z,col,n){ n=n||Math.max(2,Math.round((x1-x0)/.25)); for(var k=0;k<n;k++) B.scatola(.11,.12,.1,x0+(x1-x0)*(k+.5)/n,y,z,col); }
   function finestreSagoma(B,x0,x1,y,h,w,n,zf){ B.aperture(x1,zf+.07,x0,zf+.07,n,y,h,w); }      // vani scuri sulla faccia esterna (zf), da x0 a x1
@@ -265,7 +279,7 @@ var mura=(function(){
     var y1=o.basso?Math.max(o.basso[1],top+.03):top+.05; if(o.liscia) return; if(y1<H-.12) B.scatola(W-.01,.045,dc+.05,0,y1,0,cc);
     B.scatola(W-.01,.04,dc+.04,0,H-.06,0,col===TRAV?TRAV:cg);
   }
-  function muretti(B,H){ [[-2.1,-1.5],[1.5,2.8]].forEach(function(q){ B.scatola(q[1]-q[0],H,.34,(q[0]+q[1])/2,0,0,MAT); merli(B,q[0]+.06,q[1]-.06,H,-.12,MAT); }); }      // porta Maggiore: la cinta fino ai fianchi dell'arco di Claudio
+  function muretti(B,H){ [[-2.1,-1.55],[1.55,2.1]].forEach(function(q){ B.scatola(q[1]-q[0],H,.34,(q[0]+q[1])/2,0,0,MAT); merli(B,q[0]+.06,q[1]-.06,H,-.12,MAT); }); }      // porta Maggiore: la cinta fino ai fianchi dell'arco di Claudio
   function due(l,h,p){ return [[-(l+p)/2,l,h],[(l+p)/2,l,h]]; }      // due fornici divisi da un pilone largo p
   function uno(l,h){ return [[0,l,h]]; }
   /* giro 3 ter (5 dicembre 2026): la posterula di Vigna Casali (Richmond 1930, pp. 232-233, «Postern of Vigna Casali»): «in the eleventh curtain west of Porta Appia», messa
@@ -301,13 +315,59 @@ var mura=(function(){
     [-1,1].forEach(function(k){ quadra(B,k*1.05,.95,.85,1.9,MAT,{zoc:[MARMO,1.25],bugne:true}); tonda(B,k*1.05,.44,h,MAT,{base:1.9,fin:h>2.8?[2.15,2.6]:[2.15]});
       if(fascia) [2.05,2.45,2.75].forEach(function(y){ B.cilindro(.455,.05,k*1.05,y,-.17,TRAV,null,16); }); }); }
   function corteOstiense(B){ B.dentro(0,0,1.0,0,function(C){ cortina(C,1.4,1.2,.4,due(.4,.85,.24),TRAV,{merli:false}); }); B.scatola(.3,1.2,.85,-.85,0,.6,MAT).scatola(.3,1.2,.85,.85,0,.6,MAT); }      // il cortile dietro la porta, coi due fornici di travertino affiancati (Platner e Ashby)
-  /* porta Maggiore, la cortina fuori dagli archi: H alta, ht la torre sulla tomba, quadre le torri ai capi, onorio la torre chiusa in pietra quadrangolare, murata la Labicana */
-  function prenestina(B,H,ht,quadre,onorio,murata,col){
-    B.dentro(.35,0,-1.15,0,function(C){ cortina(C,4.5,H,.4,[[-.8,.5,.85],[.6,.5,.85]],MAT,{basso:col===MAT?null:[col,1.0]});
-      if(onorio) quadra(C,1.65,1.2,.75,ht,MAT,{zoc:[TRAV,1.1]}); else tonda(C,1.65,.55,ht,MAT,{zc:-.05});
-      if(quadre){ quadra(C,-2.6,.8,.8,2.05,MAT,onorio?{zoc:[TRAV,1.0]}:null); quadra(C,2.65,.8,.8,2.05,MAT,onorio?{zoc:[TRAV,1.0]}:null); }
-      if(murata) C.scatola(.52,.86,.36,.6,0,0,PIET); });      // il tamponamento sta 2 cm dentro il filo: davanti, a 42 cm, bucava la ghiera e ne restavano pezzi sparsi
-    B.scatola(.3,H,1.0,-1.9,0,-.65,MAT).scatola(.3,H,1.0,2.6,0,-.65,MAT); }
+  /* porta Maggiore, la forma (30 dicembre 2026, parte B2; fascicolo porte37): pianta di Richmond 1930, fig. 40. L'origine è il centro dell'arco vero (scena 247,86; 11,91), x verso sud,
+     z negativo verso fuori; il suolo sta a y .3. L'arco di Claudio del modello (attico, più sotto) è fondo .95: le cortine e le torri gli si chiudono contro, nessun cortile fra
+     loro e l'arco (Richmond p. 212). Aureliano (271, rialzato nel 309): cortine e torre sulla tomba di mattone, la torre semicircolare; torri semicircolari ai capi (ipotesi di
+     Richmond). Onorio (402): cortine di travertino con le finestrelle ad arco (4 la Prenestina, di sbieco di 10 gradi; 5 la Labicana), la cornice, il parapetto coi merli a punta
+     (probabile), l'iscrizione sotto le finestre della Labicana (righe appena accennate, nessun testo); torre di mezzo in cassa di pietra; torri dei capi quadrate fino alla cima
+     dell'arco di Claudio; dentro i fornici di Claudio un passaggio più basso rivestito di blocchi, col muro merlato sopra. 537: Labicana murata (forma e materiale: ipotesi).
+     Altezze: stime dalle vedute. Il muro rozzo sopra la cornice e la torretta merlata delle vedute sono medievali o moderni: non si fanno. */
+  function pmGiro(B,W,dc,f,col){ if(!B.sagomaMura) B.dentro(0,0,0,PI,function(C){ ghieraPorta(C,W,dc,[f],f,-1,col,.06); }); }      // la ghiera di conci, solo sulla faccia di fuori
+  function pmCortina(B,x,z,ry,W,H,dc,vx,col,fn){ B.dentro(x,0,z,ry,function(C){ var f=[vx,.36,.95]; RM.muroForato(C,W,H,dc,[f],col,0);
+      pmGiro(C,W,dc,f,col===TRAV?TRAV.clone().lerp(RM.col(0xcfc7b6),.45):MAT.clone().multiplyScalar(1.14)); fn(C,-dc/2); }); }
+  function pmTamburo(B,x,zc,r,h){ var LT=RM.telDef||RM.piccolo||MURA_PR?8:14, cf=MAT.clone().multiplyScalar(1.13), k;      // mezza torre tonda verso fuori; dietro, fino all'arco, è piena
+    function mezzo(rr,hh,y,c){ B.geo(new THREE.CylinderGeometry(rr,rr,hh,LT,1,false,PI/2,PI).translate(x,y+hh/2,zc),c); }
+    mezzo(r,h,0,MAT); mezzo(r+.022,.035,h-.035,cf); if(h>1.6) mezzo(r+.015,.03,h*.62,cf);
+    B.scatola(r*2-.004,h-.004,-.44-zc,x,0,(zc-.44)/2,MAT);
+    for(k=0;k<5;k++){ var a=PI*(1.12+k*.19); B.dentro(x+Math.cos(a)*(r-.044),0,zc+Math.sin(a)*(r-.044),-a-PI/2,function(C){ merlo(C,-.049,.049,h,.11,-.048,.048,0,MAT); }); } }
+  function pmMerliPunta(B,x0,x1,y,z){ var n=Math.max(2,Math.round((x1-x0)/.15)), tel=RM.telDef||RM.piccolo, k, x; for(k=0;k<n;k++){ x=x0+(x1-x0)*(k+.5)/n; B.scatola(.075,.085,.058,x,y,z,TRAV); if(!tel) B.cono(.053,.045,x,y+.085,z,TRAV.clone().multiplyScalar(1.06),4); } }
+  function pmCima(B,W,zf,dc,col){      // la cortina di Onorio in cima: cornice sagomata, parapetto basso e merli a punta
+    cornice(B,0,0,W-.02,dc,1.44,.064,.024,col.clone().multiplyScalar(1.08)); B.scatola(W-.02,.075,.055,0,1.5,zf+.036,TRAV); pmMerliPunta(B,-W/2+.04,W/2-.04,1.575,zf+.036); }
+  function pmIscrizione(B,x0,x1,y0,y1,zf){ if(B.sagomaMura) return; var chiaro=TRAV.clone().multiplyScalar(1.07), riga=TRAV.clone().multiplyScalar(.72);
+    function lastra(a,b,c,d,z,col){ B.quad([b,c,z],[a,c,z],[a,d,z],[b,d,z],col); }
+    lastra(x0,x1,y0,y1,zf-.005,chiaro); if(RM.telDef||RM.piccolo) return;
+    [[.27,.15,.23,.19,.11],[.17,.25,.12,.28,.13],[.21,.2,.3,.1,.14]].forEach(function(q,j){ var y=y1-.028-j*.031, x=x0+.02, L=x1-x0-.04; q.forEach(function(p){ lastra(x,x+L*p-.012,y,y+.012,zf-.01,riga); x+=L*p; }); }); }
+  /* il muro che chiude la Labicana, rientrato di 1 m nel vano: blocchi di riuso a corsi irregolari, quasi dello stesso tono della porta (31 dicembre 2026: prima tufo arancione e lastre grigie, che da lontano sembravano un errore; nessuna fonte dà il materiale) */
+  var PM_MURO=[[0,.14,'t',.13,'v',.2,'t',.16],[.14,.23,'v',.21,'t',.1,'m',.18],[.23,.36,'t',.09,'t',.22,'v',.18],[.36,.42,'m',.3,'m',.19],[.42,.55,'v',.15,'t',.19,'v',.15],[.55,.63,'t',.22,'v',.12,'t',.15],
+    [.63,.75,'v',.12,'t',.14,'t',.23],[.75,.81,'m',.17,'m',.32],[.81,1.0,'t',.2,'v',.13,'t',.16]];
+  function pmMurata(B){ var cv={t:TRAV.clone().lerp(P.tufo,.3).multiplyScalar(.82),v:TRAV.clone().multiplyScalar(.86),m:TRAV.clone().multiplyScalar(.74)};
+    PM_MURO.forEach(function(r,j){ var x=.31, i, w; for(i=2;i<r.length;i+=2){ w=r[i+1]; B.scatola(w-.006,r[1]-r[0]-.006,.06,x+w/2,r[0],-.431+((i*3+j*5)%7)*.0012,cv[r[i]]); x+=w; } });
+    B.scatola(.49,1.0,.03,.555,0,-.415,P.ombra.clone().lerp(TRAV,.45));      // il fondo dei giunti
+  }      // dalla città si vede il rovescio dei blocchi, dentro il passaggio
+  /* il passaggio di blocchi dentro un fornice di Claudio (cf: il centro del fornice, d: di quanto il passaggio se ne scosta, lungo la via) */
+  function pmRivestito(B,cf,d){ var f=[d,.36,1.0], W=.645, dc=.665; B.dentro(cf,0,-.1325,0,function(C){
+      RM.muroForato(C,W,1.25,dc,[f],TRAV,0); merli(C,-.3,.3,1.25,dc/2-.06,TRAV,3);
+      if(C.sagomaMura) return;
+      ghieraPorta(C,W,dc,[f],f,1,TRAV.clone().lerp(RM.col(0xcfc7b6),.45),.055);
+      if(!(RM.telDef||RM.piccolo)) [-1,1].forEach(function(k){ C.scatola(.05,.82,.022,d+k*.208,0,dc/2+.008,TRAV.clone().multiplyScalar(1.07)).scatola(.075,.04,.035,d+k*.215,.78,dc/2+.01,RM.col(0xcfc7b6)); }); }); }
+  function prenestinaAurelio(B,H,ht){
+    pmCortina(B,-1.08,-.535,.176,.853,H,.28,.183,MAT,function(C,zf){ C.scatola(.843,.04,.31,0,H-.055,0,MAT.clone().multiplyScalar(.82)); merli(C,-.3,.42,H,zf+.05,MAT); });
+    pmCortina(B,.605,-.5,0,.89,H,.12,-.095,MAT,function(C,zf){ C.scatola(.88,.04,.15,0,H-.055,0,MAT.clone().multiplyScalar(.82)); merli(C,-.4,.35,H,zf+.05,MAT); });
+    pmTamburo(B,-.25,-.77,.41,ht); pmTamburo(B,-1.81,-.54,.39,ht); pmTamburo(B,1.365,-.565,.385,ht);
+  }
+  function prenestinaOnorio(B,murata){ var tel=RM.telDef||RM.piccolo, inf=B.infisso; B.infisso='no';      // le finestrelle sono vani nudi: senza il telaio a vetri che lo shader mette alle finestre
+    pmCortina(B,-1.08,-.535,.176,.853,1.5,.28,.183,TRAV,function(C,zf){ pmCima(C,.853,zf,.28,TRAV); finestre(C,-.29,.41,1.2,.18,.078,4,zf,TRAV); });
+    pmCortina(B,.605,-.5,0,.89,1.5,.12,-.095,TRAV,function(C,zf){ pmCima(C,.89,zf,.12,TRAV); finestre(C,-.415,.285,1.2,.18,.075,5,zf,TRAV); pmIscrizione(C,-.405,.265,1.04,1.16,zf); });
+    /* la torre di mezzo, chiusa in una cassa di pietra */
+    B.scatola(.84,.42,.76,-.25,0,-.81,TRAV).scatola(.82,1.8,.74,-.25,0,-.81,TRAV);
+    cornice(B,-.25,-.81,.82,.74,1.755,.049,.02,TRAV.clone().multiplyScalar(1.1)); if(!tel) cornice(B,-.25,-.81,.82,.74,1.2,.03,.009,TRAV.clone().multiplyScalar(1.1),true);
+    pmMerliPunta(B,-.65,.15,1.8,-1.14); [-.62,.12].forEach(function(x){ B.scatola(.058,.085,.075,x,1.8,-.95,TRAV).scatola(.058,.085,.075,x,1.8,-.68,TRAV); });
+    /* le torri quadrate dei capi, di mattone col piano basso di pietra, fino alla cima dell'arco di Claudio */
+    quadra(B,-1.83,.88,1.0,3.25,MAT,{zoc:[TRAV,1.3],fin:[1.72,2.25,2.78]}); quadra(B,1.36,.9,1.0,3.25,MAT,{zoc:[TRAV,1.3],fin:[1.72,2.25,2.78]});
+    pmRivestito(B,-.71,-.09); pmRivestito(B,.71,-.11);
+    if(murata) pmMurata(B);
+    B.infisso=inf;
+  }
   /* il cortile dietro porta Appia (giro 3; Richmond, «The Vantage-Court»): «Behind the Gate lay a walled court», del secondo periodo (Massenzio); «The walls of the court
      joined the south-west and south-east angles of the Arch», l'arco detto di Druso, «made to serve as the back gate of the court». Le misure vengono dai due capi: la faccia
      interna della porta e gli spigoli dell'arco di Druso del modello (js/mura.js, linea dell'Antoniniano: campata larga circa 12 m, 33 m dentro la porta). Altezza: schema */
@@ -349,15 +409,13 @@ var mura=(function(){
       B.dentro(0,0,-.7,0,function(C){ cortina(C,1.5,1.7,.4,uno(.4,.9),TRAV);      /* 1 dicembre 2026: fornice largo 4 m (Todd p. 61, «stretta a 4 m»; prima 5) */ C.scatola(1.1,.14,.02,0,1.15,-.21,MARMO); });
       B.dentro(0,0,.85,0,function(C){ cortina(C,1.3,1.3,.4,uno(.5,.9),TRAV,{merli:false}); }); B.scatola(.25,1.3,1.2,-.66,0,.2,MAT).scatola(.25,1.3,1.2,.66,0,.2,MAT);
       quadra(B,-1.85,.95,1.1,2.05,MAT); quadra(B,1.85,.95,1.1,2.05,MAT); }]],
-    /* porta Maggiore (1 dicembre 2026, Richmond pp. 205-216 e Todd p. 40): la porta di mattone davanti agli archi di Claudio, con la torre a fronte tonda costruita sulla tomba di
-       Eurisace, è già di Aureliano («almost certainly dating from the time of Aurelian», Todd); le torri quadre ai capi «most probably» del IV secolo (qui col rialzo, 309);
-       Onorio riveste di pietra e chiude la torre tonda in una torre quadrangolare di pietra; l'apertura della Labicana è murata «not very long after Honorius' day» (Richmond,
-       che propone come occasione l'assedio gotico: qui il 537, scelta). Nel modello la tomba sta 20 m a lato del centro dell'arco e 9 m fuori (js/monumenti.js, eurisace): la
-       torre le sta sopra, la cortina corre 11,5 m fuori dagli archi; la sola strada del modello passa dall'apertura di sinistra (a 4,5 m dal centro), l'altra è la Labicana */
-    portaprenestina:[[0,function(B){ muretti(B,1); prenestina(B,1.2,1.4,false,false,false,MAT); }],
-      [309,function(B){ muretti(B,1.5); prenestina(B,1.75,2.0,true,false,false,MAT); }],
-      [402,function(B){ muretti(B,1.5); prenestina(B,1.75,2.1,true,true,false,TRAV); }],
-      [537,function(B){ muretti(B,1.5); prenestina(B,1.75,2.1,true,true,true,TRAV); }]],
+    /* porta Maggiore (Richmond pp. 205-216 e Todd p. 40): Aureliano costruisce la torre tonda sulla tomba di Eurisace; le torri quadrate dei capi sono di Onorio per Richmond («no
+       doubt») e per Platner e Ashby, «most probably» del IV secolo per Todd: qui dal 402 (30 dicembre 2026). La Labicana è murata «not very long after Honorius' day» (Richmond,
+       che propone l'assedio gotico: qui il 537, scelta). La forma sta in prenestinaAurelio e prenestinaOnorio, qui sopra. */
+    portaprenestina:[[0,function(B){ muretti(B,1); prenestinaAurelio(B,1.2,1.5); }],
+      [309,function(B){ muretti(B,1.5); prenestinaAurelio(B,1.5,1.85); }],
+      [402,function(B){ muretti(B,1.5); prenestinaOnorio(B,false); }],
+      [537,function(B){ muretti(B,1.5); prenestinaOnorio(B,true); }]],
     portanomentana:[[0,function(B){ cortina(B,1.0,1.3,.45,uno(.42,.85),MAT); tonda(B,-.78,.38,1.5,MAT); finestre(B,-.36,.36,.98,.22,.13,3,-.225); B.scatola(.8,.55,.7,-.78,0,-.3,MAT); B.scatola(.8,.55,.7,.78,0,-.3,TRAV); }],      // la torre di sinistra, di Aureliano, sulla tomba quadrata di mattone; a destra la tomba di Q. Haterius ancora scoperta: la torre che la copre è di Onorio (Platner e Ashby, Sepulcra; 29 novembre 2026: prima stava già dal 271). Se prima del 402 a destra ci fosse un'altra torre la fonte non lo dice: qui non c'è (schema). Tre finestre sopra il fornice, per analogia con la Salaria
       [402,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),MAT); finestre(B,-.36,.36,.98,.22,.13,3,-.225); tonda(B,-.78,.38,2.25,MAT); tonda(B,.78,.38,2.25,MAT); B.scatola(.8,.55,.7,-.78,0,-.3,MAT); B.scatola(.8,.55,.7,.78,0,-.3,TRAV); }]],      // mai rivestita di pietra (Todd p. 62); dal 307-312 sale col muro, nel 402 la torre di Onorio sulla tomba di Haterio (Platner e Ashby)
     portalatina:[[0,function(B){ aurelioSemplice(B); }],
@@ -416,9 +474,10 @@ var mura=(function(){
     var BB=f.map(function(fa){ return costruisci(fa,true); });      // TRATTO_DENTRO: si veda qui sopra
     var s0=1e9, s1=-1e9, sp=[], w0=1e9, w1=-1e9;      // quanto la porta occupa lungo la cinta (i punti a meno di 60 cm dalla linea del muro): in tutte le fasi (s0, s1) e fase per fase (sp, col suo spessore)
     BB.forEach(function(B){ var a0=1e9, a1=-1e9, z0=1e9, z1=-1e9; for(var q=0;q<B.pos.length;q+=3){ v3.set(B.pos[q],B.pos[q+1],B.pos[q+2]); bx.expandByPoint(v3); if(Math.abs(v3.z)<.6){ a0=Math.min(a0,v3.x); a1=Math.max(a1,v3.x); } if(v3.y>.05){ z0=Math.min(z0,v3.z); z1=Math.max(z1,v3.z); } }
-      if(o.id==='portaprenestina'||o.id==='portatiburtina'){ a0=Math.min(a0,-1.5); a1=Math.max(a1,1.5); }      // l'arco dell'acquedotto, largo 30 m
+      if(o.id==='portaprenestina'||o.id==='portatiburtina'){ var mz=o.id==='portaprenestina'?1.6:1.5; a0=Math.min(a0,-mz); a1=Math.max(a1,mz); }      // l'arco dell'acquedotto: porta Maggiore 32 m, Tiburtina 30 m
       if(a0>a1){ if(sp.length){ a0=sp[sp.length-1][0]; a1=sp[sp.length-1][1]; } else { a0=0; a1=0; } }      // una fase vuota: il varco resta largo quanto la porta di prima
       if(z0>z1){ z0=-.6; z1=.6; } z0=Math.min(z0,-.17); z1=Math.max(z1,.17);
+      if(o.id==='portaprenestina'){ z0=Math.min(z0,-.4); z1=Math.max(z1,.4); }      // 30 dicembre 2026: la cinta corre a 1,4 m dall'asse, dentro lo spessore dell'arco; con z1 = .17 il taglio (che si restringe di 8 cm) non la toglieva e murava i due fornici
       if(o.id==='portametronia'){ z0=Math.min(z0,-.6); z1=Math.max(z1,.6); }      // 5 dicembre 2026 (archi da vicino, parte 0): qui il tracciato fine della cinta torna su sé stesso (punti 130-133 di RM_TOPO.mura) e due tratti passano 4 m fuori e 4 m dentro la porta, chiudendo il fornice: si tagliano anche loro nel varco
       sp.push([a0,a1,z0,z1]); s0=Math.min(s0,a0); s1=Math.max(s1,a1); w0=Math.min(w0,z0); w1=Math.max(w1,z1); });
     /* 3 dicembre 2026, correzione: i pezzi di muro seguono il tratto (passo) che sostituiscono, non l'asse della porta. Dove la porta sta di sbieco sul muro (porte su un angolo
@@ -450,11 +509,17 @@ var mura=(function(){
       if(pT){ var xT=1.9, jT=passi.indexOf(pT), lt=.375; pT.taglio=true; pT.torreDx=xT-eT[0][0];
         pezziF.forEach(function(L,k){ var da=f[k][0]<1?270.6:f[k][0]; L.forEach(function(q){ if(da>=402) q.bassa=1.3; });
           [[[eT[0][0]-.02,0],[xT-lt+.02,0],da>=402?1.3:0],[[xT+lt-.02,0],[eT[1][0],0],0]].forEach(function(z){ var sg=[z[0],z[1]]; sg.j=jT; if(z[2]) sg.bassa=z[2]; L.push(sg); }); }); } }
+    if(o.id==='portaaurelia') pezziF.forEach(function(L){ L.forEach(function(q){ for(var e=0;e<2;e++) if(q[e][0]>-.3&&q[e][0]<0&&Math.abs(q[e][1])<.3) q[e]=[-.44,.2]; });      // 30 dicembre 2026: il tratto verso la città partiva dentro il fornice e ne tappava metà; ora parte dal pilone, fuori dal passaggio
+      L.slice().forEach(function(q){ var z0=q[0][1], z1=q[1][1], Z=1.7; if(Math.max(z0,z1)<=.3||Math.min(z0,z1)>=Z) return; if(Math.max(z0,z1)<=Z){ q.cieco=true; return; } var t=(Z-z0)/(z1-z0), m=[q[0][0]+(q[1][0]-q[0][0])*t,Z], via=z0<Z?q[0]:q[1], oltre=z0<Z?q[1]:q[0], n=[via,m]; n.j=q.j; n.cieco=true; q[0]=m; q[1]=oltre; L.push(n); }); });      // nei primi 15 m dietro la porta la galleria è cieca: dall'arco si vedevano le sue aperture scure sul fianco
     pezziF.forEach(function(L,k){ var da=f[k][0]<1?270.6:f[k][0], a=f[k+1]?f[k+1][0]:1e9;
       L.forEach(function(q){ var du=q[1][0]-q[0][0], dw=q[1][1]-q[0][1], Lq=Math.hypot(du,dw); if(Lq<.02) return;
         var A=[o.x+q[0][0]*c+q[0][1]*s, o.z-q[0][0]*s+q[0][1]*c], Bq=[o.x+q[1][0]*c+q[1][1]*s, o.z-q[1][0]*s+q[1][1]*c];
-        PEZZI.push({x:(A[0]+Bq[0])/2, z:(A[1]+Bq[1])/2, ang:Math.atan2(-(Bq[1]-A[1]),Bq[0]-A[0]), len:Lq+.04, j:q.j, da:da, a:a, bassa:q.bassa}); }); });
-    BB.forEach(function(B,k){ var fa=f[k], g=costruisci(fa,false).geometria();
+        PEZZI.push({x:(A[0]+Bq[0])/2, z:(A[1]+Bq[1])/2, ang:Math.atan2(-(Bq[1]-A[1]),Bq[0]-A[0]), len:Lq+.04, j:q.j, da:da, a:a, bassa:q.bassa, cieco:q.cieco}); }); });
+    /* porta Aurelia (30 dicembre 2026, riserva 1957): sta sul fianco del Gianicolo e il terreno fra i suoi due capi sale di 46 cm in unità (4,6 m): col piede al punto più basso,
+       come le altre porte, il suolo nel fornice arrivava a 54 cm sopra la base e copriva il passaggio. Qui le maglie si alzano fino al suolo del passaggio (dove passa la via) e sotto
+       i piloni e le torri c'è uno zoccolo che scende fino alla base. Terreno, via, pianta e sagoma restano quelli di prima. */
+    var soglia=o.id==='portaaurelia'?Math.max(0,suolo(0,0)-o.y-.04):0;
+    BB.forEach(function(B,k){ var fa=f[k], g=costruisci(soglia?[fa[0],function(C){ zoccoliSoglia(C,fa[0]>=402,soglia); C.dentro(0,soglia,0,0,function(E){ fa[1](E,o); }); }]:fa,false).geometria();
       var m=istanze(g,mat,1); m.setColorAt(0,new THREE.Color(1,1,1)); m.userData.porta=o.id; o.fasi.push({da:fa[0],m:m,a:f[k+1]?f[k+1][0]:1e9}); });
   });
   RM.porte=posti; RM.passiMura=passi; RM.pezziMura=PEZZI;      // 25 dicembre 2026: solo per le prove (le sonde leggono i tratti accanto alle porte)
@@ -703,7 +768,7 @@ var mura=(function(){
       var bs=q.bassa&&st.sy>q.bassa;      // la cortina bassa accanto alla porta Chiusa (dal 402): senza merli né galleria
       d.position.set(q.x,q.y,q.z); d.rotation.set(0,q.ang,q.pend,'YZX'); d.scale.set(q.len/Math.cos(q.pend),(bs?q.bassa:st.sy)+dy,1); d.updateMatrix(); tratti.setMatrixAt(i,d.matrix);
       if(st.merli&&!bs) sopra(merli,i,q.len/Math.cos(q.pend),st.sy+dy,1); else zero(merli,i);
-      if(st.galH>.02&&!bs) sopra(galleria,i,(q.len/Math.cos(q.pend))/3,st.gal0+dy,st.galH/gH); else zero(galleria,i);
+      if(st.galH>.02&&!bs&&!q.cieco) sopra(galleria,i,(q.len/Math.cos(q.pend))/3,st.gal0+dy,st.galH/gH); else zero(galleria,i);
       d.rotation.order='XYZ'; tratti.setColorAt(i,st.tinta); merli.setColorAt(i,st.tinta); galleria.setColorAt(i,st.tinta); patI.array[i]=patI.array[q.j]; });
     merli.geometry=ala?geoMA:geoMP;      // i merli ad ala di Belisario dal 536,9: la stessa maglia, l'altra geometria
     var inCantiere=(cant>0&&cant<1)||teod||cantPapi;
@@ -750,7 +815,7 @@ var acque=(function(){
        cambia (circa 38 m sul suolo del modello contro circa 18 delle fonti: riserva). */
     {passo:.952, larga:.36, pila:.402, gruppo:3, min:.8, castello:true, p:[[436,228.2,9.9,'a'],[423.5,210.9,9.89,'a'],[412.2,177.7,9.88,'a'],[397.1,139.7,9.87,'a'],[389.3,127.2,9.86,'a'],[376.9,101.4,9.85,'a'],[350.6,75,9.83,'a'],
       [336,70.6,9.82,'a'],[318,63.4,9.81,'a'],[316.1,62.1,9.8087,'a'],[279.081,37.96,9.7831,'a'],[278.009,37.421,9.7824,'a'],[273.855,35.342,9.7797,'a'],[271.132,33.849,9.7779,'a'],
-      [255.586,23.737,9.7671,'a'],[252.973,22.121,9.7654,'a'],[244.812,17.718,9.76,'a'],[248.12,11.04,9.75,'p'],[249.48,8.36,9.745,'a'],
+      [255.586,23.737,9.7671,'a'],[252.973,22.121,9.7654,'a'],[244.812,17.718,9.76,'a'],[247.175,13.356,9.75,'p'],[248.545,10.464,9.747,'a'],[249.48,8.36,9.745,'a'],
       [246.6,4.4,9.742,'a'],[242.5,-4.5,9.74,'a'],[238.3,-14.4,9.735]]},
     /* 1. Marcia, Tepula, Giulia. Platner e Ashby, Aqua Marcia: i tre canali «are to be seen in section in the Aurelian wall, just to the right of the Porta Maior. From this point
        they have been made use of by it as far as the Porta Tiburtina», dove passano sull'arco di Augusto; poi «begin to run underground once more» fino al castello «at the north
@@ -862,13 +927,13 @@ var acque=(function(){
     var dove=PEZZI; if(a[7]){ dove=new RM.Costruttore(); ATTICI_CADUTI.push({B:dove,fino:a[7]}); }      // a[7]: l'anno in cui l'attico cade con l'arco (la Vergine sull'arco di Claudio)
     /* Le due porte che sono archi d'acquedotto (28 novembre 2026; Platner e Ashby, Porta Praenestina e Porta Tiburtina): prima qui c'erano due pile e un vano piatto. Porta Maggiore:
        «a double arch of the Aqua Claudia and Anio Novus … The whole structure is of travertine, 32 metres high and 24 wide, and the two principal arches are 14 metres high, 6.35
-       wide»; nel pilone di mezzo un archetto basso, sopra di lui e nei piloni dei lati altre aperture ad arco con semicolonne; l'attico diviso in tre fasce. Qui è larga quanto
-       il tratto dell'acquedotto, 30 m invece di 24 (detto in scheda). Porta Tiburtina: l'arco di Augusto dei tre acquedotti; luce e altezza non sono date (schema). */
-    var forma=pile&&Math.hypot(mx-248.8,mz-9.7)<2?'claudio':pile&&Math.hypot(mx-207.7,mz+55.3)<2?'augusto':null;
+       wide»; nel pilone di mezzo un archetto basso, sopra di lui e nei piloni dei lati altre aperture ad arco con semicolonne; l'attico diviso in tre fasce. Dal 30 dicembre 2026 è al posto
+       vero e lunga 32 m, con i fornici a 7,1 m dal centro (impronta OpenStreetMap, way 998191655; Richmond 1930, fig. 40). Porta Tiburtina: l'arco di Augusto dei tre acquedotti; luce e altezza non sono date (schema). */
+    var forma=pile&&Math.hypot(mx-247.86,mz-11.91)<1?'claudio':pile&&Math.hypot(mx-207.7,mz+55.3)<2?'augusto':null;
     if(forma) sotto=forma==='claudio'?1.75:1.09;
     if(su<sotto+.05) return;
     dove.dentro(mx,y0,mz,sopraArco?a[5]:Math.atan2(-(b[1]-a[1]),b[0]-a[0]),function(B){
-      if(forma==='claudio'){ RM.muroForato(B,L,sotto,.95,[[-.5675,.635,1.7],[.5675,.635,1.7]],P.travertino,0);
+      if(forma==='claudio'){ RM.muroForato(B,L,sotto,.95,[[-.71,.635,1.7],[.71,.635,1.7]],P.travertino,0);
         B.infisso='no'; [-1,1].forEach(function(k){ [0,-(L/2-.3),L/2-.3].forEach(function(x){ B.aperture(x-k*.12,k*.48,x+k*.12,k*.48,1,1.05,.42,.18); }); }); B.infisso=null;      // le aperture con le semicolonne, sopra l'archetto e nei piloni dei lati
         [.6,1.2].forEach(function(y){ B.scatola(L+.1,.05,1.0,0,sotto+y,0,P.travertino); });      // le fasce che dividono l'attico in tre
       }
@@ -896,7 +961,7 @@ var acque=(function(){
       [249.48,8.36],[246.6,4.4],[242.5,-4.5],[238.3,-14.4]], SORTE0=(function(){ var g=RM.casuale(537), V=[], S={}, i, kk, jj;
     for(i=0;i<VECCHIA0.length-1;i++){ var a=VECCHIA0[i], b=VECCHIA0[i+1]; if(a[2]==='p') continue;
       var L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L)), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L, lc=L/n, tagli=[0], s0=0;
-      var pv=function(q){ return suVia(a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n,ux,uz,.1425*lc,.145); };
+      var pv=function(q){ var px=a[0]+(b[0]-a[0])*q/n, pz=a[1]+(b[1]-a[1])*q/n; return Math.hypot(px-248.3,pz-11.2)>3&&suVia(px,pz,ux,uz,.1425*lc,.145); };      // 30 dicembre 2026: la Prenestina spostata al fornice di porta Maggiore non deve cambiare la conta di prima (se no tutti i crolli dopo cambiano)
       for(kk=1;kk<=n;kk++){ if(RM.quotaStrada&&kk<n&&pv(kk)){ jj=kk; while(jj<n&&pv(jj)) jj++; if((jj-s0)*lc<=3.3){ tagli.push(jj); s0=jj; kk=jj; continue; } } tagli.push(kk); s0=kk; }
       for(var q=0;q<tagli.length-1;q++){ var k=tagli[q], t=(k+(tagli[q+1]-k)/2)/n; V.push({x:a[0]+(b[0]-a[0])*t, z:a[1]+(b[1]-a[1])*t, rot:g(), bl:i*100+Math.floor(k/18), bc:i*100+Math.floor(k/9)}); } }
     V.forEach(function(v){ v.b=S[v.bl]||(S[v.bl]=[g(),g(),g(),g()]); v.c=S['c'+v.bc]||(S['c'+v.bc]=[g(),g()]); });

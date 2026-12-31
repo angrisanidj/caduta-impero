@@ -6,7 +6,7 @@ RM.statoMonumento=function(id,anno){
   var st=D.MONUMENTI[id]||COMPARSA, i=0, k;
   for(k=0;k<st.length;k++) if(anno>=st[k][0]) i=k;
   var s0=anno<st[0][0]?'assente':st[i][1], prossimo=st[i+1];
-  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='adrianoquadriga'||id==='adrianopavoni'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='concordiastatue'||id==='ulpiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula'||id==='sessoriano'||id==='hortisessorianiviali'||id==='hortidomitiaeviali'||id==='domussessorio')));           
+  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='adrianoquadriga'||id==='adrianopavoni'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='concordiastatue'||id==='ulpiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula'||id==='sessoriano'||id==='eurisace'||id==='hortisessorianiviali'||id==='hortidomitiaeviali'||id==='domussessorio')));           
   var inizio=prossimo&&s0==='assente'&&D.CANTIERI&&D.CANTIERI[id];     
   return {s0:s0, s1:prossimo?prossimo[1]:s0, t:prossimo?RM.sfuma(inizio||prossimo[0]-(brusco?.4:6),prossimo[0],anno):0};
 };
@@ -94,7 +94,7 @@ RM.MONUMENTI=[
 {"id":"mariamaggiore","nome":"Santa Maria Maggiore","x":109,"z":-57,"raggio":6},
 {"id":"stefano","nome":"Santo Stefano Rotondo","x":94.5,"z":88,"raggio":3.3},
 {"id":"cosma","nome":"Santi Cosma e Damiano","x":17.8,"z":4.9,"raggio":2.1},
-{"id":"foca","nome":"Colonna dell'imperatore Foca","x":-3.7,"z":0.6,"raggio":0.6},
+{"id":"foca","nome":"Colonna onoraria, poi di Foca","x":-3.7,"z":0.6,"raggio":0.6},
 {"id":"monasteripietro","nome":"Monastero dei Santi Giovanni e Paolo","x":-261,"z":-108,"raggio":4},
 {"id":"monasteripietro2","nome":"Monasteri di San Martino e Santo Stefano Maggiore","x":-261,"z":-108,"raggio":5.7},
 {"id":"andreapietro","nome":"Mausoleo rotondo (Sant'Andrea)","x":-260.6,"z":-101.4,"raggio":1.5},
@@ -218,6 +218,7 @@ RM.MONUMENTI=[
 {"id":"torrepietro","nome":"Torre presso Sant'Andrea","x":-260.6,"z":-99.3,"raggio":0.3},
 {"id":"serapeo","nome":"Serapeo del Quirinale","x":4.3,"z":-69.3,"raggio":8.4},
 {"id":"porticooppio","nome":"Portico ai piedi dell’Oppio","x":60.5,"z":15.5,"raggio":6},
+{"id":"settecolonne","nome":"Sette colonne onorarie","x":-1.9,"z":2.8,"raggio":3.7},
 {"id":"mura","nome":"Mura Aureliane","x":106,"z":-203,"raggio":28},
 {"id":"acquedotti","nome":"Acquedotti","x":249,"z":12,"raggio":30,"note":{"chiuso":"tagliati nel 537"}},
 {"id":"antoniniano","nome":"Acquedotto Antoniniano","x":120,"z":200,"raggio":26,"note":{"chiuso":"tagliato nel 537"}},
