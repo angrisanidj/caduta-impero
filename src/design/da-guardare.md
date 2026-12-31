@@ -2929,3 +2929,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: quadro 2 (la facciata si apre: gente nelle stanze, sulle scale, ai banchi), quadro 3 (chi dorme sotto le tegole), quadro 4 (le due linee dei limiti di legge), quadro 5 (la fuga dall'incendio), quadro 6 (la domus: nessuno sul tetto), quadro 9 (la casa di Termini, viva nelle sue tre fasi), quadro 10 (Foro di Nerva, orto, pozzo, piano di sopra).
 - **Da sapere**: chi dorme è l'unico fermo; persone, vesti e percorsi sono uno schema.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 351: carta, cinque correzioni (voce 69)
+
+- **Che cosa è cambiato**: nel 363, nel 402, nel 406 e nel 451 «Guarda la scena» racconta passo per passo; le scritte della carta non si rimpiccioliscono più mentre la carta si sposta; nel 293 la voce «Carausio, poi Alletto» accende solo la Britannia.
+- **Che cosa guardare**: 363, i quattro passi (Nisibi cambia colore solo nell'ultimo); 402, i primi tre (Grecia, Epiro, Aquileia); 406, i due passi separati; 451, il quarto passo, il ritorno di Attila oltre il Reno; una scena qualsiasi sul computer, guardando le scritte durante lo spostamento.
+- **Testi**: nella scena dell'800 l'acclamazione dice da quale fonte viene; «aRoma» corretto nella scheda delle terme di Costantino.
+- **Da sapere**: Ctesifonte e Samarra sono fuori dalla carta e stanno sul bordo destro. Le strade fra una città e l'altra sono schemi; quella dei Goti dall'Epiro alle Alpi e quella del ritorno di Attila non le racconta nessuna fonte.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

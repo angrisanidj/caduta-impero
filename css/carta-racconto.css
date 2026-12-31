@@ -518,6 +518,13 @@ body.impero-largo .m-didascalia:not(.in-alto){left:calc(50% + 104px);max-width:m
 body.impero-largo .m-didascalia.in-alto{left:calc(50% + 33px);max-width:min(560px,calc(100vw - 366px))}
 }
 svg.in-passi .m-scena .passo:not(.viva):not(.prima){opacity:0}
+/* 31 dicembre 2026: le scritte durante lo zoom della regia (js/mappa.js, volo) */
+.m-nome,.m-scena,.m-luoghi,.m-nome-mare,.m-tetra text,.m-verdun text{transition:opacity .2s ease}
+.m-citta text{transition:transform .5s ease,opacity .2s ease}
+#mappa svg.in-volo :is(.m-nome,.m-citta text,.m-nome-mare,.m-luoghi,.m-popoli,.m-rotte,.m-scena .num),#mappa svg.in-volo .m-scena:not(.passi),#mappa svg.parte .m-scena{opacity:0!important}
+#mappa svg.in-volo :is(.m-popoli,.m-rotte){transition:opacity .18s ease!important}
+#mappa svg.in-volo :is(.m-popolo,.m-cartello){transition:none!important}
+#mappa svg.secco :is(.m-nome,.m-citta text,.m-nome-mare,.m-luoghi,.m-popoli,.m-rotte,.m-scena){transition:none!important}
 body.impero-largo .legenda-luoghi{max-height:clamp(58px,17vh,140px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 svg.in-passi .m-luogo{opacity:0}
 .m-scena :is(.detto,.m-nome-scena,.rogo){opacity:0;transition:opacity .4s ease 1.4s}

@@ -271,10 +271,15 @@ const LUOGHI = { magonza: [8.27, 50.0, 'Magonza'], abritto: [26.52, 43.53, 'Abri
   /* tappe della storia religiosa del IV secolo (src/testi/tappe-cristianesimo.md): il Frigido è il Vipacco presso Aidussina (identificazione corrente; il punto esatto della battaglia non si conosce); Mursa è Osijek */
   frigido: [13.9, 45.88, 'Frigido'], mursa: [18.69, 45.55, 'Mursa'], torino: [7.68, 45.07, 'Torino'], brescia: [10.22, 45.54, 'Brescia'], modena: [10.93, 44.65, 'Modena'],
   /* la marcia di Giuliano nel 363 (Ammiano XXIII 2-5): Batne è Suruç, Callinico è Raqqa, Circesio è alla foce del Khabur; a Dura la carta finisce, Ctesifonte sta oltre il bordo */
+  /* 31 dicembre 2026, la guerra a passi (Ammiano XXIV-XXV): Ctesifonte, Samarra (Sumere, XXV 6, 4) e Hatra stanno oltre il bordo e si disegnano sul bordo */
+  ctesifonte: [44.58, 33.09, 'Ctesifonte'], samarra: [43.88, 34.2, 'Samarra'], hatra: [42.72, 35.59, 'Hatra'],
   ierapoli: [37.95, 36.53, 'Ierapoli'], batne: [38.42, 36.98, 'Batne'], callinico: [39.02, 35.95, 'Callinico'], circesio: [40.45, 35.17, 'Circesio'], dura: [40.73, 34.75, 'Dura'],
   /* le scene «a passi» (PASSI_CARTA in js/dati.js, 23 novembre 2026; fonti accanto a ogni passo). Il Don cade oltre il bordo e si disegna sul bordo; il passaggio del Danubio a Durostoro
      è uno schema (Ammiano non dice dove); il Mincio è l'«ager Ambuleius» di Giordane (Getica 223), di posizione incerta; il Piceno, l'Arabia e la Sirte sono punti di una regione, non città */
   don: [39.6, 47.25, 'Don'], dnestr: [29.6, 46.85, 'Dnestr'], durostoro: [27.27, 44.12, 'Durostoro'], marcianopoli: [27.58, 43.22, 'Marcianopoli'],
+  /* 31 dicembre 2026, i Goti di Alarico dal 395 al 407 (fonti in PASSI_CARTA, js/dati.js): `epiro` e `goti403` («the barbarous region bordering on Dalmatia and Pannonia», Sozomeno IX 4) sono punti di una regione, non città */
+  salonicco: [22.94, 40.64, 'Salonicco'], larissa: [22.42, 39.64, 'Larissa'], termopili: [22.54, 38.8, 'Termopili'], tebe: [23.32, 38.32, 'Tebe'], corinto: [22.88, 37.91, 'Corinto'], argo: [22.72, 37.63, 'Argo'], sparta: [22.43, 37.08, 'Sparta'],
+  epiro: [20.79, 39.55, 'Epiro'], siscia: [16.37, 45.48, 'Siscia'], goti403: [16.3, 45.3, 'fra Dalmazia e Pannonia'],
   concordia: [12.84, 45.76, 'Concordia'], altino: [12.42, 45.54, 'Altino'], cremona: [10.03, 45.13, 'Cremona'], bologna: [11.34, 44.49, 'Bologna'], piceno: [13.3, 43.35, 'Piceno'], mincio: [10.75, 45.2, 'Mincio'],
   gerusalemme: [35.23, 31.78, 'Gerusalemme'], damasco: [36.3, 33.51, 'Damasco'], yarmuk: [35.95, 32.75, 'Yarmuk'], arabia: [37.4, 30.4, 'Arabia'], gaza: [34.47, 31.45, 'Gaza'],
   babilonia: [31.23, 30.0, 'Babilonia d\'Egitto'], barca: [20.9, 32.45, 'Barca'], sinai: [33.4, 30.85, 'Sinai'], delta: [31.85, 30.75, 'Delta'], mareotide: [29.95, 30.75, 'Mareotide'], sirte2: [16.0, 30.75, 'Sirte'], marmarica1: [28.6, 30.6, 'Marmarica'], marmarica2: [25.6, 31.25, 'Marmarica'], cirenaica: [23.4, 31.85, 'Cirenaica'],
