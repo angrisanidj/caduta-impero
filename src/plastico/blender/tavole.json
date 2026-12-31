@@ -608,174 +608,229 @@
    "lettere"
   ],
   "valle2": [
-   "colosseo"
+   "colosseo",
+   "lontane",
+   "lucecol"
   ],
   "reggia": [
-   "colosseo"
+   "colosseo",
+   "lontane",
+   "lucecol"
   ],
   "reggiab": [
-   "colosseo"
+   "colosseo",
+   "lucecol"
   ],
   "pubblico2": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "inaugurazione": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "inz": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "naum": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "tutto": [
    "colosseo",
-   "usura"
+   "usura",
+   "lontane",
+   "lucecol"
   ],
   "oggi": [
    "colosseo",
-   "rudere7"
+   "rudere7",
+   "verocol"
   ],
   "croce": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "sp0": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "sp1": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "sp2": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "scavi": [
    "colosseo",
-   "rudere7"
+   "rudere7",
+   "verocol"
   ],
   "crl0": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "crl1": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "crl2": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "crl3": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "crollo": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "via0": [
    "colosseo",
-   "rudere7"
+   "rudere7",
+   "lontane",
+   "strada",
+   "verovia"
   ],
   "via1": [
    "colosseo",
-   "rudere7"
+   "rudere7",
+   "lontane",
+   "strada",
+   "verovia"
   ],
   "via2": [
    "colosseo",
-   "rudere7"
+   "rudere7",
+   "lontane",
+   "strada",
+   "verovia"
   ],
   "via3": [
    "colosseo",
-   "rudere7"
+   "rudere7",
+   "lontane",
+   "strada",
+   "verovia"
   ],
   "fulm0": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "fulmine": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "rez": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "abitato": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "abitv": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "cava2": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "cavab": [
-   "colosseo"
+   "colosseo",
+   "lucecol"
   ],
   "frz0": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "frz1": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "frz2": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "frz3": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "frv": [
    "colosseo",
-   "rudere"
+   "rudere",
+   "verocol"
   ],
   "prosc1": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "prosc2": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "cant0": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "cant1": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "cant2": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "cant3": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "cant4": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "arena_sf1": [
-   "colosseo"
+   "colosseo",
+   "lucecol"
   ],
   "fuori0": [
-   "colosseo"
+   "colosseo",
+   "lucecol"
   ],
   "aq_taglio": [
    "acque"
@@ -913,11 +968,13 @@
    "citta"
   ],
   "arena_gl": [
-   "colosseo"
+   "colosseo",
+   "lucecol"
   ],
   "frt0": [
    "colosseo",
-   "usura"
+   "usura",
+   "lucecol"
   ],
   "cie-s251": [
    "cieb"
@@ -1107,6 +1164,60 @@
   ],
   "sch-oro": [
    "schiere"
+  ],
+  "zmeta": [
+   "colosseo",
+   "lucecol"
+  ],
+  "zarco": [
+   "colosseo",
+   "lucecol"
+  ],
+  "zsole": [
+   "colosseo",
+   "lucecol"
+  ],
+  "zvia": [
+   "colosseo",
+   "lucecol"
+  ],
+  "zvenere": [
+   "colosseo",
+   "lucecol"
+  ],
+  "ztito": [
+   "colosseo",
+   "lucecol"
+  ],
+  "pan-tempio": [
+   "panth"
+  ],
+  "pan-chiesa": [
+   "panth"
+  ],
+  "pan-nudo": [
+   "panth"
+  ],
+  "pan-piombo": [
+   "panth"
+  ],
+  "pan-via0": [
+   "panth"
+  ],
+  "pan-via1": [
+   "panth"
+  ],
+  "pan-via2": [
+   "panth"
+  ],
+  "pan-fronte": [
+   "panth"
+  ],
+  "pan-chiuso": [
+   "panth"
+  ],
+  "pan-santa": [
+   "panth"
   ]
  },
  "valori": {
@@ -1271,14 +1382,31 @@
    "csole": "1,.66,.38",
    "cielo": 0.7,
    "sporca": ".55",
-   "erba": "110",
+   "erba": "420",
    "erbalta": ".24",
    "erbalargo": ".05",
-   "prati": ".86"
+   "prati": ".86",
+   "sfondo": "geo/sfondo-593n.npz,.38,0.5",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84"
   },
   "chiesa": {
-   "vecchio": ".6",
-   "sporca": ".30"
+   "vecchio": ".9",
+   "sporca": ".42",
+   "sfondo": "geo/sfondo-630n.npz,.38,0.6",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84",
+   "piena": ".40",
+   "cielo": ".90",
+   "sole": "6",
+   "csole": "1,.85,.66",
+   "disco": ".6",
+   "espo": "-.40",
+   "satura": "1.0",
+   "erba": "300",
+   "erbalta": ".20",
+   "aria": "Medium High Contrast",
+   "dsole": ".70,.50,.48"
   },
   "incendio": {
    "dsole": "-.3,.5,-.5",
@@ -1288,7 +1416,8 @@
    "cielo": 0.24,
    "espo": 1.0,
    "vecchio": ".3",
-   "lumi": "-3,27,-9,5200;3,27.5,-13,5200;-5.5,14,2.6,420;0,14,2.6,420;5.5,14,2.6,420;-7,12.5,5.5,520;7,12.5,5.5,520;0,5,9,420"
+   "lumi": "-3,27,-9,5200;3,27.5,-13,5200;-5.5,14,2.6,420;0,14,2.6,420;5.5,14,2.6,420;-7,12.5,5.5,520;7,12.5,5.5,520;0,5,9,420",
+   "sfondo": "geo/sfondo-283n.npz,.38"
   },
   "lettere": {
    "opera": "lettere",
@@ -1329,8 +1458,8 @@
   },
   "valentiniano": {
    "dsole": "-.5,.62,.62",
-   "persone": "valentiniano,0,.557,-1.42,-97;messo1,-1.72,0,.35,44;messo2,2.12,0,.42,140;guardia1,-1.62,0,-1.62,-84;guardia2,1.5,0,-1.62,-96",
-   "trono": 1,
+   "persone": "valentiniano,0,.38,-1.50,-97;messo1,-1.72,0,.35,44;messo2,2.12,0,.42,140;guardia1,-1.62,0,-1.62,-84;guardia2,1.5,0,-1.62,-96",
+   "trono": ".15",
    "mobili": 1
   },
   "colosseo": {
@@ -1349,7 +1478,14 @@
    "toni": ".07",
    "gradini": "80",
    "spezza": "1",
-   "corsi": ".17"
+   "corsi": ".17",
+   "unito": "1",
+   "tettiv": ".9",
+   "piena": ".6",
+   "sole": "6.6",
+   "foschia": "1600,.85",
+   "specchio": "1",
+   "polvere": ".5"
   },
   "colosseo_q": {
    "largo": 1080,
@@ -1383,7 +1519,7 @@
    "asse": ""
   },
   "naum": {
-   "onde": ".8"
+   "lago": "1"
   },
   "naum_q": {
    "onde": ".8"
@@ -1538,14 +1674,17 @@
    "alto": 1300
   },
   "rudere": {
-   "rovina": "1"
+   "rovina": "1",
+   "legnov": ".5"
   },
   "rudere7": {
    "rovina": ".7",
-   "erbacce": "10"
+   "erbacce": "10",
+   "legnov": ".5"
   },
   "usura": {
-   "sporca": ".25"
+   "sporca": ".25",
+   "legnov": ".3"
   },
   "cavab": {
    "rovina": ".8",
@@ -1554,7 +1693,11 @@
    "fogliame": "150",
    "erba": "26",
    "erbalta": ".11",
-   "chiazze": "1"
+   "chiazze": "1",
+   "legnov": ".5",
+   "vero": ".62",
+   "verobump": ".8",
+   "macchia": ".002"
   },
   "frz3": {
    "rovinano": "46,70,51,75"
@@ -1644,7 +1787,8 @@
    "rimbalzi": 8,
    "conci": "",
    "largo": 1800,
-   "alto": 1200
+   "alto": 1200,
+   "legnov": ".35"
   },
   "soldi_campo": {
    "dsole": "-.62,.55,.60",
@@ -1653,7 +1797,9 @@
    "largo": 1800,
    "alto": 1200,
    "erba": "14",
-   "erbalta": ".10"
+   "erbalta": ".10",
+   "alberi": "",
+   "alti": ".32"
   },
   "cas-paga": {
    "giro": 0.62,
@@ -1671,7 +1817,8 @@
    "rimbalzi": 6,
    "campioni": 48,
    "largo": 720,
-   "alto": 640
+   "alto": 640,
+   "legnov": ".35"
   },
   "schiere": {
    "dsole": "-.62,.70,.50",
@@ -1686,6 +1833,244 @@
   "fol-civili": {
    "largo": 768,
    "alto": 2208
+  },
+  "lontane": {
+   "foschia": "4500,.92",
+   "forzafoschia": ".75",
+   "espo": ".62",
+   "piena": ".8"
+  },
+  "strada": {
+   "espo": ".56",
+   "satura": ".86",
+   "sporca": ".25",
+   "prati": ".9",
+   "chiazze": ".3"
+  },
+  "abitv": {
+   "foglia": "1.1",
+   "fogliame": "90"
+  },
+  "valle2": {
+   "lago": "1",
+   "vero": ".5",
+   "ciuffi": ".9",
+   "macchia": ".004"
+  },
+  "reggia": {
+   "lago": "1",
+   "vero": ".5",
+   "ciuffi": ".9",
+   "macchia": ".004"
+  },
+  "reggiab": {
+   "lago": "1",
+   "vero": ".5",
+   "ciuffi": ".9",
+   "macchia": ".004"
+  },
+  "tutto": {
+   "getto": "1",
+   "lago": "1"
+  },
+  "zmeta": {
+   "getto": "1",
+   "lago": "1"
+  },
+  "zarco": {},
+  "zsole": {},
+  "zvia": {},
+  "zvenere": {},
+  "ztito": {},
+  "prima": {
+   "sfondo": "geo/sfondo-283n.npz,.38",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84",
+   "piena": ".36",
+   "cielo": ".90",
+   "sole": "6",
+   "csole": "1,.85,.66",
+   "disco": ".6",
+   "espo": "-.45",
+   "satura": "1.0",
+   "vecchio": ".6",
+   "sporca": ".22",
+   "aria": "Medium High Contrast",
+   "dsole": ".70,.50,.48"
+  },
+  "cantiere0": {
+   "sfondo": "geo/sfondo-300n.npz,.38",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84",
+   "piena": ".36",
+   "cielo": ".90",
+   "sole": "6",
+   "csole": "1,.85,.66",
+   "disco": ".6",
+   "espo": "-.45",
+   "satura": "1.0",
+   "vecchio": ".6",
+   "sporca": ".22",
+   "aria": "Medium High Contrast",
+   "dsole": ".70,.50,.48"
+  },
+  "cantiere1": {
+   "sfondo": "geo/sfondo-300n.npz,.38",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84",
+   "piena": ".36",
+   "cielo": ".90",
+   "sole": "6",
+   "csole": "1,.85,.66",
+   "disco": ".6",
+   "espo": "-.45",
+   "satura": "1.0",
+   "vecchio": ".6",
+   "sporca": ".22",
+   "aria": "Medium High Contrast",
+   "dsole": ".70,.50,.48"
+  },
+  "nuova": {
+   "sfondo": "geo/sfondo-300n.npz,.38",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84",
+   "piena": ".36",
+   "cielo": ".90",
+   "sole": "6",
+   "csole": "1,.85,.66",
+   "disco": ".6",
+   "espo": "-.45",
+   "satura": "1.0",
+   "vecchio": ".6",
+   "sporca": ".22",
+   "aria": "Medium High Contrast",
+   "dsole": ".70,.50,.48"
+  },
+  "fronte": {
+   "sfondo": "geo/sfondo-300n.npz,0",
+   "foschia": "420,1.06",
+   "colfoschia": ".66,.74,.84",
+   "piena": ".36",
+   "cielo": ".90",
+   "sole": "6",
+   "csole": "1,.85,.66",
+   "disco": ".6",
+   "espo": "-.45",
+   "satura": "1.0",
+   "vecchio": ".6",
+   "sporca": ".22",
+   "aria": "Medium High Contrast"
+  },
+  "panth": {
+   "vecchio": ".42",
+   "chiazze": ".45",
+   "satura": "1.02",
+   "alberi": ".32",
+   "foglia": "1.2",
+   "fogliame": "60",
+   "legnov": ".35",
+   "sporca": ".25"
+  },
+  "rez": {
+   "legnov": ".6"
+  },
+  "verocol": {
+   "foschia": "9000,.95",
+   "piena": ".10",
+   "cielo": "1.0",
+   "sole": "8",
+   "csole": "1,.87,.69",
+   "disco": ".5",
+   "espo": ".05",
+   "aria": "Medium High Contrast",
+   "sviluppo": ".75",
+   "dsole": "-.72,.50,.48",
+   "vero": ".62",
+   "verobump": ".6",
+   "legnov": ".6"
+  },
+  "verovia": {
+   "foschia": "9000,.95",
+   "piena": ".10",
+   "cielo": "1.0",
+   "sole": "8",
+   "csole": "1,.87,.69",
+   "disco": ".5",
+   "espo": "-.25",
+   "aria": "Medium High Contrast",
+   "sviluppo": ".75",
+   "dsole": "-.72,.50,.48",
+   "vero": ".45",
+   "verobump": ".6"
+  },
+  "lucecol": {
+   "foschia": "9000,.95",
+   "piena": ".10",
+   "cielo": "1.0",
+   "sole": "8",
+   "csole": "1,.87,.69",
+   "disco": ".5",
+   "espo": ".05",
+   "aria": "Medium High Contrast",
+   "sviluppo": ".75",
+   "dsole": "-.72,.50,.48",
+   "vero": ".35",
+   "verobump": ".6",
+   "ciuffi": ".5",
+   "macchia": "0"
+  },
+  "verovic": {
+   "foschia": "9000,.95",
+   "piena": ".15",
+   "cielo": "1.0",
+   "sole": "7.5",
+   "csole": "1,.87,.69",
+   "disco": ".5",
+   "espo": "-.05",
+   "aria": "Medium High Contrast",
+   "sviluppo": ".75",
+   "vero": ".5",
+   "verobump": ".8"
+  },
+  "veroacq": {
+   "foschia": "9000,.95",
+   "piena": ".15",
+   "cielo": "1.0",
+   "sole": "7.5",
+   "csole": "1,.87,.69",
+   "disco": ".5",
+   "espo": "-.05",
+   "aria": "Medium High Contrast",
+   "sviluppo": ".75",
+   "dsole": "-.72,.50,.48",
+   "vero": ".5",
+   "conci": "1.35,.62,.03",
+   "vecchio": ".9",
+   "sporca": ".35"
+  },
+  "cava2": {
+   "rovinar": "240",
+   "rovinano": "-131,-95,73,107"
+  },
+  "crl0": {
+   "rovinar": "240",
+   "rovinano": "-131,-95,73,107"
+  },
+  "crl1": {
+   "rovinar": "240",
+   "rovinano": "-131,-95,73,107"
+  },
+  "crl2": {
+   "rovinar": "240",
+   "rovinano": "-131,-95,73,107"
+  },
+  "crl3": {
+   "rovinar": "240",
+   "rovinano": "-131,-95,73,107"
+  },
+  "crollo": {
+   "rovinar": "240",
+   "rovinano": "-131,-95,73,107"
   }
  },
  "opere": {
@@ -1786,6 +2171,12 @@
   "kos-sofia": "costantinopoli",
   "kos-foro": "costantinopoli",
   "kos-nika": "costantinopoli",
-  "arena_gl": "colosseo"
+  "arena_gl": "colosseo",
+  "zmeta": "colosseo",
+  "zarco": "colosseo",
+  "zsole": "colosseo",
+  "zvia": "colosseo",
+  "zvenere": "colosseo",
+  "ztito": "colosseo"
  }
 }

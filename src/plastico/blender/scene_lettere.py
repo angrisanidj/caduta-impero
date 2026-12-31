@@ -1,6 +1,6 @@
 # vesti e pose delle persone nelle tre scene delle lettere (384). Fonti: ../fonti-persone.md; colori delle vesti: ipotesi, salvo Ambrogio (mosaico di San Vittore in Ciel d'Oro)
-import vesti,posa,umano,bpy,cose
-from mathutils import Vector
+import vesti,posa,umano,bpy,bmesh,cose
+from mathutils import Vector,Matrix
 LINO=(.62,.55,.43); BIANCO=(.70,.655,.56); PORPORA=(.075,.022,.065); BRUNO=(.17,.088,.040); LANA=(.33,.235,.13)
 def _tav(x0,y0,lx,ly,z):
     bpy.ops.mesh.primitive_cube_add(location=(x0,y0,z-.02)); q=bpy.context.object; q.scale=(lx/2,ly/2,.02); q.name='urto tavolo'; q.hide_render=True; vesti.urto(q)
@@ -40,13 +40,13 @@ def diacono(b,r,sv):      # tunica chiara lunga, nessun paramento; due codici co
     posa.chiavi(r,1,30); vesti.corpo_urto(b); _cade(t,b,cz)
     def in_mano(): cose.codice(r,(.0,-.205,1.185),(.225,.052,.295),(-9,0,-3)); cose.codice(r,(.012,-.258,1.150),(.205,.046,.265),(-9,0,4),(.055,.075,.050))
     return dict(fine=52 if sv else 66,stoffe=[t],vista=_vista(b),cose=in_mano)
-def valentiniano(b,r,sv):      # tredici anni circa, in trono: tunica con riquadri ricamati, clamide purpurea con fibula, diadema di perle
+def valentiniano(b,r,sv):      # tredici anni circa. Dal missorio di Teodosio del 388 (guardato ingrandito il 31 dicembre 2026, il giovane imperatore di destra): seduto senza schienale, clamide lunga alle caviglie con fibula, destra alzata davanti al petto, globo nella sinistra, diadema di perle
     J=vesti.ossa(b); k=J['neck_01'][0].z/1.492; t,cz=_corta(b,'tunica',BIANCO,sv,orlo=.20*k,tondi=(VIOLA,[(.105,.40*k,.050)]),bordo=(ORLO,.20*k,.235*k),polsi=(ORLO,[(.425*k,.448*k)]),cuoio=(.40,.24,.07)); _gambe(b,(.20,.075,.085)); vesti.calzari(b,col=(.26,.022,.028),suola=(.10,.03,.02))
-    c=vesti.clamide(b,'clamide',1.02*k,passo=.028 if sv else .020); c.data.materials.append(vesti.panno('clamide',VIOLA,vario=.14,lucido=.5,ruvido=.7)); posa.seduto(r,.41); posa.capo(r,2,10); S=J['upperarm_l'][0]
-    posa.braccio(r,'r',(-.27*k,-.33*k,.41+.60*k),(-.8,.2,-.7),(-.12,-.30,1),(.10,-1,-.25),(8,6,9,14),10); posa.braccio(r,'l',(.165*k,-.36*k,.41+.150*k),(.9,.35,.1),(-.15,-1,-.10),(-.1,0,-1),(12,13,15,18),12)
-    posa.chiavi(r,1,34); vesti.corpo_urto(b); vesti.mobile('trono',(.90,.66,.40),(0,1.3,.21),(0,.07,.21)); vesti.mobile('schiena',(.96,.05,1.5),(0,1.75,.75),(0,.255,.75)); [vesti.mobile('bracciolo',(.10,.62,.38),(e*1.5,.06,.55),(e*.50,.06,.55)) for e in (-1,1)]; _cade(t,b,cz,dietro=True); n0=J['neck_01'][0]; vesti.stoffa(c,fermi=lambda q:.95 if (q.x**2+(q.y-n0.y+.02)**2)**.5<.108 else 0.,peso=.30,piega=.9,spazio=.009)
-    def in_mano(): p=vesti.appoggio(b,c,Vector((-.115*k,-.4,0)),'neck_01',-.075*k); cose.fibula(r,p+Vector((0,-.010,0)),(-.25,-1,.25)); cose.diadema(r,b,vesti.giro_testa(b,.60))
-    return dict(fine=60 if sv else 78,stoffe=[t,c],vista=_vista(b),cose=in_mano)
+    c=vesti.clamide(b,'clamide',1.30*k,passo=.028 if sv else .020); c.data.materials.append(vesti.panno('clamide',VIOLA,vario=.14,lucido=.06,ruvido=.82)); posa.seduto(r,.41); posa.capo(r,2,10); S=J['upperarm_l'][0]
+    posa.braccio(r,'r',(-.075*k,-.33*k,.41+.43*k),(-1,.15,-.6),(.35,-.25,1),(.05,-1,.10),(8,6,22,30),12); posa.braccio(r,'l',(.235*k,-.36*k,.41+.27*k),(1,.35,-.5),(.10,-1,.05),(0,.05,1),(16,18,22,26),20)
+    posa.chiavi(r,1,34); vesti.corpo_urto(b); vesti.mobile('trono',(1.16,.58,.40),(0,1.3,.21),(0,.07,.21)); _cade(t,b,cz,dietro=True); n0=J['neck_01'][0]; vesti.stoffa(c,fermi=lambda q:.95 if (q.x**2+(q.y-n0.y+.02)**2)**.5<.108 else 0.,peso=.30,piega=.9,spazio=.009)
+    def in_mano(): p=vesti.appoggio(b,c,Vector((-.115*k,-.4,0)),'neck_01',-.075*k); cose.fibula(r,p+Vector((0,-.010,0)),(-.25,-1,.25)); cose.diadema(r,b,vesti.giro_testa(b,.60)); m=vesti.palmo(r,'l'); bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=40,v_segments=24,radius=.068,matrix=Matrix.Translation(m+Vector((0,-.015,.076)))); cose._me('globo',bm,vesti.panno('globo',(.23,.36,.52),vario=.12,lucido=.2,ruvido=.4),r)
+    return dict(fine=60 if sv else 84,stoffe=[t,c],vista=_vista(b),cose=in_mano)
 def _guardia(campo,mantello,gira):
     def f(b,r,sv):
         t,cz=_corta(b,'tunica',BIANCO,sv,orlo=.46,tondi=(SCURO,[(.125,.60,.052)]),polsi=(SCURO,[(.425,.447)]),cuoio=CINTO); _gambe(b,(.235,.225,.205)); vesti.calzari(b,alte=.135,col=(.155,.115,.080))

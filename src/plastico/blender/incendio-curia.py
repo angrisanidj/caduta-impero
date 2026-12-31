@@ -53,4 +53,4 @@ r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_mode='RGBA'; r.i
 for f in range(int(O.get('da',100)),int(O.get('a',160))+1,int(O.get('ogni',1))):
     if os.path.exists(DIR+'/PAUSA') : break
     if O.get('riprendi') and os.path.exists(DIR+'/pose/%04d.npy'%f): continue
-    sc.frame_set(f); u=DIR+'/pose/t.exr'; r.filepath=u; bpy.ops.render.render(write_still=True); im=bpy.data.images.load(u); a=np.empty(im.size[0]*im.size[1]*4,np.float32); im.pixels.foreach_get(a); np.save(DIR+'/pose/%04d.npy'%f,a.reshape(im.size[1],im.size[0],4)[::-1].astype(np.float16)); bpy.data.images.remove(im); os.remove(u); dice('posa',f)
+    sc.frame_set(f); u=DIR+'/pose/t.exr'; r.filepath=u; bpy.ops.render.render(write_still=True); im=bpy.data.images.load(u); a=np.empty(im.size[0]*im.size[1]*4,np.float32); im.pixels.foreach_get(a); np.save(DIR+'/pose/%04d.npy'%f,a.reshape(im.size[1],im.size[0],4)[::-1].astype(np.float16)); bpy.data.images.remove(im); dice('posa',f)      # t.exr resta e si riscrive: toglierlo falliva quando Windows lo teneva ancora aperto (31 dicembre)

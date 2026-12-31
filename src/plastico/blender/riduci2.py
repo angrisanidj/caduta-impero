@@ -8,6 +8,12 @@ if not re.search(r'geo/(q\d|dm|tm)',B.replace('\\','/')) and nb>=6:
     P=np.sort(np.round(T*500).astype(np.int32),1); h=np.zeros(len(P),np.uint64)
     for j in range(9): h=h*np.uint64(1099511628211)+P[:,j//3,j%3].astype(np.int64).astype(np.uint64)
     o_=np.lexsort((-np.round(f,3),h)); hh=h[o_]; dop=np.zeros(len(P),bool); dop[1:]=hh[1:]==hh[:-1]; via=np.zeros(len(P),bool); via[o_]=dop; print('facce doppie tolte',int(via.sum()),'su',len(P)); base=base[np.repeat(~via,3)]
+    # anche i quadrati doppi tagliati sull'altra diagonale (31 dicembre 2026: l'anello di strada attorno al Colosseo usciva a spicchi neri): stessi quattro vertici, due triangoli diversi
+    T=base[:,:3].reshape(-1,3,3); q=np.where((np.abs(T[:-1,0]-T[1:,0]).max(1)<1e-5)&(np.abs(T[:-1,2]-T[1:,1]).max(1)<1e-5))[0]
+    if len(q)>1:
+        q=q[np.r_[True,np.diff(q)>1]]; X=np.round(np.concatenate([T[q],T[q+1][:,2:3]],1)*500).astype(np.int64); k=np.ascontiguousarray(np.take_along_axis(X,np.lexsort((X[...,2],X[...,1],X[...,0]),axis=1)[...,None],1).reshape(len(q),12)); h=np.zeros(len(q),np.uint64)
+        for j in range(12): h=h*np.uint64(1099511628211)+k[:,j].astype(np.uint64)
+        N=np.cross(T[q][:,1]-T[q][:,0],T[q][:,2]-T[q][:,0]); f=N@W/np.maximum(np.linalg.norm(N,axis=1),1e-12); o_=np.lexsort((-np.round(f,3),h)); hh=h[o_]; dop=np.zeros(len(q),bool); dop[1:]=hh[1:]==hh[:-1]; w_=q[o_[dop]]; via=np.zeros(len(T),bool); via[w_]=True; via[w_+1]=True; print('quadrati doppi tolti',len(w_)); base=base[np.repeat(~via,3)]
 passo=float(sys.argv[2]) if len(sys.argv)>2 else .011
 passo2=float(sys.argv[3]) if len(sys.argv)>3 else None      # passo dei pezzi piccoli: teste, capelli, mani, scarpe (il viso si perde per primo)
 STA=[]      # pezzi secondari fatti di poche facce grandi: pareti e soffitto della stanza, non corpi (prima uscivano di stoffa)

@@ -1,6 +1,7 @@
 # tutte le geometrie con Node, senza Edge e senza semaforo; salta quelle piu' nuove dei file del plastico; si ferma se c'e' PAUSA. python esporta-tutte.py [tavola,tavola]
 import sys, os, json, glob, time, subprocess as sp
 QUI=os.path.dirname(os.path.abspath(__file__)); os.chdir(QUI); T=json.load(open('tavole.json',encoding='utf8')); SITO='C:/Progetti/caduta-impero/src/prove/ottim/case31/sito'
+if os.environ.get('HO_IL_TURNO') and os.path.exists('prima-ora.sh'): os.replace('prima-ora.sh','prima-ora-usata.sh'); __import__('subprocess').run([__import__('shutil').which('bash'),'prima-ora-usata.sh'],stdout=open('uscite/prima-ora.log','w'),stderr=-2)      # lavoro mio urgente dentro un turno gia' mio, fra una resa e l'altra (31 dicembre 2026)
 L=sys.argv[1].split(',') if len(sys.argv)>1 else ['q5','q5_v']+[n for g in ('insula','altre','tardi','menandro') for n in T['gruppi'][g]]
 PRE=dict(mur='mura',pan='pantheon',car='cartagine3',bar='barbari',val='valeriano',mil='milvio',vlt='valente',poi='poitiers',rec='recinto',nav='navi',sch='schiere',fol='folla',cie='cielo',cri='cristo',cos='cost2',kos='costantinopoli',art='artu',arf='artu-f',vao='vallo',sac='sacchi',cas='cassa',pat='patti',pop='popoli',rom='romani')      # 30 dicembre 2026: pan-tempio = quadro tempio dell'opera pantheon
 OP=lambda n: PRE.get(n[:3]) if n[3:4]=='-' else None

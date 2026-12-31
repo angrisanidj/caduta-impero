@@ -24,6 +24,9 @@ int_=fondo*(1-fia[...,None]*.85)+np.clip(F[...,:3]*1.05,0,1)*fia[...,None]*.85; 
 # fuori dai vani: via il rettangolo scuro, restano fumo leggero e le lingue che escono in alto
 spegni=1-intorno*(1-np.clip(fia*.55,0,1))*.92
 for cx,cy,rx in ((604,600,58),(850,574,52)): spegni*=1-np.exp(-(((xx-cx)/rx)**2+((yy-cy)/42)**2)**2)      # i due fuochi di troppo sulla terrazza
+if fuori.startswith('strato:'):      # 31 dicembre: solo fiamme e fumo di questa posa, trasparenti, per la sequenza in movimento (foglio-curia.py)
+    aL=F[...,3]*spegni*(1-dentro)+fia*.85*(1-grata)*(1-dv)*dentro; np.save(fuori[7:],np.concatenate([np.clip(F[...,:3],0,1)*aL[...,None],aL[...,None]],-1).astype(np.float16)); sys.exit()
+if fuori.startswith('ferma:'): F=F*0; fia=fia*0; int_=fondo*(1-grata[...,None])+np.array([.10,.045,.025])*grata[...,None]; int_=int_*(1-dv[...,None])+np.array([.17,.075,.04])*dv[...,None]; fuori=fuori[6:]      # la tavola senza fiamme ne' fumo: sotto la sequenza
 al=(F[...,3]*spegni)[...,None]; o=B*(1-al)+F[...,:3]*al; o=o*(1-dentro[...,None])+int_*dentro[...,None]
 ba=np.asarray(Image.fromarray((dentro*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(13*U))).astype(np.float32)/255; o=o+(1-o)*(ba*(1-dentro))[...,None]*np.array([.62,.22,.03])*.55      # bagliore sullo stipite
 if 'maschera' in fuori: o=np.stack([dentro,intorno,1-spegni],-1)

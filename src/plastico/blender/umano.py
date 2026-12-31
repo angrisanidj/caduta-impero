@@ -76,4 +76,5 @@ def testa(b,o):
     n,f,l,k=CAPO[o.get('chioma','corti')]['capelli']; peli(b,'capelli',p,n,f,o.get('lchioma',l),seme=o.get('seme',1),**k)
     if 'sopra' in CAPO[o.get('chioma','corti')]: n,f,l,k=CAPO[o['chioma']]['sopra']; k=dict(k,**o.get('ksopra',{})); peli(b,'capelli',p,n,f,o.get('lsopra',l),seme=o.get('seme',1)+1,**k)      # la calotta: i capelli lunghi pettinati in giu' lasciavano nuda la cima; qui una frangia pettinata in avanti
     if o.get('barba'): fo=o.get('folta',1.); peli(b,'barba',q,int(620*fo),24,o['barba'],giu=.70,avanti=.18,alza=.36,crespo=.0042,ciocca=.42,raggio=.00007,seme=12,caso=.45); peli(b,'baffi',q,int(150*fo),22,min(.012,o.get('baffi',o['barba'])),giu=.85,avanti=.05,alza=.28,crespo=.0016,raggio=.00007,seme=13)
+    elif o.get('baffi'): peli(b,'baffi',q,int(230*o.get('folta',1.)),24,o['baffi'],giu=.80,avanti=.06,alza=.30,crespo=.0016,raggio=.00008,seme=13)      # soli baffi, senza barba (Carlo Magno sul denaro dell'813 circa)
     senza(b,'eyebrow'); ciglia(b,p); iride(b,o.get('iride',(.10,.045,.018)))

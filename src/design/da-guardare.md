@@ -2943,3 +2943,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: quadro dell'incendio (le fiamme sul tetto rotto), i due quadri del cantiere (chi lavora sui ponti), l'aula coi senatori seduti e l'altare della Vittoria, le due lettere (Simmaco e Ambrogio), la scena del 1660 (i battenti di bronzo sul carro), il Foro che si svuota, la chiesa e l'ultimo quadro (il 384 sulla fotografia di oggi, col cursore da trascinare).
 - **Da sapere**: persone, percorsi, stanze delle lettere e modo di caricare i battenti sono ipotesi, dette nel piede dell'infografica.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.
+
+## Scheda 352: «La Curia», le quattro correzioni (voce 70)
+
+- **Che cosa guardare**: l'incendio del 283 (il fuoco si muove), l'altare acceso (la fiamma si muove), Valentiniano II nella scena delle lettere, il 593 e il 625-638 (basilica Emilia senza tetto e rovine attorno), l'ultimo quadro (porta di bronzo chiusa).
+- **Da sapere**: gli edifici attorno seguono disegni e piante del Quattrocento e del Cinquecento; che cosa fosse caduto e quanto è un'ipotesi, detta nel piede dell'infografica.
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo. Il foglio del fuoco pesa 1,7 MB sul computer e 0,5 sul telefono: da guardare se con una rete lenta il fuoco arriva tardi.

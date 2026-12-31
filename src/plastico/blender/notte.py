@@ -25,6 +25,6 @@ for n in nomi:
         r=sp.run(([] if os.environ.get('HO_IL_TURNO') else ['node','../../notte/semaforo.mjs','resa-'+n]+(['PRIMA=99'] if os.environ.get('PRECEDENZA') or os.path.exists('PRECEDENZA') else [])+['--'])+[os.path.abspath(B),'--background','--factory-startup','--python','resa2.py','--',f'geo/{n}.json',f'geo/{n}.npz',f'{QUI}/{u}']+[f'{k}={x}' for k,x in v.items() if x not in ('',None)],capture_output=True,text=True,errors='replace')
         if r.returncode!=3: break      # 3 = fila troppo lunga: si rimette in fila
     at=re.search(r'atteso (\d+) s',r.stdout); t+=int(at[1]) if at else 0
-    if os.path.exists(u) and not PROVA and op=='colosseo': os.remove(f'geo/{n}.npz')      # le 84 geometrie del Colosseo insieme riempirebbero il disco
+    if os.path.exists(u) and not PROVA and op not in ('curia','lettere') and os.path.exists(f'geo/{n}.npz'): os.remove(f'geo/{n}.npz')      # dal 31 dicembre 2026 per tutte le opere: i modelli insieme avevano riempito il disco, e si rifanno da soli
     ok=os.path.exists(u); dice(n,'resa' if ok else 'RESA FALLITA',round(time.time()-t),'s','' if ok else (r.stdout+r.stderr)[-1800:])
 dice('FINE',CHI)
