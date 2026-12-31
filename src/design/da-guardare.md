@@ -2962,3 +2962,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Porta Maggiore**: da fuori nel 300 e nel 420 (torre in mezzo, due cortine, finestrelle ad arco); nell'800 il passaggio di sinistra è murato. Dalla città si passa sotto l'arco di Claudio. Dire se le torri ai capi sembrano troppo alte.
 - **Porta Aurelia**, nell'800: la via entra nel fornice senza gradino d'erba.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 355: i capelli dei senatori nella Curia (voce 73)
+
+- **Che cosa guardare**: infografica «La Curia nel tempo», quadri 357, dopo il 357, verso il 382 e 392-394: i senatori seduti hanno i capelli, scuri o grigi. Tutto il resto è come prima.
+- **NON PROVATI**: telefono vero, Safari, Firefox.
