@@ -2949,3 +2949,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: l'incendio del 283 (il fuoco si muove), l'altare acceso (la fiamma si muove), Valentiniano II nella scena delle lettere, il 593 e il 625-638 (basilica Emilia senza tetto e rovine attorno), l'ultimo quadro (porta di bronzo chiusa).
 - **Da sapere**: gli edifici attorno seguono disegni e piante del Quattrocento e del Cinquecento; che cosa fosse caduto e quanto è un'ipotesi, detta nel piede dell'infografica.
 - **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo. Il foglio del fuoco pesa 1,7 MB sul computer e 0,5 sul telefono: da guardare se con una rete lenta il fuoco arriva tardi.
+
+## Scheda 353: l'infografica annunciata sotto il titolo (voce 71)
+
+- **Che cosa guardare**: aprire il 357 o l'800 sul telefono: sotto il titolo c'è una striscia scura con miniatura, nome, durata e bottone; si tocca e l'infografica parte. Le tappe senza infografica (per esempio il 301) non hanno la striscia. Nell'elenco delle tappe c'è il segno «Infografica».
+- **NON PROVATI**: telefoni veri, Safari, Firefox, lettori di schermo.

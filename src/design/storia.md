@@ -1915,3 +1915,16 @@ L'utente: «Da desktop quando "guardi la scena" sulla mappa le scritte prima si 
 - PROVE: aperta quadro per quadro su una copia di HEAD con le sole correzioni, a 1280x800, 1280x599, telefono in piedi (390x844) e coricato (844x390) e col movimento ridotto: nessun errore in pagina, settantacinque fotografie; «svg-moti» a posto, `commenti.mjs` 7, durata uguale a prima (99 secondi)
 - VOTI CIECHI: due giudici, 24 coppie anonime (in rete contro corretta): da 6,38 a 6,52; computer da 6,17 a 6,38, telefono da 6,58 a 6,67; la nuova preferita 15 volte, la vecchia 6, pari 3. Realismo da 5,88 a 6,29, verosimiglianza da 5,60 a 5,75, fattura da 6,21 a 6,23, chiarezza da 7,46 a 7,04. Il primo giudice, nella media, dà un filo in più alla vecchia (6,54 contro 6,50), il secondo alla nuova (da 6,21 a 6,54)
 - NON PROVATI: telefoni veri, Safari, Firefox, lettori di schermo. L'imperatore bambino e il movimento del fuoco non erano nelle coppie votate.
+
+### (71) 31 dicembre 2026, pomeriggio: l'infografica si annuncia appena si apre la tappa
+
+L'utente: «Cerca di far capire da subito quando in una pagina c'è una infografica, così si vede poco». Versione 20261231-1404.
+
+- PRIMA: l'invito era solo la scheda in fondo, in «Per approfondire»: sul telefono dopo tutto il testo, sul computer sotto la carta, coperta a metà dalla barra del tempo.
+- FATTO: una striscia sotto il titolo (`annuncia` in `js/racconto.js`, `#annuncioInfo` in fondo a `css/racconto.css`) nelle 28 tappe che hanno un'infografica: miniatura, titolo, «Infografica» con la durata, bottone tondo che si muove due volte all'apertura (fermo per chi ha chiesto meno movimento). Si tocca e l'infografica si apre. Sta dentro `#tit`, così `misuraTesto` ne conta l'altezza; durante la scena della carta e con la legenda aperta sparisce.
+- FATTO: nell'elenco «Tutte le tappe» chi ha un'infografica porta il segno «Infografica».
+- TOLTA sul computer la scheda in fondo (`#oltre .info`): si vedeva insieme alla striscia. Sul telefono resta, una schermata più sotto.
+- DIFETTO VECCHIO CORRETTO: `misuraTesto` misurava la riga della griglia e non le parole; a 1280x599 il testo si fermava alla prima frase anche quando ce ne stavano altre.
+- L'UTENTE, sulla prima foto: «Casomai senza striscie sotto o sopra l'immagine?». La miniatura ora è alta quanto la striscia, anche quando il titolo va su due righe.
+- PROVE: tutte le 59 tappe a 393x739, 360x640, 812x375, 1000x700, 1280x599, 1280x800, 1366x768 e 1920x1080: 28 strisce, alte da 58 a 93 punti, nessuna sotto la barra, nessun titolo tagliato, miniatura sempre alta quanto la striscia, pagina mai più larga dello schermo, nessun errore. Striscia toccata: l'infografica si apre (393x739, 1280x599, 1280x800). Le infografiche non sono cambiate.
+- NON PROVATI: telefoni veri, Safari, Firefox, lettori di schermo.
