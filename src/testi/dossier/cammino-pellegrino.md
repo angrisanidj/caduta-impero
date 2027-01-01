@@ -1046,3 +1046,87 @@ Figura 35 (sezione ricostruita, con scala in piedi) e figure 2a-2b (Giotto, Louv
 | Porte | tre | aperture segnate in sezione, solo larghezze | niente |
 
 Il fregio col Salvatore, la ruota e il portico su sei colonne delle figure 2 e 5 sono del XII-XIII secolo: non vanno né nel 357 né nell'800.
+
+
+# Ricerca 39 e pianta della Amici: il Carcere sta in alto (1 gennaio 2027)
+
+**Questo capitolo corregge quello della Ricerca 37-1 bis**: dove dicono cose diverse vale questo.
+
+Letti dalla sessione principale: C. M. Amici, «Evoluzione architettonica del Comizio a Roma» (PDF portato dall'utente), pp. 14-19, nota 15, figg. 26-28, guardate a piena definizione; le tre schede della Ricerca 39 e, fra le sue 17 figure, le tavole XII, XIII e XIX di Taylor e Cresy (1821) e la fotografia dei due pannelli. Il resto è preso dal pacchetto coi suoi segni. Il volume *Carcer Tullianum* (2022) resta chiuso: in rete ci sono solo frontespizio e indice.
+
+## La quota che mancava
+
+La fig. 26 della Amici è una pianta con le quote della zona attorno al Comizio (assetto di età sillana, edifici posteriori fra parentesi). Dà **+19 sul clivo Argentario davanti al Carcere**, di nuovo +19 più a nord-est, +21,5 dietro l'aula di Santa Martina, **+14 davanti a Santa Martina** e alla Curia, +12,63 al Comizio. La cifra accanto al Carcere è poco nitida: confrontata punto per punto con l'altro 19 e col 3 di 12,63, è un 9.
+
+Concordano con lei, ognuno per suo conto:
+- il lastricato antico trovato poco sotto la strada moderna (Platner 1911, p. 274), e nel 1899 la strada moderna all'angolo dell'arco era a 21,9 (Reina);
+- Nichols 1885, p. 63: passato l'arco si girava verso il clivo senza ridiscendere nel Comizio;
+- van Deventer 2023, p. 263 (secondo la Ricerca 39): il piano saliva dal Comizio verso il clivo, e la porta di Santa Martina nel VII secolo stava alta.
+
+Contro: Hülsen 1909, p. 125, mette la soglia antica del Carcere al livello del vecchio Comizio. Da quella frase, e dalla sezione di Middleton, la 37-1 bis aveva ricavato 13,5-14,3: era un calcolo, non una misura. Non sappiamo come si conciliassero la strada a 19 e il pavimento della stanza di sopra, che il calcolo mette a circa 15,8: forse si scendeva dalla porta. Dalla sosta non si vede.
+
+## La pianta riportata sulla scena
+
+Otto punti d'appoggio (spigoli dell'arco da OpenStreetMap, spigoli della Curia dal modello), scala 4,15 punti per metro: scarto 0,3-0,4 m sulla Curia, 1,6-2,0 sull'arco. Riprova: l'aula di Santa Martina cade a 34,2 m dall'asse della Curia (OpenStreetMap 35, Peruzzi 37), la fronte del Carcere a x -5,45 (Lanciani -5,50).
+
+| Punto | Scena | Gradi dalla camera | Metri | Quota |
+|---|---|---|---|---|
+| Carcere, spigolo sud | -5,63 / -7,16 | 4 | 17 | 18,5-19 |
+| Carcere, mezzo della fronte sulla strada | -5,45 / -7,55 | 8 | 21 | 19 |
+| Strada, margine ovest, inizio | -5,85 / -5,82 | 343 | 3 | 16,4 (nostra) |
+| Strada, margine est, inizio | -4,98 / -6,32 | 43 | 11 | 16,9 (nostra) |
+| Strada, margine est davanti al Carcere | -4,82 / -7,35 | 27 | 21 | 19 |
+| Base della colonna del monumento del Marforio | -3,92 / -8,02 | 36 | 31 | |
+| Santa Martina, mezzo della fronte | -2,42 / -6,90 | 67 | 36 | 14 |
+
+La strada è larga circa 6,3 m e **sale** di circa 2,8 m in 20, il 14 per cento: da clivo. La tavola di Lanciani metteva lo spigolo del Carcere a 6 metri dalla camera: la fronte lunga 22 m che disegna comprende probabilmente altri muri. Si usa la Amici.
+
+## Il bordo della terrazza
+
+La scala di 16-18 gradini fra l'arco e il Carcere, che era un'ipotesi, **si toglie**: nessuna fonte la dice. La terrazza dell'arco (16,2) continua nella strada che sale al Carcere; verso il Comizio il suolo scende da 16-19 a 13,5-14. Se scendesse a pendio o con un muro non si sa; dalla camera, che sta sopra, si vede solo il ciglio. Resta ipotesi la linea del ciglio, dal capo nord dell'arco (-4,25 / -4,86) al margine est della strada (-4,98 / -6,32).
+
+Il muraglione di oggi fra il Carcere e il Foro è dell'Ottocento (A. Russo, premessa del volume del 2022, p. XII, secondo la Ricerca 39).
+
+## La strada sotto l'arco nel 357
+
+Amici (fig. 27) lega le lastre in piedi sul lato ovest del Lapis Niger al rialzo della via Sacra accanto, fatto in età severiana perché i carri passassero sotto l'arco. Sta con Giuliani e Verduchi e con Coarelli; LTUR I, p. 103, Hülsen e Platner dicono il contrario. Si disegnano i basoli nel fornice centrale nei due anni e si scrive che gli studiosi non sono d'accordo.
+
+## Il Marforio
+
+Per Amici (nota 15) la statua faceva parte di una fontana monumentale di fine II o inizio III secolo, affacciata sul clivo: una colonna era ancora in piedi a metà Cinquecento, e la base fu ritrovata nel 1941 di fronte al Carcere. Quindi **la statua e una colonna ci sono nel 357 e nell'800**, a circa -3,9 / -8,2 (34 gradi, 33 m), al livello della strada (quota nostra, 18,5-19). Forma della fontana ignota: nel 357 un muro basso dietro la statua e la colonna, niente di più. Vale al posto di «nel 357 non si mette» e della quota 14.
+
+## L'arco, misure prese sul posto
+
+Taylor e Cresy, *The Architectural Antiquities of Rome*, I, 1821, tavv. XII-XIV (https://archive.org/details/gri_33125015059500), in piedi e pollici inglesi; le altezze sommate tornano col totale.
+
+| Parte | Metri |
+|---|---|
+| Lunghezza | 23,28 |
+| Profondità del corpo, e con le colonne | **7,07** e 11,21 (l'11,85 di prima è l'ingombro, non il corpo) |
+| Altezza dal piano dei fornici laterali | 20,79 |
+| Piedistallo, colonna, trabeazione, attico | 4,73 - 8,50 - 2,01 - 5,56 |
+| Fornice centrale; laterali; passaggi fra loro | 6,77 x 12,09; 2,95; 2,37 |
+| Luce fra i fusti delle colonne | 8,53 in mezzo, 4,72 ai lati; **fra gli assi 9,41 e 5,61** (corretto il 1 gennaio: sulla tavola le frecce vanno da fusto a fusto; centri dei pilastri a 4,68 e 10,28 dal mezzo) |
+| Pannelli grandi | 4,7 x 3,9, bordo basso a 9,3 da terra (misura della ricerca, errore 0,2) |
+
+LTUR dà 8,78 m per le colonne: si tengono le misure del 1821, che fanno un insieme coerente.
+
+**I due pannelli dalla parte del Campidoglio.** A sinistra (verso la Curia): città murata col fiume, soldati in fila, cavalieri in fuga. A destra (verso Saturno): discorso alle truppe in alto, sotto la grande macchina d'assedio con l'ariete. Lo prova la fotografia di oggi. Quali città siano è discusso: in pagina «una città assediata».
+
+**I due gradini** in fondo ai fornici laterali disegnati nel 1821 non ci sono più nella pianta di Rossini dopo gli scavi: aggiunta tarda, non si mettono.
+
+## Il suolo nell'800
+
+Van Deventer 2023 (pp. 162, 184, 226, secondo la Ricerca 39), da Meneghini e Santangeli Valenzani 2004 e da Giuliani e Verduchi 1987: a fine VIII secolo la salita del suolo è cominciata davanti alla basilica Emilia e nella parte est della piazza, dove una piena lascia fango; di quanto non è detto. Al Comizio, alla Curia e all'arco restano i piani antichi.
+
+## Che cosa resta aperto
+
+Come scendesse il terreno dal ciglio al Comizio; la soglia del Carcere; le tavole del volume del 2022, pp. 165-196. Chi le trova controlla per prima la quota 19.
+
+## Dopo i volumi in grigio (severo-1, 1 gennaio 2027)
+
+- Il punto regge. Luce scelta: 15:15 (pannelli al sole per il 48-49 per cento, contro il 22-23 alle 14:30).
+- **Santi Sergio e Bacco non si vede**, nemmeno il tetto: la coprono i resti della scala della Concordia, la cui altezza è un'ipotesi. In pagina: «La guida mette qui a destra la chiesa di San Sergio. Da questo punto non si vede: stava dietro ciò che restava del tempio della Concordia».
+- **Scale Gemonie**, a sinistra, fra il Carcere e la Concordia: al posto del pendio e del muro inventati. Tracciato dell'Atlante di Roma antica, da (-5,8 / -6,1) a (-9,8 / -8,5), circa 47 m; è una di quattro ipotesi (Coarelli e Wiseman). Il modello 3D del sito segue invece Platner e Ashby (via di San Pietro in Carcere, https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Scalae_Gemoniae.html): la differenza va detta. Larghezza e stato nell'800: ipotesi nostre.
+- **Marforio**: statua a -4,09 / -8,38, rivolta a 245 gradi, parallela ai corridoi del 1941; la colonna resta a -3,92 / -8,02. La rotazione è nostra.
+- Nel 357 la camera sta nell'ombra del tempio della Concordia.

@@ -2973,3 +2973,16 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: infografica «San Pietro, storia di un luogo», quadro «25 dicembre 800»: prima la corona da vicino, poi la basilica intera col popolo che acclama; sotto l'immagine la riga dice chi c'è. Lo stesso momento, solo da vicino, nel quadro dell'800 del «Trionfo del Cristianesimo».
 - **Fonti e ipotesi**: in fondo alle due infografiche, nella nota delle fonti.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 356: accampamenti dei Goti (voce 74)
+
+- **537**: pagina della storia, tappa 537: la veduta mostra il campo a nord delle mura. In Roma 3D gli altri sei: via Flaminia, Nomentana, due presso la Tiburtina, Prenestina, campo di Nerone oltre il Tevere. Da terra davanti a una porta: terrapieno coi pali, due cavalieri, tenda rossa del capo.
+- **410**: campo di Alarico davanti alla porta Salaria, anche di notte: le fiaccole sono degli uomini in marcia, nel campo i fuochi sono spenti.
+- **472**: campo di Ricimero, con la staccionata che si ferma alla casa in rovina.
+- Dire se il suolo da vicino pare vero, se la gente basta e se il fumo si vede troppo poco.
+- **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 358: anteprime delle infografiche sul telefono (voce 76)
+
+- Dal telefono, «Avanti» di tappa in tappa: la striscia sotto il titolo e la scheda sotto il testo restano della stessa grandezza, con la stessa figura. Provare anche col telefono coricato.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

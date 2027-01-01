@@ -3316,8 +3316,8 @@ function disegnaSacchi(svg,S,W,H){
    16. Gli acquedotti tagliati (537)
    Aggiunta il 23 novembre 2026 (gruppo 3). La pianta di Roma è quella del modello: mura, Tevere e quote del terreno da RM_TOPO (il rilievo si ombreggia qui da RM_TOPO.quote), i cinque
    acquedotti con i punti di LINEE in js/mura.js (Claudia con gli archi neroniani, Marcia-Tepula-Giulia, Vergine, Traiana, Antoniniano: tracciati e quote sono una ricostruzione, come dice
-   il commento là), i sette campi del 537 da CAMPI in js/eventi.js (davanti alle porte Flaminia, Pinciana, Salaria, Nomentana, Tiburtina, Prenestina e nel campo di Nerone: posizioni
-   del modello), le terme, la Meta Sudans, i mulini e San Pietro dalle posizioni di js/monumenti.js. Fatti, tutti dalla pagina:
+   il commento là), i sette campi del 537 da CAMPI in js/eventi.js (via Flaminia, Villa Borghese, Nomentana, due presso la Tiburtina, Prenestina, campo di Nerone:
+   secondo Parker e Hodgkin, spostati un poco dove il modello ha delle case), le terme, la Meta Sudans, i mulini e San Pietro dalle posizioni di js/monumenti.js. Fatti, tutti dalla pagina:
    - tappa del 537 (i Goti tagliano tutti gli acquedotti; senz'acqua le grandi terme non possono più funzionare; alcuni acquedotti tornano, le terme restano chiuse); EVENTI assedio537
      (marzo 537 - marzo 538, Vitige, un anno e nove giorni, sette accampamenti); intermezzo «La città» del 590 (i quattordici acquedotti, i mulini galleggianti di Belisario, le
      sepolture nelle terme abbandonate nel VI e VII secolo); commento delle fonti (Procopio V 19, 13: i quattordici acquedotti);
@@ -3424,8 +3424,8 @@ function disegnaAcquedotti(svg,S,W,H){
   var later=el('g',{'class':'ig-aq-luogo',transform:'translate('+xy(B([169,73]))+')'},carta); el('path',{d:'M0 -5 V5 M-3.5 -1.5 H3.5','class':'ig-aq-croce'},later); tx(later,oriz?-7:8.5,oriz?12:16.5,'ig-aq-et','Laterano','end');
   var barche=el('g',{'class':'ig-aq-barche',transform:'translate('+xy(B([-111.7,4.6]))+')'},carta); el('circle',{r:9,'class':'ig-m-onda vis acqua'},barche); el('circle',{r:3.5,'class':'ig-aq-barche-p'},barche);
   /* i sette campi dei Goti (posizioni del modello) */
-  var CAMPI=[[-80,-252],[30,-226],[116,-242],[180,-215],[250,-72],[292,18],[-215,-170]], gCa=el('g',{'class':'ig-aq-campi'},carta);
-  CAMPI.forEach(function(c){ var q=B([c[0],c[1]-(c[1]<-235?-8:0)]), g=el('g',{transform:'translate('+xy(q)+')'},gCa); [[-5,1],[0,-3],[5,1]].forEach(function(t){ el('path',{d:'M'+(t[0]-4)+' '+(t[1]+3)+' L'+t[0]+' '+(t[1]-4)+' L'+(t[0]+4)+' '+(t[1]+3)+' Z','class':'ig-aq-tenda'},g); }); });
+  var CAMPI=[[-68,-250],[15,-228],[173,-250],[252.5,-122.5],[271,-57.5],[324,-3],[-215,-183]], gCa=el('g',{'class':'ig-aq-campi'},carta);
+  CAMPI.forEach(function(c){ var q=B([c[0],c[1]-(c[1]<-235?-8:0)]); q[0]=Math.min(q[0],mb[0]+mb[2]-13); var g=el('g',{transform:'translate('+xy(q)+')'},gCa); [[-5,1],[0,-3],[5,1]].forEach(function(t){ el('path',{d:'M'+(t[0]-4)+' '+(t[1]+3)+' L'+t[0]+' '+(t[1]-4)+' L'+(t[0]+4)+' '+(t[1]+3)+' Z','class':'ig-aq-tenda'},g); }); });
   var schC=tx(carta,pieno?mb[2]-12:mb[0]+10,mb[1]+(pieno?22:18),oz?'ig-m-schema ig-f su-carta':'ig-m-schema ig-f su-carta corsivo','campi e tagli: posizioni indicative',pieno?'end':'start'); if(largo(schC)>mb[2]-20) schC.textContent='posizioni indicative'; if(!oz){ schC.setAttribute('x',r1(mb[0]+8)); schC.setAttribute('y',r1(mb[1]+mb[3]-8)); schC.setAttribute('text-anchor','start'); schC.textContent='posizioni indicative'; }
   var schA=tx(carta,pieno?mb[2]-12:mb[0]+10,mb[1]+(pieno?22:18),oz?'ig-m-schema ig-f su-carta':'ig-m-schema ig-f su-carta corsivo',oz?'tratteggio: sotto terra o incerto':'tratteggio: sotto terra',pieno?'end':'start'); if(!oz){ schA.setAttribute('x',r1(mb[0]+8)); schA.setAttribute('y',r1(mb[1]+mb[3]-8)); schA.setAttribute('text-anchor','start'); }      // sul telefono in basso a sinistra: in alto copriva la Vergine
   var tVed=tx(carta,mb[0]+10,mb[1]+mb[3]-10,'ig-aq-vedu','','start');
@@ -6802,9 +6802,9 @@ function disegnaMura(svg,S,W,H){
         [['Flaminia',121,55,'end'],['Salaria',201,52,'end'],['Nomentana',333,69,'end'],['Tiburtina',337,135,'end'],['Labicana e',336,192,'end'],['Prenestina',336,209,'end'],['Latina',290,240,'start'],['Appia',233,267,'start'],['Ostiense',158,267,'start'],['Portuense',91,257,'end'],['Aurelia',42,161]].forEach(function(v,n){var tt=nome(et,v[1],v[2],v[0],'carta',v[3],13);mosse[indice].push(function(t){mostra(tt,fase(t,2600+330*n,2850+330*n));});});      // RM_TOPO.strade, SCHEDE delle porte
       }
       if(i===7){
-        var campi=gruppo(et), pv=[x+k*25.5,y-k*188.6], ux=.45, uy=.89;      // posizioni: CAMPI di js/eventi.js, davanti alle porte; la direzione dell'attacco è schematica
-        [[-80,-252],[30,-226],[116,-242],[180,-215],[250,-72],[292,18],[-215,-170]].forEach(function(c){tendaGota(campi,x+k*c[0],y+k*c[1]);});
-        nome(et,x+k*180,y+k*-215-21,'Campi dei Goti','carta','middle',12.5);      // Procopio, Guerra gotica I 19: sette accampamenti
+        var campi=gruppo(et), pv=[x+k*25.5,y-k*188.6], ux=.45, uy=.89;      // posizioni: CAMPI di js/eventi.js; la direzione dell'attacco è schematica
+        [[-68,-250],[15,-228],[173,-250],[252.5,-122.5],[271,-57.5],[324,-3],[-215,-183]].forEach(function(c){tendaGota(campi,x+k*c[0],y+k*c[1]);});
+        nome(et,x+k*173,y+k*-250-10,'Campi dei Goti','carta','middle',12.5);      // Procopio, Guerra gotica I 19: sette accampamenti
         frecciaAttacco(p,[pv[0]-ux*66,pv[1]-uy*66],[pv[0]-ux*8,pv[1]-uy*8],8,1300);
         gotiVicino(et,pv[0]-ux*66-26,pv[1]-uy*66+2,1,ux*44,uy*44,1300);
         punto(et,pv[0],pv[1],4.6,vino);

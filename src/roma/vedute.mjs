@@ -22,10 +22,10 @@ try{
     410:{h:{a:[84,0,-165],da:[133.5,30,-221.2]},v:{a:[84,0,-165],da:[150.8,48.5,-240.9]},n:0.8},      // la notte del sacco: gli incendi presso la porta Salaria
     455:{h:{a:[6,4,24],da:[12.4,24.8,83.2]},v:{a:[6,4,24],da:[14.6,40.1,103.9]}},      // il Palatino
     472:{h:{a:[-157,3,-114],da:[-178.6,13.4,-90]},v:{a:[-157,3,-114],da:[-186.2,25,-81.6]}},      // il mausoleo di Adriano e il suo ponte
-    537:{h:{a:[286,7.1,16],da:[309,14.9,33]},v:{a:[285,6.8,15],da:[312,25.4,38]}},      // un campo dei Goti davanti alle mura
+    537:{h:{a:[13.5,7.7,-226],da:[23.5,14.2,-250.5]},v:{a:[14,7.4,-224],da:[27,24,-255]}},      // un campo dei Goti davanti alle mura: dal 31 dicembre 2026 quello di Villa Borghese (il secondo, js/eventi.js), da nord-est: il recinto davanti, porta Pinciana e la città dietro
     589:{h:{a:[-92,0,-76],da:[-119,41.4,8.6]},v:{a:[-92,0,-76],da:[-128.4,63.9,38.2]}},      // la piena nel Campo Marzio
     609:{h:{a:[-70,3,-70],da:[-64,8.5,-92]},v:{a:[-70,1,-72],da:[-65,19,-100]}},      // il Pantheon, diventato chiesa
-    630:{h:{a:[2,2,-5],da:[-6.5,8,9.4]},v:{a:[2,2,-5],da:[-9.5,18.1,14.4]}},      // la Curia, diventata chiesa
+    630:{h:{a:[-.4,.2,-2],da:[-6,11,9]},v:{a:[2,2,-5],da:[-9.5,18.1,14.4]}},      // la Curia, diventata chiesa
     791:{h:{a:[-92,0,-76],da:[-119,41.4,8.6]},v:{a:[-92,0,-76],da:[-128.4,63.9,38.2]}},      // la piena, dallo stesso punto del 589
     800:{h:{a:[-250,1,-105],da:[-226,13,-83]},v:{a:[-246,0,-104],da:[-195,46,-52]}},      // San Pietro, l'incoronazione
     801:{h:{a:[-70,2,376],da:[-46.2,12.5,399.8]},v:{a:[-70,2,376],da:[-37.9,24.2,408.1]}},      // San Paolo dopo il terremoto

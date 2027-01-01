@@ -409,6 +409,7 @@ function cavalloLeggero(T,col){
   });
   tubo(3,[[0,14.4,-7,.89,1.1],[0,12.2,-8.7,1.05,.95],[.42,8.6,-9.6,.94,.71],[.88,5.48,-9.22,.19,.3]],false,crine);
 }
+RM.cavalloLeggero=cavalloLeggero;      // per i campi dei Goti (js/eventi.js)
 var CAV_LEGGERO=false;      // mentre si costruisce il seguito dell'800: il cavallo leggero anche sul PC (70 cavalieri visti da 50 m: con il cavallo delle statue non stavano nel tetto di «media» e restavano pedine)
 function cavalloGeo(col,leg){ var T=new RM.Costruttore(); if(LEGGERA||leg) cavalloLeggero(T,col); else RM.cavalloStatua(T,0,0,0,0,1,col); var g=T.geometria(); g.deleteAttribute('tipo');
   g.setAttribute('fisso',new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(1),1)); return g; }
@@ -978,14 +979,30 @@ ANIMA[357]=function(){ avvia(pronta(alzata357).seq); };
    di Tillemont, Roberto e MacGeorge); XV 4, lo scontro a ponte Elio; Giovanni di Antiochia fr. 209 (Blockley): Ricimero chiude «la zona attorno al Tevere».
    Qui, come ipotesi dichiarata nella didascalia: il campo principale nella piana vaticana (i luoghi delle fonti sono tutti a ovest: Sessa, Roberto, MacGeorge),
    un campo piccolo all'imbocco nord di ponte Milvio, uno sbarramento di barche sul Tevere sotto l'Aventino (la forma è nostra) e la mischia su ponte Elio. */
-function campo(B,cx,cz,ry,nx,nz){
-  var ca=Math.cos(ry), sa=Math.sin(ry), tela=[RM.col(0xd8c9a8),RM.col(0xc4b08a),RM.col(0xb99f7c)], W=nx*1.6+1, L=nz*1.6+1;
-  B.dentro(cx,H(cx,cz),cz,ry,function(B){ B.scatola(W,.4,.12,0,0,-L/2,P.tronco).scatola(W,.4,.12,0,0,L/2,P.tronco).scatola(.12,.4,L,-W/2,0,0,P.tronco).scatola(.12,.4,L,W/2,0,0,P.tronco); });
-  for(var i=0;i<nx;i++) for(var j=0;j<nz;j++){ if(rnd()<.2) continue; var lx=(i-(nx-1)/2)*1.6, lz=(j-(nz-1)/2)*1.6, x=cx+lx*ca+lz*sa, z=cz-lx*sa+lz*ca; B.cono(.4+.18*rnd(),.48+.2*rnd(),x,H(x,z),z,tela[(rnd()*3)|0],4); }
+/* I campi del 472 e del 410 (31 dicembre 2026): lo stesso generatore di quelli del 537 (RM.accampamenti, js/eventi.js), senza fosso né terrapieno, perché le fonti lette per quegli anni non li descrivono. Una staccionata
+   leggera, le tende basse, le capanne, i carri e i cavalli legati sono IPOTESI, come le misure. I posti e la grandezza sono quelli di prima. rnd() si pesca a vuoto tante volte quante ne pescava la griglia dei coni:
+   le figure che nascono dopo restano identiche (FILI). */
+var suoliCampi={};      // il suolo consumato dei campi, per anno: [posizioni, colori]; lo disegna terraSmossa, più sotto
+function campo(B,cx,cz,ry,nx,nz,quando){
+  var W=nx*1.6+1, L=nz*1.6+1, i, w=W/2, l=L/2, f=function(x,z){ return [cx+x*Math.cos(ry)+z*Math.sin(ry),cz-x*Math.sin(ry)+z*Math.cos(ry)]; };
+  for(i=0;i<nx*nz;i++){ if(rnd()<.2) continue; rnd(); rnd(); rnd(); }
+  if(!RM.accampamenti) return;
+  var case_=(RM.isolati||[]).filter(function(b){ return Math.hypot(b.x-cx,b.z-cz)<W; });
+  function su(L,x,z,m){ return L.some(function(b){ var c=Math.cos(b.ry), s=Math.sin(b.ry), dx=x-b.x, dz=z-b.z; return Math.abs(dx*c-dz*s)<b.w/2+m && Math.abs(dx*s+dz*c)<b.d/2+m; }); }
+  var tombe_=(RM.tombeLungoLeVie||[]).filter(function(t){ return Math.hypot(t.x-cx,t.z-cz)<W+4; });      // le tombe senza nome lungo la via (js/mura.js)
+  function casa(x,z,m){ return su(case_,x,z,m||.2); }
+  /* dall'altra parte della via, rispetto al mezzo del campo, non va niente: la staccionata si ferma alla carreggiata */
+  function oltre(x,z){ var k, a, m=1e9; for(k=1;k<24;k++){ a=k/24; m=Math.min(m,RM.distStrade(cx+(x-cx)*a,cz+(z-cz)*a)); if(m<.4) return true; } return false; }
+  var T=new RM.accampamenti.S();
+  RM.accampamenti.campo(B,{x:cx,z:cz,ry:ry,giro:[[-w,l*.94],[w*.97,l],[w,-l*.95],[-w*.96,-l]],tondo:2,mosso:.12,porte:[f(0,L),f(W*.3,-L)],dietro:1,ripari:Math.round(W*L*.62),file:nx>6?2:1,perFila:nx>6?7:5,carri:nx>6?5:3,piega:.3,seme:Math.round(Math.abs(cx)*10+Math.abs(cz)),
+    vieta:function(x,z){ return casa(x,z,.45) || su(tombe_,x,z,.45) || RM.distStrade(x,z)<3.2 || oltre(x,z); },      // le tende non stanno nelle case, sulla via né fra le sue tombe (nel 410 il campo sta a cavallo della Salaria)
+    ferma:function(x,z){ return casa(x,z,.55) || su(tombe_,x,z,.28) || RM.distStrade(x,z)<.75 || oltre(x,z); },
+    sgombro:function(x,z){ return casa(x,z) || RM.distStrade(x,z)<.6; }},T);      // la staccionata si ferma ai muri e lascia libera la via
+  if(quando){ var S=suoliCampi[quando]=suoliCampi[quando]||[[],[]], q; for(q=0;q<T.p.length;q++) S[0].push(T.p[q]); for(q=0;q<T.c.length;q++) S[1].push(T.c[q]); }
 }
 var assedio472=pigra('assedio472',471.6,473,function(){
-  var B=new RM.Costruttore(), i;
-  campo(B,-206,-97,.1,8,4); campo(B,-150,-494,.3,4,3);      // il campo principale fra il portico di San Pietro e il fiume, a valle del mausoleo
+  var B=new RM.Costruttore(), i; suoliCampi[472]=null;      // da capo a ogni costruzione: chiusa e riaperta la scena, il suolo si sommava a quello di prima
+  campo(B,-206,-97,.1,8,4,472); campo(B,-150,-494,.3,4,3,472);      // il campo principale fra il portico di San Pietro e il fiume, a valle del mausoleo
   // sbarramento: barche legate di traverso al fiume sotto l'Aventino
   var curva=RM.curvaFiume, m=1e9, tm=0, q, dd; for(i=0;i<=2400;i++){ q=curva.getPoint(i/2400); dd=Math.hypot(q.x+95,q.z-112); if(dd<m){ m=dd; tm=i/2400; } }
   q=curva.getPoint(tm); var tg=curva.getTangent(tm);
@@ -1313,9 +1330,9 @@ if(RM.qualita && RM.qualita.quando) RM.qualita.quando(function(){ var s=trionfo2
    La luce resta quella del giorno: Procopio dà due versioni e solo quella di Proba dice «di notte». Campo, numeri, colori, tempi e percorso dentro la città sono uno schema.
    Con meno animazioni la scena sta ferma all'ultimo tempo. */
 var S410=pigraV('S410',409.6,411,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
-  var r4=RM.casuale(410), B=new RM.Costruttore(), G=RM_TOPO.porte['Porta Salaria'], i, s, w, x, z;
+  var r4=RM.casuale(410), B=new RM.Costruttore(), G=RM_TOPO.porte['Porta Salaria'], i, s, w, x, z; suoliCampi[410]=null;
   var fuori=[-.164,-.986], verso=[-.331,.944], laF=[-fuori[1],fuori[0]], laV=[-verso[1],verso[0]];      // la via Salaria di js/roma-topo.js: fuori porta verso nord, dentro verso il Quirinale
-  campo(B,G[0]+fuori[0]*17+5,G[1]+fuori[1]*17,Math.atan2(fuori[0],fuori[1]),9,5);
+  campo(B,G[0]+fuori[0]*17+5,G[1]+fuori[1]*17,Math.atan2(fuori[0],fuori[1]),9,5,410);
   var fisso=maglia(B);
   /* dove sta un punto della via: s>0 fuori porta, s<0 dentro; w di lato */
   function punto(s,w){ return s>=0?[G[0]+fuori[0]*s+laF[0]*w, G[1]+fuori[1]*s+laF[1]*w]:[G[0]-verso[0]*s+laV[0]*w, G[1]-verso[1]*s+laV[1]*w]; }
@@ -3295,7 +3312,11 @@ var terraSmossa=(function(){
     tagli.push([o.da,pos.length/3]); });
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,4));
   var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); m.receiveShadow=true; m.visible=false; m.raycast=function(){}; RM.scene.add(m);
-  return function(anno){ var n=0; tagli.forEach(function(q){ if(anno>=q[0]) n=q[1]; }); m.visible=n>0; g.setDrawRange(0,n); };
+  /* 31 dicembre 2026: nel 410 e nel 472, quando la scena è accesa, la stessa maglia porta anche il suolo consumato dei campi (campo(), più sopra): nessun disegno in più. Fuori da quegli anni la geometria è quella di sempre */
+  var g2=null, chi=0;
+  return function(anno,campo){ var n=0, S; tagli.forEach(function(q){ if(anno>=q[0]) n=q[1]; }); m.visible=n>0; g.setDrawRange(0,n); S=n>0&&campo&&suoliCampi[campo]; campo=S&&S[0].length?campo:0;
+    if(campo!==chi){ chi=campo; if(g2){ m.geometry=g; g2.dispose(); g2=null; }
+      if(campo){ var np=S[0].length/3+n, no=new Float32Array(np*3), i; for(i=1;i<no.length;i+=3) no[i]=1; g2=new THREE.BufferGeometry(); g2.userData.viva=true; g2.setAttribute('position',new THREE.Float32BufferAttribute(pos.slice(0,n*3).concat(S[0]),3)); g2.setAttribute('normal',new THREE.BufferAttribute(no,3)); g2.setAttribute('color',new THREE.Float32BufferAttribute(col.slice(0,n*4).concat(S[1]),4)); m.geometry=g2; } } };
 })();
 /* 476: una sepoltura in corso nella valle del Colosseo (l'utente: «magari una fossa aperta con due persone»): la fossa scura, la terra ammucchiata accanto, il morto avvolto
    nel lenzuolo e due uomini, uno con la pala. Solo nell'anno della tappa; è uno schema: le fonti dicono che si seppelliva lì, non come. */
@@ -3368,7 +3389,7 @@ var modScena=function(anno){
   [fuga312,carlo800,S410].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(!s.fatta){ s.acceso=false; return; } if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
   if(interno800 && !carlo800.acceso){ interno800.mostra(false); interno800.taglio(0); meno800=null; breve(null); }      // fuori dall'800 San Pietro torna intera (e la didascalia torna intera)
   macchie756(RM.sfuma(755.6,756,anno)*(1-RM.sfuma(757,760,anno)));
-  tombe.forEach(function(s){ s.g.visible=anno>=s.da; }); terraSmossa(anno);
+  tombe.forEach(function(s){ s.g.visible=anno>=s.da; }); terraSmossa(anno,assedio472.g&&assedio472.g.visible?472:S410.acceso?410:0);
   if(!(anno>=409.6&&anno<411)) giornoDiNuovo();      // la notte del 410 non resta accesa nelle altre tappe
   var inv=carlo800.acceso?1:0; inverno800(inv); if(inv) notte(.1);      // 800: la luce d'inverno, un poco più fredda (giornoDiNuovo la toglie nelle altre tappe)
   if(giochi) giochi.aggiorna(anno);      // RM.senzaGiochi=true li spegne (per le prove di peso)
