@@ -2986,3 +2986,7 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - Dal telefono, «Avanti» di tappa in tappa: la striscia sotto il titolo e la scheda sotto il testo restano della stessa grandezza, con la stessa figura. Provare anche col telefono coricato.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 359: la veduta del 537 (voce 77)
+- **Dove**: pagina della storia, tappa del 537, immagine di Roma; sul computer e sul telefono.
+- **Che cosa guardare**: il campo dei Goti visto dalla sua porta: fosso e palizzata davanti, due uomini di guardia sulla pista, tende e capanne in mezzo, la tenda rossa del capo a sinistra, le mura in fondo. Sul telefono le tende si devono riconoscere.

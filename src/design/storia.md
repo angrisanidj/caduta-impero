@@ -1993,3 +1993,10 @@ Versione 20270101-1221. L'utente: «da mobile l'anteprima delle infografiche cam
 - Sui computer più larghi di 1499 pixel e a 1280x599 era già uguale (58) e non cambia. A 1280x800 una tappa in più mostra «Leggi tutto» (da 15 a 16).
 - Sugli schermi minuscoli (320 pixel, o coricati sotto i 740) il segno sta in un angolo della figura, così il titolo ha posto; prova scartata: il segno al centro della figura, che copriva il disegno.
 - Non provato: telefono vero, Safari, Firefox.
+
+### (77) 1 gennaio 2027: la veduta del 537 da vicino
+- Domanda dell'utente: se andava aggiornata anche l'anteprima col campo dei Goti. Quella della voce 74 mostrava già il campo nuovo, ma da così lontano che sul telefono (361x198 pixel) le tende erano puntini su una macchia marrone.
+- Provate 23 inquadrature in quattro serie (`src/prove/ottim/anteprima76/`, fuori dal repository), guardate anche rimpicciolite. Scelta: dalla porta nord, con fosso, palizzata, pista e guardie davanti, tende grandi in mezzo e le mura in fondo. Scartate quelle da dentro il campo: tende più grandi, ma senza il recinto non si capisce che cos'è.
+- `ALTROVE[537]` in `src/roma/vedute.mjs`; rifatte `img/vedute/537.webp`, `537_t.webp`, `537_v.webp` (più leggere di prima: 86, 33 e 40 KB). La città non cambia: nessun collaudo. Le vedute del 410 e del 472 non mostrano i campi e restano com'erano.
+- Da sapere: in una serie di riprese la prima ha il terreno ancora incompleto; si mette in testa una ripresa a perdere.
+- Non provato: telefono vero, Safari, Firefox.

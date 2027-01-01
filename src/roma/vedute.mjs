@@ -22,7 +22,7 @@ try{
     410:{h:{a:[84,0,-165],da:[133.5,30,-221.2]},v:{a:[84,0,-165],da:[150.8,48.5,-240.9]},n:0.8},      // la notte del sacco: gli incendi presso la porta Salaria
     455:{h:{a:[6,4,24],da:[12.4,24.8,83.2]},v:{a:[6,4,24],da:[14.6,40.1,103.9]}},      // il Palatino
     472:{h:{a:[-157,3,-114],da:[-178.6,13.4,-90]},v:{a:[-157,3,-114],da:[-186.2,25,-81.6]}},      // il mausoleo di Adriano e il suo ponte
-    537:{h:{a:[13.5,7.7,-226],da:[23.5,14.2,-250.5]},v:{a:[14,7.4,-224],da:[27,24,-255]}},      // un campo dei Goti davanti alle mura: dal 31 dicembre 2026 quello di Villa Borghese (il secondo, js/eventi.js), da nord-est: il recinto davanti, porta Pinciana e la città dietro
+    537:{h:{a:[13.5,6.12,-227],da:[12.2,9.16,-243.2]},v:{a:[13.2,6.02,-226],da:[12.2,10.16,-245.5]}},      // un campo dei Goti davanti alle mura: dal 31 dicembre 2026 quello di Villa Borghese (il secondo, js/eventi.js), dal 1 gennaio 2027 da vicino, dalla porta nord: fosso e palizzata davanti, le mura in fondo; prima era da nord-est, e sul telefono le tende sembravano puntini; porta Pinciana e la città dietro
     589:{h:{a:[-92,0,-76],da:[-119,41.4,8.6]},v:{a:[-92,0,-76],da:[-128.4,63.9,38.2]}},      // la piena nel Campo Marzio
     609:{h:{a:[-70,3,-70],da:[-64,8.5,-92]},v:{a:[-70,1,-72],da:[-65,19,-100]}},      // il Pantheon, diventato chiesa
     630:{h:{a:[-.4,.2,-2],da:[-6,11,9]},v:{a:[2,2,-5],da:[-9.5,18.1,14.4]}},      // la Curia, diventata chiesa
