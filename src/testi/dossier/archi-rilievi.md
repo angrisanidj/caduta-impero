@@ -32,7 +32,7 @@ Dall'alto in basso su ognuna delle due facciate lunghe (nord verso il Colosseo? 
 5. Sopra i fornici laterali: tondi adrianei (due per fornice) su lastra di porfido; sopra i tondi la scritta (VOTIS X / VOTIS XX a nord, SIC X / SIC XX a sud).
 6. Fregio costantiniano, striscia bassa sopra gli architravi dei fornici laterali.
 7. Piedistalli delle colonne con Vittorie (fronte) e prigionieri (fianchi).
-Lati corti (est e ovest): nell'attico due pannelli traiani affiancati (fotografia RomeConstantine'sArch04.jpg: due pannelli con un Dace per lato), un tondo costantiniano (Sole a est, Luna a ovest), il fregio costantiniano sotto (Profectio a ovest, Ingressus a est).
+Lati corti (est e ovest): nell'attico due pannelli traiani affiancati (fotografia RomeConstantine'sArch04.jpg: due pannelli con un Dace per lato), un tondo costantiniano (Sole a est, Luna a ovest), il fregio costantiniano sotto (Profectio a ovest, Ingressus a est). CORREZIONE del 1 gennaio 2027: il pannello di Traiano è UNO per lato; la fotografia citata qui mostra la fronte sud, quella giusta per il lato ovest è «Luk Konstantyna strona zachodnia.JPG» su Commons (guardata dalla sessione delle infografiche; riguardarla prima di costruire; riserva 2003).
 Dentro il fornice centrale: un pannello traiano per parete (grande), più le scritte LIBERATORI VRBIS e FVNDATORI QVIETIS. Dentro i fornici laterali: busti su lastre (otto in tutto, due per parete), distrutti.
 
 ### 1.2 Iscrizione dell'attico (identica sui due lati; Wikipedia en)
