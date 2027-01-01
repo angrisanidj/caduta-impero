@@ -2996,3 +2996,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - **Che cosa guardare**: infografica «Il Pantheon nel tempo», tutta. In particolare: il frontone con l'aquila, la legge letta sotto il portico, il corteo del 609, il bronzo tolto nel 663 (la cupola cambia a spicchi, l'occhio deve restare pulito), il tetto di piombo, il confronto finale.
 - **Da sapere**: l'aquila è un'ipotesi, detta sotto l'immagine; anche corteo, croce, ponteggi e tavolato lo sono.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 361: il Pantheon, frontone e carta (voce 79)
+
+- **Che cosa guardare**: «Il Pantheon nel tempo», quadro del 663: il frontone deve restare intero mentre ali, nastri e aquila scendono con le funi. Quadro dopo: le tre strade sulla carta si devono distinguere a colpo d'occhio.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

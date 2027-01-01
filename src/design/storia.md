@@ -2011,3 +2011,12 @@ Versione 20270101-1221. L'utente: «da mobile l'anteprima delle infografiche cam
 - NON ARRIVA ALL'8: persone piccole nelle vedute larghe, interno un po' pallido, sala buia nel quadro del sole, rovine del 663-852 tutte simili, operai del tetto poco visibili.
 - PROVE: nella copia fatta da 525e535 tutti i 14 quadri a 1280x800, 1280x599, telefono in piedi (390x844) e coricato, movimento ridotto: guardati tutti, errori nessuno; la cupola che cambia guardata in nove momenti su PC e telefono; quattro quadri del Colosseo riguardati nella stessa copia: come in rete. Collaudo della città non rilanciato: nessun file della città cambia.
 - NON PROVATO: telefono vero, Safari, Firefox.
+## (79) Il Pantheon, ritocchi dopo la pubblicazione (1 gennaio 2027)
+
+L'utente, dal suo iPhone: «guarda come scompare il timpano qui» e «il colore sia verso Costantinopoli che verso l'Egitto non è corretto, si confonde».
+
+- CAUSA DEL TIMPANO: le tavole `pan-*` sono in assonometria, la voce (78) le disegnava in pagina come se fossero in prospettiva (`pr=1`). La maschera del tetto cadeva sul timpano e lo tagliava a triangoli; anche persone, carri e operai stavano spostati di qualche metro. Ora le viste `PANV` hanno `as=1` e passano da `colAsso`; `colProsp` non c'è più. REGOLA: prima di mettere persone, maschere o etichette su una tavola si disegnano i cerchi sui punti noti del modello (colonne, colmo, occhio) e si guarda che cadano al posto giusto.
+- 663, IL BRONZO DEL FRONTONE: non svanisce più. `panTimpano` stacca i pezzi uno alla volta (nastri, ali, aquila nella corona), li cala con le funi davanti alle colonne e li posa sui gradini; la vista si avvicina al portico e poi si riapre. I pezzi sono ritagliati dalla tavola (`bronzo.webp`, `bronzo_q.webp`). Il quadro dura 19 secondi, non 14. Che il frontone sia stato spogliato in quei giorni è un'ipotesi, detta in pagina: Paolo Diacono parla degli ornamenti di bronzo della città, non di questo.
+- CARTA «Dove finì il bronzo?»: ogni strada ha un bordo chiaro e un colore suo: bruno fino a Siracusa, viola scuro a tratti verso Costantinopoli, rosso verso Alessandria. Il cartellino non copre più la punta della freccia.
+- PROVE: nella copia fatta da b6dcb94 tutti i 14 quadri a 1280x800, 1280x599, telefono in piedi (390x844) e coricato, movimento ridotto; il quadro del 663 guardato in sei momenti e la carta in tre; errori nessuno. Collaudo della città non rilanciato: nessun file della città cambia.
+- NON PROVATO: telefono vero, Safari, Firefox. Non rivotato dai giudici.
