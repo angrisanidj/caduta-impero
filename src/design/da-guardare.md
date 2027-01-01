@@ -2967,3 +2967,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - **Che cosa guardare**: infografica «La Curia nel tempo», quadri 357, dopo il 357, verso il 382 e 392-394: i senatori seduti hanno i capelli, scuri o grigi. Tutto il resto è come prima.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 357: l'incoronazione di Carlo Magno (voce 75)
+
+- **Che cosa guardare**: infografica «San Pietro, storia di un luogo», quadro «25 dicembre 800»: prima la corona da vicino, poi la basilica intera col popolo che acclama; sotto l'immagine la riga dice chi c'è. Lo stesso momento, solo da vicino, nel quadro dell'800 del «Trionfo del Cristianesimo».
+- **Fonti e ipotesi**: in fondo alle due infografiche, nella nota delle fonti.
+- **NON PROVATI**: telefono vero, Safari, Firefox.
