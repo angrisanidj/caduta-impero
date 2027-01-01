@@ -2990,3 +2990,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 ## Scheda 359: la veduta del 537 (voce 77)
 - **Dove**: pagina della storia, tappa del 537, immagine di Roma; sul computer e sul telefono.
 - **Che cosa guardare**: il campo dei Goti visto dalla sua porta: fosso e palizzata davanti, due uomini di guardia sulla pista, tende e capanne in mezzo, la tenda rossa del capo a sinistra, le mura in fondo. Sul telefono le tende si devono riconoscere.
+
+## Scheda 360: il Pantheon in Blender (voce 78)
+
+- **Che cosa guardare**: infografica «Il Pantheon nel tempo», tutta. In particolare: il frontone con l'aquila, la legge letta sotto il portico, il corteo del 609, il bronzo tolto nel 663 (la cupola cambia a spicchi, l'occhio deve restare pulito), il tetto di piombo, il confronto finale.
+- **Da sapere**: l'aquila è un'ipotesi, detta sotto l'immagine; anche corteo, croce, ponteggi e tavolato lo sono.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

@@ -263,3 +263,4 @@ Riga tolta dallo «Stato» il 31 dicembre 2026, parola per parola:
 Riga tolta dallo «Stato» il 1 gennaio 2027, parola per parola:
 
 - 30 dicembre 2026, sera. Versione 20261230-1813 (voce (67), riserva 1980, scheda 349): sul computer Roma sta in cima alla colonna di destra, sempre nello stesso posto; sotto titolo e testo (regola in `src/design/pagina-nuova.md`). REGOLA: meno triangoli non vuol dire più veloce; prima di ottimizzare si misura quanto costa ogni gruppo sulla scheda vera (`strumenti/leve.js` del pacchetto).
+- 30 dicembre 2026, notte. Versione 20261230-2314 (voce (68), riserva 1981, scheda 350): tredici vedute di Roma nuove, ognuna sul luogo del racconto, col nome sotto anche sul telefono; Ostia 849 corretta sul Liber Pontificalis; nove fonti in più al piede. REGOLA: un anno in `ALTROVE` (`src/roma/vedute.mjs`) sta anche in `LUOGO` (`js/racconto.js`).
