@@ -2042,3 +2042,12 @@ L'utente, dal suo iPhone: «guarda come scompare il timpano qui» e «il colore 
 - VOTI CIECHI (due giudici): voti ciechi da 5,55 a 6,35, la nuova preferita 20 volte su 20; realismo fermo a 5,70; sotto l'8.
 - PROVE: in una copia fatta da 5ac5254, a 1280x800, 1280x599, telefono in piedi (390x844) e coricato, movimento ridotto; errori nessuno; `svg-moti.mjs` nessun moto dentro la carta, `durate.mjs` a posto (28). Collaudo della città non rilanciato: nessun file della città cambia.
 - NON PROVATO: telefono vero, Safari, Firefox.
+## (82) «Le mura di Roma» in Blender (2 gennaio 2027)
+
+- NOVE QUADRI su tredici hanno ora una ricostruzione in Blender al posto del disegno (`img/infografiche/mura/`, 24 immagini più la fila di pali): anfiteatro Castrense e piramide di Cestio (271-275), spaccato del muro prima e dopo il rialzo, porta Appia in tre epoche (due fornici; 401-403; dopo il 442), porta Pinciana (536-537), breccia di Totila e rattoppo senza calce (546-547), impalcatura dei papi (VIII secolo), cinta di Leone IV (848-852). Le carte restano disegnate.
+- CODICE: `MURA3` e `scenaMura` in `js/infografiche.js`; ogni cartellino sta su un punto in metri del modello.
+- MODELLI: `src/plastico/mura.js`, `mura-b.js`, `mura-c.js`; misure, fonti e ciò che è schema in `src/testi/dossier/mura-blender.md`.
+- REGOLA: chi cambia una forma delle mura in `src/plastico/` rifà la tavola in Blender.
+- VOTI CIECHI (due giudici, sette quadri su computer e telefono): da 4,34 a 6,61, la nuova preferita 28 volte su 28 (realismo da 3,04 a 6,71, chiarezza da 6,54 a 6,91, verosimiglianza da 4,11 a 5,84, fattura da 5,12 a 6,75). Dopo il voto sette immagini sono state ritoccate (erba, strada) e non rivotate. Sotto l'8.
+- PROVE: in una copia fatta da ffee3e9 tutti i 13 quadri a 1280x800, 1280x599, telefono in piedi (390x844) e coricato, movimento ridotto; errori nessuno; durate e moti dentro le carte a posto. Fluidità (Edge senza scheda grafica, processore rallentato quattro volte, 140 secondi): telefono simulato da 56,6 a 58,9 immagini al secondo, scatto peggiore da 0,40 a 0,23 secondi; computer da 56,6 a 58,3, scatto peggiore da 0,21 a 0,29. Gli scatti cadono quando compare una tavola; aprirle prima in memoria non li accorcia. Collaudo della città non rilanciato: nessun file della città cambia.
+- NON PROVATO: telefono vero, Safari, Firefox.

@@ -627,7 +627,7 @@
 .ig-fum-linea{fill:none;stroke:#FFF8E8;stroke-width:1.6;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
 .ig-fum-punto{fill:#7A1F2B;stroke:#fff;stroke-width:2}
 .ig-fum-fondo{fill:rgba(251,248,241,.96);stroke:rgba(34,28,24,.12);filter:drop-shadow(0 4px 10px rgba(20,10,6,.28))}
-.ig-fum-t{font-family:var(--ui);font-size:12.5px;font-weight:600;fill:#2b231d}
+.ig-fum-t{font-family:var(--ui);font-size:12.5px;font-weight:600;fill:#2b231d}.ig-mu3 .ig-fum-t{font-family:var(--serif)}
 
 /* ---------- l'alzato vettoriale ---------- */
 .ig-alz{transition:opacity .7s ease}

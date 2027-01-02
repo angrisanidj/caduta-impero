@@ -3011,3 +3011,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - Dal secondo quadro in poi, sul telefono: i colori delle province sfumano l'uno nell'altro, senza scatti? Il filo chiaro attorno alle terre che cambiano aiuta o disturba? La legenda in basso si legge e non copre niente che serva?
 - Ultimo quadro: la cassa d'Occidente si svuota, poi compare la frase di Valentiniano III, poi i dubbi con la cassa piena d'Oriente. C'è il tempo di leggere la frase?
+
+## Scheda 364: «Le mura di Roma» in Blender (voce 82)
+
+- **Che cosa guardare**: le tre epoche di porta Appia (quadri 6 e 7), la breccia di Totila e il rattoppo (9 e 10), l'anfiteatro Castrense e la piramide (3), lo spaccato del muro (5). Sul telefono: i cartellini non devono coprire ciò che indicano.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

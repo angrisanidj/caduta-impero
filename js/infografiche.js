@@ -6297,6 +6297,65 @@ function cittaLeonina(u){
 }
 function muraCosa(par,cella,x,y,alt){ var r=cella>7, sh=r?158:128, ay=r?138:99, k=alt/sh, im=el('image',{x:r1(x-80*k),y:r1(y-ay*k),width:r1(160*k),height:r1(sh*k),'class':'ig-figurina'},par);
   conTavola('oggetti',function(q){ var c=nuovaTela(); c.width=160; c.height=sh; c.getContext('2d').drawImage(q.im,(cella%8)*160,r?128:0,160,sh,0,0,160,sh); href(im,c.toDataURL('image/png')); }); return im; }
+/* I quadri delle mura con le immagini 3D rese in Blender (30 dicembre 2026; l'utente: «Le mura di Roma» fra quelle da rifare). Modelli: src/plastico/mura.js, mura-b.js, mura-c.js; viste e coordinate in metri, le stesse del plastico.
+   Una scena per quadro: da = da quando si vede l'immagine (prima resta la carta), t = le tavole [nome, da quando, 1 se sale dal basso come un muro che cresce, quanto dura], e = i cartellini [testo, lato, x, y, z, da, fino], g = chi si muove (tabella GENTE_MURA), did = la riga sotto.
+   Persone, vesti, case, alberi, impalcatura e forma della breccia sono uno schema: lo dicono la riga sotto e il piede */
+var GENTE_MURA={
+  cestio:[{t:0,inizio:21000,p:[[48,64],[47.4,3.6]]},{t:1,f:'saturate(.75) brightness(.85)',inizio:14000,p:[[45.6,5],[46,66]]},{t:2,o:'cesto',inizio:30000,p:[[47.6,66],[47,4]]},{t:2,o:'anfora',f:'brightness(.85)',inizio:26000,p:[[46.4,4.5],[46.6,60]]}],
+  alzato0:[{t:2,o:'cesto',gira:true,p:[[-9,9.4,0,2,[22,23],1560],[6,10.6,0,1,[9,8],1040]]},{t:2,f:'brightness(.86)',inizio:2600,gira:true,p:[[4,7.4,0,2,[22,23],3120],[9.6,7.8,0,2,[22,23],2600]]},{t:0,inizio:6500,p:[[-22,12.6],[24,13.4]]},{t:1,f:'saturate(.75) brightness(.85)',inizio:12000,p:[[24,14.6],[-22,14]]}],
+  appia0:[{t:0,inizio:9000,p:[[.9,26],[3.2,3.4]]},{t:1,f:'saturate(.75) brightness(.85)',inizio:3000,p:[[-3.2,4],[-.9,30]]},{t:3,inizio:3700,p:[[-3.6,4.4],[-1.8,30]]},{t:2,o:'cesto',inizio:7000,p:[[24,14.2],[-26,13]]},{t:0,f:'sepia(.35)',gira:true,p:[[8.8,11.4,0,1,[9,8,8,9,9,8],16000]]},{t:0,gira:true,p:[[7.6,11.8,0,0,[8,9,9,8,8,9],16000]]}],
+  appia1:[{t:2,f:'brightness(.86)',gira:true,dal:5600,p:[[-10.8,6.4,0,2,[22,23],3640],[-8.4,6.4,0,2,[22,23],2600]]},{t:2,o:'cesto',gira:true,dal:5600,p:[[12.4,12,0,1,[9,8],1040],[10.4,6.4,0,2,[22,23],1560]]},{t:0,inizio:11000,dal:5600,p:[[1,30],[.6,4.4]]},{t:1,f:'saturate(.75) brightness(.85)',inizio:1500,dal:5600,p:[[-.8,5],[-1,32]]},{t:2,o:'anfora',inizio:12000,dal:5600,p:[[-26,13.4],[26,14.4]]}],
+  appia2:[{t:2,f:'brightness(.86)',gira:true,p:[[-11.6,6.4,0,2,[22,23],3640],[-8.2,6.4,0,2,[22,23],2600]]},{t:2,o:'cesto',gira:true,inizio:900,p:[[18.4,11,0,1,[9,8],1040],[21.4,4.6,0,2,[22,23],1560]]},{t:0,inizio:9000,p:[[1,30],[.6,4.4]]},{t:1,f:'saturate(.75) brightness(.85)',inizio:1500,p:[[-.8,5],[-1,32]]},{t:2,o:'anfora',inizio:9000,p:[[-26,13.4],[26,14.4]]},{t:0,f:'sepia(.35)',inizio:16000,p:[[26,16],[-26,15]]}],
+  breccia0:[{t:2,gira:true,p:[[-10.6,8.6,0,0,[22,23],3120],[-9.4,10.6,0,2,[22,23],2600]]},{t:2,f:'brightness(.86)',inizio:1800,gira:true,p:[[9.8,10,0,1,[22,23],3640],[11.4,8.2,0,1,[22,23],2080]]},{t:2,o:'cesto',inizio:4000,gira:true,p:[[3,12.4,0,2,[22,23],1560],[17,14,0,0,[9,8],1040]]},{t:0,gira:true,p:[[-5.4,14.4,0,0,[8,9,9,8,8,9],16000]]}],
+  breccia1:[{t:2,o:'cesto',inizio:2000,gira:true,p:[[19,12.6,0,1,[22,23],1040],[4,11.2,0,2,[22,23],1560]]},{t:2,o:'cesto',f:'brightness(.86)',inizio:9000,gira:true,p:[[20.4,14,0,1,[22,23],1040],[-3,11.4,0,2,[22,23],1560]]},{t:2,f:'sepia(.3)',gira:true,p:[[-8.4,11,0,2,[22,23],3640],[-6,11,0,2,[22,23],2600]]},{t:2,f:'saturate(.65)',dal:6300,y:12.6,gira:true,p:[[-4.4,-1.2,0,0,[22,23],3120],[-1,-1.2,0,3,[8,9],1560]]},{t:2,f:'brightness(.92) sepia(.15)',dal:6300,y:12.6,inizio:1400,gira:true,p:[[4.6,-1.3,0,1,[22,23],3120],[2,-1.3,0,1,[22,23],2080]]}],
+  papi:[{t:2,y:13.7,gira:true,p:[[-6,1.2,0,2,[22,23],3120],[-1.2,1.2,0,2,[23,22],2600]]},{t:2,y:10.3,f:'brightness(.86)',inizio:1600,gira:true,p:[[-3.4,1.2,0,2,[22,23],3120],[-8.6,1.2,0,2,[22,23],2600]]},{t:2,y:6.9,f:'sepia(.3)',inizio:3000,gira:true,p:[[-1,1.2,0,2,[22,23],2600],[2.8,1.2,0,2,[22,23],3120]]},{t:2,y:3.5,f:'saturate(.65)',inizio:700,gira:true,p:[[-7,1.2,0,2,[22,23],2600],[-3,1.2,0,2,[22,23],3120]]},
+    {t:2,o:'cesto',inizio:1200,gira:true,p:[[10.6,10,0,1,[22,23],1040],[7.6,8.4,0,2,[22,23],1560]]},{t:2,f:'brightness(.92) sepia(.15)',gira:true,p:[[-4.4,14.4,0,2,[22,23],16000]]},{t:0,f:'sepia(.35)',gira:true,p:[[1.6,16.2,0,0,[9,8,8,9,9,8],16000]]},{t:0,gira:true,p:[[3,16.4,0,1,[8,9,9,8,8,9],16000]]}]
+};
+var MURA3={
+  2:{da:0,did:['Le arcate vengono murate.','I due luoghi non sono nella stessa scala. Case, alberi e distanze: schema.'],t:[['cestio',0],['castrense',4500]],g:[['cestio',0]],
+    e:[['Piramide di Cestio','sx',-4,24,4,700,4300],['Anfiteatro Castrense','sx',-33,14,26,4900],['Porta Ostiense (due archi: probabili)','dx',47,14,2,1500,4300],['Mura di Aureliano','dx',26,7,2,2200,4300],['Metà sud, nella cinta','dx',10,7,40,5600],['Metà nord (fonti divise)','dx',16,20,-36,6400]]},
+  4:{da:0,dura:13,did:['Da circa 6 a circa 15,5 metri','Altezze secondo Richmond e Todd. Spaccato visto dalla città.'],t:[['alzato0',0],['alzato1',2200,1,4300]],g:[['alzato0',0]],
+    e:[['Muro di Aureliano','sx',12,3,3.7,800],['Cammino di ronda','dx',-6,16,2.6,6900],['Galleria coperta','sx',6,10,3.7,7700],['Feritoie verso fuori','dx',-13,9.6,2,8500]]},
+  5:{da:0,did:['Porta Appia, oggi porta San Sebastiano','Schema: misure e finestre in parte ipotetiche.'],t:[['appia0',0],['appia1',3000,1,2600]],g:[['appia0',0,2900],['appia1',0]],
+    e:[['Due passaggi, con Aureliano','sx',-3.2,6,1.2,600,2900],['Un passaggio solo, con Onorio','sx',0,7,1.2,6000],['Bastioni di marmo','dx',11,8,4.8,6800]]},
+  6:{da:0,did:['Porta Appia dopo le riparazioni','Schema secondo Richmond e Todd.'],t:[['appia1',0],['appia2',1200,1,3000]],g:[['appia2',0]],
+    e:[['Un piano in più','sx',-10.6,26.6,5.6,4600],['Fasce di travertino','dx',10.6,21.5,5.8,5500],['Contrafforti','dx',22,8,2.4,6400]]},
+  7:{da:5600,dura:12,did:['Porta Pinciana, difesa da Belisario','Le ali dei merli secondo Procopio. Il fossato è uno schema.'],t:[['pinciana',0]],g:[],
+    e:[['Porta Pinciana','dx',0,6,1.2,6600],['Ala del merlo','sx',-14,16.6,.2,7500]]},
+  8:{da:5600,dura:12,did:['Un tratto abbattuto','Non sappiamo quali tratti: luogo e forma della breccia sono uno schema.'],t:[['breccia0',0]],g:[['breccia0',5600]],e:[]},
+  9:{da:0,did:['La breccia richiusa in fretta','Schema secondo Procopio.'],t:[['breccia0',0],['breccia1',1200,1,4600]],g:[['breccia1',0]],
+    e:[['Pietre senza calce','dx',1.5,8,.2,6300],['Pali piantati fuori','sx',-7,1.6,9,7100]]},
+  10:{prima:4600,dura:16.5,did:['Un cantiere dei papi','Impalcatura, attrezzi e figure: schema.'],t:[['papi',0]],g:[['papi',0]],e:[]},
+  12:{prima:5200,dura:22,did:['Le mura leonine','Schema: mura e torri ingrossate perché si vedano.'],t:[['leonine',0]],g:[],
+    e:[['San Pietro','sx','p',0,0,900],['Castel Sant’Angelo','sx','c',0,0,1700],['Mura leonine','dx','m',0,0,2500]]}
+};
+/* le viste del plastico (PC e telefono in piedi), riportate all'origine del modello; a = quanto è girato */
+var VISTE_MURA={cestio:[{a:.3,cx:15.33,cz:-4.433,w:108,y:12,el:26},{a:.3,cx:21.33,cz:-4.433,w:86,y:12,el:30}],castrense:[{a:0,cx:0,cz:2,w:124,y:6,el:40},{a:0,cx:0,cz:2,w:100,y:6,el:44}],alzato0:[{a:-.62,cx:-4.046,cz:3.265,w:63,y:10.6,el:27},{a:-.62,cx:2.954,cz:3.265,w:44,y:10.6,el:27}],
+  appia0:[{a:.2,cx:0,cz:0,w:56,y:12.3,el:21},{a:.2,cx:0,cz:0,w:40,y:14,el:21}],pinciana:[{a:-.34,cx:0,cz:0,w:42,y:9.6,el:32},{a:-.34,cx:0,cz:0,w:28,y:9,el:32}],breccia0:[{a:.22,cx:0,cz:0,w:46,y:8,el:27},{a:.22,cx:0,cz:0,w:30,y:8,el:27}],papi:[{a:-.25,cx:-1,cz:3,w:46,y:7.5,el:29},{a:-.25,cx:-3,cz:3,w:30,y:8,el:29}],leonine:[{a:-.2,cx:32,cz:0,w:1720,y:0,el:42},{a:-1.12,cx:0,cz:0,w:1150,y:0,el:52}]};
+VISTE_MURA.alzato1=VISTE_MURA.alzato0; VISTE_MURA.appia1=VISTE_MURA.appia2=VISTE_MURA.appia0; VISTE_MURA.breccia1=VISTE_MURA.breccia0;
+function scenaMura(svg,W,H,i,q,sc3){
+  var M=MURA3[i], g=el('g',{'class':'ig-mu3'},svg), defs=el('defs',null,g), k=clamp(Math.min(W/360,H/318),.86,1.75), yT=Math.round(33*k), hB=Math.round(43*k), hA=H-yT-hB, wA=Math.min(W,hA*1.9), B=[(W-wA)/2,yT,wA,hA], vq=wA/hA<1.02, nu=vq?[900,1100]:[1350,900], T=[], E3=[], G3=[], id='ig-mu3-'+i, FS=clamp(12.2*k,11.5,15.5), f0=el('rect',{x:0,y:0,width:W,height:H,fill:'#faf5e8'},g);
+  function scritta3(y,s,c,dim){ var t=el('text',{x:r1(W/2),y:r1(y),'text-anchor':'middle','class':'ig-mu-'+c,'font-size':r1(dim)},g); t.textContent=s; var w=largo(t); if(w>W-14) t.setAttribute('font-size',r1(dim*(W-14)/w)); return t; }
+  scritta3(22.5*k,q[1],'titolo',18*k); scritta3(H-hB+17*k,M.did[0],'nome',14*k); scritta3(H-hB+35*k,M.did[1],'nota',12.4*k);
+  var cp=el('clipPath',{id:id},defs); el('rect',{x:r1(B[0]),y:r1(B[1]),width:r1(B[2]),height:r1(B[3]),rx:5},cp);
+  var sc=el('g',{'clip-path':'url(#'+id+')'},g), PR=MOTORE_GENTE.pr;
+  function cam(n){ var v=VISTE_MURA[n][vq?1:0], c={r:nu[1]/nu[0]}; for(var z in v) c[z]=v[z]; return c; }
+  M.t.forEach(function(t,j){ var o=quadroPl2(sc,'mura/'+t[0]+(vq?'_v':'')+'.webp',B,.5,.5,0,nu[0],nu[1]), r=null; o.g.style.transition='none';
+    if(t[2]){ var c2=el('clipPath',{id:id+'-'+j},defs); r=el('rect',{x:r1(B[0]),width:r1(B[2]),y:r1(B[1]+B[3]),height:0},c2); o.g.setAttribute('clip-path','url(#'+id+'-'+j+')'); }
+    T.push({o:o,n:t[0],da:t[1],sale:r,du:t[3]||700}); });
+  M.g.forEach(function(v){ var n=v[0], o=T.filter(function(t){ return t.n===n; })[0]||T[T.length-1], gg=el('g',null,sc), pj=MOTORE_GENTE.Prj(o.o,cam(n),0); pj.om=MOTORE_GENTE.ombraDi({a:cam(n).a,cx:0,cz:0,w:cam(n).w,el:cam(n).el,y:0,so:[-.62,.46,.74]});
+    if(n==='papi'){ var a=o.o.p(0,0), b=o.o.p(1,1); pj.scala=function(par,quale){ return quale==='a'?href(el('image',{x:r1(a[0]),y:r1(a[1]),width:r1(b[0]-a[0]),height:r1(b[1]-a[1]),preserveAspectRatio:'none'},par),'img/infografiche/mura/pali'+(vq?'_v':'')+'.webp'):null; }; pj.strato=function(f){ return f.z<2.1?0:4; }; }
+    G3.push({g:gg,da:v[1],fino:v[2],f:MOTORE_GENTE.Folla(gg,pj,GENTE_MURA[n])}); });
+  M.e.forEach(function(e){ var n=(T.filter(function(t){ return t.da<=e[5]; }).pop()||T[0]), c=cam(n.n), P=e[2], a, p;
+    if(typeof P==='string') a={p:vq?[.42,.36]:[.352,.412],c:vq?[.89,.85]:[.938,.475],m:vq?[.62,.36]:[.60,.405]}[P]; else a=PR(c,P,e[3],e[4]);
+    p=n.o.p(a[0],a[1]); if(p[0]<B[0]+4||p[0]>B[0]+B[2]-4) return;      // un particolare che su questo schermo resta fuori dall'immagine non ha il cartellino
+    var gf=el('g',{'class':'ig-fum'},g), ln=el('path',{'class':'ig-fum-linea'},gf), pt=el('circle',{r:3.6,'class':'ig-fum-punto',cx:r1(p[0]),cy:r1(p[1])},gf), bx=el('g',null,gf), fo=el('rect',{rx:6,'class':'ig-fum-fondo'},bx), t=tx(bx,9,FS*1.12,'ig-fum-t',e[0]), w, h=Math.round(FS*1.75), X, Y, dx=e[1]==='sx'?-1:1; t.style.fontSize=r1(FS)+'px'; w=largo(t)+18; fo.setAttribute('width',r1(w)); fo.setAttribute('height',h);
+    X=clamp(p[0]+dx*30-(dx<0?w:0),B[0]+6,B[0]+B[2]-w-6); Y=p[1]-34-h/2<B[1]+6?p[1]+16:p[1]-34-h/2; bx.setAttribute('transform','translate('+r1(X)+','+r1(Y)+')'); ln.setAttribute('d','M'+r1(p[0])+' '+r1(p[1])+' L'+r1(clamp(p[0],X,X+w))+' '+r1(Y>p[1]?Y:Y+h)); E3.push({g:gf,da:e[5],fino:e[6]}); });
+  return function(t,via){ if(via){ g.style.display='none'; return 0; } var fine=M.prima||1e9, da=M.da||0, al=M.prima?1-fase(t,fine-500,fine):da?fase(t,da,da+600):1, tt=t-da; g.style.display=al>0?'':'none'; if(!al) return al; fissa(g,'opacity',r1(al*100)/100);
+    T.forEach(function(o,j){ var u=fase(tt,o.da,o.da+o.du), v=o.sale?E.io(u):u, dopo=T[j+1], copre=dopo&&tt>=dopo.da+dopo.du; o.o.g.style.display=(j===0||u>0)&&!copre?'':'none'; o.o.g.style.opacity=o.sale||j===0?1:r1(v*100)/100; if(o.sale){ var hh=B[3]*v; o.sale.setAttribute('y',r1(B[1]+B[3]-hh)); o.sale.setAttribute('height',r1(hh)); } });
+    G3.forEach(function(o){ var on=o.fino==null||tt<o.fino; o.g.style.display=on?'':'none'; if(on) o.f.passo(o.da>=da&&da?t-da:tt); });
+    E3.forEach(function(o){ cls(o.g,'vis',t>=o.da&&(o.fino==null||t<o.fino)); }); return al; };
+}
 function disegnaMura(svg,S,W,H){
   var topo=window.RM_TOPO, quadri=CINTA.quadri, tempo=1300, radice=el('g',{'class':'ig-mu'},svg);
   var vino='#792537', bruno='#4d352b', oro='#a46116', acqua='#245e6a', carta='#faf5e8';
@@ -7006,22 +7065,18 @@ function disegnaMura(svg,S,W,H){
   var avviso='Tratti scomparsi ricostruiti, soprattutto sul Tevere.';      // CERTEZZA.mura
   quadri.forEach(function(q,i){
     indice=i;mosse[i]=[];
-    S.battute.push({anno:q[0],titolo:q[1],testo:q[2],t:tempo});tempo+=1000*q[4];
+    S.battute.push({anno:q[0],titolo:q[1],testo:q[2],t:tempo});tempo+=1000*((MURA3[i]&&MURA3[i].dura)||q[4]);
     var g=gruppo(radice,'translate('+r1((W-360*scala)/2)+','+r1((H-318*scala)/2)+') scale('+scala+')');
     gruppi.push(g);g.style.display='none';g.setAttribute('data-quadro',i+1);
     var cartaRoma=[0,1,3,7,8,11,12].indexOf(i)>=0;
     if(cartaRoma)cartina(g,i);
-    if(i===2)edifici(g);
-    if(i===4)spaccato(gruppo(g,'translate(12,0)'));
-    if(i===5||i===6)porte(g,i===6);
-    if(i===8)danno(g);
-    if(i===9)rattoppo(g);
     if(i===10)papi(g);
     linea(g,'M12 35H348M12 276H348','#c9b799',.8);
     nome(g,180,25,q[1],'titolo',null,18);
     nome(g,180,291,didascalie[i][0],'nome',null,14);
     nota(g,180,312,cartaRoma&&i!==0?(i===7||i===8?'Direzione dell’attacco schematica. Tratti ricostruiti.':i===12?'Edifici ingranditi. Tratti scomparsi ricostruiti.':avviso):didascalie[i][1]);
   });
+  var tre={};Object.keys(MURA3).forEach(function(i){tre[i]=scenaMura(radice,W,H,+i,quadri[i]);});
   var lato=S.fuori('ig-mu-postilla');
   if(!TEL&&W>600)lato.parentNode.insertBefore(lato,lato.parentNode.querySelector('.ig-comandi'));
   if(POCO)lato.hidden=true;
@@ -7035,6 +7090,9 @@ function disegnaMura(svg,S,W,H){
       lato.textContent=quadri[i][3];
     }
     var dt=t-S.battute[i].t;
+    Object.keys(tre).forEach(function(k){if(+k!==i)tre[k](-1e6,true);});
+    var copre=tre[i]?tre[i](POCO&&!MURA3[i].prima?1e5:dt):0;gruppi[i].style.display=copre>=1?'none':'';
+    if(tre[i]&&MURA3[i].prima)dt-=MURA3[i].prima;
     for(var j=0;j<mosse[i].length;j++)mosse[i][j](dt);
   };
   S.fermo=function(colonna){
