@@ -2020,3 +2020,13 @@ L'utente, dal suo iPhone: «guarda come scompare il timpano qui» e «il colore 
 - CARTA «Dove finì il bronzo?»: ogni strada ha un bordo chiaro e un colore suo: bruno fino a Siracusa, viola scuro a tratti verso Costantinopoli, rosso verso Alessandria. Il cartellino non copre più la punta della freccia.
 - PROVE: nella copia fatta da b6dcb94 tutti i 14 quadri a 1280x800, 1280x599, telefono in piedi (390x844) e coricato, movimento ridotto; il quadro del 663 guardato in sei momenti e la carta in tre; errori nessuno. Collaudo della città non rilanciato: nessun file della città cambia.
 - NON PROVATO: telefono vero, Safari, Firefox. Non rivotato dai giudici.
+## (80) «Senza soldi non c'è esercito» in Blender (2 gennaio 2027)
+
+- LE QUATTRO SCENE del circolo (terre, tasse, paga, soldati) sono rese in Blender e sostituiscono il plastico disegnato: `img/infografiche/soldi/` `terra`, `tasse`, `paga`, `soldati` (`.webp`). Gente vera, campi di grano e terra arata, aula con cassa e tavolo, colonna in marcia col drago, il vessillo e un ufficiale a cavallo in testa.
+- LA CASSA è un foglio di 24 pose che si svuota (`cassa.webp`, misure in `CASSA_F`), legno con la venatura lungo le tavole.
+- I SOLDATI PAGATI sono un uomo vero con lancia e scudo ovale a raggi (`milite.webp`, 16 pose di cammino più quella ferma, misure in `MILITE_F`). Chi resta senza paga se ne va a passo d'uomo, 1,18 metri al secondo, dentro la sua casella; resta una traccia chiara. Cinque uomini, uno ogni venti punti di terra: schema, non un conteggio.
+- TESTI corretti sulle fonti: 406-409 (Costantino III proclamato dai soldati), 418 (o 419, secondo le cronache), 439 («alcune delle sue province più ricche»), 476 (Goffart: un terzo delle imposte, non dei campi; i più non ne sono convinti), la quota che risale verso il 451 per il trattato del 442.
+- REGOLA: chi cambia una forma delle quattro scene in `src/plastico/` rifà la tavola in Blender.
+- VOTI CIECHI (due giudici): sul primo giro da 5,25 a 6,47, la nuova preferita 20 volte su 20; paga e soldati, corrette sulle loro osservazioni (monete, scudi, ufficiale in sella, erba), rivotate da 5,44 a 6,31, la nuova preferita 8 volte su 8; media finale da 5,30 a 6,48. La verosimiglianza di quelle due scene resta bassa (5,31): soldati tutti uguali, asta del drago poco leggibile. Sotto l'8.
+- PROVE: in una copia fatta da c18765e tutti i 7 quadri a 1280x800, 1280x599, telefono in piedi (390x844) e coricato, movimento ridotto, più le quattro scene del primo quadro su PC e telefono; errori nessuno. Collaudo della città non rilanciato: nessun file della città cambia.
+- NON PROVATO: telefono vero, Safari, Firefox.

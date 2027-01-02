@@ -3001,3 +3001,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - **Che cosa guardare**: «Il Pantheon nel tempo», quadro del 663: il frontone deve restare intero mentre ali, nastri e aquila scendono con le funi. Quadro dopo: le tre strade sulla carta si devono distinguere a colpo d'occhio.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 362: «Senza soldi non c'è esercito» in Blender (voce 80)
+
+- **Che cosa guardare**: il primo quadro, con le quattro scene una dopo l'altra (campi, tasse, paga, colonna in marcia); poi la fascia sotto la carta: la cassa che si svuota e i soldati che se ne vanno camminando quando manca la paga.
+- **NON PROVATI**: telefono vero, Safari, Firefox.
