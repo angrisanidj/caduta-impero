@@ -36,3 +36,11 @@ Cornici, ghiere, davanzali, zoccoli; finestre sopra i fornici delle porte di Aur
 5. Castrense: la metà nord interna ha le arcate aperte ma da questa vista non si vede; l'interno (cavea, arena) è molto in evidenza ed è schema.
 6. Alzato su telefono: molto prato sopra e sotto, il tratto continua fuori dal quadro a sinistra.
 7. Non provato: nessuna resa in Blender; facce a meno di 4 cm controllate solo a occhio sulle bozze; `commenti.mjs` non riguarda questi file (guarda il progetto vero).
+
+## Correzione del 2 gennaio 2027: le torri tonde e la benedizione dell'852
+
+**Torri di porta Appia, Pinciana e Ostiense.** L'utente, guardando porta Appia: «Qui è corretto?». No. Il tamburo sporgeva oltre il bastione quadrato, mancava il corpo della torre verso la città e la terrazza era uno spicchio. Guardate su Wikimedia Commons le fotografie di porta San Sebastiano (fronte, torre est, retro, camminamento) e i disegni delle fasi 1 e 2 tratti da F. Coarelli, *Guide archéologique de Rome*, 1994, p. 24 (ridisegno di un utente di Commons, CC BY-SA 4.0). Dietro la faccia tonda la torre continua diritta verso la città, alta uguale, merlata tutt'attorno; il tamburo sta arretrato sul bastione. Nei modelli: `torreD` in `mura.js`, usata anche in `mura-b.js` e `mura-c.js`. Che la stessa forma valga per la Pinciana e l'Ostiense è un'estensione nostra.
+
+**La benedizione.** *Liber Pontificalis*, vita di Leone IV, 72-73 (Duchesne II, p. 124, letto nel testo di archive.org `duchesne02`). Vescovi, sacerdoti e chierici girano attorno alle mura «nudis pedibus, cinerem portantes in capite», con inni e litanie; i vescovi cardinali gettano acqua benedetta sul muro («aquam ipsam transeuntes per murum … iactare»); il papa recita tre orazioni «super portam que respicit ad sanctum Peregrinum», poi sulla posterula di Castel Sant'Angelo e su quella verso la scuola dei Sassoni. Il giorno 27 giugno non si legge nel testo riconosciuto di questa edizione.
+- Abito del papa: pittura di Leone IV a San Clemente, del suo tempo, guardata su Commons (pianeta gialla ocra, pallio bianco, chierica).
+- Ipotesi: forma della porta (modello `mura-d.js`, dalle misure del muro leonino già qui sopra), numero e posto delle persone, secchielli, colori delle altre pianete, case dietro il muro.

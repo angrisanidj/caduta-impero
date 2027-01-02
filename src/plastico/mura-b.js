@@ -75,12 +75,10 @@ function pinciana(){ var G=nuovo(61,.3);
   ghiera(G,Fr(0,0,1,0),0,6,2,.8,.02,'#efe4ca',13); G.tipo=1; [-1,1].forEach(function(k){ cassa(G,Fr(0,0,1,0),k*2.45-.45,k*2.45+.45,5.6,6,-.2,.22,'#d5c6a5'); }); cassa(G,Fr(0,0,1,0),-4.6,4.6,8.95,9.3,-.2,.2,'#d5c6a5');
   [-3,-1,1,3].forEach(function(u){ finestra(G,Fr(0,0,1,0),u,12,1,1.9); });
   G.tipo=0; cassa(G,O,-4.6,4.6,17,17.3,-3.55,1.15,GHI); merlatura(G,Fr(0,0,.95,0),-4.4,4.4,17.3,{passo:2.2,h:1.4,w:1.35,ala:true,sp:.5,alacol:'#c9a37e'});
-  [-1,1].forEach(function(k){ torreT(G,k*7,.9,3.6,-.4,20,{fin:[13,16.6],corsi:[9],merli:false}); torreMerli(G,k*7,.9,3.6,20.3); });
+  [-1,1].forEach(function(k){ K.torreD(G,k*7,.9,3.6,-.4,19.7,{fin:[13,16.6],corsi:[9],zr:-5.8,mh:1.25,ala:true,alacol:'#c9a37e'}); });
   [-1,1].forEach(function(k){ muro(G,k<0?-80:9.6,k<0?-9.6:80,0,15.5,{fer:9.6,corso:[6.1],ala:true,passo:2.4,mh:1.4}); torreQ(G,k*31,0,15.8,{fin:[11]}); torreQ(G,k*31,-1.6,20.4,{w:6.4,p:3.3,fin:[17]}); });
   return G; }
-/* merli con l'ala anche sulle torri tonde */
-function torreMerli(G,x,cz,r,y){ var m=7, i; for(i=0;i<m;i++){ var q=-PI/2+PI*(i+.5)/m; K.merlo(G,Fr(x+r*sin(q),0,cz+r*cos(q),q),0,y,1.05,{h:1.25,sp:.45,ala:true,alacol:'#c9a37e'}); } }
-coppia('pinciana',pinciana,{cx:0,cz:0,w:42,y:9.6,el:32},{cx:0,cz:0,w:28,y:9,el:32},-.34,[0,0]);
+coppia('pinciana',pinciana,{cx:0,cz:0,w:42,y:10.4,el:32},{cx:0,cz:0,w:28,y:9,el:32},-.34,[0,0]);
 /* ================= la breccia (546) e la toppa (547) ================= */
 var H=15.5, FIUME=false;      // FIUME: il muro di riva non fu mai alzato e non aveva torri (Richmond p. 253; Procopio, Todd p. 44): lo usa «Il cielo, il fiume, la malattia», 791
 function orlo(x){ var a=abs(x+(x<0?.6:0)); return a; }      // il lato sinistro è un poco più largo

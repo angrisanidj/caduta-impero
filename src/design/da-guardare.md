@@ -3016,3 +3016,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - **Che cosa guardare**: le tre epoche di porta Appia (quadri 6 e 7), la breccia di Totila e il rattoppo (9 e 10), l'anfiteatro Castrense e la piramide (3), lo spaccato del muro (5). Sul telefono: i cartellini non devono coprire ciò che indicano.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 365: «Le mura di Roma», torri e benedizione (voce 83)
+
+- **Che cosa guardare**: le torri di porta Appia dall’alto (quadri 6 e 7), porta Pinciana (8), porta Ostiense accanto alla piramide (3); «I papi e le mura» (11), dove cambiano solo le due righe sotto l’immagine; «Una cinta per San Pietro» (13), che finisce con la benedizione dell’852.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

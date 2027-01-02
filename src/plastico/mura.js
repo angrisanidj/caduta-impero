@@ -59,16 +59,33 @@ function torreQ(G,x,zf,h,o){ o=o||{}; var w=o.w||7.6, p=o.p||3.35, t=G.tipo, F=F
 /* torre a fronte tonda: raggio r, centro a z=cz, arco da -a ad a attorno alla fronte */
 function torreT(G,x,cz,r,y0,y1,o){ o=o||{}; var a=o.a||PI/2, n=o.n||36, i, t=G.tipo, c=o.col||scegli(G,MATT);
   function P(q,y,rr){ return [x+rr*sin(q),y,cz+rr*cos(q)]; }
-  function anello(yb,yt,rr,col,tp){ G.tipo=tp; for(var i=0;i<n;i++){ var q=-a+2*a*i/n, w=-a+2*a*(i+1)/n; G.quad(P(q,yb,rr),P(w,yb,rr),P(w,yt,rr),P(q,yt,rr),col); G.quad(P(q,yt,r-.3),P(q,yt,rr),P(w,yt,rr),P(w,yt,r-.3),col); G.quad(P(q,yb,rr),P(q,yb,r-.3),P(w,yb,r-.3),P(w,yb,rr),col); G.tri([x,yt,cz],P(q,yt,r-.3),P(w,yt,r-.3),col); }
-    G.quad(P(-a,yb,rr),P(-a,yt,rr),[x,yt,cz],[x,yb,cz],col).quad(P(a,yt,rr),P(a,yb,rr),[x,yb,cz],[x,yt,cz],col); }
+  var zA=cz+min(0,r*cos(a));      // oltre il mezzo giro il tamburo si chiude sulla corda
+  function anello(yb,yt,rr,col,tp){ G.tipo=tp; for(var i=0;i<n;i++){ var q=-a+2*a*i/n, w=-a+2*a*(i+1)/n; G.quad(P(q,yb,rr),P(w,yb,rr),P(w,yt,rr),P(q,yt,rr),col); G.quad(P(q,yt,r-.3),P(q,yt,rr),P(w,yt,rr),P(w,yt,r-.3),col); G.quad(P(q,yb,rr),P(q,yb,r-.3),P(w,yb,r-.3),P(w,yb,rr),col); G.tri([x,yt,zA],P(q,yt,r-.3),P(w,yt,r-.3),col); }
+    G.quad(P(-a,yb,rr),P(-a,yt,rr),[x,yt,zA],[x,yb,zA],col).quad(P(a,yt,rr),P(a,yb,rr),[x,yb,zA],[x,yt,zA],col); }
   anello(y0,y1,r,c,2);
-  anello(y1-.05,y1+.3,r+.22,o.gronda||GHI,0); if(y0<=0) anello(y0-.1,y0+.5,r+.12,'#9b7a62',0);
+  if(o.gronda!==false) anello(y1-.05,y1+.3,r+.22,o.gronda||GHI,0); if(y0<=0) anello(y0-.1,y0+.5,r+.12,'#9b7a62',0);
   (o.fasce||[]).forEach(function(f){ anello(f[0],f[0]+f[1],r+.1,TRA,1); });
   (o.corsi||[]).forEach(function(v){ anello(v,v+.18,r+.09,G.tono(GHI,.1),0); });
   if(o.merli!==false){ var m=max(3,Math.round(2*a*r/1.9)); for(i=0;i<m;i++){ var q=-a+2*a*(i+.5)/m, p=P(q,0,r); merlo(G,Fr(p[0],0,p[2],q),0,y1+.3,1.05,{h:1,sp:.45}); } }
   (o.fin||[]).forEach(function(v){ var k=o.nf||3, j; for(j=0;j<k;j++){ var q=(j-(k-1)/2)*(o.da||.6), p=P(q,0,r+.01); finestra(G,Fr(p[0],0,p[2],q),0,v,o.fw||.8,o.fh||1.5,{g:.18}); } });
   var RT=dado(Math.round(x*7+y0*3)+77), yv, kk; if(!o.pietra) for(yv=y0+1.2,kk=0;yv<y1-.5;yv+=1.45+RT()*.1,kk++){ if((o.fin||[]).some(function(v){ return yv>v-.35&&yv<v+(o.fh||1.5)+.35; })||(o.corsi||[]).some(function(v){ return Math.abs(v+.09-yv)<.24; })||(o.fasce||[]).some(function(f){ return yv>f[0]-.15&&yv<f[0]+f[1]+.15; })) continue; for(var qa=-a+.12+(kk%2)*.22;qa<a-.08;qa+=1.75/r*(.85+RT()*.3)) if(RT()<.82){ var pb=P(qa,0,r+.004); DT.faccia(G,pb[0],pb[2],qa,0,0)(0,yv,-.045,.13,.13,.10,'#33261f',0); } }
   if(!o.pietra) for(yv=y0+1.9;yv<y1-.4;yv+=1.7+RT()*.4){ if((o.fin||[]).some(function(v){ return yv>v-.3&&yv<v+(o.fh||1.5)+.3; })) continue; for(var qe=-a+.05;qe<a-.1;qe+=.62/r){ if(RT()<.7){ var pe=P(qe+.3/r,0,r+.004); DT.faccia(G,pe[0],pe[2],qe+.3/r,0,0)(0,yv,-.02,.60,.06,.05,G.tono('#c79a76',.10),0); } } }
+  G.tipo=t; }
+/* torre di porta intera: fronte tonda e, dietro, un corpo diritto verso la città alto uguale, col parapetto e i merli tutt'attorno (porta San Sebastiano com'è oggi; fasi 1 e 2 disegnate da Coarelli).
+   zr: fondo verso la città; yb: da dove parte il corpo diritto; lw: mezza larghezza del corpo; porte:[[lato,quota]] sul cammino di ronda; ala: merli col muretto */
+function torreD(G,x,cz,r,y0,y1,o){ var a=o.a||PI/2, lw=o.lw||r, z1=cz+min(0,r*cos(a))+.12, zr=o.zr, yb=o.yb==null?-.4:o.yb, t=G.tipo, c=o.col||scegli(G,MATT), PA=.62, i, k, oo={}; for(k in o) oo[k]=o[k];
+  oo.merli=false; oo.gronda=false; oo.col=c; torreT(G,x,cz,r,y0,y1,oo);
+  var F0=Fr(x,0,z1,0), L=z1-zr; G.tipo=2; cassa(G,F0,-lw,lw,yb,y1,-L,0,c);
+  G.tipo=0; (o.corsi||[]).forEach(function(v){ if(v>yb) cassa(G,F0,-lw-.09,lw+.09,v,v+.18,-L-.09,-.02,G.tono(GHI,.1)); });
+  var PAV='#b08f76', n=36, P=function(q,y,rr){ return [x+rr*sin(q),y,cz+rr*cos(q)]; }; G.tipo=17;      // il piano della terrazza, di cocciopesto
+  for(i=0;i<n;i++){ var q=-a+2*a*i/n, w=-a+2*a*(i+1)/n; G.tri([x,y1+.03,z1-.12],P(q,y1+.03,r-.4),P(w,y1+.03,r-.4),PAV); } cassa(G,F0,-lw+.4,lw-.4,y1,y1+.03,-L+.4,.0,PAV);
+  G.tipo=2; for(i=0;i<n;i++){ var q1=-a+2*a*i/n, w1=-a+2*a*(i+1)/n, yt=y1+PA; G.quad(P(q1,y1,r),P(w1,y1,r),P(w1,yt,r),P(q1,yt,r),c).quad(P(q1,yt,r-.45),P(q1,yt,r),P(w1,yt,r),P(w1,yt,r-.45),c).quad(P(w1,y1,r-.45),P(q1,y1,r-.45),P(q1,yt,r-.45),P(w1,yt,r-.45),c); }
+  cassa(G,F0,-lw,lw,y1,y1+PA,-L,-L+.45,c); [-1,1].forEach(function(s){ cassa(G,F0,s<0?-lw:lw-.45,s<0?-lw+.45:lw,y1,y1+PA,-L+.45,0,c); });
+  if(lw-r*sin(min(a,PI/2))>-.5&&a>PI/2) [-1,1].forEach(function(s){ var e=r*sin(a)-.3; cassa(G,F0,s<0?-lw:e,s<0?-e:lw,y1,y1+PA,-.45,0,c); });      // la spalla fra il corpo e il tamburo
+  var mo={h:o.mh||1.1,sp:.45,ala:o.ala,alacol:o.alacol}, m=max(5,Math.round(2*a*r/1.95)); for(i=0;i<m;i++){ var qm=-a+2*a*(i+.5)/m, pm=P(qm,0,r); merlo(G,Fr(pm[0],0,pm[2],qm),0,y1+PA,1.02,mo); }
+  var ms={h:mo.h,sp:.45,passo:1.95,w:1.02}; merlatura(G,Fr(x,0,zr,PI),-lw,lw,y1+PA,ms); [-1,1].forEach(function(s){ merlatura(G,Fr(x+s*lw,0,(z1+zr)/2,s*PI/2),-L/2+.55,L/2,y1+PA,ms); });
+  (o.porte||[]).forEach(function(p){ finestra(G,Fr(x+p[0]*lw,0,(z1+zr)/2+(p[2]||0),p[0]*PI/2),0,p[1],1.15,2.2,{g:.3}); });
+  [-1,1].forEach(function(s){ DT.segni(G,DT.faccia(G,x+s*lw,(z1+zr)/2,s*PI/2,0,0),-L/2+.2,L/2-.2,max(.5,yb+.5),y1-.3,{seme:Math.round(x*3+y1)+120+s,rappezzi:1.4,libero:function(u,v){ return !(o.porte||[]).some(function(p){ return p[0]===s&&v>p[1]-.5&&v<p[1]+2.9&&Math.abs(u-(-s*(p[2]||0)))<1.3; }); }}); });
   G.tipo=t; }
 /* muro con fornici passanti: x0..x1, faccia a zf, profondità sp */
 function fronte(G,x0,x1,zf,y0,y1,vani,sp,col,tipo){ var t=G.tipo; G.tipo=tipo; G.pannello([x0,zf],[x1,zf],y0,y1,vani.map(function(v){ return {u:v.x-x0,w:v.w,b:v.b==null?-y0+.02:v.b,h:v.h,arco:v.arco!==false}; }),sp,[0,-1],col); G.tipo=t; }
@@ -93,7 +110,7 @@ function campi(G,x0,x1,z0,z1,seme,evita){ DT.poderi(G,x0,x1,z0,z1,seme,function(
 /* ---- chiusura di una scena ---- */
 function fine(G,vista,L,A,yaw,piv){ var m=G.maglia(PL.materia()), g=new T.Group(); g.add(m); if(yaw){ var p=piv||[0,0]; m.position.set(-p[0],0,-p[1]); var h=new T.Group(); h.add(m); h.rotation.y=yaw; h.position.set(p[0],0,p[1]); g.add(h); } return {gruppo:g,vista:vista,opzioni:{},L:L,A:A}; }
 function coppia(nome,costr,vo,vv,yaw,piv){ function con(v,r){ PL.campo={v:v,r:r,yaw:yaw,piv:piv}; var G=costr(); PL.campo=null; return G; } Q[nome]=function(){ return fine(con(vo,900/1350),vo,1350,900,yaw,piv); }; Q[nome+'_v']=function(){ return fine(con(vv,1100/900),vv,900,1100,yaw,piv); }; }
-PL.muraKit={fine:fine,Q:Q,S:S,dado:dado,MATT:MATT,NUC:NUC,GHI:GHI,TRA:TRA,MAR:MAR,BUIO:BUIO,LEGNO:LEGNO,TEG:TEG,scegli:scegli,nuovo:nuovo,Fr:Fr,prisma:prisma,cassa:cassa,ghiera:ghiera,finestra:finestra,feritoia:feritoia,merlo:merlo,merlatura:merlatura,muro:muro,torreQ:torreQ,torreT:torreT,fronte:fronte,suolo:suolo,strada:strada,ciuffo:ciuffo,sasso:sasso,cespuglio:cespuglio,pino:pino,cipresso:cipresso,casa:casa,campi:campi,verde:verde,coppia:coppia};
+PL.muraKit={fine:fine,Q:Q,S:S,dado:dado,MATT:MATT,NUC:NUC,GHI:GHI,TRA:TRA,MAR:MAR,BUIO:BUIO,LEGNO:LEGNO,TEG:TEG,scegli:scegli,nuovo:nuovo,Fr:Fr,prisma:prisma,cassa:cassa,ghiera:ghiera,finestra:finestra,feritoia:feritoia,merlo:merlo,merlatura:merlatura,muro:muro,torreQ:torreQ,torreT:torreT,torreD:torreD,fronte:fronte,suolo:suolo,strada:strada,ciuffo:ciuffo,sasso:sasso,cespuglio:cespuglio,pino:pino,cipresso:cipresso,casa:casa,campi:campi,verde:verde,coppia:coppia};
 /* ================= porta Appia ================= */
 function sfondoAppia(G){
   suolo(G,{X:150,z0:-170,z1:80,col:function(x,z){ if(z>3&&z<9&&Math.abs(x)<22) return '#bfa57d'; if(z<-3&&z>-22&&Math.abs(x)<60) return '#c0a880'; return null; }});
@@ -119,7 +136,7 @@ function appia0(){ var G=nuovo(41); sfondoAppia(G); latiAppia(G,false); var F=Fr
   G.tipo=1; cassa(G,F,-9,9,9.05,9.4,-.2,.25,'#d5c6a5'); G.tipo=0; cassa(G,F,-9.1,9.1,13,13.35,-4.7,.18,GHI);
   [-5.2,-2.6,0,2.6,5.2].forEach(function(u){ finestra(G,F,u,10.2,1,1.9); });
   merlatura(G,F,-7,7,13.35,{passo:2});
-  [-1,1].forEach(function(k){ torreT(G,k*10.4,.4,4,-.4,15,{fin:[10.5],corsi:[6.1,9.2],nf:3}); G.tipo=2; G.scatola(k*11.5,-.4,-1.6,5,14.6,4,0,'#a9765a'); });
+  [-1,1].forEach(function(k){ torreD(G,k*10.4,.4,4,-.4,15,{fin:[10.5],corsi:[6.1,9.2,14.9],nf:3,zr:-5.6}); });
   return G; }
 function appiaOn(G,piu){ var F=Fr(0,0,1.0,0), h=17.6, M=10;      // la cortina non sale nel 442: il piano in più va alle torri (due file di sette finestre, Platner e Ashby)
   var v=[{x:0,w:4.2,h:8.2}];
@@ -133,16 +150,16 @@ function appiaOn(G,piu){ var F=Fr(0,0,1.0,0), h=17.6, M=10;      // la cortina n
     G.tipo=1; cassa(G,Fb,-4.2,4.2,-.4,M,-8.4,0,MAR);
     cassa(G,Fb,-4.45,4.45,-.4,.7,-8.5,.25,'#d7cdb6'); cassa(G,Fb,-4.45,4.45,M,M+.5,-8.6,.28,'#e6ddc8');
     G.tipo=0; [-2.1,2.1].forEach(function(u){ var i, p=[]; for(i=0;i<18;i++) p.push([u+.85*cos(i*PI/9),6.4+.85*sin(i*PI/9)]); prisma(G,Fb,p,-.1,.12,'#ddd3bc'); p=[]; for(i=0;i<14;i++) p.push([u+.42*cos(i*PI/7),6.4+.42*sin(i*PI/7)]); prisma(G,Fb,p,-.1,.26,'#cfc3a8'); });
-    var top=piu?28:24;
+    var top=piu?26.25:22.25;      // col parapetto e i merli le torri arrivano a 28 metri (Platner e Ashby), prima del 442 a 24 (Todd)
     G.tipo=2; cassa(G,Fb,-4.1,4.1,M+.5,16.6,-8.2,-.2,'#b17d65'); G.tipo=0; cassa(G,Fb,-4.3,4.3,16.6,16.95,-8.4,0,GHI);
-    [-2.2,0,2.2].forEach(function(u){ finestra(G,Fr(x,0,4.4,0),u,12,.95,2.1,{g:.2}); });
-    torreT(G,x,1.6,4.15,16.9,top,{a:2.2,n:48,fin:piu?[18.2,23]:[17.9,21.2],nf:5,da:.46,fw:.75,fh:1.6,corsi:[20.3],fasce:piu?[[21.2,.65],[25.6,.65]]:null});
-    if(piu){ G.tipo=1; cassa(G,Fb,-4.22,4.22,13.8,14.45,-8.3,-.1,TRA); }
+    var Fm=Fr(x,0,4.4,0); [-1.35,1.35].forEach(function(u){ finestra(G,Fm,u,14.05,.95,1.9,{g:.2}); }); feritoia(G,Fm,.3,11.4,1.3);      // due finestre sotto la cornice e una feritoia, come nella torre ovest di oggi
+    torreD(G,x,-.25,3.8,16.9,top,{a:1.95,n:48,lw:3.95,zr:-8.2,yb:-.4,fin:piu?[17.75,23.35]:[17.75,20.1],nf:5,da:.55,fw:.85,fh:1.65,porte:[[-k,18.05,1.6],[k,15.95,1.6]]});
+    if(piu){ G.tipo=1; var RB=dado(300+k); [[13.25,.3],[14.3,.5],[15.35,.45]].forEach(function(b){ [[Fm,-4.1,4.1],[Fr(x-4.1,0,.4,-PI/2),-4,4],[Fr(x+4.1,0,.4,PI/2),-4,4]].forEach(function(f,nf){ for(var u=f[1];u<f[2]-.05;){ var l=min(f[2]-u,.9+RB()*1.1); if(f[2]-u-l<.4) l=f[2]-u; if(!(nf===0&&b[0]>14&&Math.abs(Math.abs(u+l/2)-1.35)<l/2+.62)&&RB()>.07) cassa(G,f[0],u+.02,u+l-.02,b[0],b[0]+b[1],-.2,.05,G.tono(TRA,.1)); u+=l; } }); }); }      // le fasce di travertino del 442 stanno sul corpo quadrato, come si vede nella torre ovest
   });
   if(piu){ G.tipo=1; cassa(G,F,-7,7,16.7,17.35,-.3,.22,TRA); }
 }
-coppia('appia0',appia0,{cx:0,cz:0,w:56,y:12.3,el:21},{cx:0,cz:0,w:40,y:14,el:21},.2);
-coppia('appia1',function(){ var G=nuovo(41); sfondoAppia(G); latiAppia(G,MURO_ALTO_APPIA); appiaOn(G,false); return G; },{cx:0,cz:0,w:56,y:12.3,el:21},{cx:0,cz:0,w:40,y:14,el:21},.2);
-coppia('appia2',function(){ var G=nuovo(41); sfondoAppia(G); latiAppia(G,MURO_ALTO_APPIA,true); appiaOn(G,true); return G; },{cx:0,cz:0,w:56,y:12.3,el:21},{cx:0,cz:0,w:40,y:14,el:21},.2);
+coppia('appia0',appia0,{cx:0,cz:0,w:56,y:13,el:21},{cx:0,cz:0,w:40,y:14,el:21},.2);
+coppia('appia1',function(){ var G=nuovo(41); sfondoAppia(G); latiAppia(G,MURO_ALTO_APPIA); appiaOn(G,false); return G; },{cx:0,cz:0,w:56,y:13,el:21},{cx:0,cz:0,w:40,y:14,el:21},.2);
+coppia('appia2',function(){ var G=nuovo(41); sfondoAppia(G); latiAppia(G,MURO_ALTO_APPIA,true); appiaOn(G,true); return G; },{cx:0,cz:0,w:56,y:13,el:21},{cx:0,cz:0,w:40,y:14,el:21},.2);
 PL.opere=PL.opere||{}; PL.opere.mura={quadri:Q};
 })();

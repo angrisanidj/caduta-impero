@@ -77,7 +77,7 @@ function cestio(){ var G=nuovo(93,.55), GX=47;
   var v=[{x:GX-2.9,w:3.6,h:7},{x:GX+2.9,w:3.6,h:7}], F=Fr(0,0,2.4,0);
   fronte(G,GX-7,GX+7,2.4,-.4,8.8,v,4.4,TRA,1); fronte(G,GX-7,GX+7,2.36,8.8,12.6,[],4.3,MATT[0],2);
   v.forEach(function(q){ ghiera(G,F,q.x,7-1.8,1.8,.7,.02,'#e9ddc2',13); }); G.tipo=0; cassa(G,F,GX-7,GX+7,12.6,12.95,-4.5,.16,GHI); [-4,-1.35,1.35,4].forEach(function(u){ finestra(G,F,GX+u,9.7,1,1.8); }); merlatura(G,F,GX-5,GX+5,12.95,{passo:2});
-  [-1,1].forEach(function(k){ torreT(G,GX+k*9,1.8,3.8,-.4,14.6,{fin:[10.2],corsi:[6.1,8.8],nf:3}); });
+  [-1,1].forEach(function(k){ K.torreD(G,GX+k*9,1.8,3.8,-.4,14.6,{fin:[10.2],corsi:[6.1,8.8,14.5],nf:3,zr:-4.4}); });
   strada(G,GX,4.1,-120,-10,0); strada(G,GX,9.6,-10,12,0); strada(G,GX,4.1,12,100,0);
   var R=PL.dado(94), i;
   for(i=0;i<34;i++){ var x=(R()-.5)*240, z=-(28+R()*110); if(abs(x-GX)<9) continue; casa(G,x,0,z,6+R()*8,5+R()*4,3.6+R()*3,(R()-.5)*.5); }
