@@ -225,4 +225,7 @@ function leonine(campo){ PL.campo=campo||null; var G=nuovo(95,1), R, i, j;
   PL.quota=q0; PL.campo=null; return G; }
 Q.leonine=function(){ var v={cx:32,cz:0,w:1720,y:0,el:42,D:6000}; return K.fine(leonine({v:v,r:900/1350,yaw:-.2,piv:[0,0]}),v,1350,900,-.2,[0,0]); };
 Q.leonine_v=function(){ var v={cx:0,cz:0,w:1150,y:0,el:52,D:6000}; return K.fine(leonine({v:v,r:1100/900,yaw:-1.12,piv:[0,0]}),v,900,1100,-1.12,[0,0]); };
+Q.leonine_q=function(){ var v={cx:65,cz:-62,w:1355,y:0,el:42,D:6000}; return K.fine(leonine({v:v,r:976/1350,yaw:-.82,piv:[0,0]}),v,1350,976,-.82,[0,0]); };      // telefono in piedi, riquadro largo: la cinta in diagonale, intera
+Q.porte_q=function(){ var v={cx:412,cz:208,w:855,y:0,el:42,D:6000}; return K.fine(leonine({v:v,r:976/1350,yaw:-.82,piv:[0,0]}),v,1350,976,-.82,[0,0]); };      // telefono in piedi, riquadro largo: le tre aperture da vicino
+Q.leonina_q=function(){ var v={cx:69,cz:-28,w:1174,y:0,el:46,D:6000}; return K.fine(leonine({v:v,r:.95,yaw:-1.00,piv:[0,0]}),v,1200,1140,-1.00,[0,0]); };      // quasi quadrata: «Il trionfo del Cristianesimo» sul telefono
 })();

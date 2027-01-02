@@ -160,7 +160,7 @@ Q.f801=function(){ var G=new S(), R=dado(801), i, k, s, P=new PL.Penna(G,M0(),6)
   /* la sera del 30 aprile: siamo nella navata, di tre quarti. In fondo il muro alto con le finestre, davanti la fila di colonne piu' vicina senza il muro che le sta sopra (tolto per vedere dentro, come in un plastico) */
   muroC(G,-38,38,-17,15.5,1.4,(function(){ var v=[]; for(i=0;i<12;i++) v.push({u:(i+.5)*6.33,w:2,b:6,h:6,arco:true}); return v; })(),null,'#cdbfa5',1);
   G.tipo=1; G.pannello([-38,-7.6],[38,-7.6],11.5,24.4,(function(){ var v=[]; for(i=0;i<14;i++) v.push({u:(i+.5)*5.43,w:2.1,b:4.4,h:5.6,arco:true}); return v; })(),1.2,[0,1],'#dccfb2',null); G.tipo=0;
-  G.tipo=1; for(i=0;i<15;i++){ var x=-38+i*5.43; G.cilindro(x,.5,-7,.92,.6,'#d8ceb6',14,.92); G.cilindro(x,1.1,-7,.66,8.2,'#e8e0cf',14,.56); G.cilindro(x,9.3,-7,.6,1.3,'#d6c79f',12,.98); if(i<12){ G.cilindro(x,.5,8.6,.92,.6,'#d8ceb6',14,.92); if(i>1) G.cilindro(x,1.1,8.6,.66,i===4?4.6:8.2,'#e8e0cf',14,.56); if(i>4) G.cilindro(x,9.3,8.6,.6,1.3,'#d6c79f',12,.98); } } G.scatola(0,10.6,-7,76,.9,1.5,0,'#e2d6bb'); G.tipo=0;
+  G.tipo=1; for(i=0;i<15;i++){ var x=-38+i*5.43, dt=PL.det; if(!dt){ G.cilindro(x,.5,-7,.92,.6,'#d8ceb6',14,.92); G.cilindro(x,1.1,-7,.66,8.2,'#e8e0cf',14,.56); G.cilindro(x,9.3,-7,.6,1.3,'#d6c79f',12,.98); } else dt.colonna(G,x,.5,-7,10.1,.66,'#e4dccb'); if(i<12){ if(!dt){ G.cilindro(x,.5,8.6,.92,.6,'#d8ceb6',14,.92); if(i>1) G.cilindro(x,1.1,8.6,.66,i===4?4.6:8.2,'#e8e0cf',14,.56); if(i>4) G.cilindro(x,9.3,8.6,.6,1.3,'#d6c79f',12,.98); } else dt.colonna(G,x,.5,8.6,10.1,.66,'#e4dccb',i>4?{}:{rotta:[1.2,.9,8.6,8.2,5.1][i]}); } } G.scatola(0,10.6,-7,76,.9,1.5,0,'#e2d6bb'); G.tipo=0;
   /* il tetto: in fondo a destra le capriate sono ancora su, con le tegole; il resto e' caduto nella navata */
   function capriata(x,intera){ var y=24.4, c=LEG[(x|0)&1]; P.arto(V(x,y,-8),V(x,y,intera?9:-1.5),.34,.34,c,true); P.arto(V(x,y+.2,-8.6),V(x,y+5,.6),.3,.3,c,true); if(intera){ P.arto(V(x,y+.2,9.6),V(x,y+5,.6),.3,.3,c,true); P.arto(V(x,y,.6),V(x,y+4.8,.6),.24,.24,c,true); } }
   for(i=0;i<8;i++) capriata(8+i*4,i>0); G.tipo=6; for(k=0;k<6;k++) G.scatola(25,24.9+k*.86,-8+k*1.6,34-k*1.5,.24,.3,0,'#8a6a42'); G.tipo=0;
@@ -169,7 +169,7 @@ Q.f801=function(){ var G=new S(), R=dado(801), i, k, s, P=new PL.Penna(G,M0(),6)
   [[-24,1],[-12,-1.5],[0,1.6],[10,0]].forEach(function(q,h){ for(i=0;i<9;i++){ var a=-.5+R()*1.6, L=5+R()*5, x0=q[0]+(R()-.5)*7, z0=q[1]+(R()-.5)*7, y0=.7+R()*1.2, su=R()*3.4; P.arto(V(x0-Math.cos(a)*L/2,y0,z0-Math.sin(a)*L/2),V(x0+Math.cos(a)*L/2,y0+su,z0+Math.sin(a)*L/2),.26,.22,LEG[i%3],true); } });
   P.arto(V(-17,.6,2),V(-20,13.5,-6.2),.32,.3,LEG[1],true); P.arto(V(4,.6,3),V(1,17,-6.4),.32,.3,LEG[0],true); P.arto(V(6,.6,5),V(9,23.4,-5),.3,.28,LEG[2],true);
   G.tipo=0; for(i=0;i<520;i++){ var q=[-24,-12,0,10][i%4], r=Math.pow(R(),.6)*8, a2=R()*2*PI; G.scatola(q+Math.cos(a2)*r,.5+Math.max(0,1.5-r*.25)*R(),Math.sin(a2)*r*.75,.8,.1,.55,R()*3,G.tono(TEG,.2)); }
-  for(i=0;i<5;i++) uo(G,POP[i],[-30,-28.4,-6.5,16.5,18.4][i],.5,[4.5,6,6.6,4.4,5.6][i],[.2,.5,2.4,PI*.9,PI*1.1][i],['corre','corre2','fermo','fermo','fermo'][i],{alto:2.6,fine:10});
+  for(i=0;i<5;i++) uo(G,POP[i],[-30,-28.4,-6.5,16.5,18.4][i],.5,[4.5,6,6.6,4.4,5.6][i],[.2,.5,2.4,PI*.9,PI*1.1][i],['corre','corre2','fermo','fermo','fermo'][i],{alto:window.GENTE_VERA?1.72:2.6,fine:10});
   return esci(G,{cx:0,cz:0,w:58,el:18,y:14.5},{raggio:52,nb:.06,rot:.5,fuoco:[3,0],sole:[-.75,.42,.55],csole:[3,2.1,1.25]}); };
 /* ---------- 844: la posterula di Sant'Agata, all'alba ---------- */
 Q.f844=function(){ var G=new S(), R=dado(844), i; piano(G,-90,90,-14,70,0,'#7f8a55',3); G.tipo=3; for(i=0;i<80;i++) G.scatola(-70+R()*140,.02,-6+R()*60,2.4,.1,1.6,R()*3,G.tono('#8c9560',.2)); G.tipo=0;
@@ -178,6 +178,7 @@ Q.f844=function(){ var G=new S(), R=dado(844), i; piano(G,-90,90,-14,70,0,'#7f8a
   acqua(G,.7,-90,90,-11.6,70,'#6d8a8e','#a9bcae',.2);
   /* alberi: alcuni in piedi, mezzi sommersi; altri sradicati, coricati col groviglio delle radici */
   function albero(x,z,h){ G.tipo=6; G.cilindro(x,0,z,h*.045,h*.5,'#6b4e30',6,h*.03); G.tipo=3; var Pn=new PL.Penna(G,M0(),8); [[0,.62],[.28,.75],[-.3,.7],[.1,.9]].forEach(function(q,k){ Pn.ell(V(x+q[0]*h*.4,h*(.4+q[1]*.5),z+(k%2?.1:-.1)*h),[h*.3,h*.2,h*.28],['#6f8440','#7d9148','#5f7537'][k%3]); }); }
+  if(PL.det) albero=function(x,z,h){ PL.det.albero(G,x,0,z,h*1.15,'leccio'); };
   [[-17,6,6],[-9,12,5.4],[14,7,6],[20,15,5.6],[-21,14,5]].forEach(function(q){ albero(q[0],q[1],q[2]); });
   [[-6,3,.5,6],[8,9,-.3,5.5],[-2,18,1.1,5],[11,20,.2,5],[-14,22,-.6,5.5]].forEach(function(q,k){ var c=V(q[0],1.1,q[1]), d=V(Math.cos(q[2]),.12,Math.sin(q[2])), Pn=new PL.Penna(G,M0(),8); G.tipo=0; Pn.arto(c,c.clone().addScaledVector(d,q[3]),.34,.15,'#6b4e30',true); for(var j=0;j<6;j++) Pn.arto(c,c.clone().add(V((R()-.5)*1.6,.4+R()*1.3,(R()-.5)*1.6)),.12,.04,'#5a3e26',true); Pn.ell(c.clone().addScaledVector(d,q[3]*.9),[1.1,.7,1.1],'#6f8440'); });
   for(i=0;i<5;i++) uo(G,POP[i],-4+i*1.5,.02,-9.4+(i%2)*.6,PI*.5,'fermo',{alto:1.7,fine:9});
@@ -187,7 +188,7 @@ Q.angelo=function(){ var G=new S(), i, R=dado(1260);
   /* il tamburo visto dal basso: blocchi, cornice, secondo ordine; il tumulo e la base della statua */
   G.tipo=1; G.cilindro(0,-40,0,34,32,'#cdbfa2',56,34); G.cilindro(0,-8,0,34.6,1.6,'#e0d6bd',56,34.6); G.cilindro(0,-6.4,0,31,2.8,'#c3b698',56,31); G.cilindro(0,-3.6,0,28.4,1.4,'#e0d6bd',56,28.4);
   G.tipo=3; G.cilindro(0,-2.2,0,27.5,2.2,'#6f7a4a',56,19); G.cilindro(0,0,0,15,2.1,'#6f7a4a',56,6.4); G.tipo=1; G.cilindro(0,2.1,0,6.4,3.4,'#d2c7ac',24,5.6); G.cilindro(0,5.5,0,4.2,.8,'#e0d6bd',24,3.8);
-  for(i=0;i<9;i++){ var a=i*2*PI/9+.3; PL.uomo(G,{x:Math.cos(a)*34.9,y:-6.4,z:Math.sin(a)*34.9,ry:-a,alto:3.4,posa:'fermo',veste:'#d8cfb8',fine:6}); }
+  for(i=0;i<9;i++){ var a=i*2*PI/9+.3; PL.uomo(G,{x:Math.cos(a)*33,y:-6.4,z:Math.sin(a)*33,ry:-a,alto:3.4,posa:'fermo',veste:'#d8cfb8',fine:6}); }
   var MA=new THREE.Matrix4().makeTranslation(0,6.3,0).multiply(new THREE.Matrix4().makeRotationY(-PI/2)).multiply(new THREE.Matrix4().makeScale(2.1,2.1,2.1)), A=new PL.Penna(G,MA,14), P=V; G.tipo=0;
   /* il corpo: la statuina di sempre, con la veste lunga; la destra cala la spada verso il fodero che pende all'anca sinistra */
   var U=PL.uomo(G,{x:0,y:6.3,z:0,ry:-PI/2,alto:6.9,posa:'parla',veste:'#ece0c8',lunga:true,orlo:'#c9a24a',cintura:'#c9a24a',manto:'#d8c7a4',capelli:'#8a5f32',lunghi:true,pelle:'#e2bd98',spada:[.12,-.72,-.62],ritocca:{Bd:[34,26,74],Bs:[-6,20,52]},fine:14}), B=new PL.Penna(G,U.M,14);

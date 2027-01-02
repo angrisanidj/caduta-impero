@@ -3021,3 +3021,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - **Che cosa guardare**: le torri di porta Appia dall’alto (quadri 6 e 7), porta Pinciana (8), porta Ostiense accanto alla piramide (3); «I papi e le mura» (11), dove cambiano solo le due righe sotto l’immagine; «Una cinta per San Pietro» (13), che finisce con la benedizione dell’852.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 366: Costantinopoli, Cristianesimo e «Il cielo, il fiume, la malattia» in Blender (voce 84)
+
+- **Che cosa guardare**: in «Il trionfo del Cristianesimo» il 312 (prima gli scudi, poi la croce di luce), il 313, San Pietro in cantiere (330) e il confronto finale 303-852; in «Il cielo, il fiume, la malattia» Basilio nel Colosseo (508), i bubboni (542), i sette gruppi del 590, l’angelo sul mausoleo; in «Costantinopoli» Santa Sofia tagliata a metà, l’assedio del 626, il fuoco greco del 717.
+- **«Le mura di Roma» sul telefono**: l’ultimo quadro, con la cinta di Leone IV più grande e tutta dentro.
+- **Sul telefono**: che nessun cartellino ne copra un altro, anche coricato.
+- **NON PROVATI**: telefono vero, Safari, Firefox.

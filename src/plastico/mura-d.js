@@ -27,4 +27,5 @@ function benedizione(){ var G=K.nuovo(121,.3), R, i, W=3.6, HV=4.6;
   tufi(G,Fr(-11.2,0,2.6,0),-3.3,3.3); [-1,1].forEach(function(k){ tufi(G,Fr(-11.2+k*3.3,0,1.3,k*PI/2),-1.25,1.25); });
   return G; }
 K.coppia('benedizione',benedizione,{cx:-1.6,cz:1.5,w:24.5,y:4.5,el:17},{cx:-.4,cz:1.5,w:14.5,y:4.5,el:17},-.34,[0,0]);
+K.Q.benedizione_q=function(){ var v={cx:-1.0,cz:1.5,w:19.5,y:4.6,el:17}; PL.campo={v:v,r:976/1350,yaw:-.34,piv:[0,0]}; var G=benedizione(); PL.campo=null; return K.fine(G,v,1350,976,-.34,[0,0]); };      // telefono in piedi, riquadro largo: più vicina
 })();

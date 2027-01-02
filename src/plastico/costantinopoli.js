@@ -290,7 +290,7 @@ function foroCost(v){ var G=new S(), k, Rr=dado(51); G.tipo=3; G.scatola(0,-3,0,
   var r=esci(G,{cx:0,cz:v?-4:0,w:v?100:150,el:27,y:v?17:14,D:900},{raggio:140,nb:.04,sole:[-.55,.6,.58],csole:[1.25,1.02,.8],isole:1.2,icielo:.95,amb:.24,espo:1.05,ombra:4096}); r.L=v?810:1500; r.A=v?1080:1000; return r; }
 Q.foro=function(){ return foroCost(false); }; Q.foro_v=function(){ return foroCost(true); };
 /* ---- fiamme e fumo ---- */
-function fiamma(G,x,y,z,k,fumo){ var tp=G.tipo; G.tipo=0; [['#ff8a1c',1,.55,[3,1.5,.35]],['#ffd04a',.7,.38,[3,2.5,.8]],['#ff6a14',.5,.7,[2.6,1,.2]]].forEach(function(q,i){ G.cilindro(x+(i-1)*.5*k,y,z+(i%2?.3:-.3)*k,.9*k*q[2],5.5*k*q[1]+i*.6*k,q[3],7,.05*k); });
+function fiamma(G,x,y,z,k,fumo){ if(PL.det){ PL.FUOCHI=PL.FUOCHI||[]; if(fumo) PL.FUOCHI.push(['s',x,y+3*k,z,k*fumo*2.6]); PL.FUOCHI.push(['f',x,y,z,5.2*k]); return; } var tp=G.tipo; G.tipo=0; [['#ff8a1c',1,.55,[3,1.5,.35]],['#ffd04a',.7,.38,[3,2.5,.8]],['#ff6a14',.5,.7,[2.6,1,.2]]].forEach(function(q,i){ G.cilindro(x+(i-1)*.5*k,y,z+(i%2?.3:-.3)*k,.9*k*q[2],5.5*k*q[1]+i*.6*k,q[3],7,.05*k); });
   if(fumo){ var n=fumo, yy=y+5*k; for(var j=0;j<n;j++){ var r=(1.2+j*.7)*k, g=.5-.22*j/n; G.cilindro(x+j*1.6*k,yy,z-j*.3*k,r,5*k,[g,g*.98,g*.95],9,r*1.25); yy+=4.6*k; } } G.tipo=tp; }
 /* ---- 7. Nika: l'ippodromo dall'alto, la folla nelle gradinate (blu e verdi), il fuoco dietro; due gruppi di soldati entrano (Procopio, Guerre I 24, senza sangue) ---- */
 function nika(v){ var G=new S(), R=dado(61), r=62, half=95, X1=110, k, t;
@@ -364,7 +364,7 @@ Q.f750=function(){ window.KSOFIA=5; return citta({grande:true,fuori:true,anno:75
 
 /* ---- extra delle vedute ---- */
 function sfera(G,x,y,z,r,col){ G.geo(new T.SphereGeometry(1,10,7),new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeScale(r,r*.8,r)),col); }
-function rogo(G,x,y,z,r,fumo){ var tp=G.tipo; G.tipo=0; [['#ff7a14',1.25,2.2,[3.6,1.3,.25],0,0],['#ffb62e',.8,1.8,[3.8,2.6,.6],.6,.45],['#ff5a0c',.75,1.5,[3.2,.9,.12],-.6,-.4]].forEach(function(q){ G.cilindro(x+q[4]*r,y,z+q[5]*r,r*q[1],r*q[2],q[3],9,r*q[1]*.08); });
+function rogo(G,x,y,z,r,fumo){ if(PL.det){ PL.FUOCHI=PL.FUOCHI||[]; PL.FUOCHI.push(['s',x,y+r*.8,z,r*4.6]); PL.FUOCHI.push(['f',x,y,z,r*1.7]); return; } var tp=G.tipo; G.tipo=0; [['#ff7a14',1.25,2.2,[3.6,1.3,.25],0,0],['#ffb62e',.8,1.8,[3.8,2.6,.6],.6,.45],['#ff5a0c',.75,1.5,[3.2,.9,.12],-.6,-.4]].forEach(function(q){ G.cilindro(x+q[4]*r,y,z+q[5]*r,r*q[1],r*q[2],q[3],9,r*q[1]*.08); });
   var n=fumo||4, j; for(j=0;j<n;j++){ var t=j/n, g=.11+.12*t; sfera(G,x+r*(1.3+j*1.1),y+r*(1.7+j*.55),z-r*(.5+j*.4),r*(.65+j*.35),[g*1.05,g*.95,g*.85]); } G.tipo=tp; }
 function fuochi532(G){ var pp=[[30,-5,46,5],[-90,60,30,4],[-20,-120,32,4],[120,90,28,4],[-150,-40,24,3],[60,-150,24,3]]; pp.forEach(function(q){ rogo(G,q[0],Y(q[0],q[1])+14,q[1],q[2],q[3]); });
   var ci=P_IPPO; rogo(G,ci[0]+70,Y(ci[0],ci[1])+14,ci[1]-40,28,4); rogo(G,ci[0]-90,Y(ci[0],ci[1])+14,ci[1]+50,24,3); }
@@ -377,8 +377,8 @@ function peste542(G){ var R=dado(42), k; G.tipo=3; for(k=0;k<16;k++){ var t=k/16
   [[-760,-1960],[-520,-1790],[-330,-1860],[-640,-2080]].forEach(function(q){ torre(G,q[0],q[1],0,24,52,'#cdbb94',null); G.tipo=0; G.scatola(q[0],Y(q[0],q[1])+50,q[1],24,2,24,0,'#4a3a2a'); }); G.tipo=0; }
 function accampamentiNeve(G){ var k; for(k=0;k<7;k++){ var z=-2300+k*430, x=muroX(z)-480+(k%2)*140; accampamento(G,[x,z],6,[330,300],'#f0f2f4','#2f7a4a'); } }
 /* ================= LA VEDUTA FISSA (23 dicembre 2026, sera): una camera sola per tutti i quadri ================= */
-var VC={cx:-60,cz:-10,w:1300,el:37,y:0,D:6000}, LUCEC={sole:[-.5,.5,.6]};
-var VCV={cx:-60,cz:0,w:900,el:38,y:0,D:6000};
+var VC={cx:-190,cz:-30,w:1600,el:37,y:0,D:6000}, LUCEC={sole:[-.5,.5,.6]};
+var VCV={cx:-290,cz:0,w:1080,el:38,y:0,D:6000};      /* 30 dicembre 2026: un po' piu' larga, perche' ci stia anche il foro di Costantino */
 function veduta(S,v){ window.KSOFIA=3.6; var ex=window.VCAM_X; if(ex) VC=ex; var r=citta(Object.assign({grande:true,vista:v?VCV:VC,luce:LUCEC,seme:6,ippo:true},S)); if(v){ r.L=810; r.A=1080; } return r; }
 var CORE={fine:true,x0:-1500,x1:1300,z0:-1200,z1:1100,mare:true,palazzo:true,ippo:true,barche:30,alberi:50};
 var STATO={
@@ -395,4 +395,5 @@ var STATO={
 Object.keys(STATO).forEach(function(k){ STATO[k]=Object.assign({},CORE,STATO[k]); });
 Object.keys(STATO).forEach(function(k){ Q[k]=function(){ return veduta(STATO[k]); }; Q[k+'_v']=function(){ return veduta(STATO[k],true); }; });
 PL.opere.costantinopoli={quadri:Q};
+PL.kos={LL:LL,vtx:vtx,mix:mix,lin:lin,scala:scala,cl:cl,sulpoli:sulpoli,spicchio:spicchio,arcoForo:arcoForo,AZ:AZ,P:{MILION:P_MILION,COST:P_COST,TEO:P_TEO,IPPO:P_IPPO,SERP:P_SERP,OBEL:P_OBEL,IRENE:P_IRENE,BUC:P_BUC},ASSE:ASSE_IPPO,TEGOLE:TEGOLE,CAP2:CAP2,sofiaFuori:sofiaFuori};
 })();
