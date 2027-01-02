@@ -3006,3 +3006,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - **Che cosa guardare**: il primo quadro, con le quattro scene una dopo l'altra (campi, tasse, paga, colonna in marcia); poi la fascia sotto la carta: la cassa che si svuota e i soldati che se ne vanno camminando quando manca la paga.
 - **NON PROVATI**: telefono vero, Safari, Firefox.
+
+## Scheda 363. «Senza soldi non c'è esercito»: la carta e il finale (voce 81)
+
+- Dal secondo quadro in poi, sul telefono: i colori delle province sfumano l'uno nell'altro, senza scatti? Il filo chiaro attorno alle terre che cambiano aiuta o disturba? La legenda in basso si legge e non copre niente che serva?
+- Ultimo quadro: la cassa d'Occidente si svuota, poi compare la frase di Valentiniano III, poi i dubbi con la cassa piena d'Oriente. C'è il tempo di leggere la frase?

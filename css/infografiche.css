@@ -2740,9 +2740,7 @@ g.off{display:none}
 .ig-pv-pop-c.vis{opacity:1}
 /* ---------- unione del 23 dicembre 2026: Senza soldi e Acquedotti */
 /* ---------- «Senza soldi non c'è esercito», rifatta il 23 dicembre 2026 (classi ig-te-) ---------- */
-.ig-terre .ig-fin-reg{fill-opacity:.86;transition:fill .8s steps(7),fill-opacity .6s steps(5)}
 .ig-terre .ig-fin-orlo{stroke-opacity:.55;transition:stroke .8s steps(7)}
-.ig-terre .ig-fin-reg.ig-te-ora{stroke:#FFFDF4;stroke-width:2.6px;vector-effect:non-scaling-stroke;fill-opacity:1}
 .ig-te-leg{opacity:1;overflow:visible}
 .ig-te-anno{font-family:var(--cap);font-weight:700;fill:#7A1F2B;font-variant-numeric:tabular-nums}
 .ig-te-tit{font-family:var(--serif);font-style:italic;font-size:16px;fill:#4A4038}
@@ -3142,6 +3140,8 @@ g.off{display:none}
 /* Senza soldi, quadro finale (24 dicembre 2026) */
 .ig-tr-foglio{fill:#FBF6EB}
 .ig-tr-filo{fill:none;stroke:#d9c08c;stroke-width:1.4}
+.ig-tr-voce{font-family:var(--serif);font-style:italic;font-weight:600;fill:#5E1B26}.ig-tr-firma{font-family:var(--ui);font-weight:600;fill:#6B5F53}
+.ig-tr-carta .ig-g-tela{border-radius:5px}.ig-tr-leg-t{font-family:var(--ui);font-weight:600;fill:#33251f}
 .ig-tr-sotto{font-family:var(--serif);font-style:italic;font-weight:600;fill:#3b2a22;paint-order:stroke;stroke:rgba(253,248,234,.94);stroke-width:4px;stroke-linejoin:round}
 /* «Come si abitava a Roma», 24 dicembre 2026: etichette dei tre box dell'ultimo quadro */
 .ig-ab-etichetta{font-family:var(--ui);font-weight:700;fill:#742030}
